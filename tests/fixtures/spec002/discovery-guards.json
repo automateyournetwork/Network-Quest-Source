@@ -1,0 +1,168 @@
+{
+  "fixtureVersion": 1,
+  "task": "IC-T013",
+  "date": "2026-12-04",
+  "author": "codex-exec/021-T013",
+  "license": "CC-BY-4.0",
+  "acceptance": ["IC-A03", "IC-A04", "IC-A10"],
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "DL07": ["catalyst-stp-options", "cisco-loop-guard"],
+    "DL10": ["catalyst-tables", "catalyst-port-security", "catalyst-8021x", "catalyst-dai"]
+  },
+  "procedure": "Each case is an independent authored snapshot, revision 1, attempt 1. Inspect the named records in the order given for that desk and file a finding. Times are virtual seconds. Inspection leaves the underlying records intact. A null record explicitly marks evidence unavailable to the inspector. An empty list is an observed empty result. A broken reference or impossible timestamp is an authoring error.",
+  "discovery": {
+    "profile": "spec002:neighbor-delivery-v1",
+    "observer": "Exchange",
+    "question": "From Exchange, identify each current local-to-remote port pair for the named addressee. Which archived lead has expired? An address on the delivery slip is a neighbor ID. The slip contains no evidence of frame delivery or cable removal.",
+    "records": {
+      "leaf": {"protocol": "LLDP", "localPort": "brass-2", "neighborId": "Canopy", "remotePort": "leaf-7", "lastReceivedSec": 40, "holdSecAtReceipt": 30},
+      "bell": {"protocol": "CDP", "localPort": "brass-3", "neighborId": "Quay", "remotePort": "bell-5", "lastReceivedSec": 50, "holdSecAtReceipt": 40},
+      "oldBell": {"protocol": "LLDP", "localPort": "brass-6", "neighborId": "Quay", "remotePort": "bell-1", "lastReceivedSec": 10, "holdSecAtReceipt": 30}
+    },
+    "readOrder": "Open the most recent retained advertisement for each listed interface in the given order, then read the clock. At the expiry instant remove the entry from the usable table. History remains available. Report ages and remaining lifetimes in record order, then any current lead for the addressee as [observer, local port, neighbor ID, remote port].",
+    "cases": [
+      {"id": "lldp-last-second", "target": "Canopy", "atSec": 69, "records": ["leaf", "bell"],
+       "expected": {"ageSec": [29, 19], "remainingSec": [1, 21], "expired": [], "leads": [["Exchange", "brass-2", "Canopy", "leaf-7"]], "finding": "advertised-neighbor"}},
+      {"id": "lldp-at-expiry", "target": "Canopy", "atSec": 70, "records": ["leaf", "bell"],
+       "expected": {"ageSec": [30, 20], "remainingSec": [0, 20], "expired": ["leaf"], "leads": [], "finding": "insufficient-evidence"}},
+      {"id": "cdp-current-on-another-port", "target": "Quay", "atSec": 70, "records": ["oldBell", "bell"],
+       "expected": {"ageSec": [60, 20], "remainingSec": [0, 20], "expired": ["oldBell"], "leads": [["Exchange", "brass-3", "Quay", "bell-5"]], "finding": "advertised-neighbor"}},
+      {"id": "cdp-past-expiry", "target": "Quay", "atSec": 91, "records": ["bell"],
+       "expected": {"ageSec": [41], "remainingSec": [0], "expired": ["bell"], "leads": [], "finding": "insufficient-evidence"}},
+      {"id": "empty-register", "target": "Quay", "atSec": 70, "records": [],
+       "expected": {"ageSec": [], "remainingSec": [], "expired": [], "leads": [], "finding": "insufficient-evidence"}}
+    ]
+  },
+  "guards": {
+    "profile": "spec002:watch-desk-rapid-pvst-v1",
+    "observer": "Root Court",
+    "vid": 10,
+    "readOrder": "Read the port's effective configuration and initial role, then the single supplied event. Record the local control finding, residual condition and safe desk response. Each case has its own full-duplex copper link. Edge cards start at link-up. For a BPDU on an edge, step past its initial forwarding transition before inspecting the receipt. Other cases start settled. Only the named feature settings apply.",
+    "ports": {
+      "edge": {"localPort": "desk-1", "beforeRole": "designated", "portFast": true, "protection": "none"},
+      "guardedEdge": {"localPort": "desk-1", "beforeRole": "designated", "portFast": true, "protection": "bpdu-guard-interface"},
+      "defaultFilter": {"localPort": "desk-1", "beforeRole": "designated", "portFast": true, "protection": "bpdu-filter-global-default"},
+      "fixedFilter": {"localPort": "desk-1", "beforeRole": "designated", "portFast": false, "protection": "bpdu-filter-interface"},
+      "downstream": {"localPort": "limb-2", "beforeRole": "designated", "portFast": false, "protection": "root-guard"},
+      "alternate": {"localPort": "limb-3", "beforeRole": "alternate", "portFast": false, "protection": "loop-guard"},
+      "partial": {"localPort": "limb-3", "beforeRole": null, "portFast": null, "protection": null}
+    },
+    "events": {
+      "edgeUp": {"kind": "host-link-up", "ingressBpdus": 0, "report": "The host-facing link came up. The edge forwarded immediately and the bridge transmitted a BPDU."},
+      "wireBpdu": {"kind": "wire-receipt", "ingressBpdus": 1, "report": "A wire mirror recorded a valid VLAN 10 BPDU toward the port. Consult the port configuration for local handling."},
+      "westReport": {"kind": "root-advertisement", "localRootPriorityWithVid": 24586, "receivedRootPriorityWithVid": 20490, "report": "The link stayed up. Distinct priority components decide this comparison before MAC or path cost."},
+      "eastReport": {"kind": "root-advertisement", "localRootPriorityWithVid": 24586, "receivedRootPriorityWithVid": 32778, "report": "The link stayed up. Both priority components include this VLAN's extension."},
+      "refreshed": {"kind": "expected-peer-report", "linkUp": true, "receiveInfoExpired": false, "report": "The alternate's designated peer refreshed its BPDU. The other root path stayed preferred."},
+      "agedOut": {"kind": "expected-peer-report", "linkUp": true, "receiveInfoExpired": true, "report": "The designated peer's previously regular reports ceased for this VLAN through expiry. The other root path stayed preferred."},
+      "lamp": {"kind": "state-only", "linkUp": true, "report": "The port monitor reads discarding for VLAN 10. Its configuration, role history and BPDU log pages are unavailable."}
+    },
+    "responses": {
+      "file-edge": "Record the expected host-edge transition and continued STP participation.",
+      "inspect-edge": "Retain the protection and compare the attached peer with the approved edge inventory before authorized recovery.",
+      "review-filter": "Send the observed filter mode and link role to the fictional topology reviewer.",
+      "review-root": "Compare the superior advertisement with the intended root and downstream topology while protection holds.",
+      "file-normal": "Retain the current state and file the report for this VLAN.",
+      "inspect-peer": "Request the peer's transmit and link observations for the missing control reports.",
+      "request-port-report": "Request effective feature settings, port role and timed BPDU observations for VLAN 10."
+    },
+    "cases": [
+      {"id": "host-edge-up", "port": "edge", "event": "edgeUp", "expected": {"finding": "portfast", "residual": "edge-forwarding-with-stp", "response": "file-edge"}},
+      {"id": "guard-armed", "port": "guardedEdge", "event": "edgeUp", "expected": {"finding": "bpdu-guard-idle", "residual": "edge-forwarding-with-stp", "response": "file-edge"}},
+      {"id": "guard-receipt", "port": "guardedEdge", "event": "wireBpdu", "expected": {"finding": "bpdu-guard-triggered", "residual": "interface-error-disabled", "response": "inspect-edge"}},
+      {"id": "default-filter-receipt", "port": "defaultFilter", "event": "wireBpdu", "expected": {"finding": "global-filter-loses-operational-edge", "residual": "filter-inactive-normal-stp", "response": "review-filter"}},
+      {"id": "interface-filter-receipt", "port": "fixedFilter", "event": "wireBpdu", "expected": {"finding": "interface-filter", "residual": "bpdu-tx-rx-suppressed", "response": "review-filter"}},
+      {"id": "lower-root-advertised", "port": "downstream", "event": "westReport", "expected": {"finding": "root-guard-triggered", "residual": "vlan-root-inconsistent", "response": "review-root"}},
+      {"id": "higher-root-advertised", "port": "downstream", "event": "eastReport", "expected": {"finding": "root-guard-idle", "residual": "vlan-designated-forwarding", "response": "file-normal"}},
+      {"id": "alternate-refresh", "port": "alternate", "event": "refreshed", "expected": {"finding": "loop-guard-idle", "residual": "vlan-alternate-discarding", "response": "file-normal"}},
+      {"id": "alternate-timeout", "port": "alternate", "event": "agedOut", "expected": {"finding": "loop-guard-triggered", "residual": "vlan-loop-inconsistent", "response": "inspect-peer"}},
+      {"id": "lit-discarding-only", "port": "partial", "event": "lamp", "expected": {"finding": "insufficient-evidence", "residual": "vlan-discarding-cause-unknown", "response": "request-port-report"}}
+    ]
+  },
+  "admission": {
+    "profile": "spec002:protection-desk-admission-v1",
+    "observer": "Hall",
+    "vid": 20,
+    "frameSource": "02:00:00:00:20:14",
+    "readOrder": "Compare the supplied ordinary frame's source with the secure list on stamp-1. Independently consult the single-host 802.1X authenticator record on seal-2 for that same station. These are separate exhibits. Each verdict covers only its named control. The secure port uses restrict mode with a limit of one. The controlled access port requires successful 802.1X and has no guest or voice exception.",
+    "cases": [
+      {"id": "permitted-source-pending-session", "secureMacs": ["02:00:00:00:20:14"], "session": "authenticating-unauthorized", "expected": {"source": "permitted", "ordinaryDataAtControlledPort": "withheld", "person": "unestablished"}},
+      {"id": "permitted-source-authorized-session", "secureMacs": ["02:00:00:00:20:14"], "session": "authenticated-authorized", "expected": {"source": "permitted", "ordinaryDataAtControlledPort": "admitted", "person": "unestablished"}},
+      {"id": "unlisted-source-at-capacity", "secureMacs": ["02:00:00:00:20:09"], "session": "authenticated-authorized", "expected": {"source": "drop-restrict-port-up", "ordinaryDataAtControlledPort": "admitted", "person": "unestablished"}},
+      {"id": "secure-list-only", "secureMacs": ["02:00:00:00:20:14"], "session": null, "expected": {"source": "permitted", "ordinaryDataAtControlledPort": "insufficient-evidence", "person": "unestablished"}}
+    ]
+  },
+  "inspection": {
+    "profile": "spec002:protection-desk-dai-v1",
+    "observer": "Hall",
+    "arp": {"ingress": "stamp-1", "vid": 20, "senderIp": "192.0.2.20", "senderMac": "02:00:00:00:20:14"},
+    "readOrder": "Inspect one ordinary ARP at ingress with DAI active on VLAN 20. Read trust, the inventory ticket, the ACL applied to this VLAN and the current DHCP snooping table. Report the local DAI disposition, deciding record and next evidence action. All other checks pass. These records use one VLAN-bound permit entry per ACL, with fallback to DHCP bindings on an implicit miss. A null list is an unavailable page.",
+    "inventory": {
+      "fixed": {"assignment": "approved-static", "asset": "Press", "vid": 20, "port": "stamp-1", "ip": "192.0.2.20", "mac": "02:00:00:00:20:14"},
+      "leased": {"assignment": "dhcp-client", "asset": "Press", "vid": 20, "port": "stamp-1", "ip": "192.0.2.20", "mac": "02:00:00:00:20:14"}
+    },
+    "bindingRows": {
+      "press": {"expiresSec": 900, "port": "stamp-1", "vid": 20, "ip": "192.0.2.20", "mac": "02:00:00:00:20:14"},
+      "previousStation": {"expiresSec": 900, "port": "stamp-1", "vid": 20, "ip": "192.0.2.20", "mac": "02:00:00:00:20:09"},
+      "otherDistrict": {"expiresSec": 900, "port": "east-2", "vid": 10, "ip": "192.0.2.20", "mac": "02:00:00:00:20:14"}
+    },
+    "aclRows": {
+      "pressPermit": {"appliedVid": 20, "permitIp": "192.0.2.20", "permitMac": "02:00:00:00:20:14"},
+      "eastPermit": {"appliedVid": 10, "permitIp": "192.0.2.20", "permitMac": "02:00:00:00:20:14"}
+    },
+    "atSec": 100,
+    "responses": {
+      "record-local-check": "Record which entry supplied the local decision.",
+      "request-approved-policy": "Use the approved static asset ticket to request the matching VLAN ARP policy from the fictional change desk.",
+      "request-binding": "Request the current lease and binding for this ingress and VLAN.",
+      "request-vlan-acl": "Obtain the missing effective ARP ACL page for VLAN 20.",
+      "request-asset-ticket": "The local drop is explained. Request the assignment ticket to distinguish a static asset from a DHCP client.",
+      "record-trust": "File the trusted-ingress observation. The sender mapping has no local validation receipt."
+    },
+    "cases": [
+      {"id": "current-lease", "trust": "untrusted", "inventory": "leased", "bindings": ["press"], "acls": [], "expected": {"disposition": "permit", "basis": "press", "response": "record-local-check"}},
+      {"id": "binding-in-other-vlan", "trust": "untrusted", "inventory": "leased", "bindings": ["otherDistrict"], "acls": [], "expected": {"disposition": "drop", "basis": "no-applicable-permit", "response": "request-binding"}},
+      {"id": "lease-for-different-mac", "trust": "untrusted", "inventory": "leased", "bindings": ["previousStation"], "acls": [], "expected": {"disposition": "drop", "basis": "no-applicable-permit", "response": "request-binding"}},
+      {"id": "drop-without-asset-ticket", "trust": "untrusted", "inventory": null, "bindings": [], "acls": [], "expected": {"disposition": "drop", "basis": "no-applicable-permit", "response": "request-asset-ticket"}},
+      {"id": "static-asset-with-permit", "trust": "untrusted", "inventory": "fixed", "bindings": [], "acls": ["pressPermit"], "expected": {"disposition": "permit", "basis": "pressPermit", "response": "record-local-check"}},
+      {"id": "static-asset-without-permit", "trust": "untrusted", "inventory": "fixed", "bindings": [], "acls": [], "expected": {"disposition": "drop", "basis": "no-applicable-permit", "response": "request-approved-policy"}},
+      {"id": "permit-in-other-vlan", "trust": "untrusted", "inventory": "fixed", "bindings": [], "acls": ["eastPermit"], "expected": {"disposition": "drop", "basis": "no-applicable-permit", "response": "request-approved-policy"}},
+      {"id": "static-asset-missing-policy-page", "trust": "untrusted", "inventory": "fixed", "bindings": [], "acls": null, "expected": {"disposition": "insufficient-evidence", "basis": "acl-page-unavailable", "response": "request-vlan-acl"}},
+      {"id": "trusted-ingress-record", "trust": "trusted", "inventory": "fixed", "bindings": [], "acls": [], "expected": {"disposition": "pass-without-inspection", "basis": "ingress-trust", "response": "record-trust"}}
+    ]
+  },
+  "witnesses": {
+    "profile": "spec002:inspector-observer-v1",
+    "id": "quay-receipt-inquiry",
+    "question": "Which station claimed the mapping at the tap, what did the switch learn, what did the Quay cache hold, and how many input errors accrued? Decide whether these records establish identity, destination receipt or a cause for the errors.",
+    "records": {
+      "tap": {"observer": "Hall", "port": "stamp-1", "direction": "ingress-mirror", "sec": 100, "vid": 20, "frame": "arp-17", "senderIp": "192.0.2.20", "senderMac": "02:00:00:00:20:14"},
+      "fdb": {"observer": "Hall", "port": "stamp-1", "sec": 101, "vid": 20, "mac": "02:00:00:00:20:14", "kind": "dynamic"},
+      "cache": {"observer": "Quay", "port": "slip-1", "sec": 75, "vid": 20, "ip": "192.0.2.20", "mac": "02:00:00:00:20:09"},
+      "counters": {"observer": "Hall", "port": "stamp-1", "field": "inputErrors", "startSec": 95, "start": 8, "endSec": 105, "end": 10}
+    },
+    "readOrder": ["tap", "fdb", "cache", "counters"],
+    "expected": {
+      "senderClaim": ["Hall", "stamp-1", "arp-17", "192.0.2.20", "02:00:00:00:20:14"],
+      "learnedLocation": ["Hall", 20, "02:00:00:00:20:14", "stamp-1"],
+      "historicalMapping": ["Quay", "slip-1", 75, "192.0.2.20", "02:00:00:00:20:09"],
+      "inputErrorDelta": 2, "person": "unestablished", "destinationReceipt": "unobserved", "cause": "insufficient-evidence",
+      "request": "Request a Quay-side receipt for arp-17 to establish delivery, a fresh cache page for its current mapping, and a frame-specific diagnostic to attribute an error."
+    }
+  },
+  "answerGuidance": {
+    "equivalent": [
+      "Accept a port pair written in reverse order when both device owners remain explicit. A fresh report supports the advertised adjacency.",
+      "Accept error-disabled for err-disabled, and alternate/discarding for a healthy quiet port when the response cites the continuing peer reports. Keep VLAN inconsistency distinct from whole-port shutdown.",
+      "Accept ARP permit list for ARP ACL. Credit a static-host answer that cites the approved asset and the actual VLAN policy. An unavailable policy page warrants requesting that page.",
+      "Grade the cited observer, fields and limitation. Equivalent wording and reordered table rows carry the same meaning."
+    ],
+    "incorrect": [
+      "A cable was removed because the last advertisement expired.",
+      "PortFast disabled spanning tree, or any blocked port must have received a superior advertisement.",
+      "The secure MAC list proves authentication. A missing lease proves hostile traffic. A permit applied to VLAN 10 authorizes VLAN 20.",
+      "A source claim at the mirror proves the Quay received that frame, or the counter increment identifies its sender."
+    ]
+  }
+}

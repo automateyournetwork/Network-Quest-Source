@@ -1,0 +1,159 @@
+{
+  "fixtureVersion": 1,
+  "profileId": "spec002:C09-tree-events-v1",
+  "task": "IC-T011",
+  "rule": "DL07",
+  "acceptance": "IC-A03",
+  "license": "CC-BY-4.0",
+  "derivation": {"reviewer": "codex-exec/019-T011", "date": "2026-12-04", "method": "Paper comparison of bridge and port advertisements, followed by a port-by-port walk of each surviving tree."},
+  "baseline": {
+    "path": "tests/fixtures/spec002/tree-stable.json",
+    "sha256": "56b06417b7cabde9b90fe7a8eab02aadb1ed4a7e61d7b21204991d4f57e35dd9",
+    "initialTree": "settledTree",
+    "profileId": "spec002:C09-stable-triangle-v1"
+  },
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "sections": [
+      {"source": "catalyst-stp", "section": "IOS XE 17.15.x, Bridge ID, Device Priority, and Extended System ID and (Optional) Configuring the Device Priority of a VLAN"},
+      {"source": "cisco-rstp", "section": "Document 24062 (2023-02-09), New Port States and Port Roles and Rapid Transition to Forwarding State"},
+      {"source": "h3c-stp", "section": "R7748Pxx-6W100, Calculation process of the STP algorithm, Table 2 and the configuration BPDU comparison immediately following it"}
+    ]
+  },
+  "conventions": {
+    "inputs": "Each case starts independently. Inherit the T010 bridge MACs, VLAN 10 priorities, point-to-point full-duplex spans, configured receiving cost 4 and port priority 128 unless the case supplies a replacement. Port numbers are local to each bridge.",
+    "ends": "Each settled end gives [role, state]. A pair of nulls means the end is outside participation. A powered-off bridge supplies no report. forwardingCables requires forwarding at both ends within the named VLAN.",
+    "stepping": "The outage cases begin at the accepted VLAN 10 tree, attempt 1, revision 1, step 0. Each action advances one virtual observation. Step 1 captures carrier loss before replacement reports are processed. The surviving ends still show their prior roles at this authored pause. The saved C2 reading identifies its earlier revision. Step 2 advances through the recorded control exchange to the settled tree. Steps specify observation order, with no claim about elapsed time.",
+    "service": "Only the two named stations and their forwarding VLAN 10 access ports take part in each outage probe. All frames have good integrity. At the start of each probe the authored dynamic FDBs for these station addresses are empty. This is an input to the diagnostic, independent of implementation-specific FDB flush timing. Each hop names [ingress, egress] on one bridge in traversal order. Each bridge learns the source, floods the unknown probe on eligible ports other than ingress, and unicasts the reply to the learned requester. No other access station or uplink is present in these frame snapshots.",
+    "confirmation": "receivedAt identifies the access port of the station that actually received the frame. The receipt belongs to the case, attempt, configuration revision, VLAN and named probe. A receipt from before the change is stale. A fresh reply must echo the probe ID and arrive back at the requester."
+  },
+  "linkLoss": {
+    "id": "spec002:C09-loss-AC",
+    "vlan": 10,
+    "attempt": 1,
+    "change": {"step": 1, "action": "lose-cable", "cable": "AC", "configurationRevision": 2},
+    "paused": {
+      "phase": "converging", "downEnds": ["A2", "C1"], "absentBridges": [],
+      "ends": {
+        "A1": ["designated", "forwarding"], "B1": ["root", "forwarding"], "A2": [null, null], "C1": [null, null],
+        "B2": ["designated", "forwarding"], "C2": ["alternate", "discarding"]
+      },
+      "lastReadingAtC2": {"configurationRevision": 1, "role": "alternate", "state": "discarding", "reportFrom": "B2", "root": "A", "advertisedCost": 4},
+      "events": ["A2 and C1 lose carrier", "Cedar withdraws its path through C1", "C2 retains the last designated-port report from B2"],
+      "currentService": "unconfirmed"
+    },
+    "advance": {
+      "step": 2, "action": "step-to-settled",
+      "reportAtC2": {"from": "B2", "rootBid": "24586/02:00:00:00:00:30", "advertisedCost": 4, "senderBid": "32778/02:00:00:00:00:10", "senderPortId": "128.2"},
+      "events": ["Birch retains B1 toward Alder at cost 4", "Cedar selects Birch's cost-4 report on C2 and adds 4", "C2 becomes root and forwards on BC"]
+    },
+    "settled": {
+      "root": "A", "rootCosts": {"A": 0, "B": 4, "C": 8}, "rootPorts": {"A": null, "B": "B1", "C": "C2"},
+      "ends": {
+        "A1": ["designated", "forwarding"], "B1": ["root", "forwarding"],
+        "A2": [null, null], "C1": [null, null],
+        "B2": ["designated", "forwarding"], "C2": ["root", "forwarding"]
+      },
+      "forwardingCables": ["AB", "BC"], "currentService": "unconfirmed"
+    },
+    "stations": {"requester": {"mac": "02:00:00:00:10:c3", "port": "C3"}, "responder": {"mac": "02:00:00:00:10:a3", "port": "A3"}},
+    "probe": {"step": 3, "action": "send-probe", "id": "AC-loss-1", "hops": [["C3", "C2"], ["B2", "B1"], ["A1", "A3"]], "receivedAt": "A3", "currentService": "unconfirmed"},
+    "reply": {"step": 4, "action": "return-echo", "echoOf": "AC-loss-1", "hops": [["A3", "A1"], ["B1", "B2"], ["C2", "C3"]], "receivedAt": "C3", "configurationRevision": 2, "currentService": "confirmed"},
+    "finalFdbByStation": {"requester": {"A": "A1", "B": "B2", "C": "C3"}, "responder": {"A": "A3", "B": "B1", "C": "C2"}}
+  },
+  "rootLoss": {
+    "id": "spec002:C09-loss-A",
+    "vlan": 10,
+    "attempt": 1,
+    "change": {"step": 1, "action": "lose-bridge", "bridge": "A", "configurationRevision": 2},
+    "paused": {
+      "phase": "converging", "downEnds": ["A1", "B1", "A2", "C1"], "absentBridges": ["A"],
+      "ends": {
+        "A1": [null, null], "B1": [null, null], "A2": [null, null], "C1": [null, null],
+        "B2": ["designated", "forwarding"], "C2": ["alternate", "discarding"]
+      },
+      "lastReadingAtC2": {"configurationRevision": 1, "role": "alternate", "state": "discarding", "reportFrom": "B2", "root": "A", "advertisedCost": 4},
+      "events": ["Alder goes offline", "Birch and Cedar lose carrier on B1 and C1", "The direct paths to Alder are withdrawn while BC remains up"],
+      "currentService": "unconfirmed"
+    },
+    "advance": {
+      "step": 2, "action": "step-to-settled",
+      "reportAtC2": {"from": "B2", "rootBid": "32778/02:00:00:00:00:10", "advertisedCost": 0, "senderBid": "32778/02:00:00:00:00:10", "senderPortId": "128.2"},
+      "events": ["The survivors discard obsolete root information for Alder", "Birch wins the equal-priority BID comparison against Cedar", "Birch advertises its own root BID at cost 0 on B2", "Cedar selects C2 at cost 4 and it forwards on BC"]
+    },
+    "settled": {
+      "root": "B", "rootCosts": {"B": 0, "C": 4}, "rootPorts": {"B": null, "C": "C2"},
+      "ends": {
+        "A1": [null, null], "B1": [null, null], "A2": [null, null], "C1": [null, null],
+        "B2": ["designated", "forwarding"], "C2": ["root", "forwarding"]
+      },
+      "forwardingCables": ["BC"], "currentService": "unconfirmed"
+    },
+    "stations": {"requester": {"mac": "02:00:00:00:10:c3", "port": "C3"}, "responder": {"mac": "02:00:00:00:10:b3", "port": "B3"}},
+    "probe": {"step": 3, "action": "send-probe", "id": "A-loss-1", "hops": [["C3", "C2"], ["B2", "B3"]], "receivedAt": "B3", "currentService": "unconfirmed"},
+    "reply": {"step": 4, "action": "return-echo", "echoOf": "A-loss-1", "hops": [["B3", "B2"], ["C2", "C3"]], "receivedAt": "C3", "configurationRevision": 2, "currentService": "confirmed"},
+    "finalFdbByStation": {"requester": {"B": "B2", "C": "C3"}, "responder": {"B": "B3", "C": "C2"}}
+  },
+  "crossedPorts": {
+    "id": "spec002:C09-crossed-ports",
+    "vlan": 10, "attempt": 1, "configurationRevision": 1,
+    "initial": {
+      "step": 0, "bridges": ["A", "C"], "bundle": false,
+      "cables": [{"id": "A1C2", "ends": ["A1", "C2"]}, {"id": "A2C1", "ends": ["A2", "C1"]}],
+      "reportsAtCedar": [
+        {"receiver": "C1", "sender": "A2", "rootBid": "24586/02:00:00:00:00:30", "advertisedCost": 0, "senderBid": "24586/02:00:00:00:00:30", "senderPortId": "128.2", "receiverPortId": "128.1"},
+        {"receiver": "C2", "sender": "A1", "rootBid": "24586/02:00:00:00:00:30", "advertisedCost": 0, "senderBid": "24586/02:00:00:00:00:30", "senderPortId": "128.1", "receiverPortId": "128.2"}
+      ]
+    },
+    "compare": {
+      "step": 1, "action": "compare-reports-at-Cedar",
+      "order": ["rootBid", "totalRootCost", "senderBid", "senderPortId", "receiverPortId"],
+      "events": ["rootBid ties", "totalRootCost ties at 4", "senderBid ties", "A1 wins on senderPortId"],
+      "decidingField": "senderPortId", "winner": "C2"
+    },
+    "settled": {
+      "root": "A", "rootCosts": {"A": 0, "C": 4}, "rootPorts": {"A": null, "C": "C2"},
+      "ends": {
+        "A1": ["designated", "forwarding"], "C2": ["root", "forwarding"],
+        "A2": ["designated", "forwarding"], "C1": ["alternate", "discarding"]
+      },
+      "forwardingCables": ["A1C2"]
+    }
+  },
+  "secondVlan": {
+    "id": "spec002:C09-two-instances",
+    "attempt": 1, "configurationRevision": 1,
+    "initial": {
+      "step": 0, "cables": ["AB", "AC", "BC"], "vlansOnEveryCable": [10, 20], "basePriorityByVlan": {
+        "10": {"A": 24576, "B": 32768, "C": 32768},
+        "20": {"A": 24576, "B": 32768, "C": 20480}
+      }
+    },
+    "compare": {
+      "step": 1, "action": "read-both-settled-instances",
+      "events": ["Read the T010 VLAN 10 tree", "Compare the VLAN 20 BIDs", "Select the two direct cost-4 paths to Cedar", "Compare Alder and Birch on AB at equal cost"],
+      "observationsAtC2": [
+        {"vlan": 10, "role": "alternate", "state": "discarding", "ordinaryTransit": false},
+        {"vlan": 20, "role": "designated", "state": "forwarding", "ordinaryTransit": true}
+      ]
+    },
+    "settledVlan10": "baseline.initialTree",
+    "settledVlan20": {
+      "vlan": 20,
+      "bids": {"A": "24596/02:00:00:00:00:30", "B": "32788/02:00:00:00:00:10", "C": "20500/02:00:00:00:00:20"},
+      "root": "C", "rootCosts": {"A": 4, "B": 4, "C": 0}, "rootPorts": {"A": "A2", "B": "B2", "C": null},
+      "ends": {
+        "A1": ["designated", "forwarding"], "B1": ["alternate", "discarding"],
+        "A2": ["root", "forwarding"], "C1": ["designated", "forwarding"],
+        "B2": ["root", "forwarding"], "C2": ["designated", "forwarding"]
+      },
+      "forwardingCables": ["AC", "BC"]
+    }
+  },
+  "answerExamples": {
+    "equivalent": ["Cedar → Birch → Alder and C2–B2 then B1–A1 describe the same surviving outbound spans.", "A1 wins at Cedar and C2 is Cedar's root port name the sending and receiving ends of the same selected cable."],
+    "incorrect": ["Use C1 after AC loses carrier.", "Credit a pre-change reply or a settled root election as restored delivery.", "Elect absent Alder after root loss.", "Prefer local C1 because 1 is less than 2.", "Apply the VLAN 20 forwarding state at C2 to VLAN 10."],
+    "authoringError": "An unpaired, multiply bound or unknown port makes the supplied point-to-point comparison invalid. A referenced return path must connect live forwarding ends of the same instance."
+  }
+}

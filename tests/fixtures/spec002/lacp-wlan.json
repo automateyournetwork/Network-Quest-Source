@@ -1,0 +1,176 @@
+{
+  "fixtureVersion": 1,
+  "task": "IC-T012",
+  "acceptance": ["IC-A04", "IC-A10"],
+  "license": "CC-BY-4.0",
+  "author": "codex-exec/020-T012",
+  "date": "2026-12-04",
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "DL08": ["catalyst-lacp"],
+    "DL09": ["cisco-wlan-frames", "cisco-flexconnect"]
+  },
+  "procedure": "Each case starts with empty probe receipts. Identify a reading by profile, case ID, attempt 1 and one-based step in the observation order. Each named case is a separate frozen configuration. Step the supplied ordinary unicast probes in order. Only these receipts accumulate. The settled configuration and admission tables persist through the probe.",
+  "answerGuidance": {
+    "equivalent": [
+      "On Po7, m1 and Dock:d1 identify the same outgoing member. Accept a member set in either listing order. Keep F1, F2 and F3 in send order.",
+      "For the Aviary association accept the radio name or its matching BSSID when paired with the station. For the wrong-district finding accept a tagged VID 10 observation paired with the desk's required VID 20."
+    ],
+    "incorrect": [
+      "Counting the two carrier lights as two usable members gives the wrong answer in different-access-vlan.",
+      "Using the BSSID as the source on the AP's Ethernet uplink loses the station's source address. Using the wireless ACK as a desk receipt gives the wrong answer in wrong-district."
+    ],
+    "authoringErrors": "An unknown member reading, repeated physical end or association naming an unlisted BSSID invalidates the exercise. Resolve fixture references before assessing a prediction."
+  },
+  "lacp": {
+    "profile": "spec002:C10-lacp-v1",
+    "protocol": "Two independently managed Layer 2 bridges, Dock and Quay. Po7 has two ordered parallel copper spans. Both switches require the profiled peer, 100 Mb/s, full duplex and access VLAN 20 for a member to join this group. Other LACP keys are compatible. Standalone forwarding and alternate paths are disabled. The match is against each switch's own bundle profile. LACP does not exchange access VLAN policy.",
+    "members": [
+      {"id": "m1", "local": "Dock:d1", "peerPort": "q1"},
+      {"id": "m2", "local": "Dock:d2", "peerPort": "q2"}
+    ],
+    "requirements": {"peer": "Quay", "speedMbps": 100, "duplex": "full", "accessVid": 20},
+    "readingKey": "Each member names an observation below. Carrier, operational speed, duplex and configured access VID apply at both ends of that individual link. The two modes are Dock's and its partner's respectively, common to both links. Begin negotiation without a prior agreement, then observe settled service. Compare lose-second against dock-initiates, and below-minimum against minimum-met, for the before/after views of carrier loss. Elsewhere is a third independent bridge with no path to the desk.",
+    "readings": {
+      "normal":    {"carrier": true,  "peer": "Quay",      "speedMbps": 100,  "duplex": "full", "accessVid": 20},
+      "lost":      {"carrier": false, "peer": "Quay",      "speedMbps": null, "duplex": null,   "accessVid": 20},
+      "slow":      {"carrier": true,  "peer": "Quay",      "speedMbps": 10,   "duplex": "full", "accessVid": 20},
+      "half":      {"carrier": true,  "peer": "Quay",      "speedMbps": 100,  "duplex": "half", "accessVid": 20},
+      "district":  {"carrier": true,  "peer": "Quay",      "speedMbps": 100,  "duplex": "full", "accessVid": 10},
+      "otherPeer": {"carrier": true,  "peer": "Elsewhere", "speedMbps": 100,  "duplex": "full", "accessVid": 20}
+    },
+    "threshold": "configuredMinimum is identical at each end. Null leaves the additional minimum unset, giving an effective threshold of one. Two explicitly requires two eligible links. The member rows report eligibility before that check. dataMembers gives the pairs available for ordinary collection and distribution after it. This sheet models settled service, without predicting platform MUX flags or timers.",
+    "capacity": "nominalMbps is the sum of active member line rates in one direction. A single frame uses one member and application throughput is unmeasured. stpPorts lists only operational bundle ports at Dock for VLAN 20. The sole logical bridge path is forwarding when up.",
+    "frames": [
+      {"id": "F1", "src": "02:00:00:00:20:10", "dst": "02:00:00:00:20:aa"},
+      {"id": "F2", "src": "02:00:00:00:20:11", "dst": "02:00:00:00:20:aa"},
+      {"id": "F3", "src": "02:00:00:00:20:10", "dst": "02:00:00:00:20:aa"}
+    ],
+    "action": "Send F1, F2, F3 on Dock's VLAN 20. Each ID is also its unique payload mark. The destination is the desk on Quay. Static destination rows select Po7 at Dock and the desk access port at Quay. Frames have good integrity. Only deskLinkUp varies at the destination.",
+    "flowSelection": "Authored source-MAC hash for this direction only. Read the last source octet as an unsigned integer. Take its remainder modulo the number of usable members in m1,m2 order. Index from zero. This models flow affinity. Actual Catalyst hardware hashes can differ.",
+    "observationOrder": ["Dock member eligibility in m1,m2 order", "Dock Po7 threshold and ordinary data state", "for each frame in order: Dock egress member, wire ingress at peer, matching payload receipt at desk"],
+    "bundleTables": {
+      "both":    {"eligible": ["m1","m2"], "operational": true,  "dataMembers": ["m1","m2"], "stpPorts": ["Po7"], "nominalMbps": 200},
+      "first":   {"eligible": ["m1"],      "operational": true,  "dataMembers": ["m1"],      "stpPorts": ["Po7"], "nominalMbps": 100},
+      "second":  {"eligible": ["m2"],      "operational": true,  "dataMembers": ["m2"],      "stpPorts": ["Po7"], "nominalMbps": 100},
+      "below":   {"eligible": ["m1"],      "operational": false, "dataMembers": [],          "stpPorts": [],      "nominalMbps": 0},
+      "empty":   {"eligible": [],          "operational": false, "dataMembers": [],          "stpPorts": [],      "nominalMbps": 0}
+    },
+    "traceColumns": ["dockEgressMember", "peerIngress", "deskReceipt"],
+    "probeTraces": {
+      "split":    [["m1","Quay:q1","desk/F1"], ["m2","Quay:q2","desk/F2"], ["m1","Quay:q1","desk/F3"]],
+      "first":    [["m1","Quay:q1","desk/F1"], ["m1","Quay:q1","desk/F2"], ["m1","Quay:q1","desk/F3"]],
+      "second":   [["m2","Quay:q2","desk/F1"], ["m2","Quay:q2","desk/F2"], ["m2","Quay:q2","desk/F3"]],
+      "stopped":  [[null,null,null], [null,null,null], [null,null,null]],
+      "deskDown": [["m1","Quay:q1",null], ["m2","Quay:q2",null], ["m1","Quay:q1",null]]
+    },
+    "cases": [
+      {
+        "id": "both-initiate", "modes": ["active","active"], "members": ["normal","normal"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","eligible"], "bundle": "both", "trace": "split"}
+      },
+      {
+        "id": "dock-initiates", "modes": ["active","passive"], "members": ["normal","normal"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","eligible"], "bundle": "both", "trace": "split"}
+      },
+      {
+        "id": "quay-initiates", "modes": ["passive","active"], "members": ["normal","normal"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","eligible"], "bundle": "both", "trace": "split"}
+      },
+      {
+        "id": "no-initiator", "modes": ["passive","passive"], "members": ["normal","normal"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["no-initiator","no-initiator"], "bundle": "empty", "trace": "stopped"}
+      },
+      {
+        "id": "lose-second", "modes": ["active","passive"], "members": ["normal","lost"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","no-carrier"], "bundle": "first", "trace": "first"}
+      },
+      {
+        "id": "lose-first", "modes": ["active","passive"], "members": ["lost","normal"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["no-carrier","eligible"], "bundle": "second", "trace": "second"}
+      },
+      {
+        "id": "minimum-met", "modes": ["active","passive"], "members": ["normal","normal"], "configuredMinimum": 2, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","eligible"], "bundle": "both", "trace": "split"}
+      },
+      {
+        "id": "below-minimum", "modes": ["active","passive"], "members": ["normal","lost"], "configuredMinimum": 2, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","no-carrier"], "bundle": "below", "trace": "stopped"}
+      },
+      {
+        "id": "different-peer", "modes": ["active","passive"], "members": ["normal","otherPeer"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","wrong-peer"], "bundle": "first", "trace": "first"}
+      },
+      {
+        "id": "different-speed", "modes": ["active","passive"], "members": ["normal","slow"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","wrong-speed"], "bundle": "first", "trace": "first"}
+      },
+      {
+        "id": "half-duplex", "modes": ["active","passive"], "members": ["normal","half"], "configuredMinimum": null, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","wrong-duplex"], "bundle": "first", "trace": "first"}
+      },
+      {
+        "id": "different-access-vlan", "modes": ["active","passive"], "members": ["normal","district"], "configuredMinimum": 2, "deskLinkUp": true,
+        "expected": {"memberReasons": ["eligible","wrong-access-vid"], "bundle": "below", "trace": "stopped"}
+      },
+      {
+        "id": "desk-offline", "modes": ["active","passive"], "members": ["normal","normal"], "configuredMinimum": null, "deskLinkUp": false,
+        "expected": {"memberReasons": ["eligible","eligible"], "bundle": "both", "trace": "deskDown"}
+      }
+    ]
+  },
+  "wlan": {
+    "profile": "spec002:C08-local-wlan-v1",
+    "radioPremise": "The Skywell instrument records excellent physical viability in each snapshot. The Aviary AP has two radios advertising the same WLAN on different BSSIDs. All tables shown are complete and current for this case. Radio viability and a beacon alone establish neither a station association nor ordinary-data authorization.",
+    "beacons": [
+      {"radio": "west", "ssid": "Iron Post", "bssid": "02:00:00:00:08:a1"},
+      {"radio": "east", "ssid": "Iron Post", "bssid": "02:00:00:00:08:a2"}
+    ],
+    "station": "02:00:00:00:08:11",
+    "registrations": {
+      "swiftWest":   {"station": "02:00:00:00:08:11", "bssid": "02:00:00:00:08:a1"},
+      "swiftEast":   {"station": "02:00:00:00:08:11", "bssid": "02:00:00:00:08:a2"},
+      "visitorWest": {"station": "02:00:00:00:08:22", "bssid": "02:00:00:00:08:a1"}
+    },
+    "desk": {"mac": "02:00:00:00:20:aa", "accessVid": 20, "port": "Perch:desk"},
+    "bridge": "The AP locally bridges the Iron Post WLAN using policyVid with no per-user override. The AP uplink carries VLANs 10 and 20 tagged, with native VLAN 99 at both ends. switchAllowed is the receiving trunk's allowed set. The switch has only this trunk and the desk access port. The desk is the known unicast destination in VLAN 20. VLAN 10 has no other egress. No routing takes place.",
+    "action": "Queue one ordinary unicast letter W1 at the station. In this exercise the station sends it only while associated and admitted for ordinary data. On a send, the AP receives an intact three-address To DS frame and issues a normal unicast MAC ACK. The AP then bridges W1 to its trunk. The receipt requires W1 at the addressed desk.",
+    "radioScope": "This infrastructure data exchange uses contention on the radio medium. The normal ACK acknowledges reception at the AP radio only. The full-duplex wired trunk has Ethernet headers and no corresponding per-frame MAC ACK. Aggregated radio frames, retries, timing and central switching are outside this sheet.",
+    "airFrames": {
+      "west": {"toDS": true, "fromDS": false, "addr1": "02:00:00:00:08:a1", "addr2": "02:00:00:00:08:11", "addr3": "02:00:00:00:20:aa", "payload": "W1"},
+      "east": {"toDS": true, "fromDS": false, "addr1": "02:00:00:00:08:a2", "addr2": "02:00:00:00:08:11", "addr3": "02:00:00:00:20:aa", "payload": "W1"}
+    },
+    "uplinkFrames": {
+      "tag20": {"src": "02:00:00:00:08:11", "dst": "02:00:00:00:20:aa", "dot1qVid": 20, "payload": "W1"},
+      "tag10": {"src": "02:00:00:00:08:11", "dst": "02:00:00:00:20:aa", "dot1qVid": 10, "payload": "W1"}
+    },
+    "observationOrder": ["AP association row for station", "admission row for that station and BSSID", "ordinary W1 data at AP radio", "wireless ACK from AP to station", "Ethernet W1 at AP uplink", "VID admitted at Perch trunk ingress", "Perch access egress", "desk receipt"],
+    "cases": [
+      {
+        "id": "west-delivery", "associated": ["swiftWest","visitorWest"], "admissions": {"swiftWest":"granted","visitorWest":"granted"}, "policyVid": 20, "switchAllowed": [10,20,99],
+        "expected": {"association": "swiftWest", "authorization": "granted", "air": "west", "ack": true, "uplink": "tag20", "admittedVid": 20, "egress": ["Perch:desk"], "receipt": "desk/W1", "finding": "local-delivery"}
+      },
+      {
+        "id": "east-delivery", "associated": ["swiftEast","visitorWest"], "admissions": {"swiftEast":"granted","visitorWest":"granted"}, "policyVid": 20, "switchAllowed": [10,20,99],
+        "expected": {"association": "swiftEast", "authorization": "granted", "air": "east", "ack": true, "uplink": "tag20", "admittedVid": 20, "egress": ["Perch:desk"], "receipt": "desk/W1", "finding": "local-delivery"}
+      },
+      {
+        "id": "no-association", "associated": ["visitorWest"], "admissions": {"visitorWest":"granted"}, "policyVid": 20, "switchAllowed": [10,20,99],
+        "expected": {"association": null, "authorization": "no-session", "air": null, "ack": false, "uplink": null, "admittedVid": null, "egress": [], "receipt": null, "finding": "station-unassociated"}
+      },
+      {
+        "id": "awaiting-authorization", "associated": ["swiftWest","visitorWest"], "admissions": {"swiftWest":"pending","visitorWest":"granted"}, "policyVid": 20, "switchAllowed": [10,20,99],
+        "expected": {"association": "swiftWest", "authorization": "pending", "air": null, "ack": false, "uplink": null, "admittedVid": null, "egress": [], "receipt": null, "finding": "ordinary-data-not-admitted"}
+      },
+      {
+        "id": "wrong-district", "associated": ["swiftWest","visitorWest"], "admissions": {"swiftWest":"granted","visitorWest":"granted"}, "policyVid": 10, "switchAllowed": [10,20,99],
+        "expected": {"association": "swiftWest", "authorization": "granted", "air": "west", "ack": true, "uplink": "tag10", "admittedVid": 10, "egress": [], "receipt": null, "finding": "wrong-wlan-mapping"}
+      },
+      {
+        "id": "trunk-omits-district", "associated": ["swiftWest","visitorWest"], "admissions": {"swiftWest":"granted","visitorWest":"granted"}, "policyVid": 20, "switchAllowed": [10,99],
+        "expected": {"association": "swiftWest", "authorization": "granted", "air": "west", "ack": true, "uplink": "tag20", "admittedVid": null, "egress": [], "receipt": null, "finding": "vid-excluded-at-switch"}
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "fixtureVersion": 1,
+  "task": "IC-T014",
+  "acceptance": ["IC-A04", "IC-A10"],
+  "author": "codex-exec/022-T014",
+  "date": "2026-12-04",
+  "license": "CC-BY-4.0",
+  "inputs": {
+    "docs/evidence/spec002/T002/baseline.json": "eb1fefad66e9a7107dae5bcf76a133384cc85334257714c5a582ceeb72f35eed",
+    "content/spec001/sources.json": "a46ec103c9ec5e5103fd85543d2c9965b22e4204b98d40df2629303917527116",
+    "content/spec002/sources.json": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "tests/fixtures/spec002/ethernet-octets.json": "0bf1680858f480262db58085b663822cc60697097826ec228a80d3389c82d810",
+    "tests/fixtures/spec002/lacp-wlan.json": "23845e087dc45a2b5febd07e0829911047a2273fc3f2b0257a8768c83b1d57af"
+  },
+  "entry": {
+    "start": "spec001:R12",
+    "arrival": "spec002:C01",
+    "requiredCompletion": "spec001:O12",
+    "routes": ["copper", "fiber", "radio"],
+    "eligibleOutcomes": [{"id": "E01", "carryCaveats": []}, {"id": "E02", "carryCaveats": ["spec001:FACT-repair-maintenance"]}],
+    "premise": "Instantiate each ticket for each valid route and matching durable outcome. The listed caveats belong to the matching outcome in these minimal starts. Keep all existing history, route evidence, inventory and caveats. An E03-only or unfinished adventure lacks this start. The old NQ strip supplies only the highlighted 4e 51. Every start needs new readings at Customs."
+  },
+  "observationProtocol": {
+    "cityRun": "paper-run-1",
+    "attempt": "paper-attempt-1",
+    "clock": "Each snapshot starts with empty probe receipts. tick is its virtual start. At tick+1 inspect physical prerequisites, at +2 take the physical reading, at +3 inspect the city receiver or registers, then at +4 and following ticks observe the listed probes in order. No wall time elapses by reading a card.",
+    "identity": "Each observation inherits its ticket, run, revision, snapshot ID and access path. A snapshot may supply its own attempt for an independent control. Otherwise use the protocol attempt. Its station gives the room and observer for that action. Local equipment attributes the L1 reading to the city exercise station. A witnessed return visit attributes it to the named Underworld instrument. Both use the same scoped inputs and expected answers.",
+    "limits": "Physical results use the frozen fictional Spec001 profiles. A matching probe mark at the named observer establishes only that local result. Endpoint application health and throughput remain unmeasured.",
+    "invalidInput": "An unknown reading, profile, wire specimen or observer is an authoring error with zero learner penalty and zero credit."
+  },
+  "physicalReadings": {
+    "copper-open": {"profile": "spec001:PROFILE-COPPER-100", "compatible": true, "lengthM": 95, "requiredConductors": [true, false], "expected": {"pass": false, "reason": "required-path-open"}},
+    "copper-intact": {"profile": "spec001:PROFILE-COPPER-100", "compatible": true, "lengthM": 95, "requiredConductors": [true, true], "expected": {"pass": true, "reason": "passive-path-within-profile"}},
+    "optical-low": {"profile": "spec001:PROFILE-OPTICAL", "compatible": true, "receiveDbm": -13, "expected": {"pass": false, "marginDb": 1, "reason": "required-reserve-not-met"}},
+    "optical-wrong-pair": {"profile": "spec001:PROFILE-OPTICAL", "compatible": false, "receiveDbm": -12, "expected": {"pass": false, "marginDb": null, "reason": "incompatible-profiles"}},
+    "optical-boundary": {"profile": "spec001:PROFILE-OPTICAL", "compatible": true, "receiveDbm": -12, "expected": {"pass": true, "marginDb": 2, "reason": "optical-power-checks-pass"}},
+    "rf-boundary": {"profile": "spec001:PROFILE-RADIO", "settingsCompatible": true, "viablePath": true, "signalDbm": -65, "noiseDbm": -85, "expected": {"pass": true, "snrDb": 20, "reason": "snr-meets-profile"}},
+    "rf-blocked": {"profile": "spec001:PROFILE-RADIO", "settingsCompatible": true, "viablePath": false, "signalDbm": -65, "noiseDbm": -85, "expected": {"pass": false, "snrDb": null, "reason": "path-prerequisite-fails"}}
+  },
+  "X1": {
+    "id": "spec002:X1", "required": true, "rule": "DL01", "profile": "spec002:X1-customs-v1",
+    "physicalStation": {"room": "spec002:C01", "observer": "Customs selectable copper/fiber bench and its carrier indicator"},
+    "cityStation": {"room": "spec002:C02", "observer": "Foundry receiving instrument at the far end of the current bench link"},
+    "action": "Bring the strip from R12. At C01 measure the bench path and read its current carrier. Send each named complete C02 specimen once across that link. Inspect the receiver at C02. A down carrier suppresses all reception and leaves FCS unobserved. O01 requires a fresh viable link, an intact received frame and a witnessed drop of its damaged twin in this configuration.",
+    "snapshots": [
+      {"id": "open", "revision": 1, "tick": 0, "physical": "copper-open", "carrier": false, "send": ["c02-good", "c02-corrupt-pad"],
+       "expected": {"integrity": ["no-reception", "no-reception"], "ticket": "link-down"}},
+      {"id": "twins", "revision": 2, "tick": 10, "physical": "copper-intact", "carrier": true, "send": ["c02-good", "c02-corrupt-pad"],
+       "expected": {"integrity": ["accept", "drop"], "ticket": "complete"}},
+      {"id": "damaged-only", "attempt": "damaged-only-control", "revision": 2, "tick": 20, "physical": "copper-intact", "carrier": true, "send": ["c02-corrupt-pad"],
+       "expected": {"integrity": ["drop"], "ticket": "intact-receipt-missing"}},
+      {"id": "intact-only", "attempt": "intact-only-control", "revision": 2, "tick": 20, "physical": "copper-intact", "carrier": true, "send": ["c02-good"],
+       "expected": {"integrity": ["accept"], "ticket": "damaged-control-missing"}},
+      {"id": "fiber-retest", "revision": 3, "tick": 30, "physical": "optical-boundary", "carrier": true, "send": ["c02-good", "c02-corrupt-pad"],
+       "expected": {"integrity": ["accept", "drop"], "ticket": "complete"}}
+    ]
+  },
+  "X2": {
+    "id": "spec002:X2", "required": false, "rule": "DL08", "profile": "spec002:X2-optical-ferry-v1",
+    "physicalStation": {"room": "spec001:R06", "observer": "Prism Vault meter on the Quay receive end of ferry member m2"},
+    "cityStation": {"room": "spec002:C10", "observer": "Dock and Quay Po7 member reports, Dock egress mirror and Quay desk"},
+    "action": "Check whether the fitted optics match and read m2 power in the Dock-to-Quay direction. The compatible flag covers the inspected medium, wavelength direction, rate, connector/polarity and host support. Receive dBm is supplied by the meter. Read the independent settled carrier and aggregation reports. Send F2 and inspect its mark at the desk. The maintenance ticket accepts a documented degraded result while an individual member needs work.",
+    "bundle": "This ticket uses DL08's two-member order, active/passive pairing, 100 Mb/s full-duplex links, F2 and source hash. Use the deck's static destination rows at Dock and Quay. F2 is intact and the desk records its mark if it arrives. Here m2 is an optical pair. Both bundles and m1 use access VID 20. m1 is always carrying when Po7 operates. Both partners are the intended peers. m2AccessVid is Dock's local member assignment, checked against its own group. Standalone forwarding is disabled. The settling and return-direction prerequisites are supplied. A null minimum leaves the extra minimum unset. The desk link is up on VID 20.",
+    "snapshots": [
+      {"id": "weak-member", "revision": 1, "tick": 0, "physical": "optical-low", "m2Carrier": false, "m2AccessVid": 10, "minimum": null,
+       "expected": {"m2": "no-carrier", "carrying": ["m1"], "po7": "up", "egressF2": "m1", "receipt": "desk/F2", "ticket": "degraded-optical-reserve"}},
+      {"id": "misassigned", "revision": 2, "tick": 10, "physical": "optical-boundary", "m2Carrier": true, "m2AccessVid": 10, "minimum": null,
+       "expected": {"m2": "wrong-local-vid", "carrying": ["m1"], "po7": "up", "egressF2": "m1", "receipt": "desk/F2", "ticket": "degraded-member-excluded"}},
+      {"id": "rejoined", "revision": 3, "tick": 20, "physical": "optical-boundary", "m2Carrier": true, "m2AccessVid": 20, "minimum": null,
+       "expected": {"m2": "eligible", "carrying": ["m1", "m2"], "po7": "up", "egressF2": "m2", "receipt": "desk/F2", "ticket": "repaired"}},
+      {"id": "two-required", "revision": 4, "tick": 30, "physical": "optical-boundary", "m2Carrier": true, "m2AccessVid": 10, "minimum": 2,
+       "expected": {"m2": "wrong-local-vid", "carrying": [], "po7": "down", "egressF2": null, "receipt": null, "ticket": "below-minimum"}},
+      {"id": "low-margin-delivers", "revision": 5, "tick": 40, "physical": "optical-low", "m2Carrier": true, "m2AccessVid": 20, "minimum": null,
+       "expected": {"m2": "eligible", "carrying": ["m1", "m2"], "po7": "up", "egressF2": "m2", "receipt": "desk/F2", "ticket": "delivered-reserve-unmet"}},
+      {"id": "wrong-pair", "revision": 6, "tick": 50, "physical": "optical-wrong-pair", "m2Carrier": false, "m2AccessVid": 20, "minimum": null,
+       "expected": {"m2": "no-carrier", "carrying": ["m1"], "po7": "up", "egressF2": "m1", "receipt": "desk/F2", "ticket": "degraded-incompatible-optics"}}
+    ]
+  },
+  "X3": {
+    "id": "spec002:X3", "required": false, "rule": "DL09", "profile": "spec002:X3-skywell-aviary-v1",
+    "pathStation": {"room": "spec001:R07", "observer": "Skywell sightline and settings card"},
+    "physicalStation": {"room": "spec001:R08", "observer": "Storm Observatory receiving instrument on the Aviary exercise path"},
+    "cityStation": {"room": "spec002:C08", "observer": "Aviary west AP association/admission register, uplink and Perch desk"},
+    "action": "Measure the RF path. Consult the supplied register for swiftWest, then queue W1 and follow the ordinary local exchange. A present row includes authorization at the west BSSID. A current empty register lacks the station. A historical row retains its original revision and observation tick. In this settled exercise the admitted station sends one intact unicast over a viable path, the AP acknowledges it, and the wired leg has no incidental loss. The blocked-path case supplies no current air reception. Both VLANs are allowed and tagged on the uplink. The desk is in VID 20 only. Read the AP radio ACK, actual wire tag and desk receipt separately.",
+    "station": "02:00:00:00:08:11", "bssid": "02:00:00:00:08:a1",
+    "snapshots": [
+      {"id": "wrong-district", "revision": 1, "tick": 0, "physical": "rf-boundary", "rowPresent": true, "registerRevision": 1, "policyVid": 10,
+       "expected": {"association": "current-admitted", "radioAck": true, "wireVid": 10, "receipt": null, "ticket": "wrong-wlan-mapping"}},
+      {"id": "mapped", "revision": 2, "tick": 10, "physical": "rf-boundary", "rowPresent": true, "registerRevision": 2, "policyVid": 20,
+       "expected": {"association": "current-admitted", "radioAck": true, "wireVid": 20, "receipt": "desk/W1", "ticket": "local-delivery"}},
+      {"id": "obstructed", "revision": 3, "tick": 20, "physical": "rf-blocked", "rowPresent": true, "registerRevision": 2, "policyVid": 20,
+       "expected": {"association": "historical-only", "radioAck": false, "wireVid": null, "receipt": null, "ticket": "radio-delivery-unproved"}},
+      {"id": "empty-register", "revision": 4, "tick": 30, "physical": "rf-boundary", "rowPresent": false, "registerRevision": 4, "policyVid": 20,
+       "expected": {"association": "absent", "radioAck": false, "wireVid": null, "receipt": null, "ticket": "station-unassociated"}},
+      {"id": "reassociated", "revision": 5, "tick": 40, "physical": "rf-boundary", "rowPresent": true, "registerRevision": 5, "policyVid": 20,
+       "expected": {"association": "current-admitted", "radioAck": true, "wireVid": 20, "receipt": "desk/W1", "ticket": "local-delivery"}}
+    ]
+  },
+  "changes": [
+    {"ticket": "X1", "before": "open", "after": "twins", "reason": "Replace the open copper connection and observe carrier."},
+    {"ticket": "X1", "before": "twins", "after": "fiber-retest", "reason": "Switch the paired Customs and Foundry bench interfaces to the fiber span."},
+    {"ticket": "X2", "before": "weak-member", "after": "misassigned", "reason": "Repair the optical connection and read both carrier indicators."},
+    {"ticket": "X2", "before": "misassigned", "after": "rejoined", "reason": "Correct m2's local access-port assignment to match Po7."},
+    {"ticket": "X2", "before": "misassigned", "after": "two-required", "reason": "On an independent branch, require two eligible members at both ends."},
+    {"ticket": "X2", "before": "rejoined", "after": "low-margin-delivers", "reason": "Increase loss on m2 and retest with carrier still observed on both links."},
+    {"ticket": "X2", "before": "rejoined", "after": "wrong-pair", "reason": "Fit a supplied incompatible module to m2. The meter still detects light."},
+    {"ticket": "X3", "before": "wrong-district", "after": "mapped", "reason": "Correct the WLAN-to-VLAN mapping."},
+    {"ticket": "X3", "before": "mapped", "after": "obstructed", "reason": "Obstruct the radio path. Only the previous association slip is available."},
+    {"ticket": "X3", "before": "obstructed", "after": "empty-register", "reason": "Clear the RF obstruction. Inspect the new AP register."},
+    {"ticket": "X3", "before": "empty-register", "after": "reassociated", "reason": "Associate and admit the station on the west BSSID."}
+  ],
+  "retestExpectations": {
+    "action": "For each change, keep the prior notebook records with their original identity and the change reason. Submit the indicated pair against the after snapshot. A current negative observation can support a qualified finding. Only both fresh layers can support that snapshot's ticket verdict.",
+    "identityControls": [
+      {"current": "X2/rejoined", "physicalFrom": "X1/fiber-retest", "cityFrom": "X2/rejoined", "newAttempt": false, "expected": "wrong-ticket"},
+      {"current": "X3/mapped", "physicalFrom": "X3/mapped", "cityFrom": "X3/mapped", "newAttempt": true, "expected": "previous-attempt"}
+    ],
+    "pairs": [
+      {"physicalFrom": "before", "cityFrom": "before", "staleLayers": ["L1", "L2"], "report": "retest-required"},
+      {"physicalFrom": "after", "cityFrom": "before", "staleLayers": ["L2"], "report": "retest-required"},
+      {"physicalFrom": "before", "cityFrom": "after", "staleLayers": ["L1"], "report": "retest-required"},
+      {"physicalFrom": "after", "cityFrom": "after", "staleLayers": [], "report": "use-current-verdict"}
+    ]
+  },
+  "optionalAccess": {
+    "start": "A guest with any eligible route/outcome, no earlier field instrument and no companion can take either ticket. Repeat each option with its own attempt and receipts. Taking, returning or abandoning the kit leaves the Underworld inventory, achievements, route and caveat intact. Skipping both tickets permits every otherwise eligible city ending.",
+    "cityWalkFromCustoms": {
+      "X2": ["spec002:C01", "spec002:C02", "spec002:C03", "spec002:C05", "spec002:C06", "spec002:C07", "spec002:C09", "spec002:C10"],
+      "X3": ["spec002:C01", "spec002:C02", "spec002:C03", "spec002:C05", "spec002:C06", "spec002:C08"]
+    },
+    "paths": [
+      {"ticket": "X2", "mode": "guest-loan", "issueAt": "spec002:C10", "instrument": "portable optical receive meter and matched-pair card", "underworldWalk": ["spec001:R12", "spec001:R11", "spec001:R06"], "l1Rooms": ["spec001:R06"], "l2Room": "spec002:C10", "exercise": "rejoined"},
+      {"ticket": "X2", "mode": "local-station", "issueAt": "spec002:C10", "instrument": "ferry optical test bench", "underworldWalk": [], "l1Rooms": ["spec002:C10"], "l2Room": "spec002:C10", "exercise": "rejoined"},
+      {"ticket": "X3", "mode": "guest-loan", "issueAt": "spec002:C08", "instrument": "portable RF survey kit", "underworldWalk": ["spec001:R12", "spec001:R11", "spec001:R08", "spec001:R07", "spec001:R08"], "l1Rooms": ["spec001:R07", "spec001:R08"], "l2Room": "spec002:C08", "exercise": "reassociated"},
+      {"ticket": "X3", "mode": "local-station", "issueAt": "spec002:C08", "instrument": "aviary sightline and receiver bench", "underworldWalk": [], "l1Rooms": ["spec002:C08"], "l2Room": "spec002:C08", "exercise": "reassociated"}
+    ],
+    "returnWalk": "After the optical reading return via R11 to R12. After the RF reading at R08 return via R11 to R12. Cross at C01 and submit at the issuing station. The local-station option records the same experiment in the city and earns no Underworld visit."
+  }
+}

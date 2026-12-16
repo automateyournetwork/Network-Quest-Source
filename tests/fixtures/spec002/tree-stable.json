@@ -1,0 +1,112 @@
+{
+  "fixtureVersion": 1,
+  "profileId": "spec002:C09-stable-triangle-v1",
+  "task": "IC-T010",
+  "rule": "DL06",
+  "acceptance": "IC-A03",
+  "license": "CC-BY-4.0",
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "sections": [
+      {"source": "catalyst-stp", "section": "IOS XE 17.15.x, Spanning-Tree Topology and Bridge Protocol Data Units, and Bridge ID, Device Priority, and Extended System ID"},
+      {"source": "cisco-rstp", "section": "Document 24062 (2023-02-09), New Port States and Port Roles"},
+      {"source": "catalyst-tables", "section": "2025-09-15 edition, MAC Address and MAC Address Table Management, pp. 17–18"}
+    ]
+  },
+  "derivation": {
+    "reviewer": "codex-exec/018-T010",
+    "date": "2026-12-04",
+    "method": "Computed the three complete bridge IDs, compared the two simple paths from each nonroot bridge to the root, then compared the competing advertisements on each segment. All answers precede the game evaluator."
+  },
+  "profile": {
+    "protocol": "Cisco Rapid PVST+",
+    "vlan": 10,
+    "room": "spec002:C09",
+    "attempt": 1,
+    "configurationRevision": 1,
+    "virtualStep": 0,
+    "phase": "settled",
+    "spanDefaults": {"medium": "copper", "linkUp": true, "type": "point-to-point", "duplex": "full", "receivingCost": 4, "portPriority": 128},
+    "bridges": [
+      {"id": "A", "name": "Alder", "basePriority": 24576, "mac": "02:00:00:00:00:30"},
+      {"id": "B", "name": "Birch", "basePriority": 32768, "mac": "02:00:00:00:00:10"},
+      {"id": "C", "name": "Cedar", "basePriority": 32768, "mac": "02:00:00:00:00:20"}
+    ],
+    "cables": [
+      {"id": "AB", "ends": ["A1", "B1"]},
+      {"id": "AC", "ends": ["A2", "C1"]},
+      {"id": "BC", "ends": ["B2", "C2"]}
+    ],
+    "scope": "Each end label gives the owning bridge and its local port number. All three spans carry VLAN 10. STP participates at both ends. The observation starts after convergence with no guard, filter, bundle, topology change or expiring timer. Port IDs use priority.number. Each bridge compares its own information with the BPDUs it receives."
+  },
+  "settledTree": {
+    "handling": "On each span end, ordinaryDataEligible covers admitted ingress and eligible egress for VLAN 10. Actual egress also requires a matching forwarding decision. All six ends process applicable BPDUs locally. The three reports are observations of designated-port advertisements in this settled snapshot.",
+    "root": "A",
+    "bridges": {
+      "A": {"bid": "24586/02:00:00:00:00:30", "root": "A", "rootCost": 0, "rootPort": null},
+      "B": {"bid": "32778/02:00:00:00:00:10", "root": "A", "rootCost": 4, "rootPort": "B1"},
+      "C": {"bid": "32778/02:00:00:00:00:20", "root": "A", "rootCost": 4, "rootPort": "C1"}
+    },
+    "ends": {
+      "A1": {"portId": "128.1", "role": "designated", "state": "forwarding", "learnDataSource": true,  "ordinaryDataEligible": true},
+      "B1": {"portId": "128.1", "role": "root",       "state": "forwarding", "learnDataSource": true,  "ordinaryDataEligible": true},
+      "A2": {"portId": "128.2", "role": "designated", "state": "forwarding", "learnDataSource": true,  "ordinaryDataEligible": true},
+      "C1": {"portId": "128.1", "role": "root",       "state": "forwarding", "learnDataSource": true,  "ordinaryDataEligible": true},
+      "B2": {"portId": "128.2", "role": "designated", "state": "forwarding", "learnDataSource": true,  "ordinaryDataEligible": true},
+      "C2": {"portId": "128.2", "role": "alternate",  "state": "discarding", "learnDataSource": false, "ordinaryDataEligible": false}
+    },
+    "forwardingCables": ["AB", "AC"],
+    "reports": [
+      {"from": "A1", "to": "B1", "rootBid": "24586/02:00:00:00:00:30", "advertisedCost": 0, "senderBid": "24586/02:00:00:00:00:30", "senderPortId": "128.1", "costViaReceiver": 4},
+      {"from": "A2", "to": "C1", "rootBid": "24586/02:00:00:00:00:30", "advertisedCost": 0, "senderBid": "24586/02:00:00:00:00:30", "senderPortId": "128.2", "costViaReceiver": 4},
+      {"from": "B2", "to": "C2", "rootBid": "24586/02:00:00:00:00:30", "advertisedCost": 4, "senderBid": "32778/02:00:00:00:00:10", "senderPortId": "128.2", "costViaReceiver": 8}
+    ]
+  },
+  "comparisons": [
+    "Adding VLAN 10 gives priority fields 24586, 32778 and 32778. Alder wins on priority before its larger MAC is compared. With equal priority, Birch ranks before Cedar on the last MAC octet.",
+    "Birch and Cedar each have a direct path costing 4. The two-span alternative costs 8. Alder's own path costs zero and it has no root port.",
+    "On BC both candidates name Alder and advertise cost 4. Birch's lower sender BID selects B2 as designated. Cedar adds its receiving cost of 4 to Birch's advertised 4. Its direct cost of 4 keeps C1 as root port.",
+    "Each report lists one designated-port BPDU observed by the peer. costViaReceiver is a local calculation. The wire carries advertisedCost. forwardingCables requires forwarding at both ends."
+  ],
+  "observations": {
+    "scope": "Each action starts separately at the settled snapshot and runs at step 1. The FDB observations cover only the receiving bridge and VLAN 10. The addresses and traffic are authored examples. Each action leaves the six roles, six states and three root costs as recorded in settledTree.",
+    "quietControl": {
+      "action": {"kind": "receive-bpdu", "reportFrom": "B2", "ingress": "C2"},
+      "initialFdb": [],
+      "events": ["receive-bpdu", "process-on-cedar", "refresh-designated-information-on-C2", "retain-root-port-C1"],
+      "ordinaryEgress": [],
+      "fdbAfter": []
+    },
+    "quietData": {
+      "action": {"kind": "receive-ordinary", "from": "B2", "ingress": "C2", "source": "02:00:00:00:10:44", "destination": "ff:ff:ff:ff:ff:ff", "integrity": "good", "admittedVlan": 10},
+      "initialFdb": [],
+      "events": ["receive-ordinary", "admit-vlan-10", "discard-at-C2"],
+      "ordinaryEgress": [],
+      "fdbAfter": []
+    },
+    "birchLocal": {
+      "access": [
+        {"port": "B3", "vlan": 10, "state": "forwarding", "station": "02:00:00:00:10:03"},
+        {"port": "B4", "vlan": 10, "state": "forwarding", "station": "02:00:00:00:10:04"}
+      ],
+      "initialFdb": [
+        {"mac": "02:00:00:00:10:03", "port": "B3", "lastSeenStep": 0},
+        {"mac": "02:00:00:00:10:04", "port": "B4", "lastSeenStep": 0}
+      ],
+      "action": {"kind": "receive-ordinary", "ingress": "B3", "source": "02:00:00:00:10:03", "destination": "02:00:00:00:10:04", "integrity": "good", "admittedVlan": 10},
+      "events": ["receive-ordinary", "admit-vlan-10", "refresh-source-at-B3", "destination-hit-B4", "forward-at-B4", "receive-at-station"],
+      "ordinaryEgress": ["B4"],
+      "bridgePath": ["B"],
+      "fdbAfter": [
+        {"mac": "02:00:00:00:10:03", "port": "B3", "lastSeenStep": 1},
+        {"mac": "02:00:00:00:10:04", "port": "B4", "lastSeenStep": 0}
+      ]
+    }
+  },
+  "answerExamples": {
+    "equivalent": ["Alder and A identify the same root.", "The six endpoint predictions may be listed in any order when keyed by port.", "The C2 comparison accepts 8 or the expression 4 + 4 for its cost via Birch."],
+    "incorrect": ["Elect Birch from its MAC alone.", "Mark both ends of BC discarding.", "Claim that C2 is physically down because it discards ordinary frames.", "Credit Cedar with learning an ordinary source on C2.", "Send the learned B3-to-B4 frame through Alder."],
+    "authoringError": "A missing or multiply connected span endpoint makes the six-end exercise invalid."
+  }
+}

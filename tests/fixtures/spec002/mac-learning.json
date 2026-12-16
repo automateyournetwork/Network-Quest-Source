@@ -1,0 +1,746 @@
+{
+  "fixtureVersion": 1,
+  "profileId": "spec002:C03-mac-learning-v1",
+  "task": "IC-T007",
+  "rules": ["DL02", "DL03"],
+  "acceptance": "IC-A02",
+  "license": "CC-BY-4.0",
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "sections": [
+      "RFC 9542 §2.1 Figure 1 and §§2.1.1, 2.1.4",
+      "Cisco Catalyst 9000 CDP, LLDP, MAC, and UDLD Configuration Guide (2025-09-15), MAC Address and MAC Address Table Management, printed pp. 17–20",
+      "Cisco document 24062 (2023-02-09), New Port States and Port Roles, Port States table",
+      "IEEE Registration Authority, Standards Group MAC Public Listing, Bridge Group address"
+    ]
+  },
+  "derivation": {
+    "reviewer": "codex-exec/010-T007",
+    "date": "2026-12-04",
+    "method": "Paper derivation from the source sections and authored ingress observations, before the game evaluator.",
+    "ageingExtension": {"reviewer": "codex-exec/011-T007", "date": "2026-12-04", "steps": ["static-reply", "age-after-static-reply"]}
+  },
+  "profile": {
+    "bridge": "spec002:C03-exchange",
+    "observer": "Ingress mirror, FDB and egress counters on the single Exchange bridge.",
+    "attempt": 1,
+    "configurationRevision": 1,
+    "protocol": "Store-and-forward Ethernet II ordinary data. All declared links are up. The action supplies the observed FCS result. Access frames are untagged. P5 carries tagged VLANs 10 and 20 and untagged native VLAN 99.",
+    "time": "Only a step advances virtual time to its tick. Remove expired dynamic rows before processing the action. The clock never advances between steps.",
+    "dynamicLifetimeTicks": 10,
+    "expiry": "Fictional exercise parameter. A dynamic row expires when tick minus lastSeenTick reaches 10. A destination lookup leaves lastSeenTick unchanged. When the static station sends on its configured port, its row keeps that port and a null lastSeenTick.",
+    "hostNeighborCache": {
+      "observer": "Station A",
+      "initial": [],
+      "afterEveryStep": [],
+      "reason": "There are no ARP or neighbor-cache update events in this exercise."
+    },
+    "addressLabels": {"A": "00:00:5e:00:53:0a", "B": "00:00:5e:00:53:0b", "C": "02:00:00:00:10:0a", "staticStation": "00:00:5e:00:53:ee"},
+    "ports": {
+      "p1": {"medium": "copper", "mode": "access", "untaggedVid": 10, "memberVids": [10], "state": "forwarding"},
+      "p2": {"medium": "copper", "mode": "access", "untaggedVid": 10, "memberVids": [10], "state": "forwarding"},
+      "p3": {"medium": "copper", "mode": "access", "untaggedVid": 20, "memberVids": [20], "state": "forwarding"},
+      "p4": {"medium": "copper", "mode": "access", "untaggedVid": 10, "memberVids": [10], "state": "discarding"},
+      "p5": {"mode": "trunk", "medium": "fiber", "untaggedVid": 99, "memberVids": [10, 20, 99], "state": "forwarding"},
+      "p6": {"medium": "copper", "mode": "access", "untaggedVid": 10, "memberVids": [10], "state": "forwarding"},
+      "p7": {"medium": "copper", "mode": "access", "untaggedVid": 10, "memberVids": [10], "state": "learning"}
+    }
+  },
+  "readingTheDeck": [
+    "Start each case with only its listed ports and initial FDB. Within a case the previous step's full fdbAfter is the next step's input. Each row belongs to the profile bridge and is keyed by VLAN and all six MAC octets.",
+    "Events give the ordered bridge observations beginning at reception or explicit clock advance. On a good admitted frame, admit-vlan-N includes physical, integrity and admission checks and reports the resulting classification. expire-dynamic reports one sweep removing all rows due at that tick.",
+    "egress lists every ordinary data copy by port. copyDestination is the destination on each copy, or null when there are none. Each egress selection partitions the case ports between egress and excluded. Apply exclusion reasons in this order (ingress, outside-vlan, port state, not-destination-port). If processing stops before egress selection, the terminal event explains the empty output.",
+    "For address inspection, ulBit is the raw universal/local bit. Apply the broadcast classification to all ones. A local address alone cannot identify a vendor or person or establish worldwide uniqueness."
+  ],
+  "equivalentAnswers": [
+    "Compare egress and FDB rows as unordered sets. [p5, p2] and [p2, p5] denote the same two copies.",
+    "Compare all six normalized octets. The three specimens named canonical, hyphen-upper and dotted-mixed denote the very same source."
+  ],
+  "macCases": [
+    {
+      "id": "canonical",
+      "input": "00:00:5e:00:53:0a",
+      "field": "source",
+      "canonical": "00:00:5e:00:53:0a",
+      "addressClass": "individual",
+      "ulBit": 0,
+      "verdict": "valid"
+    },
+    {
+      "id": "hyphen-upper",
+      "input": "00-00-5E-00-53-0A",
+      "field": "source",
+      "canonical": "00:00:5e:00:53:0a",
+      "addressClass": "individual",
+      "ulBit": 0,
+      "verdict": "valid"
+    },
+    {
+      "id": "dotted-mixed",
+      "input": "0000.5e00.530A",
+      "field": "source",
+      "canonical": "00:00:5e:00:53:0a",
+      "addressClass": "individual",
+      "ulBit": 0,
+      "verdict": "valid"
+    },
+    {
+      "id": "local-same-last-octet",
+      "input": "02:00:00:00:10:0a",
+      "field": "source",
+      "canonical": "02:00:00:00:10:0a",
+      "addressClass": "individual",
+      "ulBit": 1,
+      "verdict": "valid"
+    },
+    {
+      "id": "multicast",
+      "input": "01:00:5e:90:10:01",
+      "field": "destination",
+      "canonical": "01:00:5e:90:10:01",
+      "addressClass": "multicast",
+      "ulBit": 0,
+      "verdict": "valid"
+    },
+    {
+      "id": "broadcast",
+      "input": "ff:ff:ff:ff:ff:ff",
+      "field": "destination",
+      "canonical": "ff:ff:ff:ff:ff:ff",
+      "addressClass": "broadcast",
+      "ulBit": 1,
+      "verdict": "valid"
+    },
+    {
+      "id": "multicast-source",
+      "input": "01:00:5e:90:10:01",
+      "field": "source",
+      "canonical": "01:00:5e:90:10:01",
+      "addressClass": "multicast",
+      "ulBit": 0,
+      "verdict": "authoring-error"
+    },
+    {
+      "id": "broadcast-source",
+      "input": "ff:ff:ff:ff:ff:ff",
+      "field": "source",
+      "canonical": "ff:ff:ff:ff:ff:ff",
+      "addressClass": "broadcast",
+      "ulBit": 1,
+      "verdict": "authoring-error"
+    },
+    {
+      "id": "short",
+      "input": "00:00:5e:53:0a",
+      "field": "source",
+      "canonical": null,
+      "addressClass": null,
+      "ulBit": null,
+      "verdict": "authoring-error"
+    },
+    {
+      "id": "long",
+      "input": "00:00:5e:00:53:0a:0b",
+      "field": "destination",
+      "canonical": null,
+      "addressClass": null,
+      "ulBit": null,
+      "verdict": "authoring-error"
+    },
+    {
+      "id": "nonhex",
+      "input": "0000.5g00.530a",
+      "field": "destination",
+      "canonical": null,
+      "addressClass": null,
+      "ulBit": null,
+      "verdict": "authoring-error"
+    }
+  ],
+  "cases": [
+    {
+      "id": "opening",
+      "description": "The register is empty. A and the local address C share the segment behind p1. Each send is a fresh observation.",
+      "ports": ["p1", "p2", "p3", "p4", "p5"],
+      "initial": {"tick": 0, "fdb": []},
+      "steps": [
+        {
+          "id": "cold",
+          "tick": 0,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "learn-source", "destination-miss", "flood-unknown-unicast"],
+            "fdbAfter": [{"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 0}],
+            "egress": ["p2", "p5"],
+            "excluded": {"p1": "ingress", "p3": "outside-vlan", "p4": "discarding"},
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        },
+        {
+          "id": "reply",
+          "tick": 1,
+          "action": {
+            "type": "receive",
+            "port": "p2",
+            "source": "00:00:5e:00:53:0b",
+            "destination": "00:00:5e:00:53:0a",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "learn-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 0},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 1}
+            ],
+            "egress": ["p1"],
+            "excluded": {"p2": "ingress", "p3": "outside-vlan", "p4": "discarding", "p5": "not-destination-port"},
+            "copyDestination": "00:00:5e:00:53:0a"
+          }
+        },
+        {
+          "id": "warm",
+          "tick": 2,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "refresh-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 2},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 1}
+            ],
+            "egress": ["p2"],
+            "excluded": {"p1": "ingress", "p3": "outside-vlan", "p4": "discarding", "p5": "not-destination-port"},
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        },
+        {
+          "id": "same-ingress",
+          "tick": 3,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "02:00:00:00:10:0a",
+            "destination": "00:00:5e:00:53:0a",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "learn-source", "destination-hit", "filter-same-ingress"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 2},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 1},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 3}
+            ],
+            "egress": [],
+            "excluded": {
+              "p1": "ingress",
+              "p2": "not-destination-port",
+              "p3": "outside-vlan",
+              "p4": "discarding",
+              "p5": "not-destination-port"
+            },
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "warm-broadcast",
+          "tick": 4,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "ff:ff:ff:ff:ff:ff",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "refresh-source", "broadcast-destination", "flood-broadcast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 4},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 1},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 3}
+            ],
+            "egress": ["p2", "p5"],
+            "excluded": {"p1": "ingress", "p3": "outside-vlan", "p4": "discarding"},
+            "copyDestination": "ff:ff:ff:ff:ff:ff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-move",
+      "description": "B moved from the segment behind p2 to the segment behind spare access port p6. Both links stayed up. A different station in VLAN 20 uses B's same address on p3.",
+      "ports": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "initial": {
+        "tick": 4,
+        "fdb": [
+          {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 4},
+          {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 3},
+          {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 4}
+        ]
+      },
+      "steps": [
+        {
+          "id": "destination-only",
+          "tick": 5,
+          "action": {
+            "type": "receive",
+            "port": "p6",
+            "source": "02:00:00:00:10:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "learn-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 4},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 3},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p6", "kind": "dynamic", "lastSeenTick": 5},
+              {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 4}
+            ],
+            "egress": ["p2"],
+            "excluded": {
+              "p1": "not-destination-port",
+              "p3": "outside-vlan",
+              "p4": "discarding",
+              "p5": "not-destination-port",
+              "p6": "ingress"
+            },
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        },
+        {
+          "id": "source-at-new-port",
+          "tick": 6,
+          "action": {
+            "type": "receive",
+            "port": "p6",
+            "source": "00:00:5e:00:53:0b",
+            "destination": "00:00:5e:00:53:0a",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "move-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 4},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p6", "kind": "dynamic", "lastSeenTick": 6},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p6", "kind": "dynamic", "lastSeenTick": 5},
+              {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 4}
+            ],
+            "egress": ["p1"],
+            "excluded": {
+              "p2": "not-destination-port",
+              "p3": "outside-vlan",
+              "p4": "discarding",
+              "p5": "not-destination-port",
+              "p6": "ingress"
+            },
+            "copyDestination": "00:00:5e:00:53:0a"
+          }
+        },
+        {
+          "id": "after-move",
+          "tick": 7,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "refresh-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 7},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p6", "kind": "dynamic", "lastSeenTick": 6},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p6", "kind": "dynamic", "lastSeenTick": 5},
+              {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 4}
+            ],
+            "egress": ["p6"],
+            "excluded": {
+              "p1": "ingress",
+              "p2": "not-destination-port",
+              "p3": "outside-vlan",
+              "p4": "discarding",
+              "p5": "not-destination-port"
+            },
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        },
+        {
+          "id": "other-vlan",
+          "tick": 8,
+          "action": {
+            "type": "receive",
+            "port": "p5",
+            "source": "02:00:00:00:10:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": 20,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-20", "learn-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 7},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p6", "kind": "dynamic", "lastSeenTick": 6},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p6", "kind": "dynamic", "lastSeenTick": 5},
+              {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 4},
+              {"vlan": 20, "mac": "02:00:00:00:10:0a", "port": "p5", "kind": "dynamic", "lastSeenTick": 8}
+            ],
+            "egress": ["p3"],
+            "excluded": {"p1": "outside-vlan", "p2": "outside-vlan", "p4": "outside-vlan", "p5": "ingress", "p6": "outside-vlan"},
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ageing",
+      "description": "The bridge clock starts at 20. B was last heard on p2 at 14. The VLAN 20 B row and the configured static row have independent lifetimes.",
+      "ports": ["p1", "p2", "p3", "p4", "p5"],
+      "initial": {
+        "tick": 20,
+        "fdb": [
+          {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 18},
+          {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 14},
+          {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null},
+          {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 20}
+        ]
+      },
+      "steps": [
+        {
+          "id": "last-live-tick",
+          "tick": 23,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "refresh-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 23},
+              {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 14},
+              {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null},
+              {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 20}
+            ],
+            "egress": ["p2"],
+            "excluded": {"p1": "ingress", "p3": "outside-vlan", "p4": "discarding", "p5": "not-destination-port"},
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        },
+        {
+          "id": "at-expiry",
+          "tick": 24,
+          "action": {"type": "advance-clock"},
+          "expected": {
+            "events": ["advance-clock", "expire-dynamic"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 23},
+              {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null},
+              {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 20}
+            ],
+            "egress": [],
+            "excluded": {},
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "past-expiry",
+          "tick": 25,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "refresh-source", "destination-miss", "flood-unknown-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 25},
+              {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null},
+              {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 20}
+            ],
+            "egress": ["p2", "p5"],
+            "excluded": {"p1": "ingress", "p3": "outside-vlan", "p4": "discarding"},
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        },
+        {
+          "id": "source-refresh-survives",
+          "tick": 34,
+          "action": {"type": "advance-clock"},
+          "expected": {
+            "events": ["advance-clock", "expire-dynamic"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 25},
+              {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null}
+            ],
+            "egress": [],
+            "excluded": {},
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "age-remaining",
+          "tick": 40,
+          "action": {"type": "advance-clock"},
+          "expected": {
+            "events": ["advance-clock", "expire-dynamic"],
+            "fdbAfter": [{"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null}],
+            "egress": [],
+            "excluded": {},
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "static-hit",
+          "tick": 40,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "00:00:5e:00:53:ee",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "learn-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 40},
+              {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null}
+            ],
+            "egress": ["p5"],
+            "excluded": {"p1": "ingress", "p2": "not-destination-port", "p3": "outside-vlan", "p4": "discarding"},
+            "copyDestination": "00:00:5e:00:53:ee"
+          }
+        },
+        {
+          "id": "static-reply",
+          "tick": 41,
+          "action": {
+            "type": "receive",
+            "port": "p5",
+            "source": "00:00:5e:00:53:ee",
+            "destination": "00:00:5e:00:53:0a",
+            "tagVid": 10,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "retain-static-source", "destination-hit", "forward-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 40},
+              {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null}
+            ],
+            "egress": ["p1"],
+            "excluded": {"p2": "not-destination-port", "p3": "outside-vlan", "p4": "discarding", "p5": "ingress"},
+            "copyDestination": "00:00:5e:00:53:0a"
+          }
+        },
+        {
+          "id": "age-after-static-reply",
+          "tick": 51,
+          "action": {"type": "advance-clock"},
+          "expected": {
+            "events": ["advance-clock", "expire-dynamic"],
+            "fdbAfter": [{"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null}],
+            "egress": [],
+            "excluded": {},
+            "copyDestination": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ingress-and-egress-state",
+      "description": "P7 is an additional learning port on VLAN 10. P4 discards ordinary data. A frame with a failed integrity check stops at reception.",
+      "ports": ["p1", "p2", "p3", "p4", "p5", "p7"],
+      "initial": {"tick": 0, "fdb": []},
+      "steps": [
+        {
+          "id": "learn-without-forwarding",
+          "tick": 0,
+          "action": {
+            "type": "receive",
+            "port": "p7",
+            "source": "02:00:00:00:10:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "learn-source", "withhold-learning-ingress"],
+            "fdbAfter": [{"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p7", "kind": "dynamic", "lastSeenTick": 0}],
+            "egress": [],
+            "excluded": {},
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "known-ineligible-port",
+          "tick": 1,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "02:00:00:00:10:0a",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "learn-source", "destination-hit", "filter-ineligible-destination"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 1},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p7", "kind": "dynamic", "lastSeenTick": 0}
+            ],
+            "egress": [],
+            "excluded": {
+              "p1": "ingress",
+              "p2": "not-destination-port",
+              "p3": "outside-vlan",
+              "p4": "discarding",
+              "p5": "not-destination-port",
+              "p7": "learning"
+            },
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "discarding-ingress",
+          "tick": 2,
+          "action": {
+            "type": "receive",
+            "port": "p4",
+            "source": "00:00:5e:00:53:0b",
+            "destination": "00:00:5e:00:53:0a",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "discard-ingress"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 1},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p7", "kind": "dynamic", "lastSeenTick": 0}
+            ],
+            "egress": [],
+            "excluded": {},
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "bad-integrity",
+          "tick": 3,
+          "action": {
+            "type": "receive",
+            "port": "p2",
+            "source": "00:00:5e:00:53:0b",
+            "destination": "00:00:5e:00:53:0a",
+            "tagVid": null,
+            "integrity": "bad"
+          },
+          "expected": {
+            "events": ["drop-bad-fcs"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 1},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p7", "kind": "dynamic", "lastSeenTick": 0}
+            ],
+            "egress": [],
+            "excluded": {},
+            "copyDestination": null
+          }
+        },
+        {
+          "id": "still-unknown",
+          "tick": 4,
+          "action": {
+            "type": "receive",
+            "port": "p1",
+            "source": "00:00:5e:00:53:0a",
+            "destination": "00:00:5e:00:53:0b",
+            "tagVid": null,
+            "integrity": "good"
+          },
+          "expected": {
+            "events": ["admit-vlan-10", "refresh-source", "destination-miss", "flood-unknown-unicast"],
+            "fdbAfter": [
+              {"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 4},
+              {"vlan": 10, "mac": "02:00:00:00:10:0a", "port": "p7", "kind": "dynamic", "lastSeenTick": 0}
+            ],
+            "egress": ["p2", "p5"],
+            "excluded": {"p1": "ingress", "p3": "outside-vlan", "p4": "discarding", "p7": "learning"},
+            "copyDestination": "00:00:5e:00:53:0b"
+          }
+        }
+      ]
+    }
+  ],
+  "scopeCasePremise": "Reset to the opening case's initial state for each card. At tick 0 present the named protocol untagged with source A and good integrity. The card tests dispatch at the boundary of ordinary data forwarding.",
+  "scopeCases": [
+    {
+      "id": "reserved-control",
+      "port": "p4",
+      "destination": "01:80:c2:00:00:00",
+      "protocol": "RSTP BPDU",
+      "expected": "dispatch-to-control-handler",
+      "ordinaryEgress": [],
+      "reason": "The bridge group destination and control protocol select BPDU processing even on this discarding port. Tree events are outside this deck."
+    },
+    {
+      "id": "unprofiled-multicast",
+      "port": "p1",
+      "destination": "01:00:5e:90:10:01",
+      "protocol": "ordinary-data",
+      "expected": "authoring-error",
+      "ordinaryEgress": [],
+      "reason": "The address can be read. Selecting multicast egress requires a declared multicast forwarding profile."
+    },
+    {
+      "id": "absent-port",
+      "port": "p9",
+      "destination": "00:00:5e:00:53:0b",
+      "protocol": "ordinary-data",
+      "expected": "authoring-error",
+      "ordinaryEgress": [],
+      "reason": "The fixture references a port outside its topology."
+    }
+  ],
+  "authoringErrors": "Reject the malformed or unsupported exercise before play. No FDB mutation, scored learner failure or reward.",
+  "incorrectPredictions": [
+    {"step": "cold", "egress": ["p2"], "reason": "A destination-only first sighting of B supplies no egress row."},
+    {"step": "same-ingress", "egress": ["p1"], "reason": "A known destination on the arrival segment requires zero copies."},
+    {
+      "step": "destination-only",
+      "egress": ["p6"],
+      "reason": "Only a valid source observation from B on p6 can move B's row there."
+    },
+    {"step": "past-expiry", "egress": ["p3"], "reason": "B on VLAN 20 cannot resolve a VLAN 10 lookup."},
+    {
+      "step": "known-ineligible-port",
+      "egress": ["p2", "p5"],
+      "reason": "A hit on a learning port cannot become an unknown-unicast flood."
+    }
+  ]
+}

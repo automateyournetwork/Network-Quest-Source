@@ -1,0 +1,27 @@
+{
+  "task": "IC-T041",
+  "requirements": ["IC-SAVE", "IC-A06"],
+  "source": "specs/002-data-link-iron-city/contracts/examples/save-v2-maximum.json",
+  "rawBodyBytes": 262144,
+  "partPayloadBytes": 192000,
+  "maxPartBodyBytes": 256011,
+  "noteCodePoints": 4096,
+  "hypothesesPerNotebook": 64,
+  "hypothesisCodePoints": 512,
+  "underworldAtCeiling": { "measurements": 512, "hypotheses": 13, "noteAsciiCount": 2068, "campaignBytes": 262739 },
+  "rateWindow": { "name": "75 retired runs across the account rate window", "archives": 75, "character": "🧵", "fillHypotheses": true, "expectedBytes": 12780709 },
+  "cases": [
+    { "name": "authored story example", "archives": 1, "expectedBytes": 20755 },
+    { "name": "four-byte notes in all three journals", "archives": 1, "character": "🧵", "expectedBytes": 65547 },
+    { "name": "six-byte JSON escape in every note position", "archives": 1, "character": "\u001f", "expectedBytes": 90123 },
+    { "name": "full notebooks on first city run", "archives": 0, "character": "🧵", "fillHypotheses": true, "expectedBytes": 331835 },
+    { "name": "full notebooks including retired run with six-byte JSON escapes", "archives": 1, "character": "\u001f", "fillHypotheses": true, "expectedBytes": 719003 },
+    { "name": "last fitting four-byte replay example", "archives": 11, "character": "🧵", "expectedBytes": 255787 },
+    { "name": "next four-byte replay example", "archives": 12, "character": "🧵", "expectedBytes": 274811 },
+    { "name": "one byte under", "archives": 12, "character": "🧵", "activeAsciiCount": 3716, "expectedBytes": 262143 },
+    { "name": "exact ceiling", "archives": 12, "character": "🧵", "activeAsciiCount": 3717, "expectedBytes": 262144 },
+    { "name": "one byte over", "archives": 12, "character": "🧵", "activeAsciiCount": 3718, "expectedBytes": 262145 },
+    { "name": "last fitting ASCII replay example", "archives": 35, "character": "a", "expectedBytes": 257707 },
+    { "name": "next ASCII replay example", "archives": 36, "character": "a", "expectedBytes": 264443 }
+  ]
+}

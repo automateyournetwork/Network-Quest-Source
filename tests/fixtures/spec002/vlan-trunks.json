@@ -1,0 +1,182 @@
+{
+  "fixtureVersion": 1,
+  "profileId": "spec002:C06-tagbridge-v1",
+  "task": "IC-T008",
+  "rule": "DL04",
+  "acceptance": "IC-A02",
+  "license": "CC-BY-4.0",
+  "derivation": {"date": "2026-12-04", "worker": "codex-exec/015-T008", "method": "Trace one letter by hand, using the port records visible to each bridge. All observations are authored offline."},
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "sections": [
+      "Cisco Catalyst 9300 VLAN Configuration Guide, IOS XE 17.14.x, Configuring VLAN Trunks, Allowed VLANs on a Trunk and Configuring the Native VLAN for Untagged Traffic",
+      "Cisco Catalyst 9300 VLAN Configuration Guide, IOS XE 17.14.x, Configuring Voice VLANs, Cisco IP Phone Data Traffic and Configuring Cisco IP Phone Voice Traffic",
+      "Intel Triple-Speed Ethernet FPGA IP User Guide, IP 19.2.0, A.2 single-tag frame diagram"
+    ]
+  },
+  "initialState": {
+    "attempt": 1,
+    "westFdb": [],
+    "eastFdb": [],
+    "edgeCopyCounters": [0, 0, 0, 0, 0, 0],
+    "edgesInCounterOrder": ["west-desk", "west-office", "west-registry", "east-desk", "east-office", "east-registry"],
+    "spanEnds": ["west-span", "east-span"],
+    "source": "00:00:5e:00:53:0a",
+    "destination": "00:00:5e:00:53:0b"
+  },
+  "readingTheDeck": [
+    "Reset for each case. Apply only that configuration's replacements to baselinePorts. Each listed port is up and forwarding in its permitted VLANs. The span joins the two bridges. Each other port faces one observed station link. Both bridges know VLANs 10, 20 and 99.",
+    "Send one fresh copy of the supplied letter at the named port. Hops are ordered. At each hop observe the received wire, check its FCS, then admit to the stated VID or stop for the drop reason. On admission learn the source, look up the unknown individual destination, and emit one copy per tx port. Simultaneous copies form a set. The input port is always excluded from egress.",
+    "outsideVlan lists edge ports excluded by membership. omittedOnTrunk lists trunk egresses excluded by their allowed list. An ingress drop precedes learning and egress selection. Absence of a second hop means no frame reached the other span end. The untagged wire always denotes a frame that was present.",
+    "fdbAfter gives every dynamic row as [bridge, VID, ingress] for the fixed source at this step. edgeCopies counts emitted copies on station-facing links, including the explicit zeros. A wire observation proves local transmission only. The exercise has no routed path or neighbor-cache updates.",
+    "Reconstruct each capture as addressHex, tagHex, typePacketPadHex, fcsHex. Fields use capture order. The named wire freezes all bytes at a tap. This profile preserves the packet, pad and priority/drop bits across a tagged span, assigns zero to these bits on untagged ingress, and recalculates the FCS over the resulting bytes. The voice examples carry a diagnostic letter on the phone's configured VLAN.",
+    "Plain access admits untagged data in this profile. The phone-facing access port also admits its one configured tagged voice VID. Trunk ingress checks its local allowed list and classifies untagged data using its local native VID. The listed trunks send native traffic untagged. Other platform options require their own profile."
+  ],
+  "portProfiles": {
+    "desk20": {"mode": "access", "dataVid": 20},
+    "office10": {"mode": "access", "dataVid": 10},
+    "registry99": {"mode": "access", "dataVid": 99},
+    "officePhone": {"mode": "voice-access", "dataVid": 10, "voiceVid": 20},
+    "allNative99": {"mode": "trunk", "allowedVids": [10, 20, 99], "nativeVid": 99, "tagNative": false},
+    "omit20": {"mode": "trunk", "allowedVids": [10, 99], "nativeVid": 99, "tagNative": false},
+    "allNative10": {"mode": "trunk", "allowedVids": [10, 20, 99], "nativeVid": 10, "tagNative": false}
+  },
+  "baselinePorts": {
+    "west-desk": "desk20", "west-office": "office10", "west-registry": "registry99", "west-span": "allNative99",
+    "east-desk": "desk20", "east-office": "office10", "east-registry": "registry99", "east-span": "allNative99"
+  },
+  "configurations": {
+    "both-allow": {"revision": 1, "replace": {}},
+    "both-omit20": {"revision": 2, "replace": {"west-span": "omit20", "east-span": "omit20"}},
+    "east-omits20": {"revision": 3, "replace": {"east-span": "omit20"}},
+    "native-mismatch": {"revision": 4, "replace": {"east-span": "allNative10"}},
+    "phone": {"revision": 5, "replace": {"west-office": "officePhone"}},
+    "spare-jack": {"revision": 6, "replace": {"west-desk": "office10", "west-office": "desk20"}}
+  },
+  "addressHex": "00 00 5e 00 53 0b 00 00 5e 00 53 0a",
+  "typePacketPadHex": "08 00 45 00 00 28 00 01 00 00 40 11 f6 a5 c0 00 02 0a c0 00 02 14 9c 40 9c 41 00 14 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 00 00 00 00 00 00",
+  "wires": {
+    "plain": {"tagHex": "", "vid": null, "pcp": null, "dei": null, "length": 64, "fcsHex": "f2 a2 5e 6b"},
+    "tag10": {"tagHex": "81 00 00 0a", "vid": 10, "pcp": 0, "dei": 0, "length": 68, "fcsHex": "73 fa 1f 1f"},
+    "tag20": {"tagHex": "81 00 00 14", "vid": 20, "pcp": 0, "dei": 0, "length": 68, "fcsHex": "f8 a5 75 b3"},
+    "voice20": {"tagHex": "81 00 a0 14", "vid": 20, "pcp": 5, "dei": 0, "length": 68, "fcsHex": "eb 55 38 45"},
+    "voice20-marked": {"tagHex": "81 00 b0 14", "vid": 20, "pcp": 5, "dei": 1, "length": 68, "fcsHex": "b6 e7 14 6b"},
+    "tag99": {"tagHex": "81 00 00 63", "vid": 99, "pcp": 0, "dei": 0, "length": 68, "fcsHex": "f2 7d c2 d4"}
+  },
+  "cases": [
+    {
+      "id": "allowed-20", "config": "both-allow", "send": {"port": "west-desk", "wire": "plain"},
+      "hops": [
+        {"rx": "west-desk", "wire": "plain", "admitVid": 20, "tx": {"west-span": "tag20"}, "outsideVlan": ["west-office", "west-registry"]},
+        {"rx": "east-span", "wire": "tag20", "admitVid": 20, "tx": {"east-desk": "plain"}, "outsideVlan": ["east-office", "east-registry"]}
+      ],
+      "fdbAfter": [["west", 20, "west-desk"], ["east", 20, "east-span"]], "edgeCopies": [0, 0, 0, 1, 0, 0]
+    },
+    {
+      "id": "omitted-20", "config": "both-omit20", "send": {"port": "west-desk", "wire": "plain"},
+      "hops": [
+        {"rx": "west-desk", "wire": "plain", "admitVid": 20, "tx": {}, "outsideVlan": ["west-office", "west-registry"], "omittedOnTrunk": ["west-span"]}
+      ],
+      "fdbAfter": [["west", 20, "west-desk"]], "edgeCopies": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "still-allowed-10", "config": "both-omit20", "send": {"port": "west-office", "wire": "plain"},
+      "hops": [
+        {"rx": "west-office", "wire": "plain", "admitVid": 10, "tx": {"west-span": "tag10"}, "outsideVlan": ["west-desk", "west-registry"]},
+        {"rx": "east-span", "wire": "tag10", "admitVid": 10, "tx": {"east-office": "plain"}, "outsideVlan": ["east-desk", "east-registry"]}
+      ],
+      "fdbAfter": [["west", 10, "west-office"], ["east", 10, "east-span"]], "edgeCopies": [0, 0, 0, 0, 1, 0]
+    },
+    {
+      "id": "omitted-at-receiver", "config": "east-omits20", "send": {"port": "west-desk", "wire": "plain"},
+      "hops": [
+        {"rx": "west-desk", "wire": "plain", "admitVid": 20, "tx": {"west-span": "tag20"}, "outsideVlan": ["west-office", "west-registry"]},
+        {"rx": "east-span", "wire": "tag20", "admitVid": null, "drop": "vid-omitted-on-ingress", "tx": {}}
+      ],
+      "fdbAfter": [["west", 20, "west-desk"]], "edgeCopies": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "native-99", "config": "both-allow", "send": {"port": "west-registry", "wire": "plain"},
+      "hops": [
+        {"rx": "west-registry", "wire": "plain", "admitVid": 99, "tx": {"west-span": "plain"}, "outsideVlan": ["west-desk", "west-office"]},
+        {"rx": "east-span", "wire": "plain", "admitVid": 99, "tx": {"east-registry": "plain"}, "outsideVlan": ["east-desk", "east-office"]}
+      ],
+      "fdbAfter": [["west", 99, "west-registry"], ["east", 99, "east-span"]], "edgeCopies": [0, 0, 0, 0, 0, 1]
+    },
+    {
+      "id": "spare-access-20", "config": "spare-jack", "send": {"port": "west-office", "wire": "plain"},
+      "hops": [
+        {"rx": "west-office", "wire": "plain", "admitVid": 20, "tx": {"west-span": "tag20"}, "outsideVlan": ["west-desk", "west-registry"]},
+        {"rx": "east-span", "wire": "tag20", "admitVid": 20, "tx": {"east-desk": "plain"}, "outsideVlan": ["east-office", "east-registry"]}
+      ],
+      "fdbAfter": [["west", 20, "west-office"], ["east", 20, "east-span"]], "edgeCopies": [0, 0, 0, 1, 0, 0]
+    },
+    {
+      "id": "plain-port-voice-tag", "config": "both-allow", "send": {"port": "west-office", "wire": "voice20"},
+      "hops": [
+        {"rx": "west-office", "wire": "voice20", "admitVid": null, "drop": "tag-on-plain-access", "tx": {}}
+      ],
+      "fdbAfter": [], "edgeCopies": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "phone-workstation", "config": "phone", "send": {"port": "west-office", "wire": "plain"},
+      "hops": [
+        {"rx": "west-office", "wire": "plain", "admitVid": 10, "tx": {"west-span": "tag10"}, "outsideVlan": ["west-desk", "west-registry"]},
+        {"rx": "east-span", "wire": "tag10", "admitVid": 10, "tx": {"east-office": "plain"}, "outsideVlan": ["east-desk", "east-registry"]}
+      ],
+      "fdbAfter": [["west", 10, "west-office"], ["east", 10, "east-span"]], "edgeCopies": [0, 0, 0, 0, 1, 0]
+    },
+    {
+      "id": "phone-voice", "config": "phone", "send": {"port": "west-office", "wire": "voice20"},
+      "hops": [
+        {"rx": "west-office", "wire": "voice20", "admitVid": 20, "tx": {"west-desk": "plain", "west-span": "voice20"}, "outsideVlan": ["west-registry"]},
+        {"rx": "east-span", "wire": "voice20", "admitVid": 20, "tx": {"east-desk": "plain"}, "outsideVlan": ["east-office", "east-registry"]}
+      ],
+      "fdbAfter": [["west", 20, "west-office"], ["east", 20, "east-span"]], "edgeCopies": [1, 0, 0, 1, 0, 0]
+    },
+    {
+      "id": "phone-voice-dei", "config": "phone", "send": {"port": "west-office", "wire": "voice20-marked"},
+      "hops": [
+        {"rx": "west-office", "wire": "voice20-marked", "admitVid": 20, "tx": {"west-desk": "plain", "west-span": "voice20-marked"}, "outsideVlan": ["west-registry"]},
+        {"rx": "east-span", "wire": "voice20-marked", "admitVid": 20, "tx": {"east-desk": "plain"}, "outsideVlan": ["east-office", "east-registry"]}
+      ],
+      "fdbAfter": [["west", 20, "west-office"], ["east", 20, "east-span"]], "edgeCopies": [1, 0, 0, 1, 0, 0]
+    },
+    {
+      "id": "phone-other-tag", "config": "phone", "send": {"port": "west-office", "wire": "tag99"},
+      "hops": [
+        {"rx": "west-office", "wire": "tag99", "admitVid": null, "drop": "not-configured-voice-vid", "tx": {}}
+      ],
+      "fdbAfter": [], "edgeCopies": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "toward-phone", "config": "phone", "send": {"port": "east-desk", "wire": "plain"},
+      "hops": [
+        {"rx": "east-desk", "wire": "plain", "admitVid": 20, "tx": {"east-span": "tag20"}, "outsideVlan": ["east-office", "east-registry"]},
+        {"rx": "west-span", "wire": "tag20", "admitVid": 20, "tx": {"west-desk": "plain", "west-office": "tag20"}, "outsideVlan": ["west-registry"]}
+      ],
+      "fdbAfter": [["east", 20, "east-desk"], ["west", 20, "west-span"]], "edgeCopies": [1, 1, 0, 0, 0, 0]
+    },
+    {
+      "id": "toward-workstation", "config": "phone", "send": {"port": "east-office", "wire": "plain"},
+      "hops": [
+        {"rx": "east-office", "wire": "plain", "admitVid": 10, "tx": {"east-span": "tag10"}, "outsideVlan": ["east-desk", "east-registry"]},
+        {"rx": "west-span", "wire": "tag10", "admitVid": 10, "tx": {"west-office": "plain"}, "outsideVlan": ["west-desk", "west-registry"]}
+      ],
+      "fdbAfter": [["east", 10, "east-office"], ["west", 10, "west-span"]], "edgeCopies": [0, 1, 0, 0, 0, 0]
+    }
+  ],
+  "nativeInspections": [
+    {"id": "one-end-only", "config": "native-mismatch", "read": ["west-span"], "observedNative": {"west-span": 99}, "finding": "insufficient-evidence"},
+    {"id": "two-ends-agree", "config": "both-allow", "read": ["west-span", "east-span"], "observedNative": {"west-span": 99, "east-span": 99}, "finding": "native-vids-match"},
+    {"id": "two-ends-differ", "config": "native-mismatch", "read": ["west-span", "east-span"], "observedNative": {"west-span": 99, "east-span": 10}, "finding": "native-vid-mismatch"}
+  ],
+  "inspectionScope": "Read only the named administrative records at the same revision. These actions send zero frames and leave the initial counters and tables intact. Compare the two native VIDs only when both port records are visible.",
+  "authoringCase": {"config": "both-allow", "send": {"port": "missing-port", "wire": "plain"}, "outcome": "authoring-error", "reason": "unknown-ingress", "hops": [], "fdbAfter": [], "edgeCopies": [0, 0, 0, 0, 0, 0], "learnerVerdict": null},
+  "equivalentAnswers": [
+    "For O04 the admitted desk on VLAN 20 and the spare jack on VLAN 20 produce the same span bytes, far receipt and excluded-district counts. The near learned port identifies which jack was used.",
+    "Decimal 20 and hexadecimal 0x014 denote the same 12-bit VID. PCP and DEI are separate fields. Both marked voice examples forward within VLAN 20.",
+    "Egress ports at the same hop form a set. Reading the two observed configuration records in either order supports the same native finding."
+  ]
+}

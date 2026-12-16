@@ -1,0 +1,341 @@
+{
+  "fixtureVersion": 1,
+  "profileId": "spec002:C02-ethernet-ii-v1",
+  "task": "IC-T006",
+  "rule": "DL01",
+  "acceptance": "IC-A02",
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "sections": [
+      "IEEE Std 802.3-2022 §§3.1–3.2",
+      "intel-ethernet IP 19.2.0 §§A.1, A.2 and 4.1.4.6",
+      "rfc894 Frame Format"
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "initialState": {
+    "observer": "C02 Frame Foundry receiving instrument",
+    "ingress": "Foundry copper test port",
+    "link": "up",
+    "mtuOctets": 1500,
+    "mode": "store-and-forward Ethernet II",
+    "fdb": [],
+    "neighborCache": [],
+    "attempt": 1,
+    "configurationRevision": 1
+  },
+  "action": "Inspect one fresh capture at the integrity stage, before port admission, learning or egress selection.",
+  "captureFormat": {
+    "octets": "Concatenate the hexadecimal rows in capture order. Offset zero is the first destination octet. Preamble and SFD precede it. The interpacket gap is elapsed time.",
+    "orderedFields": [
+      "destination (6)",
+      "source (6)",
+      "optional TPID (2) and TCI (2)",
+      "EtherType (2)",
+      "IPv4 packet",
+      "padding",
+      "FCS (4 on frame, 0 or 4 in capture)"
+    ],
+    "body": "IPv4 total length includes the fixed IPv4 and UDP headers and application data. NQ is the first two application octets. Ethernet padding follows the IP packet.",
+    "crc": "CRC-32/ISO-HDLC over destination through final data or pad, including any tag. Reflected polynomial 0xedb88320, initial and final XOR 0xffffffff. FCS hex uses least-significant octet first.",
+    "counts": "frameOctets is the authored full frame length from destination through FCS. capturedOctets counts only octets supplied by the instrument. The capture supplies the entire protected region in every case."
+  },
+  "outcomes": {
+    "accept": {
+      "events": [
+        "inspect-capture",
+        "compare-supplied-fcs",
+        "fcs-match",
+        "pass-integrity"
+      ],
+      "residualState": "Frame eligible for admission. Forwarding and endpoint delivery are undetermined."
+    },
+    "drop": {
+      "events": [
+        "inspect-capture",
+        "compare-supplied-fcs",
+        "fcs-mismatch",
+        "drop-at-reception"
+      ],
+      "residualState": "Frame discarded. Zero learned rows and zero egress copies."
+    },
+    "unobserved": {
+      "events": [
+        "inspect-capture",
+        "fcs-omitted",
+        "record-integrity-unobserved"
+      ],
+      "residualState": "The capture leaves the reception decision unknown. Computing an FCS from the body supplies only an expected value."
+    }
+  },
+  "equivalentAnswers": [
+    "A count in hexadecimal or decimal denotes the same number of octets.",
+    "For a supplied FCS, comparing the four capture-order octets or comparing both CRC values as little-endian unsigned integers gives the same verdict.",
+    "For the capture with FCS omitted, both “integrity unobserved” and “insufficient capture evidence” identify the same outcome."
+  ],
+  "cases": [
+    {
+      "id": "c02-good",
+      "purpose": "C02 reference letter with six zero padding octets.",
+      "captureFcs": "included",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 08 00 45 00 00 28 00 01 00 00 40 11 f6 a5 c0 00 02 0a c0 00",
+        "02 14 9c 40 9c 41 00 14 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 00 00 00 00 00 00 f2 a2 5e 6b"
+      ],
+      "expected": {
+        "capturedOctets": 64,
+        "frameOctets": 64,
+        "protectedOctets": 60,
+        "ipv4Octets": 40,
+        "paddingOctets": 6,
+        "vlanId": null,
+        "nqOffset": 42,
+        "suppliedFcsHex": "f2 a2 5e 6b",
+        "computedFcsHex": "f2 a2 5e 6b",
+        "outcome": "accept"
+      }
+    },
+    {
+      "id": "c02-corrupt-pad",
+      "purpose": "Only the final padding octet changes. The receiver sees the original FCS.",
+      "captureFcs": "included",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 08 00 45 00 00 28 00 01 00 00 40 11 f6 a5 c0 00 02 0a c0 00",
+        "02 14 9c 40 9c 41 00 14 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 00 00 00 00 00 01 f2 a2 5e 6b"
+      ],
+      "expected": {
+        "capturedOctets": 64,
+        "frameOctets": 64,
+        "protectedOctets": 60,
+        "ipv4Octets": 40,
+        "paddingOctets": 6,
+        "vlanId": null,
+        "nqOffset": 42,
+        "suppliedFcsHex": "f2 a2 5e 6b",
+        "computedFcsHex": "64 92 59 1c",
+        "outcome": "drop"
+      }
+    },
+    {
+      "id": "c02-fcs-omitted",
+      "purpose": "A capture of the reference body stops immediately before the FCS.",
+      "captureFcs": "omitted",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 08 00 45 00 00 28 00 01 00 00 40 11 f6 a5 c0 00 02 0a c0 00",
+        "02 14 9c 40 9c 41 00 14 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 00 00 00 00 00 00"
+      ],
+      "expected": {
+        "capturedOctets": 60,
+        "frameOctets": 64,
+        "protectedOctets": 60,
+        "ipv4Octets": 40,
+        "paddingOctets": 6,
+        "vlanId": null,
+        "nqOffset": 42,
+        "suppliedFcsHex": null,
+        "computedFcsHex": "f2 a2 5e 6b",
+        "outcome": "unobserved"
+      }
+    },
+    {
+      "id": "c02-tagged",
+      "purpose": "Insert a single VID 20 tag into the padded reference. This specimen retains its six padding octets.",
+      "captureFcs": "included",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 81 00 00 14 08 00 45 00 00 28 00 01 00 00 40 11 f6 a5 c0 00",
+        "02 0a c0 00 02 14 9c 40 9c 41 00 14 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 00 00 00 00 00 00",
+        "f8 a5 75 b3"
+      ],
+      "expected": {
+        "capturedOctets": 68,
+        "frameOctets": 68,
+        "protectedOctets": 64,
+        "ipv4Octets": 40,
+        "paddingOctets": 6,
+        "vlanId": 20,
+        "nqOffset": 46,
+        "suppliedFcsHex": "f8 a5 75 b3",
+        "computedFcsHex": "f8 a5 75 b3",
+        "outcome": "accept"
+      }
+    },
+    {
+      "id": "c02-tagged-stale-fcs",
+      "purpose": "The same tagged body carries the untagged reference FCS.",
+      "captureFcs": "included",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 81 00 00 14 08 00 45 00 00 28 00 01 00 00 40 11 f6 a5 c0 00",
+        "02 0a c0 00 02 14 9c 40 9c 41 00 14 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 00 00 00 00 00 00",
+        "f2 a2 5e 6b"
+      ],
+      "expected": {
+        "capturedOctets": 68,
+        "frameOctets": 68,
+        "protectedOctets": 64,
+        "ipv4Octets": 40,
+        "paddingOctets": 6,
+        "vlanId": 20,
+        "nqOffset": 46,
+        "suppliedFcsHex": "f2 a2 5e 6b",
+        "computedFcsHex": "f8 a5 75 b3",
+        "outcome": "drop"
+      }
+    },
+    {
+      "id": "c02-pad-boundary",
+      "purpose": "A 46-octet IP packet fills the untagged minimum-size frame exactly.",
+      "captureFcs": "included",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 08 00 45 00 00 2e 00 01 00 00 40 11 f6 9f c0 00 02 0a c0 00",
+        "02 14 9c 40 9c 41 00 1a 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 46 6f 75 6e 64 72 ca db df cc"
+      ],
+      "expected": {
+        "capturedOctets": 64,
+        "frameOctets": 64,
+        "protectedOctets": 60,
+        "ipv4Octets": 46,
+        "paddingOctets": 0,
+        "vlanId": null,
+        "nqOffset": 42,
+        "suppliedFcsHex": "ca db df cc",
+        "computedFcsHex": "ca db df cc",
+        "outcome": "accept"
+      }
+    },
+    {
+      "id": "c02-mtu",
+      "purpose": "A 1,500-octet IPv4 packet fills the declared MTU.",
+      "captureFcs": "included",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 08 00 45 00 05 dc 00 01 00 00 40 11 f0 f1 c0 00 02 0a c0 00",
+        "02 14 9c 40 9c 41 05 c8 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f e3 5f 03 87"
+      ],
+      "expected": {
+        "capturedOctets": 1518,
+        "frameOctets": 1518,
+        "protectedOctets": 1514,
+        "ipv4Octets": 1500,
+        "paddingOctets": 0,
+        "vlanId": null,
+        "nqOffset": 42,
+        "suppliedFcsHex": "e3 5f 03 87",
+        "computedFcsHex": "e3 5f 03 87",
+        "outcome": "accept"
+      }
+    },
+    {
+      "id": "c02-mtu-tagged",
+      "purpose": "The same full-size IPv4 packet with one VID 20 tag.",
+      "captureFcs": "included",
+      "captureHex": [
+        "00 00 5e 00 53 0b 00 00 5e 00 53 0a 81 00 00 14 08 00 45 00 05 dc 00 01 00 00 40 11 f0 f1 c0 00",
+        "02 0a c0 00 02 14 9c 40 9c 41 05 c8 00 00 4e 51 2d 49 52 4f 4e 2d 43 49 54 59 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f",
+        "75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68",
+        "2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70",
+        "61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20",
+        "64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e",
+        "64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20",
+        "46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74",
+        "63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69",
+        "73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72 79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 75 6e 64 72",
+        "79 20 64 69 73 70 61 74 63 68 2e 20 46 6f 2c 74 ea b2"
+      ],
+      "expected": {
+        "capturedOctets": 1522,
+        "frameOctets": 1522,
+        "protectedOctets": 1518,
+        "ipv4Octets": 1500,
+        "paddingOctets": 0,
+        "vlanId": 20,
+        "nqOffset": 46,
+        "suppliedFcsHex": "2c 74 ea b2",
+        "computedFcsHex": "2c 74 ea b2",
+        "outcome": "accept"
+      }
+    }
+  ]
+}

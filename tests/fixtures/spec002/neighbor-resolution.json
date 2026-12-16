@@ -1,0 +1,179 @@
+{
+  "fixtureVersion": 1,
+  "profileId": "spec002:C04-neighbors-v1",
+  "task": "IC-T009",
+  "rule": "DL05",
+  "acceptance": "IC-A02",
+  "license": "CC-BY-4.0",
+  "derivation": {"date": "2026-12-04", "worker": "codex-exec/016-T009", "method": "Paper trace of the specified local deliveries from the supplied next hop. All observations are authored offline."},
+  "sourceRegister": {
+    "path": "content/spec002/sources.json",
+    "sha256": "f01a62dca613d88a51eb114d97503b8f852e10e6ee355aaa2e90086b8888949e",
+    "sections": ["RFC 826, Packet Generation, Packet Reception and Example", "RFC 1122 §3.3.1.1", "RFC 4861 §§4.3–4.4 and 7.2.2–7.2.5", "IANA IEEE 802 Numbers, Ethertypes 0800, 0806 and 86DD"],
+    "multicastMapping": ["RFC 4291 §2.7.1", "RFC 2464 §7"],
+    "neighborReachability": "RFC 4861 §7.3.3"
+  },
+  "snapshot": {
+    "revision": 1, "attempt": 1, "bridge": "quay", "vlan": 10, "ipv4Prefix": "192.0.2.0/24",
+    "ports": {
+      "p1": {"host": "sender", "interface": "eth0", "mac": "00:00:5e:00:53:0a", "ipv4": "192.0.2.10", "ipv6": "2001:db8:10::10"},
+      "p2": {"host": "peer", "interface": "eth0", "mac": "00:00:5e:00:53:0b", "ipv4": "192.0.2.20", "ipv6": "2001:db8:10::12:3456"},
+      "p3": {"host": "gateway", "interface": "eth0", "mac": "00:00:5e:00:53:01", "ipv4": "192.0.2.1", "ipv6": null}
+    },
+    "initialFdb": [], "initialDataReceipts": [],
+    "commonArpFields": {"hardwareType": 1, "protocolType": "0x0800", "hardwareLength": 6, "protocolLength": 4},
+    "action": "Send one queued IP letter from sender/eth0 using the case's supplied next hop. Step through lookup, each frame in order, then the recorded local result. Each case starts afresh.",
+    "linkProfile": "Three forwarding, untagged copper access links in VLAN 10. All frames shown pass FCS. Flood broadcast, unknown unicast and multicast to the other two ports. The peer has joined its solicited-node group. The gateway has IPv4 only. No snooping, ageing, proxy ARP, NAT or routed forwarding in the trace.",
+    "window": "Each cold sender makes one query in this bounded exercise. When targetAddressAssigned is false the named port stays up but its listed IPv4 address is unassigned for that attempt. Close the observation window on the next step. This is an authored timeout, independent of any platform retry timer.",
+    "observers": "Each one-based trace step records the wire card, ingress at quay, all egress taps and the accepting hosts. cacheWrites lists changes by the transmitting host on send, then by accepting hosts on receipt. Flooded unicast can reach another tap without being accepted by its host.",
+    "tables": "initialCache and cacheAfter enumerate every usable or mapped neighbor row in the snapshot by row ID. Rows are keyed by host, interface and protocol address. A failed lookup leaves zero usable rows. On an IPv6 miss the sender creates an INCOMPLETE entry before NS and updates it on NA. fdbAfter lists every dynamic [VID, source MAC, ingress port] row owned by quay.",
+    "answers": "ARP fields are inside EtherType 0x0806 frames. They have no IP header. requestTarget is the ARP target protocol address actually sent. The queued IP destination appears on the delivery card even if no data frame leaves. The receipt identifies the last locally accepted data frame by observer and wire step. A null receipt means zero IP data receipts."
+  },
+  "deliveries": {
+    "peer4": {"decision": "on-link", "nextHop": "192.0.2.20", "destinationIp": "192.0.2.20"},
+    "remote4": {"decision": "via-gateway", "nextHop": "192.0.2.1", "destinationIp": "198.51.100.7"},
+    "peer6": {"decision": "on-link", "nextHop": "2001:db8:10::12:3456", "destinationIp": "2001:db8:10::12:3456"}
+  },
+  "cacheRows": {
+    "sender-peer4": {"owner": "sender", "interface": "eth0", "address": "192.0.2.20", "mac": "00:00:5e:00:53:0b", "state": "usable"},
+    "peer-sender4": {"owner": "peer", "interface": "eth0", "address": "192.0.2.10", "mac": "00:00:5e:00:53:0a", "state": "usable"},
+    "sender-gateway4": {"owner": "sender", "interface": "eth0", "address": "192.0.2.1", "mac": "00:00:5e:00:53:01", "state": "usable"},
+    "gateway-sender4": {"owner": "gateway", "interface": "eth0", "address": "192.0.2.10", "mac": "00:00:5e:00:53:0a", "state": "usable"},
+    "sender-peer6": {"owner": "sender", "interface": "eth0", "address": "2001:db8:10::12:3456", "mac": "00:00:5e:00:53:0b", "state": "REACHABLE"},
+    "peer-sender6": {"owner": "peer", "interface": "eth0", "address": "2001:db8:10::10", "mac": "00:00:5e:00:53:0a", "state": "STALE"},
+    "peer-sender6-delay": {"owner": "peer", "interface": "eth0", "address": "2001:db8:10::10", "mac": "00:00:5e:00:53:0a", "state": "DELAY"}
+  },
+  "wires": {
+    "ask-peer": {
+      "ethernet": {"type": "0x0806", "src": "00:00:5e:00:53:0a", "dst": "ff:ff:ff:ff:ff:ff"},
+      "arp": {"operation": 1, "senderHardware": "00:00:5e:00:53:0a", "senderProtocol": "192.0.2.10", "targetHardware": "00:00:00:00:00:00", "targetProtocol": "192.0.2.20"}
+    },
+    "peer-reply": {
+      "ethernet": {"type": "0x0806", "src": "00:00:5e:00:53:0b", "dst": "00:00:5e:00:53:0a"},
+      "arp": {"operation": 2, "senderHardware": "00:00:5e:00:53:0b", "senderProtocol": "192.0.2.20", "targetHardware": "00:00:5e:00:53:0a", "targetProtocol": "192.0.2.10"}
+    },
+    "peer-letter": {
+      "ethernet": {"type": "0x0800", "src": "00:00:5e:00:53:0a", "dst": "00:00:5e:00:53:0b"},
+      "ip": {"src": "192.0.2.10", "dst": "192.0.2.20"}
+    },
+    "ask-gateway": {
+      "ethernet": {"type": "0x0806", "src": "00:00:5e:00:53:0a", "dst": "ff:ff:ff:ff:ff:ff"},
+      "arp": {"operation": 1, "senderHardware": "00:00:5e:00:53:0a", "senderProtocol": "192.0.2.10", "targetHardware": "00:00:00:00:00:00", "targetProtocol": "192.0.2.1"}
+    },
+    "gateway-reply": {
+      "ethernet": {"type": "0x0806", "src": "00:00:5e:00:53:01", "dst": "00:00:5e:00:53:0a"},
+      "arp": {"operation": 2, "senderHardware": "00:00:5e:00:53:01", "senderProtocol": "192.0.2.1", "targetHardware": "00:00:5e:00:53:0a", "targetProtocol": "192.0.2.10"}
+    },
+    "remote-letter": {
+      "ethernet": {"type": "0x0800", "src": "00:00:5e:00:53:0a", "dst": "00:00:5e:00:53:01"},
+      "ip": {"src": "192.0.2.10", "dst": "198.51.100.7"}
+    },
+    "solicitation": {
+      "ethernet": {"type": "0x86dd", "src": "00:00:5e:00:53:0a", "dst": "33:33:ff:12:34:56"},
+      "ip": {"src": "2001:db8:10::10", "dst": "ff02::1:ff12:3456", "nextHeader": 58, "hopLimit": 255},
+      "icmpv6": {"type": 135, "code": 0, "target": "2001:db8:10::12:3456", "sourceLinkLayer": "00:00:5e:00:53:0a"}
+    },
+    "advertisement": {
+      "ethernet": {"type": "0x86dd", "src": "00:00:5e:00:53:0b", "dst": "00:00:5e:00:53:0a"},
+      "ip": {"src": "2001:db8:10::12:3456", "dst": "2001:db8:10::10", "nextHeader": 58, "hopLimit": 255},
+      "icmpv6": {"type": 136, "code": 0, "target": "2001:db8:10::12:3456", "targetLinkLayer": "00:00:5e:00:53:0b", "router": false, "solicited": true, "override": true}
+    },
+    "ipv6-letter": {
+      "ethernet": {"type": "0x86dd", "src": "00:00:5e:00:53:0a", "dst": "00:00:5e:00:53:0b"},
+      "ip": {"src": "2001:db8:10::10", "dst": "2001:db8:10::12:3456"}
+    }
+  },
+  "cases": [
+    {
+      "id": "peer-miss", "delivery": "peer4", "initialCache": [], "targetAddressAssigned": true,
+      "lookup": "miss", "requestTarget": "192.0.2.20",
+      "trace": [
+        {"wire": "ask-peer", "ingress": "p1", "egress": ["p2","p3"], "forwarding": "broadcast", "acceptedAt": ["peer","gateway"], "cacheWrites": ["peer-sender4"]},
+        {"wire": "peer-reply", "ingress": "p2", "egress": ["p1"], "forwarding": "known-unicast", "acceptedAt": ["sender"], "cacheWrites": ["sender-peer4"]},
+        {"wire": "peer-letter", "ingress": "p1", "egress": ["p2"], "forwarding": "known-unicast", "acceptedAt": ["peer"], "cacheWrites": []}
+      ],
+      "result": "resolved-by-reply", "receipt": {"observer": "peer", "step": 3},
+      "cacheAfter": ["peer-sender4","sender-peer4"], "fdbAfter": [[10,"00:00:5e:00:53:0a","p1"],[10,"00:00:5e:00:53:0b","p2"]]
+    },
+    {
+      "id": "peer-hit", "delivery": "peer4", "initialCache": ["sender-peer4"], "targetAddressAssigned": true,
+      "lookup": "hit", "requestTarget": null,
+      "trace": [
+        {"wire": "peer-letter", "ingress": "p1", "egress": ["p2","p3"], "forwarding": "unknown-unicast", "acceptedAt": ["peer"], "cacheWrites": []}
+      ],
+      "result": "used-cache", "receipt": {"observer": "peer", "step": 1},
+      "cacheAfter": ["sender-peer4"], "fdbAfter": [[10,"00:00:5e:00:53:0a","p1"]]
+    },
+    {
+      "id": "peer-unanswered", "delivery": "peer4", "initialCache": [], "targetAddressAssigned": false,
+      "lookup": "miss", "requestTarget": "192.0.2.20",
+      "trace": [
+        {"wire": "ask-peer", "ingress": "p1", "egress": ["p2","p3"], "forwarding": "broadcast", "acceptedAt": ["peer","gateway"], "cacheWrites": []}
+      ],
+      "result": "unresolved-at-timeout", "receipt": null,
+      "cacheAfter": [], "fdbAfter": [[10,"00:00:5e:00:53:0a","p1"]]
+    },
+    {
+      "id": "gateway-miss", "delivery": "remote4", "initialCache": [], "targetAddressAssigned": true,
+      "lookup": "miss", "requestTarget": "192.0.2.1",
+      "trace": [
+        {"wire": "ask-gateway", "ingress": "p1", "egress": ["p2","p3"], "forwarding": "broadcast", "acceptedAt": ["peer","gateway"], "cacheWrites": ["gateway-sender4"]},
+        {"wire": "gateway-reply", "ingress": "p3", "egress": ["p1"], "forwarding": "known-unicast", "acceptedAt": ["sender"], "cacheWrites": ["sender-gateway4"]},
+        {"wire": "remote-letter", "ingress": "p1", "egress": ["p3"], "forwarding": "known-unicast", "acceptedAt": ["gateway"], "cacheWrites": []}
+      ],
+      "result": "resolved-by-reply", "receipt": {"observer": "gateway", "step": 3},
+      "cacheAfter": ["gateway-sender4","sender-gateway4"], "fdbAfter": [[10,"00:00:5e:00:53:0a","p1"],[10,"00:00:5e:00:53:01","p3"]]
+    },
+    {
+      "id": "gateway-hit", "delivery": "remote4", "initialCache": ["sender-gateway4"], "targetAddressAssigned": true,
+      "lookup": "hit", "requestTarget": null,
+      "trace": [
+        {"wire": "remote-letter", "ingress": "p1", "egress": ["p2","p3"], "forwarding": "unknown-unicast", "acceptedAt": ["gateway"], "cacheWrites": []}
+      ],
+      "result": "used-cache", "receipt": {"observer": "gateway", "step": 1},
+      "cacheAfter": ["sender-gateway4"], "fdbAfter": [[10,"00:00:5e:00:53:0a","p1"]]
+    },
+    {
+      "id": "gateway-unanswered", "delivery": "remote4", "initialCache": [], "targetAddressAssigned": false,
+      "lookup": "miss", "requestTarget": "192.0.2.1",
+      "trace": [
+        {"wire": "ask-gateway", "ingress": "p1", "egress": ["p2","p3"], "forwarding": "broadcast", "acceptedAt": ["peer","gateway"], "cacheWrites": []}
+      ],
+      "result": "unresolved-at-timeout", "receipt": null,
+      "cacheAfter": [], "fdbAfter": [[10,"00:00:5e:00:53:0a","p1"]]
+    },
+    {
+      "id": "ipv6-miss", "delivery": "peer6", "initialCache": [], "targetAddressAssigned": true,
+      "lookup": "miss", "requestTarget": null,
+      "window": "The trace ends on local data receipt, before the peer’s delay timer expires and before any upper-layer reachability confirmation.",
+      "trace": [
+        {"wire": "solicitation", "ingress": "p1", "egress": ["p2","p3"], "forwarding": "multicast", "acceptedAt": ["peer"], "cacheWrites": ["peer-sender6"]},
+        {"wire": "advertisement", "ingress": "p2", "egress": ["p1"], "forwarding": "known-unicast", "acceptedAt": ["sender"], "cacheWrites": ["peer-sender6-delay","sender-peer6"]},
+        {"wire": "ipv6-letter", "ingress": "p1", "egress": ["p2"], "forwarding": "known-unicast", "acceptedAt": ["peer"], "cacheWrites": []}
+      ],
+      "result": "resolved-by-advertisement", "receipt": {"observer": "peer", "step": 3},
+      "cacheAfter": ["peer-sender6-delay","sender-peer6"], "fdbAfter": [[10,"00:00:5e:00:53:0a","p1"],[10,"00:00:5e:00:53:0b","p2"]]
+    }
+  ],
+  "requestHardwareVariants": {
+    "baseWire": "ask-peer", "replaceOnly": "arp.targetHardware",
+    "examples": ["00:00:00:00:00:00", "ff:ff:ff:ff:ff:ff"], "graded": false,
+    "expectedCaseForBoth": "peer-miss"
+  },
+  "incorrectPredictions": [
+    {"case": "gateway-miss", "step": 1, "field": "arp.targetProtocol", "prediction": "198.51.100.7", "observed": "192.0.2.1"},
+    {"case": "gateway-hit", "step": 1, "field": "ip.dst", "prediction": "192.0.2.1", "observed": "198.51.100.7"},
+    {"case": "gateway-unanswered", "field": "receipt", "prediction": {"observer": "gateway", "step": 1}, "observed": null},
+    {"case": "ipv6-miss", "step": 1, "field": "ethernet.dst", "prediction": "ff:ff:ff:ff:ff:ff", "observed": "33:33:ff:12:34:56"}
+  ],
+  "invalidInput": {
+    "delivery": {"decision": "via-gateway", "nextHop": null, "destinationIp": "198.51.100.7"},
+    "reason": "The off-link decision requires a supplied local next hop.", "result": "authoring-error", "trace": [], "learnerVerdict": null
+  },
+  "posternComparison": {
+    "observedCase": "gateway-miss", "observedStep": 3,
+    "illustrativeEgress": {"ethernet": {"type": "0x0800", "src": "00:00:5e:00:53:31", "dst": "00:00:5e:00:53:32"}, "ip": {"src": "192.0.2.10", "dst": "198.51.100.7"}},
+    "lastVerifiedHop": "gateway", "nextObserver": null, "onwardStatus": "unknown",
+    "caption": "The second envelope illustrates the supplied router hop. The gateway's city interface issued the last local receipt. The far side supplies no observation."
+  }
+}
