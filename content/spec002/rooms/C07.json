@@ -1,0 +1,45 @@
+{
+  "id": "spec002:C07",
+  "name": "The Root Court",
+  "speaker": "The Switchmaster",
+  "objectiveId": "spec002:O05",
+  "observerId": "spec002:C07-scales",
+  "profileId": "spec002:C07-root-election-v1",
+  "dialogue": [
+    "“Order in the Court! Our Tree can repeat what the bridges say. Only the bridges themselves can agree on a root.”",
+    "“Talk to each leaf. Then use the scales. Once all three bridges agree, try a second hearing with Alder out of service.”"
+  ],
+  "inspection": "Compare the complete bridge identifiers on the enamel plaques. The first number includes the VLAN. Use the scales to record a prediction and its reason. Speak to each leaf with 7, 8 or 9.",
+  "hearings": {
+    "intact": {
+      "id": "spec002:C07-three-bridges",
+      "label": "Three bridges",
+      "hints": [
+        "Weigh complete bridge IDs. Begin with the first number. Compare addresses only when that number ties.",
+        "Birch has the lowest address, but its first number is 32778. Compare that with Alder’s 24586.",
+        "Choose Alder and lower priority. The first field settles this election before the addresses matter."
+      ]
+    },
+    "survivors": {
+      "id": "spec002:C07-survivors",
+      "label": "Alder offline",
+      "hints": [
+        "Set the absent bridge aside. Compare the two remaining IDs from left to right.",
+        "Both priorities read 32778. Compare the first unequal hexadecimal octets, 10 and 20.",
+        "Choose Birch and the lower MAC on equal priority. Cedar has the higher address."
+      ]
+    }
+  },
+  "commission": {
+    "speaker": "Root Bailiff",
+    "profile": "spec002:C07-span-order-v1",
+    "caseId": "spec002:AC-replacement",
+    "line": "“The replacement is ready. Touch the wrong bolt and we take the last good route down with it. Match both sockets on the failed span.”",
+    "hints": [
+      "Read the two terminal reports. Leave each surviving link in place.",
+      "Alder still talks to Birch on A1. Cedar has its route through Birch on C2.",
+      "Choose A2 on Alder and C1 on Cedar, then seal the work order. Installation is at the Hall."
+    ]
+  },
+  "rights": "Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: CC-BY-4.0."
+}

@@ -1,0 +1,156 @@
+/* Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: Apache-2.0 */
+.city-walk-chart {
+  --spacing:86px;
+  position:relative;
+  isolation:isolate;
+  margin:.65em 0;
+  height:calc(var(--rows) * var(--spacing));
+  border:3px double #a47847;
+  background:
+    radial-gradient(ellipse at 45% 50%,transparent 55%,#99673221),
+    linear-gradient(#5847350b 1px, transparent 1px), linear-gradient(90deg,#5847350b 1px,transparent 1px),#f7e7c2;
+  background-size:auto,1.15em 1.15em,1.15em 1.15em;
+  box-shadow:inset 0 0 0 3px #f7e7c2,inset 0 0 0 4px #a4784755;
+  container:walk / inline-size;
+}
+.city-walk-chart > svg {
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  color:#185753; pointer-events:none;
+}
+.city-walk-chart > svg.walk-seal {
+  left:37.5%; top:37.5%; width:20%; max-width:175px; height:21%;
+  transform:translate(-50%,-50%) rotate(-7deg);
+  stroke:#945229; fill:none; stroke-width:2.6; opacity:.7;
+}
+.city-walk-chart line { stroke:currentColor; stroke-width:3px; vector-effect:non-scaling-stroke; }
+.city-walk-chart .stamp { stroke:#8b3d20; stroke-dasharray:5 4; }
+.city-walk-chart .threshold { stroke:#63341d; stroke-width:6px; }
+:is(.city-walk-atlas,.canopy-folio) .city-walk-chart .walk-stop {
+  display:grid; place-items:center;
+  position:absolute; transform:translate(-50%,-50%);
+  width:20%; max-width:var(--spacing); min-width:45px; min-height:45px;
+  padding:3px; overflow-wrap:normal;
+  background:linear-gradient(#255357,#0d282b); color:#fff0cb; border:2px solid #e0ae63;
+  border-radius:5px;
+  box-shadow:0 0 0 1px #613518,0 2px 2px #4c231657;
+  font:600 .93em/1.12 Georgia,serif; text-align:center;
+}
+.city-walk-chart .walk-stop span { padding-top:.15em; }
+.city-walk-chart .walk-stop img { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+.city-walk-chart .walk-stop svg { display:block; width:30px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+.city-walk-chart .walk-stop b { font:700 1em/1.1 system-ui,sans-serif; white-space:nowrap; }
+.city-walk-chart .walk-stop:has(img) b {
+  position:absolute; top:3px; left:3px; padding:.12em .25em;
+  background:#0d282b; color:#fff0cb;
+}
+:is(.city-walk-atlas,.canopy-folio) .city-walk-chart .walk-stop[aria-pressed=true] {
+  color:#0d282b; background:linear-gradient(#ffe5a5,#efb66e);
+  text-decoration:underline; text-underline-offset:.14em; border-color:#803b1c;
+}
+:is(.city-walk-atlas,.canopy-folio) .city-walk-chart .walk-stop[aria-current] {
+  box-shadow:0 0 0 3px #963919,0 0 0 5px #f7e7c2,0 0 0 6px #963919;
+}
+:is(.city-walk-atlas,.canopy-folio) .city-walk-chart button.walk-stop:is(:hover,:focus-visible) {
+  outline:3px solid #0d282b; outline-offset:4px; z-index:1;
+}
+:is(.city-walk-atlas,.canopy-folio) .city-walk-chart > span.walk-stop {
+  color:#65331c; background:#f8e4b9; border-color:#855331; border-style:double;
+  border-radius:45% 45% 4px 4px;
+}
+.city-walk-key { font:.95em/1.32 Georgia,serif; }
+.city-walk-key p,.city-assignments p { margin:.36em 0; }
+.city-walk-key strong::before {
+  content:''; display:inline-block; vertical-align:middle; width:1.5em;
+  margin-right:.45em; border-top:3px solid #185753;
+}
+.city-walk-key .here strong::before { width:.88em; height:.88em; border:3px double #963919; border-radius:50%; }
+.city-walk-chart .future-stop b::after { content:' ×'; font-family:Georgia,serif; }
+.city-walk-key .stamp strong::before { border-top:3px dashed #8b3d20; }
+.city-walk-key .threshold strong::before { border-top:6px solid #63341d; }
+.city-walk-key .future strong::before { content:'×'; border:0; font-size:1.3em; text-align:center; }
+.city-assignments :is(h3,h4) { margin:.45em 0; border-bottom:1px solid #866644; color:#773d21; font-size:1.12em; }
+.city-assignments { line-height:1.32; }
+.city-assignments [data-job]::before,.city-walk-chart [data-job]::after {
+  content:''; display:inline-block; vertical-align:middle; margin:0 .5em 0 .15em;
+  width:.72em; height:.72em; border:1px solid #fff0cb; border-radius:50%; background:#8a391f;
+  box-shadow:0 0 0 1px #5f331d;
+}
+.city-walk-chart [data-job]::after { position:absolute; top:4px; right:4px; font-size:13px; margin:0; }
+.city-assignments [data-job="span-works"]::before,.city-walk-chart [data-job="span-works"]::after {
+  background:#12514c; border-radius:0; rotate:45deg;
+}
+.city-walk-chart [data-job="span-works"]::after { right:5px; top:5px; }
+.iron-room .canopy-folio .city-map-tab { color:#112c2b; background:#efb66e; font-weight:bold; text-decoration:underline; }
+.iron-room .canopy-folio .city-map-tab:focus-visible { outline-color:#061f22; }
+.canopy-binding:has(.city-map-tab) .canopy-book-label { margin-inline-end:auto; }
+.canopy-folio:has(.city-map-page) > [hidden],
+.canopy-folio:has(.city-map-page) .brass-tally { display:none !important; }
+.city-map-page {
+  display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  background:#f7e7c2; color:#193433;
+}
+.city-map-page > div {
+  position:relative; min-width:0; padding:.5em 1em .75em;
+  background:linear-gradient(90deg,#d9b885,#f6e5bb 7%,#fae8bf 92%,#c79f68);
+}
+.city-map-page > div+div { border-left:4px double #63341d; }
+.city-map-page > div+div::before {
+  position:absolute; content:''; left:-.78em; top:1em; bottom:.75em; width:1.35em;
+  background:radial-gradient(ellipse .69em .25em at 50% 40%,#fff0cb,#b3742d 53%,#512708 80%,transparent 96%);
+  background-size:100% 4.3em; filter:drop-shadow(0 1px 1px #40190a);
+}
+.city-map-page h3 { margin:.3em 0; font-size:1.12em; color:#663214; }
+.city-map-page p { margin:.36em 0; }
+.city-map-page .walk-location {
+  background:#0d3437; color:#fff0cb; padding:.36em .5em;
+  border-left:4px solid #953d1d; font-style:italic;
+}
+.city-map-page :is(ol,ul) { margin:.35em 0; padding-left:1.15em; }
+.city-map-page li { margin:.2em 0; }
+.city-map-page summary { min-height:45px; padding:.6em .1em; font-weight:bold; cursor:pointer; }
+.city-map-page summary:focus-visible { outline-color:#193433; }
+.city-map-page :is(button,summary) { scroll-margin-block:.6em; }
+.iron-room .canopy-folio .city-map-page ol button[aria-pressed=true] {
+  background:#efb66e; color:#112c2b; text-decoration:underline;
+}
+.iron-room .canopy-folio .city-map-page ol button[aria-pressed=true]:focus-visible { outline-color:#0d282b; }
+/* A wide chart can still have small signs when the screen is short or
+   the type is enlarged. Keep the narrow chart's cqi sizing relative to
+   the chart. Elsewhere let the sign decide if its short name fits. */
+@media screen {
+  @container walk (width > 25em) {
+    .city-walk-chart .walk-stop { container:station-sign / inline-size; }
+  }
+  @container station-sign (width < 6em) {
+    .city-walk-chart .walk-stop span { display:none; }
+  }
+  @container station-sign (width < 3.75em) {
+    .walk-plates .future-stop b::after { content:none; }
+  }
+}
+@container walk (max-width:45em) {
+  .city-walk-chart .walk-stop span { display:none; }
+  :is(.city-walk-atlas,.canopy-folio) .city-walk-chart .walk-stop { padding:2px; }
+}
+@container walk (max-width:25em) {
+  .city-walk-chart .walk-stop b { font-size:clamp(13px,5.6cqi,1em); }
+  .city-walk-chart .walk-stop:has(img) b { position:static; padding:0; color:inherit; background:none; }
+  .city-walk-chart [data-job]::after { font-size:11px; }
+  .city-walk-chart .future-stop b::after { content:none; }
+}
+@container canopy (max-width:50em) {
+  .city-map-page { display:block; }
+  .city-map-page > div:first-child { display:flex; flex-direction:column; }
+  .city-map-page .walk-location { order:1; }
+  .city-map-page .city-walk-key { order:2; }
+  .city-map-page .city-walk-chart { --spacing:78px; margin:.25em 0; }
+  .city-map-page > div+div::before { content:none; }
+  .city-map-page > div+div { border-left:none; border-top:4px double #63341d; }
+  .city-map-page > div { padding-inline:.45em; }
+  .canopy-folio:has(.city-map-page) .canopy-book-label { display:none; }
+  .canopy-folio:has(.city-map-page) .canopy-binding { padding:.22em; gap:.25em; }
+}
+@media print {
+  .city-walk-chart { break-inside:avoid; print-color-adjust:exact; }
+}

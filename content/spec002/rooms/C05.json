@@ -1,0 +1,21 @@
+{
+  "id": "spec002:C05",
+  "name": "District Dyers",
+  "profileId": "spec002:C05-dyers-v1",
+  "objectiveId": "spec002:O04",
+  "observerId": "spec002:dyer-meter",
+  "ruleId": "spec002:DL04",
+  "speaker": "District Dyer",
+  "dialogue": [
+    "“Ten for the office. Twenty for the desk. I’m the brass gatekeeper. I know my numbers, even when the dye runs.”",
+    "“Your letter belongs at the east desk in district twenty. Turn the paired keys or try the spare socket. Tell me which thread stayed dry.”"
+  ],
+  "inspection": "Two numbered keys swap the west access VLANs. The hanging plug fits either socket. The sunburst marks the office, 10. The diamond marks the desk, 20. Read the east counters after every send.",
+  "districts": { "desk": 20, "office": 10, "registry": 99 },
+  "hints": [
+    { "id": "spec002:HINT-O04-dyers-method", "name": "Method", "text": "Which west socket holds the lead? Its access number places your untagged letter in one broadcast domain." },
+    { "id": "spec002:HINT-O04-dyers-workedStep", "name": "Worked step", "text": "The east desk belongs to 20. Find 20 on the west rack. The two brass keys move together. Moving the lead alone leaves both assignments unchanged." },
+    { "id": "spec002:HINT-O04-dyers-solution", "name": "Answer", "text": "From the starting rack, swap assignments once or move the lead once. Send the letter. Look for one outgoing copy at the east desk and zero at the office. File that count and take the reading to Tagbridge." }
+  ],
+  "license": "CC-BY-4.0"
+}

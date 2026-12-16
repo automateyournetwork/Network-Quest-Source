@@ -1,0 +1,42 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* These rooms change over to separate, flowing controls at 72 em. In
+   the wider Court each real Bridge ID button hangs from its own chain. */
+@container canopy (width > 72em) {
+  .city-station .city-street:has(.city-print[data-model=ready]) .court-leaves {
+    top:calc(50% - 15.7cqw);
+  }
+  .city-station[data-station="spec002:C07"] .city-street:has(.city-print[data-model=ready]) .city-instrument::before {
+    width:41cqw; height:18cqw;
+  }
+  .city-station:is([data-station="spec002:C07"],[data-station="spec002:C08"]) .city-street:has(.city-print[data-model=ready]) .city-call::before {
+    height:14.4cqw;
+  }
+  /* The Switchmaster now stands in front of the lectern. Keep the whole
+     figure clickable and her name clear of the empty edge of the exit rail. */
+  .city-station[data-station="spec002:C07"] .city-street:has(.city-print[data-model=ready]) .city-call {
+    top:calc(50% + 16.6cqw); z-index:1;
+  }
+  .city-station[data-station="spec002:C07"] .city-street:has(.city-print[data-model=ready]) .city-call::before {
+    height:17.3cqw;
+  }
+  /* The signed commission hangs from the vacant jury rail. The scales
+     stay centred and all three walking marks remain clear. */
+  .city-station[data-station="spec002:C07"] .city-street:has(.city-print[data-model=ready]) .city-workbench:has(.city-job) {
+    left:50%; width:auto; transform:translateX(-50%);
+  }
+  .city-station[data-station="spec002:C07"] .city-street:has(.city-print[data-model=ready]) .city-job {
+    position:absolute; top:-10.5cqw; left:calc(50% + 33.6cqw); right:auto; width:min(23.6cqw,19em); max-width:25cqw;
+    transform:translate(-50%,-50%); border:3px ridge #eeb675;
+  }
+}
+@container canopy (max-width:72em) {
+  .city-station:is([data-station="spec002:C07"],[data-station="spec002:C08"]) .city-print[data-model=ready] {
+    flex:0 0 auto; width:100%; height:auto; aspect-ratio:1200 / 540;
+  }
+  .city-station:is([data-station="spec002:C07"],[data-station="spec002:C08"]) .city-street:has(.city-recast) :is(.city-workbench,.city-call) {
+    position:static; transform:none;
+  }
+  .city-station:is([data-station="spec002:C07"],[data-station="spec002:C08"]) .city-street:has(.city-recast) :is(.city-instrument,.city-call)::before {
+    display:none;
+  }
+}

@@ -1,0 +1,52 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-dispatches { color:#30281e; line-height:1.6; font-size:1.06rem; overflow-wrap:anywhere; }
+.nq-dispatches .dispatch-intro { font:1.4rem/1.45 var(--display); max-width:64ch; margin:0 0 1.3em; }
+.nq-dispatches :is(h2,h3) {
+  font:normal clamp(1.8rem,3.5vw,2.55rem)/1.13 var(--display); color:#123f42;
+  margin:.3rem 0 .6rem; letter-spacing:-.01em; break-after:avoid;
+}
+.nq-dispatches :is(h2,h3) span {
+  display:block; margin:0 0 .62rem; font:700 .88rem/1.5 ui-monospace,monospace;
+  color:#84421d; text-transform:uppercase; letter-spacing:.09em;
+}
+.dispatch-city > p { max-width:74ch; margin:.5em 0 1.3em; }
+.dispatch-city > figure { margin:1.6rem auto 2.1rem; break-inside:avoid; }
+.dispatch-city > figure img {
+  display:block; max-width:100%; width:100%; height:auto;
+  border:1px solid #71401f; box-shadow:0 .3em 1.1em #61341d28;
+}
+.dispatch-city > figure figcaption { margin:.8rem auto 0; max-width:75ch; text-align:center; font:1.08rem/1.5 var(--display); }
+.dispatch-city > figure small { display:block; font: .85rem/1.55 system-ui, sans-serif; color:#604f39; }
+.dispatch-letter, .dispatch-city {
+  position:relative; margin-top:1.2rem; padding-top:1.5rem; border-top:1px solid #ac8a5b;
+}
+.dispatch-letter::before, .dispatch-city::before {
+  position:absolute; top:-.32rem; left:1.2rem; content:''; width:.55rem; height:.55rem;
+  border:1px solid #764521; background:#d59a53; transform:rotate(45deg);
+}
+.dispatch-letter {
+  display:grid; gap:clamp(.4rem,1.5vw,2rem); grid-template-columns:minmax(0,2fr) minmax(0,3fr); break-inside:avoid;
+}
+.dispatch-letter p { max-width:65ch; margin:0 0 .8em; }
+.dispatch-letter p + p { font:italic 1.2rem/1.38 var(--display); color:#184746; }
+@container (max-width:48rem) { .dispatch-letter { display:block; } }
+@container (max-width:21rem) {
+  .nq-dispatches :is(h2,h3) { font-size:1.35rem; }
+  .nq-dispatches :is(h2,h3) span { letter-spacing:.04em; }
+  .nq-dispatches .dispatch-intro { font-size:1.15rem; }
+}
+@media print {
+  .nq-dispatches { font-size:10.5pt; }
+  .nq-dispatches :is(h2,h3) { font-size:17pt; }
+  .nq-dispatches .canopy-study { grid-template:"map" "reading" / 1fr; }
+  .nq-dispatches .canopy-map { width:min(100%,30rem); justify-self:center; }
+  .nq-dispatches #canopy-log { break-before:page; break-inside:avoid; }
+  .dispatch-city + .dispatch-letter { break-before:page; }
+  .dispatch-letter { display:block; margin:6pt 0; padding-top:7pt; line-height:1.35; }
+  .dispatch-letter::before { display:none; }
+  .dispatch-letter :is(h2,h3) { margin:0 0 4pt; }
+  .dispatch-letter :is(h2,h3) span { font-size:9pt; margin-bottom:2pt; }
+  .dispatch-letter p { max-width:none; margin-block:0 5pt; }
+  .dispatch-letter p + p, .nq-dispatches .dispatch-intro { font-size:11pt; }
+  .dispatch-city > figure { max-width:34rem; }
+}

@@ -1,0 +1,96 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.iron-room .canopy-folio button.nd-switch {
+  display:flex; align-items:center; justify-content:center; gap:.48em;
+  color:#ffdda2; font-weight:bold; border:2px ridge #e7a256;
+}
+.nd-switch::before {
+  content:""; flex:none; width:.65em; height:.9em; border-radius:48% 48% 25% 25%;
+  border:2px solid #e7a758; box-shadow:0 0 .52em #ffbc5366;
+  background:linear-gradient(90deg,#6f3d1c,#ffe4a2 25%,#ffeab3 45%,#ad5b2c 49%,#ffd37d 65%,#703c21);
+}
+.nd-lantern .quay-plate { padding-block:.26em; }
+.nd-lantern .quay-station { margin-block:.48em; grid-template-columns:minmax(0, 1fr) minmax(0, 1.08fr); }
+.nd-lantern .quay-controls { padding:.66em; gap:.45em; }
+.nd-dial {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.4em; padding:.34em;
+  background:#0b1c22; border:2px inset #bf8b4b; border-radius:.28em;
+}
+.iron-room .canopy-folio .nd-dial button {
+  flex:1 1 auto; padding:.25em .38em; border:2px outset #d79857; font-weight:bold;
+}
+.nd-dial kbd {
+  display:inline-block; min-width:1.24em; text-align:center; color:#ffe2a2; background:#0a232c;
+  font-size:.88em; border:1px solid #dcab68; border-radius:.2em;
+}
+.iron-room .canopy-folio .nd-dial button[aria-pressed="true"] {
+  color:#291c13; text-decoration:underline; text-underline-offset:.18em;
+  background:linear-gradient(#ffefba,#e5a45a); border-style:inset;
+}
+.iron-room .canopy-folio .nd-dial button[aria-pressed="true"]:focus-visible {
+  outline-color:#332b1d; outline-offset:-5px;
+}
+.nd-engraving {
+  display:block; width:100%; height:auto; border:3px ridge #dda35a;
+  border-radius:.4em .4em 0 0; box-shadow:0 3px 2px #06191f;
+}
+.nd-lantern:not([data-wire="solicitation"]) .nd-spur,
+.nd-lantern:not([data-wire="advertisement"]) :is(.nd-in,.nd-answer),
+.nd-lantern[data-wire="advertisement"] :is(.nd-out,.nd-question),
+.nd-lantern:not([data-wire="ipv6-letter"]) .nd-letter { display:none; }
+.nd-legend {
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:-.45em;
+  background:#0d282b; text-align:center; border:2px ridge #ce8c4c; border-top:0;
+}
+.nd-legend span { color:#ffdfa8; padding:.2em; font-weight:bold; }
+.nd-signal .nd-addresses { display:none; }
+.nd-signal h3 { margin-bottom:.22em; }
+.nd-signal p + p { padding-top:.22em; }
+.nd-lantern .nd-boundary {
+  margin:.46em 0 0; padding:.38em .56em; border-left:4px solid #efb66e;
+  background:#0a242b; color:#fff0cb;
+}
+.nd-lantern .quay-tidebook { padding-block:.76em; }
+.nd-cover {
+  display:grid; grid-template-columns:max-content minmax(0,1fr);
+  align-items:baseline; column-gap:1em; padding-bottom:.32em; border-bottom:1px solid #825331;
+}
+.nd-cover h4 { grid-row:span 2; color:#67331b; }
+.nd-cover p { margin-block:.08em; }
+.nd-tag { margin-block:.5em; padding:.42em .65em; border:2px solid #824326; background:#fff2ce88; }
+.nd-tag h4 { color:#63351e; }
+.nd-note { font-style:italic; }
+.nd-extras { display:flex; flex-wrap:wrap; padding:0 1em .38em; column-gap:1.6em; }
+.nd-lantern :is(p,strong,span) { user-select:text; }
+.nd-extras details { flex:1 1 auto; min-width:0; }
+.nd-extras summary { font-weight:bold; color:#ffdda2; border-top:1px solid #b08b59; }
+.nd-extras details[open] { flex-basis:100%; }
+.nd-extras details[open] p { margin-bottom:.46em; }
+.nd-extras h4 { padding-bottom:.4em; color:#ffdc9e; }
+.nd-specimen {
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:.5em .8em; margin-bottom:.4em;
+}
+.nd-specimen strong {
+  flex:0 1 9em; padding:.25em .46em; border:2px ridge #dc9957;
+  text-align:center; color:#372015; background:linear-gradient(105deg,#ebbb73,#ffe6ad,#dca05b);
+}
+.nd-specimen p { flex:1 1 16em; }
+
+@container canopy (width <= 64em) {
+  .nd-lantern .quay-station { grid-template-columns:minmax(0,1fr); }
+  .nd-engraving, .nd-legend { max-width:31em; align-self:center; width:100%; }
+}
+@container canopy (width <= 34em) {
+  .nd-cover { display:block; }
+  .nd-cover h4 { margin-top:.6em; }
+  .nd-legend { font-size:.95em; }
+  .nd-lantern .quay-controls { padding:.52em; }
+  .nd-dial { padding:.18em; }
+  .nd-extras { display:block; padding-inline:.55em; }
+}
+@container canopy (width <= 21em) {
+  .nd-lantern .quay-controls { padding:.25em; }
+  .nd-signal .nd-addresses { display:block; }
+  .nd-legend, .nd-engraving { display:none; }
+  .nd-dial { padding:0; border:0; gap:.2em; }
+  .nd-tag { padding:.25em; }
+}

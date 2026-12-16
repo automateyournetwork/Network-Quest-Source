@@ -1,0 +1,126 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.iron-room .city-watch {
+  position:absolute; left:32.5%; top:70%; transform:translateX(-50%);
+  color:#ffdf9e; font-weight:bold; border:3px ridge #e7b86c;
+  background:linear-gradient(#225052,#102e34); box-shadow:0 .24em .32em #08151aba;
+}
+.city-watch::before {
+  content:""; display:inline-block; width:.68em; height:.68em; border-radius:50%;
+  background:radial-gradient(at 30% 25%,#fff8bc,#ffb957 50%,#922811); margin-right:.42em;
+  box-shadow:0 0 0 2px #6b451b,0 0 0 3px #dab577;
+}
+.iron-room[data-mode="text"] .city-watch { position:static; transform:none; display:block; margin:.5em auto; }
+.iron-room[data-mode="text"] .city-watch::before { display:none; }
+.iron-room .city-folio[data-kind="watch"] {
+  background:#0d282b; color:#fff0cb; width:min(66em,96%); max-width:96%; max-height:94dvh;
+  overflow-wrap:anywhere;
+}
+.city-folio[data-kind="watch"] .canopy-binding {
+  background:linear-gradient(115deg,#284b4c,#092630); padding:.3em .85em;
+}
+.city-folio[data-kind="watch"] .canopy-binding::before {
+  content:""; order:1; flex:1; height:.75em;
+  background:linear-gradient(45deg,transparent 30%,#f1b465 31% 69%,transparent 70%) center / .65em .65em no-repeat,
+             linear-gradient(90deg,transparent,#d29f5d,transparent) center / 98% 1px no-repeat;
+}
+.city-folio[data-kind="watch"] .canopy-close { order:2; }
+.watch-desk {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); line-height:1.35;
+  background:repeating-linear-gradient(105deg,#03171e28 0 1px,transparent 1px 4px),linear-gradient(135deg,#285256,#0d282b 65%);
+}
+.watch-desk :is(p,h3,dl,dd) { margin:0; }
+.watch-desk :is(p,dd,dt,strong) { user-select:text; }
+.watch-roll,.watch-stamp { min-width:0; padding:.83em 1.1em; }
+.watch-roll {
+  border-right:5px ridge #a06a3b;
+  background:linear-gradient(90deg,#573820,transparent .42em,#1c131b30 86%,#0f0d1050),#553221;
+}
+.watch-sheet {
+  margin:.5em 0 .2em; padding:.55em 1.1em .85em 1.5em; color:#322116; font-variant-numeric:tabular-nums;
+  position:relative; box-shadow:0 3px #caa565,0 5px #765336,0 7px #f7dba6,0 9px 7px #150e0e88;
+  background:repeating-linear-gradient(95deg,#9b612107 0 1px,transparent 2px 5px),linear-gradient(90deg,#dbaf73,#ffedbf 10%,#fff1cd 84%,#e9c490);
+}
+.watch-sheet::before {
+  content:""; position:absolute; left:-.68em; top:10%; height:80%; width:1.34em;
+  background:radial-gradient(ellipse .65em .17em at 44% 46%,#fff1b4 18%,#cb8b37 65%,#724327 96%,transparent),
+             radial-gradient(circle at 76% 50%,#412515 13%,#cc9762 14%,transparent 16%);
+  background-size:100% 3.6em;
+}
+.watch-sheet h3 {
+  font-size:1.16em; color:#592717; border-bottom:3px double #78421e; padding-bottom:.2em;
+}
+.watch-sheet svg { display:block; margin:.46em auto .28em; width:95%; }
+.watch-sheet dl { display:grid; grid-template-columns:auto minmax(0,1fr); }
+.watch-sheet :is(dt,dd) { padding-block:.22em; border-bottom:1px dotted #85552c; }
+.watch-sheet dd { text-align:right; padding-left:.4em; font-weight:bold; }
+.watch-sheet p { margin-top:.35em; }
+.watch-sheet .watch-mark {
+  padding:.3em .55em; text-align:center; color:#fff0cb; font-weight:bold; background:#0d3336;
+  border-block:2px solid #986536;
+}
+.watch-speaker {
+  display:flex; align-items:center; gap:.7em; padding-bottom:.6em; border-bottom:3px double #ba915c;
+}
+.watch-speaker svg { width:5.4em; max-width:28%; flex:none; filter:drop-shadow(.1em .25em .1em #060e16a6); }
+.watch-speaker h3 { font-size:1.16em; color:#ffd487; }
+.watch-lever {
+  color:#ffdf9d; display:grid; grid-template-columns:7.8em minmax(0,1fr); align-items:center; gap:.3em;
+  margin-top:.44em; min-width:0; font-weight:bold;
+}
+.watch-roll .watch-lever { margin-top:0; grid-template-columns:auto minmax(0,1fr); gap:1em; }
+.watch-desk .watch-lever select {
+  width:100%; min-width:0; padding:.35em; font-weight:normal;
+  color:#fff0cb; background:#102c32; border:2px solid #b28250;
+  box-shadow:inset 0 3px 3px #0311179c,0 2px 1px #060d15;
+}
+.watch-lever option { color:#fff0cb; background:#0d282b; }
+.watch-echo { display:none; }
+.watch-stamp .watch-action {
+  margin:.55em 0; padding-left:.7em; color:#ffe7b2; border-left:3px solid #b78756;
+}
+.watch-handle { display:flex; flex-wrap:wrap; align-items:center; gap:.45em 1em; }
+.iron-room .watch-handle button:first-child {
+  color:#301b16; background:linear-gradient(#fff0c7,#e6a350); font-weight:bold;
+  border:2px solid #ffdf9b; box-shadow:0 3px 0 1px #673719,0 5px 1px #0c191d;
+}
+.iron-room .watch-handle button:first-child:focus-visible { outline-color:#0d282b; }
+.watch-handle strong { color:#9cfae4; }
+.watch-handle button { scroll-margin-top:1em; }
+.watch-stamp .watch-feedback { margin:.5em 0 .15em; }
+.watch-desk summary {
+  font-weight:bold; cursor:pointer; text-decoration:underline; text-underline-offset:.15em;
+  min-height:45px; padding:.62em .25em; color:#ffe1a9;
+}
+.watch-desk details p { margin-bottom:.4em; }
+.watch-roll details { margin-top:.68em; }
+@container canopy (50em < width <= 72em) {
+  .iron-room .city-watch { left:18%; top:78%; }
+}
+@container canopy (max-width:60em) {
+  .watch-desk { grid-template-columns:minmax(0,1fr); }
+  .watch-roll { border:none; border-bottom:5px ridge #c49554; }
+}
+@container canopy (max-width:50em) {
+  .iron-room .city-watch { position:static; transform:none; margin:.25em auto; }
+}
+@container canopy (max-width:34em) {
+  .watch-roll, .watch-stamp { padding:.6em .8em; }
+  .watch-sheet { padding:.6em .55em .8em .92em; }
+  .watch-lever, .watch-roll .watch-lever { grid-template-columns:minmax(0,1fr); gap:.22em; }
+  .watch-speaker { align-items:start; }
+}
+@container canopy (max-width:23em) {
+  .watch-stamp .watch-echo:not(:empty) { display:block; font-weight:normal; color:#fff0cb; }
+  .watch-sheet dl { display:block; }
+  .watch-sheet dt { padding-bottom:0; border:none; }
+  .watch-sheet dd { text-align:left; padding-left:0; }
+  .watch-speaker { display:block; }
+  .watch-speaker svg { max-width:45%; }
+}
+@container canopy (max-width:16em) {
+  .watch-roll, .watch-stamp { padding:.4em; }
+  .watch-sheet { padding:.35em .28em .5em; }
+  .watch-sheet::before { display:none; }
+  .watch-roll .watch-echo:not(:empty) { display:block; font-weight:normal; color:#fff0cb; }
+  .city-folio[data-kind="watch"] .canopy-binding { padding:.35em; }
+}

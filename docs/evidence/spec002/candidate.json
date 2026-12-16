@@ -1,0 +1,542 @@
+{
+  "registerVersion": 1,
+  "task": "IC-T141",
+  "assignment": 182,
+  "date": "2026-12-13",
+  "note": "Digests of the independent expected-answer sets, their checkers and the harness files beside them, recorded from the parent of the freeze commit. tests/release/candidate-register.test.ts recomputes every digest. Oracle files must not be edited to match code.",
+  "frozen": {
+    "branch": "002-data-link-iron-city",
+    "creditedCommit": "e10905e8195d5baad248ca6dc7d91764e329c81a",
+    "creditedRef": "parent of the commit that contains this register",
+    "runtime": {
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "vitest": "5.1.2",
+      "php": "8.4.28"
+    }
+  },
+  "oracles": [
+    {
+      "id": "ethernet-octets",
+      "rules": [
+        "DL01"
+      ],
+      "task": "IC-T006",
+      "acceptance": [
+        "IC-A02"
+      ],
+      "path": "tests/fixtures/spec002/ethernet-octets.json",
+      "gitBlob": "60b137e0a321707c5475269c0c0fd8b7e1efd687",
+      "sha256": "0bf1680858f480262db58085b663822cc60697097826ec228a80d3389c82d810",
+      "bytes": 18760,
+      "lastCommit": "e8f50cbdd97acb249a3bb70317effff22d44bb8f",
+      "checker": {
+        "path": "tests/content/ethernet-octets.test.ts",
+        "gitBlob": "dbab7f99d12dc67ea801f4d1c6f08195d38cbf32",
+        "sha256": "627b959d1d7d7b29ea5b9d0ef8c1e279ba4f9c1fb8d39e118d192fa50fb4cfa9",
+        "bytes": 4951,
+        "lastCommit": "e8f50cbdd97acb249a3bb70317effff22d44bb8f",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/ethernet-octets.test.ts",
+        "result": {
+          "passed": 13,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "mac-learning",
+      "rules": [
+        "DL02",
+        "DL03"
+      ],
+      "task": "IC-T007",
+      "acceptance": [
+        "IC-A02"
+      ],
+      "path": "tests/fixtures/spec002/mac-learning.json",
+      "gitBlob": "e781c3e22225a7f5666d63f38c110c3feda224b1",
+      "sha256": "e213e2c8dbbd951658d89ddc7e5af992b16fcd7ef8bc81aa12b13c5f30e53933",
+      "bytes": 30873,
+      "lastCommit": "7f96ad8a5488d9d4769c39f6f8fab3b5c876ffd0",
+      "checker": {
+        "path": "tests/content/mac-learning.test.ts",
+        "gitBlob": "def69e05b84d043b5ebcd861ed1fe8ee8c370df0",
+        "sha256": "5c3e2bdedda272d1b646c11d68cb2ca5683df09f735dfe2f05206b25544f9487",
+        "bytes": 9218,
+        "lastCommit": "7f96ad8a5488d9d4769c39f6f8fab3b5c876ffd0",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/mac-learning.test.ts",
+        "result": {
+          "passed": 44,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "vlan-trunks",
+      "rules": [
+        "DL04"
+      ],
+      "task": "IC-T008",
+      "acceptance": [
+        "IC-A02"
+      ],
+      "path": "tests/fixtures/spec002/vlan-trunks.json",
+      "gitBlob": "97817dcd7b186a2e2e060da68e2ad0dd8eef312b",
+      "sha256": "440adf3ab610077a14ae1e88eac20cae946014a03d158b91cfa7943522dbcbb5",
+      "bytes": 13439,
+      "lastCommit": "17cacbb0698492606b65cb49df6ebdc7a8675209",
+      "checker": {
+        "path": "tests/content/vlan-trunks.test.ts",
+        "gitBlob": "573a811fef993009c4cebd06cc063f2a0b8cbcd9",
+        "sha256": "61e7afceaa6c77cd7a7d44320447b3946deb71e0d5e1c5ea94b428b5ad628858",
+        "bytes": 9857,
+        "lastCommit": "17cacbb0698492606b65cb49df6ebdc7a8675209",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/vlan-trunks.test.ts",
+        "result": {
+          "passed": 29,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "neighbor-resolution",
+      "rules": [
+        "DL05"
+      ],
+      "task": "IC-T009",
+      "acceptance": [
+        "IC-A02"
+      ],
+      "path": "tests/fixtures/spec002/neighbor-resolution.json",
+      "gitBlob": "acfebe596ac5486a7e60ee0f9c06c17f427c900d",
+      "sha256": "ea419ae8e68710bde74a4935d6e5f84b568da4cf33f7dc4e0239b72ab5218e1c",
+      "bytes": 13460,
+      "lastCommit": "eb66819ac32209ce04f907027858996a092d6a39",
+      "checker": {
+        "path": "tests/content/neighbor-resolution.test.ts",
+        "gitBlob": "5f47e889d37c4bdb3ac250ba004ffe6116a3d7ea",
+        "sha256": "c08671ea8e2e16380e022a36cffee14bde78061b04bdb53cf0be9b70230e9491",
+        "bytes": 11660,
+        "lastCommit": "eb66819ac32209ce04f907027858996a092d6a39",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/neighbor-resolution.test.ts",
+        "result": {
+          "passed": 26,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "tree-stable",
+      "rules": [
+        "DL06"
+      ],
+      "task": "IC-T010",
+      "acceptance": [
+        "IC-A03"
+      ],
+      "path": "tests/fixtures/spec002/tree-stable.json",
+      "gitBlob": "b88c56588ea2389cfaddbe3ecdec31df312a88dc",
+      "sha256": "56b06417b7cabde9b90fe7a8eab02aadb1ed4a7e61d7b21204991d4f57e35dd9",
+      "bytes": 7586,
+      "lastCommit": "ecf52a811151000c3e4e9df3fbc3d5f755e23855",
+      "checker": {
+        "path": "tests/content/tree-stable.test.ts",
+        "gitBlob": "b4534f92939ff945812295ada5ab99a5a7248bf9",
+        "sha256": "ffde3aba77e7190e660a77924af236712ba33bcc5212ee17c6a10d4c2c86f109",
+        "bytes": 7428,
+        "lastCommit": "ecf52a811151000c3e4e9df3fbc3d5f755e23855",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/tree-stable.test.ts",
+        "result": {
+          "passed": 9,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "tree-events",
+      "rules": [
+        "DL07"
+      ],
+      "task": "IC-T011",
+      "acceptance": [
+        "IC-A03"
+      ],
+      "path": "tests/fixtures/spec002/tree-events.json",
+      "gitBlob": "283dc437ef7b9f4746ee2c438807d642d08927ad",
+      "sha256": "9a41b9fefa3851769f7b61484f95e3b4343b0da650731b1e45c83c53a725bb24",
+      "bytes": 11223,
+      "lastCommit": "631d8c07a6b0105bc12f06c88b7dafbc804efa73",
+      "checker": {
+        "path": "tests/content/tree-events.test.ts",
+        "gitBlob": "cb560428cf879fc4b8127df21e7b1a977e4768fb",
+        "sha256": "ae09c1f9453d5704b617f205eee4607854f60c6639f0133cc82b385586472800",
+        "bytes": 10668,
+        "lastCommit": "631d8c07a6b0105bc12f06c88b7dafbc804efa73",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/tree-events.test.ts",
+        "result": {
+          "passed": 9,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "lacp-wlan",
+      "rules": [
+        "DL08",
+        "DL09"
+      ],
+      "task": "IC-T012",
+      "acceptance": [
+        "IC-A04",
+        "IC-A10"
+      ],
+      "path": "tests/fixtures/spec002/lacp-wlan.json",
+      "gitBlob": "179b1a4ccc50747e48cd972af48d4d39e61c639a",
+      "sha256": "23845e087dc45a2b5febd07e0829911047a2273fc3f2b0257a8768c83b1d57af",
+      "bytes": 15413,
+      "lastCommit": "82ce47fe2fbb1be82fc69fb1cf62297ead0c562f",
+      "checker": {
+        "path": "tests/content/lacp-wlan.test.ts",
+        "gitBlob": "4ead0138cff9c2a4d38bdeab543256ab3d28ee20",
+        "sha256": "4d9f89ebb4fa2bfed0cd5ab9d97683d9a9685266488aa696bd77652ccd93b452",
+        "bytes": 7430,
+        "lastCommit": "82ce47fe2fbb1be82fc69fb1cf62297ead0c562f",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/lacp-wlan.test.ts",
+        "result": {
+          "passed": 22,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "discovery-guards",
+      "rules": [
+        "DL10"
+      ],
+      "task": "IC-T013",
+      "acceptance": [
+        "IC-A03",
+        "IC-A04",
+        "IC-A10"
+      ],
+      "path": "tests/fixtures/spec002/discovery-guards.json",
+      "gitBlob": "a1f6bac6f67ec1d2dd44f3f96ddb9803e5687b17",
+      "sha256": "f7db0bc4ee09616206e9690924ff10f5e9e6c3c7e227f21306305c58395cf761",
+      "bytes": 17519,
+      "lastCommit": "007c43306e9a62730e7ec0c4574a5a967ba559d2",
+      "checker": {
+        "path": "tests/content/discovery-guards.test.ts",
+        "gitBlob": "d5043f9b6391a73703f880f5dbdc4512c5149911",
+        "sha256": "24a5683933cfa0012a6d2c6132f4c3fa66d31685dcbb3e26c5b0606afe5161cf",
+        "bytes": 10592,
+        "lastCommit": "007c43306e9a62730e7ec0c4574a5a967ba559d2",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/discovery-guards.test.ts",
+        "result": {
+          "passed": 32,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "cross-realm",
+      "rules": [
+        "X1",
+        "X2",
+        "X3"
+      ],
+      "task": "IC-T014",
+      "acceptance": [
+        "IC-A04",
+        "IC-A10"
+      ],
+      "path": "tests/fixtures/spec002/cross-realm.json",
+      "gitBlob": "a9493e8e3aab214f90d925e443053877e8a2ea27",
+      "sha256": "0be9ebe6abb91c77362441f11fb3ae046ab263bfbc4c5eac2f7746031d4a7d54",
+      "bytes": 16553,
+      "lastCommit": "a942b88353d9ec47d0d02a7b75fe17145e958747",
+      "checker": {
+        "path": "tests/content/cross-realm.test.ts",
+        "gitBlob": "2b2cdeb0e3371efe9bbff0a4940cc8f1014b114e",
+        "sha256": "8049eca20012f3de87264647f0be3cba6781918190b10d246a6e3a863efd1115",
+        "bytes": 15404,
+        "lastCommit": "a942b88353d9ec47d0d02a7b75fe17145e958747",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/content/cross-realm.test.ts",
+        "result": {
+          "passed": 51,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "id": "campaign-limits",
+      "rules": [
+        "IC-SAVE-limits"
+      ],
+      "task": "IC-T041",
+      "acceptance": [
+        "IC-A06"
+      ],
+      "path": "tests/fixtures/spec002/campaign-limits.json",
+      "gitBlob": "57e877227889bada20f502dd75a98ef46dfbaa8d",
+      "sha256": "466a97ecd75cf8a50394267a9a75bf0f58dde373e37c460d293bb5c9a9e91d7f",
+      "bytes": 2064,
+      "lastCommit": "9527909c5fedf7f3edd42947c9b0d8b820f0b2bd",
+      "checker": {
+        "path": "tests/services/campaign-limits.test.ts",
+        "gitBlob": "b7788759cc199b40b479ef418a9d364f9da48303",
+        "sha256": "b5b481cc72151fd01fa1ab4a9caf91890c51e1b1350b6d51274de19af02d3841",
+        "bytes": 10373,
+        "lastCommit": "37d2aaf542510fef41af4e57e145a5705546d209",
+        "runner": "vitest 5.1.2",
+        "command": "NQ_PHP_BIN=/opt/homebrew/opt/php@8.4/bin/php npx vitest run tests/services/campaign-limits.test.ts",
+        "result": {
+          "passed": 14,
+          "failed": 0
+        }
+      }
+    }
+  ],
+  "support": [
+    {
+      "path": "tests/fixtures/spec002/campaign-concurrency.mjs",
+      "gitBlob": "7db7452c3cc6d8afdf49c160ae05227ecacac918",
+      "sha256": "f4db25354f10e038a72193e24b6e9b8e06aebb8f14af8f8741946353a8ab23ea",
+      "bytes": 9224,
+      "lastCommit": "6b4a82b61d452d095ab40c46fe29a7b10fdff7d3"
+    },
+    {
+      "path": "tests/fixtures/spec002/campaign-limits.php",
+      "gitBlob": "441935f2fcc6cec302ff1855195ac16dbd61492c",
+      "sha256": "523806045a8d1f09ca6834270fd34ab789f1d3340064460202aa605e7c63d4b2",
+      "bytes": 3735,
+      "lastCommit": "1ef66b64e1b9c71004e0ab9bfa4a1b9afe822b44"
+    },
+    {
+      "path": "tests/fixtures/spec002/campaign-transfer.php",
+      "gitBlob": "5628fc06fa54c8bc88cad8e5b82b1c86d58babc6",
+      "sha256": "a83584623cf141e003fecb2b47a02d93608568a8325bc3faa54e8034f02862eb",
+      "bytes": 6754,
+      "lastCommit": "c89a4632e5f8086cc54884da7de9b339f3837351"
+    },
+    {
+      "path": "tests/fixtures/spec002/campaign-transfer.ts",
+      "gitBlob": "ca434cb1780c48b1a63a55a557eafbe1238c0c94",
+      "sha256": "4d9767b475077edbcc5de76a023d347355141ad1b66029b7c8c66f0434f91430",
+      "bytes": 15366,
+      "lastCommit": "49e839e481ee6b7c1d1910cb73c64ace52b4bd5b"
+    },
+    {
+      "path": "tests/fixtures/spec002/exchange.ts",
+      "gitBlob": "917b594358ebc6bb9c30665ec610b50416222e83",
+      "sha256": "da36f147037053182e990066ddd77364a866b26f71778e9f703fb6493375a9dc",
+      "bytes": 4650,
+      "lastCommit": "6a30635d20a8db1ede3cbd15b82cdb456b0f402a"
+    },
+    {
+      "path": "tests/fixtures/spec002/g1/guest.ts",
+      "gitBlob": "bdf795798f298d066c280c2efe501d940764ffcd",
+      "sha256": "34e3650abfd1f965c896ec48d9eff9b47b89cfd6a30710d3b4588f4575f76a5e",
+      "bytes": 2187,
+      "lastCommit": "51f9f2ca16b2d94c3241772ccb6381015a40988c"
+    },
+    {
+      "path": "tests/fixtures/spec002/g1/index.html",
+      "gitBlob": "263dadd0b78e5071572b5b90790204c3c61f3c37",
+      "sha256": "00bfdd08916cd2f3b7aa80e25800bede19d0f6ca2205bce5741778b8dc690d07",
+      "bytes": 280,
+      "lastCommit": "a40362b569d313accd571536dfc1135abadafc32"
+    },
+    {
+      "path": "tests/fixtures/spec002/g1/vite.config.ts",
+      "gitBlob": "50664c6869e1130ca625ca00e387df1b76c77462",
+      "sha256": "e0f57d3046d67317ba5506e183d0a64c7e4ef583e12345e5ecfaa5f0f04bb166",
+      "bytes": 457,
+      "lastCommit": "a40362b569d313accd571536dfc1135abadafc32"
+    },
+    {
+      "path": "tests/fixtures/spec002/tagbridge.ts",
+      "gitBlob": "578c51207c2faf7d1f35c52b8abfabfb69d29cfc",
+      "sha256": "2034d9640560d220708147f94b47f71cd397ec5bd3bed1740b9aec0e8e6e4a4a",
+      "bytes": 3570,
+      "lastCommit": "579189a24111fb9f5f21bf1b3f72b8f19cf8b726"
+    },
+    {
+      "path": "tests/fixtures/spec002/transfer-fixture.ts",
+      "gitBlob": "4dea9e7eb62d6825dba602fb0cae312319d2daeb",
+      "sha256": "277a12996dfab7e0918f3bfbe929d7b7e2961b218b440527f8420ecc72516a19",
+      "bytes": 3853,
+      "lastCommit": "49e839e481ee6b7c1d1910cb73c64ace52b4bd5b"
+    }
+  ],
+  "refreeze": {
+    "task": "IC-T141",
+    "assignment": 209,
+    "date": "2026-12-15",
+    "candidateCommit": "4721620d4dd26c6463818609300f6825ced137a7",
+    "candidateSubject": "Offer Level 1 at bundle parity to Level 2 owners and rehearse both web editions",
+    "parent": "eadbef3154cc3a2ee073490b7f5802c74528550d",
+    "tree": "4aa9d6fb064147c9595fd8723dc4fce6347284fc",
+    "supersedes": {
+      "commit": "d80aefa771cf36b57ced9e1aa3587e7ce3087766",
+      "archiveSha256": "efaa53d6eef7d056653f154960a78bb9e0dbc35896b33bfd242d8f91eb92c07b"
+    },
+    "creditedCommit": "e10905e8195d5baad248ca6dc7d91764e329c81a",
+    "archive": {
+      "name": "network-quest-spec002-2.0.0-4721620d4dd2-3148deeaf1f0.tar.gz",
+      "bytes": 126906612,
+      "sha256": "0d2c972f41a7cf3f36dc69e017343620d8faff65637a1d843d8fb07576359558",
+      "releaseJsonSha256": "0af028cc90b3312a44d9dca6ce5d0754fae75641a149c968adc1c1f6e8543e80",
+      "sha256sumsSha256": "75796eb85411feb0789255aaf5b1a469dc78d40afa7d4a8bf260c29e79712df3",
+      "clientHash": "c0567fdccb89f528f4cd5a242602117d9239f5ee363c26399444b74b36c0535a",
+      "inventoryHash": "e1fea41e9a3fdb6803cc7ef84ca8507ac809524eee4d0ba5050f8e2709209f3f",
+      "recipeHash": "4c85654009bab36e4193507b776260163d7b305cff5664a99d3ce83587880941"
+    },
+    "edition": "commercial-web",
+    "launchGeneration": 1,
+    "commercialIndexHtmlSha256": "34453223091af5741de66d94a435a13177f23254a83aa09015a2c52bc13e22c4",
+    "stageArchive": {
+      "name": "network-quest-spec002-2.0.0-4721620d4dd2-dce4b2492cca.tar.gz",
+      "sha256": "41188a6ca819eca761a90dde631d38395bfcf99ce3cca5759f1fc402ffcde209",
+      "edition": "commercial-web",
+      "generation": 1,
+      "prefix": "protected stage"
+    },
+    "distIndexHtmlSha256": "fb3320f2fc6ff97b3f972ae6430b58c0e60f2aa99bb18798c6ed41418cbfc79c",
+    "oracleBindingSha256": "dfc9be8fcc70dad4fe364060c68843855dd4f2b114090126d873b6921674c445",
+    "runtime": {
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "vitest": "5.1.2",
+      "php": "8.4.28",
+      "composer": "2.11.3"
+    }
+  },
+  "previousRefreeze": {
+    "task": "IC-T141",
+    "assignment": 208,
+    "date": "2026-12-15",
+    "candidateCommit": "d80aefa771cf36b57ced9e1aa3587e7ce3087766",
+    "candidateSubject": "Set the refund window to 7 days (owner decision, December 15, 2026)",
+    "parent": "fc9650e5f4d6338d77a46a95eb801c752c0b43ce",
+    "tree": "83a7b00363200f7cff461a777ff7cd471169e38b",
+    "supersedes": {
+      "commit": "b92a5767c781d09b0dec8e7a3125940cfa4156bd",
+      "archiveSha256": "3252ec15f70403fa0e24915c6a8c9a17ac0058623ae01ce544b20d4b1b4ea0ea"
+    },
+    "creditedCommit": "e10905e8195d5baad248ca6dc7d91764e329c81a",
+    "archive": {
+      "name": "network-quest-spec002-2.0.0-d80aefa771cf-ad5c8ac0ffbb.tar.gz",
+      "bytes": 126905797,
+      "sha256": "efaa53d6eef7d056653f154960a78bb9e0dbc35896b33bfd242d8f91eb92c07b",
+      "releaseJsonSha256": "1e37e365632bc53aaf8771206a3d8aecb416a08a2fc46b266ee6a404fa397d1a",
+      "sha256sumsSha256": "9c481e4ac023cdf6ff450269b150b20dac447b275864a2467854e642287d7f82",
+      "clientHash": "7df229e8390efce7587e4da780ee1189930a070b4ed497ee3ec072beb664eff9",
+      "inventoryHash": "cf6ed0daee91542b8a2892e37b22fac6dc9cfc534f5354b6f91b41906f9d82c0",
+      "recipeHash": "96ed45bb78f76b83bb3c9ebb5557ecf8d8346fa15d2e188536b3f3f05ed755bd"
+    },
+    "edition": "commercial-web",
+    "launchGeneration": 1,
+    "commercialIndexHtmlSha256": "598191ae68dd3ea9905b22ccda272aa077f24977e637dbb264ba10944b17d811",
+    "standardArchive": {
+      "name": "network-quest-spec002-2.0.0-d80aefa771cf-fbc7ec6d2d20.tar.gz",
+      "bytes": 126895929,
+      "sha256": "d71b0cc2b51f467cc95f6091a8c65bc961ca0e2d7e32a72f2346c8ba808ee077",
+      "releaseJsonSha256": "f57aee84ef042829d074e17967f8a397dfff0c12966947264f61d0f82fe8a15c",
+      "sha256sumsSha256": "34d4ba505c48193073224d318cea69bd777245ef9801fb94afc08a27ce5956ad",
+      "clientHash": "c41586d031381e266d6b69049c152ba1fe86296776115f3dfdbb4497bd8604aa",
+      "inventoryHash": "cf6ed0daee91542b8a2892e37b22fac6dc9cfc534f5354b6f91b41906f9d82c0",
+      "recipeHash": "96ed45bb78f76b83bb3c9ebb5557ecf8d8346fa15d2e188536b3f3f05ed755bd"
+    },
+    "stageArchive": {
+      "name": "network-quest-spec002-2.0.0-d80aefa771cf-cbad8312905a.tar.gz",
+      "sha256": "714f0f772780730e24d35f84b2707d4b829f1e83a411f8eac5bec3a97bf2205c",
+      "edition": "commercial-web",
+      "generation": 1,
+      "prefix": "protected stage"
+    },
+    "distIndexHtmlSha256": "89b53df1f05e92fc9140706257420095b3d7248af4b27ac0c2caf4fb5e2a1b59",
+    "oracleBindingSha256": "f838d9fe0bac5ca863a3110f44813f77fec324898c5ff94ea5cc51fe68d77bcc",
+    "runtime": {
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "vitest": "5.1.2",
+      "php": "8.4.28",
+      "composer": "2.11.3"
+    }
+  },
+  "earlierRefreeze": {
+    "task": "IC-T141",
+    "assignment": 206,
+    "date": "2026-12-14",
+    "candidateCommit": "66f7e434c9a7d32a31e2567615f75175fb72aae9",
+    "candidateSubject": "Freeze integrated Level 1 + Level 2 candidate",
+    "parent": "16333054aeda940051265a4e676bbbabde4659a4",
+    "tree": "e2e4ecdf0cf5331e348eb1a18c2a1ced0066fac2",
+    "supersedes": {
+      "commit": "c6bfc4f0ac2d8dbf1f2afc51f45306057969a154",
+      "archiveSha256": "18f8cf615f7478ec16f849a73bf62079f75a55bf6ca03f90a5e2f00082791d46"
+    },
+    "creditedCommit": "e10905e8195d5baad248ca6dc7d91764e329c81a",
+    "archive": {
+      "name": "network-quest-spec002-2.0.0-66f7e434c9a7-0228c930b169.tar.gz",
+      "bytes": 126868860,
+      "sha256": "b331d8820848f7a13b02646669787c2155223b0c10fe55d93fb09942458107dd",
+      "releaseJsonSha256": "4308a03705678d768ab933d0928f53d6d81a09fe2e19c501d6536bbf50a5b396",
+      "sha256sumsSha256": "2b51160a872a2ba42f3be03dbe0f896594af0c62c1e27fee6a6f38119ed098ee",
+      "clientHash": "626278508fcf03d6ec638265ee47ed3bec8c2a6f95fd81d8b898b2679b67e50a",
+      "inventoryHash": "b3e5520d10d5945816d3b7fc0273eeb3d79a2130f607d72b319589d684d4e1eb",
+      "recipeHash": "4b9152b7676f5e80517a3a9b8c0d28119d3c39315472841551deaf2a00d832ef"
+    },
+    "distIndexHtmlSha256": "5ff3da56c2648e1cb27188f502ba87926fb6ce41b02c524c370ffb2347ebd1ad",
+    "oracleBindingSha256": "f838d9fe0bac5ca863a3110f44813f77fec324898c5ff94ea5cc51fe68d77bcc",
+    "runtime": {
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "vitest": "5.1.2",
+      "php": "8.4.28",
+      "composer": "2.11.3"
+    }
+  },
+  "preSevenDayRefreeze": {
+    "task": "IC-T141",
+    "assignment": 201,
+    "date": "2026-12-14",
+    "candidateCommit": "c6bfc4f0ac2d8dbf1f2afc51f45306057969a154",
+    "candidateSubject": "Freeze corrected Iron City candidate; record loops 196-200",
+    "parent": "40553aa4044c50b46215e9d9f2773b806b6ff139",
+    "tree": "5802a34a44998b51e2a8c31665498ade2d36c5a2",
+    "supersedes": {
+      "commit": "75c2d80faf1860ecb7a0b2450407edd5d35b65bf",
+      "archiveSha256": "e1808ae8b209266c616a64283b248e409300982eebdaacd7ef1a36db1dd812a5"
+    },
+    "creditedCommit": "e10905e8195d5baad248ca6dc7d91764e329c81a",
+    "archive": {
+      "name": "network-quest-spec002-2.0.0-c6bfc4f0ac2d-bb2f78989348.tar.gz",
+      "bytes": 125896328,
+      "sha256": "18f8cf615f7478ec16f849a73bf62079f75a55bf6ca03f90a5e2f00082791d46",
+      "releaseJsonSha256": "2c16ffd875001e04abff4f9622dd80206e4c5aad79edfb6add247771ab2daee8",
+      "sha256sumsSha256": "1f7e6ca526abb4ac758bc812a3ece108bccbca06031df3d0c738e66141478170",
+      "clientHash": "07aa43ce70145ae2c7ba7bc91f52a01b6a7a132f81025866741ac1cfd3023fb9",
+      "inventoryHash": "d6193550469b92ec17ecee8e37860134a2fb46507002255006514d9008d10459",
+      "recipeHash": "3bccc76376509459e3ffab46a58f2e6e3b837389a05ff93d8785003d728a789e"
+    },
+    "distIndexHtmlSha256": "e04fd65630ddcaa515ceb0cfb4ce0f393522f9c5556a500f70aed88eb21c2307",
+    "oracleBindingSha256": "0a298684d9f9f91e52f8aaf90bb9939840956e58ccbf4cee9e6012ac71dbbb71",
+    "runtime": {
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "vitest": "5.1.2",
+      "php": "8.4.28",
+      "composer": "2.11.3"
+    }
+  }
+}

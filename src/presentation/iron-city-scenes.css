@@ -1,0 +1,69 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* C11_camera uses fixed horizontal coverage. Place the 240 × 256 cut
+   from (870,120) relative to the 1200 × 540 plate's vertical centre. */
+.city-street[data-witness=ready] .hall-mirror { visibility:hidden; }
+.city-street[data-witness=ready] .city-print > .hall-performance {
+  visibility:visible; display:block; position:absolute; pointer-events:none;
+  left:72.5%; width:20%; height:auto; top:50%; transform:translateY(-58.59375%); z-index:1;
+}
+.city-street[data-witness=ready] .city-print:not([data-model=ready]) > .hall-performance {
+  left:82.5%; width:22%; height:55%; top:70%; transform:translate(-50%,-100%); object-fit:contain;
+}
+.city-street > .hall-demo-retry {
+  display:block; margin:.35em auto; color:#fff0cb;
+  background:#0d282b; border:3px ridge #e3ae67;
+}
+@container canopy (width > 50em) {
+  .city-street > .hall-demo-retry { position:absolute; right:1%; bottom:2%; margin:0; }
+}
+
+.iron-room .hall-demo {
+  grid-column:1 / -1; display:flex; align-items:center; gap:1.35em;
+  line-height:1.32; padding:.7em 1.35em; overflow-wrap:anywhere;
+  border-top:4px ridge #d39b57; background:
+    radial-gradient(circle at .54em .53em,#ffe697 1px,#795531 2px,#14151b 4px,transparent 5px),
+    repeating-linear-gradient(115deg,#ffffff04 0 1px,transparent 1px 5px),
+    linear-gradient(140deg,#153f42,#0d282b 55%,#152933);
+  color:#fff0cb;
+}
+.hall-demo-glass { width:15.5em; max-width:100%; flex:none; order:1; margin-inline-start:auto;
+  background:radial-gradient(ellipse,#ffbd6c88,#30646177 53%,transparent 72%); }
+.hall-demo-glass:empty { display:none; }
+.hall-demo-glass canvas { display:block; width:100%; height:auto; }
+.iron-room .hall-demo h3 { margin:0; color:#ffce87; font-size:1.13em; }
+.iron-room .hall-demo p { margin:.35em 0; max-width:70ch; }
+.iron-room .hall-demo p:last-child { margin-bottom:0; }
+.iron-room .hall-demo [role=status] { font-weight:bold; }
+.hall-demo-levers { display:flex; flex-wrap:wrap; gap:.47em; margin:.6em 0; }
+.iron-room .hall-demo button {
+  min-width:5em; min-height:45px; max-width:100%; border:2px outset #d8a466;
+  background:linear-gradient(#ffecb2,#eeb66e); color:#1a2729; font-weight:bold;
+}
+.iron-room .hall-demo button[aria-disabled=true] { color:#d1dccd; background:#163436; cursor:default; }
+.iron-room .hall-demo button:not([hidden]):focus-visible { outline:3px solid #fff0cb; outline-offset:2px; }
+.iron-room .hall-demo button[hidden] { display:none; }
+@container canopy (max-width:40em) {
+  .iron-room .hall-demo { display:block;padding:.7em; }
+  .hall-demo-glass { margin-inline:auto;width:min(12em,24dvh); }
+  .hall-demo-levers { gap:.36em; }
+  .iron-room .hall-demo button { flex:auto; min-width:45px; padding:.35em; }
+}
+
+.iron-room .hall-demo button:not([aria-disabled=true]):hover {
+  background:#fff0cb; color:#192727; outline:2px solid #d4984f; outline-offset:-4px;
+}
+@container canopy (width > 40em) {
+  .iron-room .hall-demo h3 {
+    font-size:1.35em; border-bottom:3px double #bb8955; padding-bottom:.25em; margin-bottom:.45em;
+  }
+  .iron-room .hall-demo [role=status] { font-size:1.12em; }
+  .iron-room .hall-demo [role=status] + div { margin-block:.8em; }
+}
+
+@container canopy (width < 23em) {
+  .iron-room .hall-demo:has(canvas) h3 {
+    position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+  }
+  .iron-room .hall-demo [role=status] { line-height:1.18; }
+  .iron-room .hall-demo-levers { margin-block:.32em; }
+}

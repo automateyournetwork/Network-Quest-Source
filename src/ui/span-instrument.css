@@ -1,0 +1,40 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.hall-bench .span-rig { text-align:center; }
+.span-rig strong { color:#ffe1a3; font-variant:small-caps; letter-spacing:.04em; }
+.span-rig .span-engraving {
+  position:relative; display:flex; justify-content:space-between; padding:.14em 0 2.3em;
+  margin:.28em auto; width:100%; max-width:26em; isolation:isolate; color:#ffdb87;
+}
+.span-engraving::before, .span-engraving::after {
+  content:""; position:absolute; inset-inline:9%; z-index:-1; border:.22em ridge #edb869;
+}
+.span-engraving::before { top:1em; height:.28em; background:#0b1b20; border-width:.16em 0; }
+.span-engraving::after { top:1.3em; bottom:.8em; border-top:none; border-radius:0 0 .55em .55em; }
+.span-engraving span {
+  color:#fff6d0; background:linear-gradient(#286266,#0d272e); border:.2em ridge #d3964f;
+  font:bold 1em/1.25 Georgia,serif; padding:.22em .54em; box-shadow:0 3px 3px #091920;
+}
+.span-engraving span:nth-child(2) { transform:translateY(2.15em); }
+.span-engraving b,.span-engraving i {
+  position:absolute; border-radius:50%; border:2px ridge #ad7e40; background:#222f30; color:#ffce66;
+  font:bold 1em/1.25 Georgia,serif; min-width:1.45em;
+}
+.span-engraving b { left:calc(50% - .72em); top:.63em; }
+.span-engraving i { right:16%; bottom:.21em; }
+.span-engraving[data-line=intact] b,.span-engraving[data-line=survivor] i {
+  background:radial-gradient(ellipse at 32% 20%,#fff8dc,#85efd3 43%,#46a79b); color:#092327;
+}
+.span-engraving:not([data-line=intact])::before { border-style:dashed; }
+.span-engraving:not([data-line=intact]) b { background:#81321e; color:#ffefc0; }
+@container canopy (max-width:24em) { .span-engraving span { padding-inline:.22em; } }
+@container canopy (max-width:19em) { .span-rig .span-engraving { display:none; } }
+.hall-signature { border:5px ridge #dbad69; background:linear-gradient(#17494a,#0e2427); }
+.hall-signature [role=status] { border-top:none; }
+.span-rig button .canopy-key { margin-inline-start:max(.35em,1%); }
+@container canopy (width > 24em) { .span-rig button .canopy-key { margin-inline-start:auto; } }
+@container canopy (width > 57em) {
+  .hall-slip:has(.courier-line) { padding-block:.5em; }
+  .hall-slip:has(.courier-line) p { margin-block:.2em; }
+  .hall-bench .courier-line { padding-block:.35em; }
+  .courier-line .span-engraving { margin-block:.1em; }
+}

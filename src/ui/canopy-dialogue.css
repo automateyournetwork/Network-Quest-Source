@@ -1,0 +1,85 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.canopy-room .canopy-conversation {
+  --cameo:clamp(144px,21dvh,188px);
+  position:fixed; inset:auto 0 12px; margin:0 auto;
+  box-sizing:border-box; width:min(1090px,97vw); max-width:none; max-height:94dvh;
+  color:var(--ivory); font:inherit; border:3px ridge #efb66e; border-radius:9px;
+  padding:14px 20px 14px 22px; overflow:auto; overscroll-behavior:contain;
+  background:radial-gradient(ellipse at 40% 30%,#20404460,transparent 80%),
+    linear-gradient(155deg,#102e30,#0a2025);
+  box-shadow:inset 0 0 0 4px #091f23,inset 0 0 0 5px #bd9155,
+    inset 0 0 24px 8px #020c1060,0 6px 30px #010b10cf;
+}
+.canopy-conversation::backdrop { background:#06181b47; }
+.canopy-conversation[open] {
+  display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto; gap:9px 18px;
+}
+.canopy-room .canopy-conversation:has(.canopy-portrait:not([hidden])) { padding-right:calc(var(--cameo) + 38px); min-height:calc(var(--cameo) + 34px); }
+.canopy-conversation .canopy-transcript {
+  grid-area:1 / 1; min-width:0; overflow:auto; overscroll-behavior:contain;
+  padding:.2em .28em .25em; align-self:center; max-height:100%; box-sizing:border-box;
+}
+.canopy-conversation .canopy-context {
+  float:right; padding:.27em 0 .25em .6em; color:#c3e4dc; font-weight:bold;
+}
+.canopy-voice .canopy-speaker {
+  display:flex; align-items:center; justify-content:flex-start; gap:.45em;
+  font:bold 1.5em/1.2 Georgia,serif; color:#ffd389; text-shadow:0 2px 2px #090e10;
+  border-left:4px solid var(--ivory); padding-left:.4em; margin:0 0 .3em;
+}
+.canopy-voice .canopy-speaker::after {
+  content:""; flex:1; height:.5em;
+  background:radial-gradient(circle,#fff0cb 1px,#b87735 2px,transparent 5px),
+    linear-gradient(90deg,transparent,#efb66e,transparent) center/100% 1px no-repeat;
+}
+.canopy-voice .canopy-speech {
+  clear:right; text-wrap:pretty; color:var(--ivory); font:1.2em/1.37 Georgia,serif; margin:0;
+}
+.canopy-conversation .canopy-portrait {
+  position:absolute; right:20px; top:50%; transform:translateY(-50%); display:block;
+  width:var(--cameo); height:var(--cameo); box-sizing:border-box; object-fit:cover;
+  border:4px ridge #dfa560; border-radius:26px 5px; outline:1px solid #f2c888;
+  outline-offset:2px; background:#103237; box-shadow:0 5px 10px #04151b;
+}
+.canopy-conversation .canopy-dialogue-keys {
+  grid-area:2 / 1; display:flex; gap:.55em; align-items:center;
+  flex-wrap:wrap; padding:0 .2em;
+}
+.canopy-dialogue-keys .canopy-progress {
+  order:1; margin-left:auto; color:#c3e4dc; font-variant-numeric:tabular-nums;
+}
+.canopy-room .canopy-dialogue-keys button { box-shadow:0 2px 3px #030e10; }
+.canopy-room .canopy-dialogue-keys button:first-of-type {
+  background:linear-gradient(#ffdf99,#e6b35d); color:#11252a; font-weight:bold; border:3px ridge #dca661;
+}
+.canopy-room .canopy-dialogue-keys button:first-of-type:hover { background:#ffe3a8; }
+.canopy-room .canopy-dialogue-keys button:first-of-type:focus-visible { outline:3px solid #132e34; outline-offset:-6px; }
+@container canopy (max-width:64em) {
+  .canopy-conversation .canopy-full-label { display:none; }
+}
+@container canopy (max-width:48em) {
+  .canopy-room .canopy-conversation,
+  .canopy-room .canopy-conversation:has(.canopy-portrait:not([hidden])) {
+    --cameo:clamp(72px,19vw,110px); padding:14px; gap:10px;
+  }
+  .canopy-conversation .canopy-portrait {
+    position:static; float:right; transform:none; margin:4px 4px 5px 10px;
+  }
+  .canopy-conversation .canopy-dialogue-keys { gap:6px; padding:.12em; }
+  .canopy-conversation .canopy-context { float:none; padding:0 0 .35em; font-size:.94em; }
+  .canopy-voice .canopy-speaker { font-size:1.25em; }
+  .canopy-voice .canopy-speech { font-size:1.04em; }
+}
+@container canopy (max-width:29em) {
+  .canopy-room .canopy-dialogue-keys button { padding:.3em .44em; }
+}
+@container canopy (max-width:20em) {
+  .canopy-voice .canopy-speaker { clear:right; font-size:1em; }
+  .canopy-voice .canopy-speaker::after { display:none; }
+  .canopy-conversation .canopy-progress { font-size:.85em; }
+}
+@media (max-height:380px) {
+  .canopy-room .canopy-conversation:has(.canopy-portrait:not([hidden])) { padding:13px; min-height:0; }
+  .canopy-conversation .canopy-portrait { display:none; }
+}

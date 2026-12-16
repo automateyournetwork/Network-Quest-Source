@@ -1,0 +1,38 @@
+{
+  "sort": {
+    "id": "spec002:PRACTICE-stamp-sort",
+    "roomId": "spec002:C03",
+    "name": "Stamp Sort",
+    "keeper": "Address Bellringer",
+    "line": "“Two letters end in 0a. The pigeon insists they’re twins. Check the marks at the other end.”",
+    "method": "Read the first octet in binary, from the right. A final 0 means individual. Then the bit next to it tells you universal (0) or local (1). A final 1 means group. Six ff octets mean broadcast. Other groups here are multicast.",
+    "cases": [
+      { "field": "source", "mac": "02:00:00:00:10:0a" },
+      { "field": "source", "mac": "00:00:5e:00:53:0a" },
+      { "field": "destination", "mac": "01:00:5e:90:10:01" },
+      { "field": "destination", "mac": "ff:ff:ff:ff:ff:ff" }
+    ],
+    "finish": "Four letters sorted. The pigeon has withdrawn its theory about twins."
+  },
+  "loom": {
+    "id": "spec002:PRACTICE-tag-loom",
+    "roomId": "spec002:C06",
+    "name": "Tag Loom",
+    "keeper": "Tag Weaver",
+    "line": "“I lend my tags to the span. The desks want their letters plain. Sometimes a letter never reaches the next loom.”",
+    "method": "Predict the wire at each stop. Plain access links carry untagged letters here. The trunk tags an allowed district unless it’s native. If West withholds a copy, the span is empty. East checks its own list before sending on.",
+    "cases": ["swatch", "receiver", "omit", "control", "native"],
+    "finish": "Five crossings checked. The Weaver rolls up the practice thread."
+  },
+  "choir": {
+    "id": "spec002:PRACTICE-leaf-choir",
+    "roomId": "spec002:C07",
+    "name": "Leaf Choir",
+    "keeper": "BPDU Courier",
+    "line": "“Two leaves sing at Cedar. One voice leads the way to the root. Even a quiet branch brings a report.”",
+    "method": "Order the reports best first. Lower wins. Compare root ID, total path cost, sender bridge ID, sending port ID, then local port ID. Stop at the first difference. Cedar adds its receiving cost to each advertised cost.",
+    "cases": ["span", "crossed"],
+    "finish": "Both verses in order. Cedar folds the reports into leaves."
+  },
+  "rights": "Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: CC-BY-4.0."
+}

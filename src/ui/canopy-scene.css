@@ -1,0 +1,40 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.canopy-model {
+  display:block; position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.canopy-scenery[data-model="ready"] > :not(.canopy-model) { display:none; }
+.canopy-room[data-mode="low"] .canopy-scenery[data-model="fallback"] .canopy-engraving { display:block; }
+.canopy-room .canopy-stage:has(.canopy-scenery[data-model="ready"]) :is(.canopy-station, .canopy-leaf) {
+  top:var(--model-row); left:var(--model-column);
+}
+
+.canopy-scenery[data-model="ready"]::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 65% 88% at 50% 52%, transparent 50%, #031e264d 85%, #06151ba6);
+}
+
+/* The fault flag sits on the instrument. The observation stays readable. */
+.canopy-repair {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.4em; max-width:100%;
+  padding-left:.55em; border:1px solid #c89d5f; border-radius:3px;
+  background:#102229; color:var(--amber); pointer-events:auto;
+}
+.canopy-art-status { font:bold .94em Georgia,serif; }
+.canopy-room .canopy-retry { border:0; border-left:1px solid #98764a; border-radius:0; box-shadow:none; }
+@container canopy (13em <= width <= 84em) {
+  /* Share one switch face. The fault text stays inside the tap target. */
+  .canopy-repair { display:grid; grid-template-columns:minmax(0,1fr); padding:0; }
+  .canopy-art-status {
+    grid-area:1/1; align-self:start; z-index:1; pointer-events:none;
+    padding:.28em .55em 0; line-height:1; text-align:center;
+  }
+  .canopy-room .canopy-retry {
+    grid-area:1/1; justify-content:center; width:100%; border:0;
+    padding:1.35em .55em .15em; line-height:1.18;
+  }
+}
+@container canopy (width < 13em) {
+  .canopy-repair { flex-direction:column; padding:0; gap:0; }
+  .canopy-art-status { padding:.18em; text-align:center; }
+  .canopy-room .canopy-retry { justify-content:center; width:100%; border:0; }
+}

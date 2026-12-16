@@ -1,0 +1,69 @@
+{
+  "id": "spec002:C08",
+  "name": "Rooftop Aviary",
+  "profileId": "spec002:C08-local-wlan-v1",
+  "observerId": "spec002:C08-register",
+  "lessonId": "spec002:DL09",
+  "speaker": "Association Keeper",
+  "dialogue": [
+    "“Our Swift says the air was perfect. My desk says two letters never came. Both witnesses are painfully honest.”",
+    "“Use the register. Match the leg band ending in 11. The visitor with 22 has been signing for everything, including the weather.”",
+    "“Find where W1 stops in flights I and II. The other four reels are comparisons. You can leave at any time.”"
+  ],
+  "inspection": "Two beacons share a name. The Swift’s leg band identifies the station. The glass at the far end belongs to the desk on VLAN 20. Use the register to compare the two missing letters.",
+  "profile": {
+    "skywell": "Excellent",
+    "station": "02:00:00:00:08:11",
+    "visitor": "02:00:00:00:08:22",
+    "desk": { "mac": "02:00:00:00:20:aa", "accessVid": 20, "port": "Perch:desk" },
+    "native": 99,
+    "beacons": [
+      { "radio": "west", "ssid": "Iron Post", "bssid": "02:00:00:00:08:a1" },
+      { "radio": "east", "ssid": "Iron Post", "bssid": "02:00:00:00:08:a2" }
+    ],
+    "sessions": {
+      "swiftWest": { "station": "02:00:00:00:08:11", "bssid": "02:00:00:00:08:a1" },
+      "swiftEast": { "station": "02:00:00:00:08:11", "bssid": "02:00:00:00:08:a2" },
+      "visitorWest": { "station": "02:00:00:00:08:22", "bssid": "02:00:00:00:08:a1" }
+    }
+  },
+  "flights": {
+    "no-association": {
+      "name": "I · First missing letter",
+      "rows": [{ "key": "visitorWest", "admission": "granted" }],
+      "policyVid": 20, "allowed": [10, 20, 99],
+      "worked": "The only band on this page ends in 22. Compare it with the Swift’s 11."
+    },
+    "wrong-district": {
+      "name": "II · Second missing letter",
+      "rows": [{ "key": "swiftWest", "admission": "granted" }, { "key": "visitorWest", "admission": "granted" }],
+      "policyVid": 10, "allowed": [10, 20, 99],
+      "worked": "The wire carries a 10 tag. Read the number on the desk’s access port."
+    },
+    "awaiting-authorization": {
+      "name": "III · Night watch",
+      "rows": [{ "key": "swiftWest", "admission": "pending" }, { "key": "visitorWest", "admission": "granted" }],
+      "policyVid": 20, "allowed": [10, 20, 99],
+      "worked": "Follow the band ending in 11 across its own row. Whose permission is still pending?"
+    },
+    "trunk-omits-district": {
+      "name": "IV · Tide change",
+      "rows": [{ "key": "swiftWest", "admission": "granted" }, { "key": "visitorWest", "admission": "granted" }],
+      "policyVid": 20, "allowed": [10, 99],
+      "worked": "The wire tag matches the desk. Check for that number at the receiving end of the trunk."
+    },
+    "west-delivery": {
+      "name": "V · First light",
+      "rows": [{ "key": "swiftWest", "admission": "granted" }, { "key": "visitorWest", "admission": "granted" }],
+      "policyVid": 20, "allowed": [10, 20, 99],
+      "worked": "Match a1 to the west beacon. Check the actual letter at the desk after the radio ACK."
+    },
+    "east-delivery": {
+      "name": "VI · Last light",
+      "rows": [{ "key": "swiftEast", "admission": "granted" }, { "key": "visitorWest", "admission": "granted" }],
+      "policyVid": 20, "allowed": [10, 20, 99],
+      "worked": "Match a2 to the east beacon. The receiving radio changed. Check the desk for W1."
+    }
+  },
+  "rights": "Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: CC-BY-4.0."
+}

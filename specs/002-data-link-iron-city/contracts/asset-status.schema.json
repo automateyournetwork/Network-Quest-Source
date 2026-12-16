@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://networkquest.example/spec002/asset-status.schema.json",
+  "title": "Iron City media status ledger v1",
+  "description": "Delivery and review state for every row of the frozen allocation register, bound to it by SHA-256. A row is 'integrated' when its source and export exist with the recorded hashes and the T125 audit found them bound to a shipped use. It is 'accepted' only when a recorded owner decision of the row's modality covers it. Owner visual review is 'pending' until a visual decision is recorded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "episodeId", "task", "asOf", "register", "candidate", "technicalEvidence", "decisions", "assets", "renditions"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "episodeId": { "const": "spec002" },
+    "task": { "type": "string", "pattern": "^T\\d{3}$" },
+    "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "note": { "type": "string" },
+    "register": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": { "path": { "$ref": "#/$defs/path" }, "sha256": { "$ref": "#/$defs/sha256" } }
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false, "required": ["entrySha256", "note"],
+      "properties": { "entrySha256": { "$ref": "#/$defs/sha256" }, "note": { "type": "string" } }
+    },
+    "technicalEvidence": {
+      "type": "object", "additionalProperties": false, "required": ["audit", "glb", "blender", "images", "audio"],
+      "properties": {
+        "audit": { "$ref": "#/$defs/path" }, "glb": { "$ref": "#/$defs/path" }, "blender": { "$ref": "#/$defs/path" },
+        "images": { "$ref": "#/$defs/path" }, "audio": { "$ref": "#/$defs/path" }, "guides": { "$ref": "#/$defs/path" }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "modality", "date", "quote", "quotePath", "kinds"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]+-\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$" },
+          "modality": { "enum": ["listening", "visual"] },
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "quote": { "type": "string", "minLength": 3 },
+          "quotePath": { "$ref": "#/$defs/path" },
+          "kinds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "reel": {
+            "type": "object", "additionalProperties": false, "required": ["path", "sha256", "coverage"],
+            "properties": { "path": { "$ref": "#/$defs/path" }, "sha256": { "$ref": "#/$defs/sha256" }, "coverage": { "$ref": "#/$defs/path" } }
+          },
+          "limits": { "type": "string" }
+        }
+      }
+    },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/row" } },
+    "renditions": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+  },
+  "$defs": {
+    "path": { "type": "string", "maxLength": 512, "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_./ -]+$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "row": {
+      "type": "object", "additionalProperties": false,
+      "required": ["assetId", "kind", "status", "sourceSha256", "exportSha256", "review"],
+      "properties": {
+        "assetId": { "type": "string", "pattern": "^spec002:ASSET-[A-Za-z0-9-]+$" },
+        "kind": { "type": "string" },
+        "status": { "enum": ["planned", "integrated", "accepted", "rejected"] },
+        "sourceSha256": { "$ref": "#/$defs/sha256" },
+        "exportSha256": { "$ref": "#/$defs/sha256" },
+        "masterSha256": { "$ref": "#/$defs/sha256" },
+        "review": {
+          "type": "object", "additionalProperties": false, "required": ["modality", "state"],
+          "properties": {
+            "modality": { "enum": ["listening", "visual"] },
+            "state": { "enum": ["pending", "approved"] },
+            "decisions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+            "priorDecision": { "type": "string", "maxLength": 512 },
+            "note": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.iron-room .city-compendium [hidden], .iron-room .city-painting[hidden] { display:none; }
+.iron-room .city-compendium header button strong { color:inherit; }
+.iron-room .city-painting {
+  display:block;
+  aspect-ratio:1;
+  border-radius:.38em 1.05em;
+  box-shadow:0 0 0 2px #733a22,0 0 0 3px #ecbd74,0 .2em .35em #361b1db5;
+}
+.iron-room :is(.resident-cameo,.tube-seal):has(.city-painting[data-art=ready]) {
+  border-radius:.45em 1.1em;
+  padding:.26em;
+  background:linear-gradient(145deg,#f7d996,#90512e,#f7d996);
+}
+.iron-room :is(.post-keeper,.watch-speaker) .city-painting {
+  width:5.3em; max-width:28%; flex:none;
+}
+.iron-room .retry-painting {
+  min-height:45px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  line-height:1.2;
+  white-space:normal;
+}
+.iron-room .retry-painting :is(svg,img) { max-width:100%; max-height:3em; display:block; margin:auto; }
+.iron-room .city-compendium .plate-index {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.32em .55em;
+  padding:.55em .65em .24em;
+  background:repeating-linear-gradient(3deg,#361b1040 0 1px,transparent 2px 5px),#45302a;
+}
+.iron-room .plate-index button {
+  min-height:46px;
+  flex:1 1 14em;
+  border-radius:.5em .5em .12em .12em;
+}
+.iron-room .city-compendium .plate-index button[aria-pressed="true"] {
+  color:#132d32;
+  text-decoration:underline;
+  text-underline-offset:.17em;
+  background:linear-gradient(#ffe4a2,#efb66e);
+}
+.iron-room .city-compendium .plate-index button[aria-pressed="true"]:focus-visible { outline-color:#0d282b; }
+.instrument-plate h3 { margin-top:.25em; }
+.instrument-plate figure {
+  margin:.68em 0;
+  background:#0d282b;
+  border:.25em ridge #d8a363;
+  border-radius:.35em;
+  box-shadow:0 .15em .25em #4a2d1cb0;
+}
+.plate-painting {
+  display:grid;
+  place-items:center;
+  aspect-ratio:3/2;
+  background:radial-gradient(#23595e,#0d282b);
+}
+.iron-room .plate-painting .city-painting { width:100%; aspect-ratio:3/2; border-radius:0; box-shadow:none; }
+.instrument-plate figcaption {
+  display:flex; flex-wrap:wrap; gap:.22em;
+  align-items:baseline; justify-content:space-evenly;
+  padding:.56em .44em;
+  color:#fff0cb;
+  border-top:2px solid #e1b067;
+  font:700 1.07em/1.22 Georgia,serif;
+  letter-spacing:.04em;
+  background:radial-gradient(circle at .5em .6em,#ffd79a .08em,#804d24 .1em .14em,transparent .16em),
+    radial-gradient(circle at calc(100% - .5em) calc(100% - .6em),#ffd79a .08em,#804d24 .1em .14em,transparent .16em),
+    linear-gradient(#204a4c,#0d282b);
+}
+.instrument-plate figcaption span { padding-inline:.25em; min-width:0; }
+.instrument-plate:is([data-plate=first-octet-proof],[data-plate=two-byte-letter]) figcaption span:first-child,
+.instrument-plate[data-plate=first-octet-proof] figcaption span:last-child {
+  font-family:Menlo,monospace;
+}
+.instrument-plate .plate-legend { color:#20484a; font-style:italic; }
+.instrument-plate dl { margin:.78em 0; line-height:1.32; }
+.instrument-plate dt { font-weight:bold; color:#74371f; margin-top:.38em; }
+.instrument-plate dd {
+  margin:0;
+  padding-bottom:.28em;
+  border-bottom:1px dotted #945e35;
+  font-variant-numeric:tabular-nums;
+}
+.instrument-plate summary {
+  cursor:pointer; font-weight:bold; color:#154249; min-height:45px;
+  padding:.54em .2em;
+  border-top:1px solid var(--seam);
+}
+.iron-room .instrument-plate summary:focus-visible { outline-color:#682e18; }
+@container canopy (max-width:54em) {
+  .instrument-plate figure { max-width:22em; margin-inline:auto; }
+}
+@container canopy (max-width:25em) {
+  .iron-room .city-compendium .plate-index { padding:.26em; }
+  .iron-room :is(.post-keeper,.watch-speaker) .city-painting { max-width:45%; }
+}
+@container canopy (max-width:11em) {
+  .iron-room .city-compendium header { padding-inline:.3em; }
+  .iron-room .city-compendium header h2 { font-size:1em; }
+}
+@media (forced-colors:active) {
+  .instrument-plate figcaption { border:2px solid CanvasText; }
+}
+.plate-painting { position:relative; }
+.iron-room .plate-painting > svg {
+  display:none;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.iron-room .plate-painting > img[data-art=ready] ~ svg { display:block; }
+.iron-room .instrument-plate[data-plate=lower-span-report] svg text {
+  stroke:#0e2125;
+  stroke-width:6;
+  paint-order:stroke;
+}

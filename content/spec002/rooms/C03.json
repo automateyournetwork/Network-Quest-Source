@@ -1,0 +1,110 @@
+{
+  "id": "spec002:C03",
+  "name": "Brass Address Exchange",
+  "description": "Five brass doors surround the bridge clerk’s register. Ring A’s bell to send the NQ letter to B, ring B’s bell to reply, then send A’s letter again. Predict which doors will carry a copy before each send.",
+  "profile": "spec002:DL03-opening",
+  "case": "spec002:exchange-bells",
+  "dynamicLifetimeTicks": 10,
+  "bridgeId": "spec002:C03-exchange",
+  "stations": {
+    "A": { "mac": "00:00:5e:00:53:0a", "portId": "spec002:p1" },
+    "B": { "mac": "00:00:5e:00:53:0b", "portId": "spec002:p2" }
+  },
+  "doors": {
+    "spec002:p1": "Station A · letter bell",
+    "spec002:p2": "Station B · reply bell",
+    "spec002:p3": "Dyers’ district",
+    "spec002:p4": "Quiet arch",
+    "spec002:p5": "Trunk gallery"
+  },
+  "portStates": {
+    "spec002:VLAN-10": { "spec002:p1": "forwarding", "spec002:p2": "forwarding", "spec002:p4": "discarding", "spec002:p5": "forwarding" },
+    "spec002:VLAN-20": { "spec002:p3": "forwarding", "spec002:p5": "forwarding" },
+    "spec002:VLAN-99": { "spec002:p5": "forwarding" }
+  },
+  "topology": {
+    "id": "spec002:TOPOLOGY-exchange", "roomId": "spec002:C03",
+    "vlans": [{ "id": "spec002:VLAN-10", "vid": 10 }, { "id": "spec002:VLAN-20", "vid": 20 }, { "id": "spec002:VLAN-99", "vid": 99 }],
+    "devices": [
+      { "id": "spec002:C03-exchange", "kind": "bridge", "ports": [
+        { "id": "spec002:p1", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-10" } },
+        { "id": "spec002:p2", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-10" } },
+        { "id": "spec002:p3", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-20" } },
+        { "id": "spec002:p4", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-10" } },
+        { "id": "spec002:p5", "medium": "fiber", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10", "spec002:VLAN-20", "spec002:VLAN-99"], "nativeVlanId": "spec002:VLAN-99", "tagNative": false } }
+      ] },
+      { "id": "spec002:station-a", "kind": "host", "ports": [{ "id": "spec002:a-nic", "medium": "copper", "membership": { "mode": "endpoint" } }] },
+      { "id": "spec002:station-b", "kind": "host", "ports": [{ "id": "spec002:b-nic", "medium": "copper", "membership": { "mode": "endpoint" } }] },
+      { "id": "spec002:dyers", "kind": "host", "ports": [{ "id": "spec002:dyers-nic", "medium": "copper", "membership": { "mode": "endpoint" } }] },
+      { "id": "spec002:arch", "kind": "host", "ports": [{ "id": "spec002:arch-nic", "medium": "copper", "membership": { "mode": "endpoint" } }] },
+      { "id": "spec002:gallery", "kind": "bridge", "ports": [{ "id": "spec002:gallery-trunk", "medium": "fiber", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10", "spec002:VLAN-20", "spec002:VLAN-99"], "nativeVlanId": "spec002:VLAN-99", "tagNative": false } }] }
+    ],
+    "links": [
+      { "id": "spec002:letter-drop", "medium": "copper", "ends": ["spec002:p1", "spec002:a-nic"] },
+      { "id": "spec002:reply-drop", "medium": "copper", "ends": ["spec002:p2", "spec002:b-nic"] },
+      { "id": "spec002:dyers-drop", "medium": "copper", "ends": ["spec002:p3", "spec002:dyers-nic"] },
+      { "id": "spec002:quiet-drop", "medium": "copper", "ends": ["spec002:p4", "spec002:arch-nic"] },
+      { "id": "spec002:gallery-span", "medium": "fiber", "ends": ["spec002:p5", "spec002:gallery-trunk"] }
+    ],
+    "observationPortIds": ["spec002:p1", "spec002:p2", "spec002:p3", "spec002:p4", "spec002:p5"]
+  },
+  "register": {
+    "profile": "spec002:C03-mac-learning-v1", "revision": 1,
+    "cases": [
+      {
+        "id": "opening", "label": "The shared segment",
+        "description": "The register is empty. A and the local address C share the segment behind p1. Each send is a fresh observation.",
+        "ports": ["p1", "p2", "p3", "p4", "p5"],
+        "initial": {"tick": 0, "fdb": []},
+        "steps": [
+          {"id": "cold", "tick": 0, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}},
+          {"id": "reply", "tick": 1, "action": {"type": "receive", "port": "p2", "source": "00:00:5e:00:53:0b", "destination": "00:00:5e:00:53:0a", "tagVid": null, "integrity": "good"}},
+          {"id": "warm", "tick": 2, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}},
+          {"id": "same-ingress", "tick": 3, "action": {"type": "receive", "port": "p1", "source": "02:00:00:00:10:0a", "destination": "00:00:5e:00:53:0a", "tagVid": null, "integrity": "good"}},
+          {"id": "warm-broadcast", "tick": 4, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "ff:ff:ff:ff:ff:ff", "tagVid": null, "integrity": "good"}}
+        ]
+      },
+      {
+        "id": "station-move", "label": "B changes platforms",
+        "description": "B moved from the segment behind p2 to the segment behind spare access port p6. Both links stayed up. A different station in VLAN 20 uses B's same address on p3.",
+        "ports": ["p1", "p2", "p3", "p4", "p5", "p6"],
+        "initial": {"tick": 4, "fdb": [{"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 4}, {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 3}, {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 4}]},
+        "steps": [
+          {"id": "destination-only", "tick": 5, "action": {"type": "receive", "port": "p6", "source": "02:00:00:00:10:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}},
+          {"id": "source-at-new-port", "tick": 6, "action": {"type": "receive", "port": "p6", "source": "00:00:5e:00:53:0b", "destination": "00:00:5e:00:53:0a", "tagVid": null, "integrity": "good"}},
+          {"id": "after-move", "tick": 7, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}},
+          {"id": "other-vlan", "tick": 8, "action": {"type": "receive", "port": "p5", "source": "02:00:00:00:10:0a", "destination": "00:00:5e:00:53:0b", "tagVid": 20, "integrity": "good"}}
+        ]
+      },
+      {
+        "id": "ageing", "label": "The tenth tick",
+        "description": "The bridge clock starts at 20. B was last heard on p2 at 14. The VLAN 20 B row and the configured static row have independent lifetimes.",
+        "ports": ["p1", "p2", "p3", "p4", "p5"],
+        "initial": {"tick": 20, "fdb": [{"vlan": 10, "mac": "00:00:5e:00:53:0a", "port": "p1", "kind": "dynamic", "lastSeenTick": 18}, {"vlan": 10, "mac": "00:00:5e:00:53:0b", "port": "p2", "kind": "dynamic", "lastSeenTick": 14}, {"vlan": 10, "mac": "00:00:5e:00:53:ee", "port": "p5", "kind": "static", "lastSeenTick": null}, {"vlan": 20, "mac": "00:00:5e:00:53:0b", "port": "p3", "kind": "dynamic", "lastSeenTick": 20}]},
+        "steps": [
+          {"id": "last-live-tick", "tick": 23, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}},
+          {"id": "at-expiry", "tick": 24, "action": {"type": "advance-clock"}},
+          {"id": "past-expiry", "tick": 25, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}},
+          {"id": "source-refresh-survives", "tick": 34, "action": {"type": "advance-clock"}},
+          {"id": "age-remaining", "tick": 40, "action": {"type": "advance-clock"}},
+          {"id": "static-hit", "tick": 40, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "00:00:5e:00:53:ee", "tagVid": null, "integrity": "good"}},
+          {"id": "static-reply", "tick": 41, "action": {"type": "receive", "port": "p5", "source": "00:00:5e:00:53:ee", "destination": "00:00:5e:00:53:0a", "tagVid": 10, "integrity": "good"}},
+          {"id": "age-after-static-reply", "tick": 51, "action": {"type": "advance-clock"}}
+        ]
+      },
+      {
+        "id": "ingress-and-egress-state", "label": "The quiet arch",
+        "description": "P7 is an additional learning port on VLAN 10. P4 discards ordinary data. A frame with a failed integrity check stops at reception.",
+        "ports": ["p1", "p2", "p3", "p4", "p5", "p7"],
+        "initial": {"tick": 0, "fdb": []},
+        "steps": [
+          {"id": "learn-without-forwarding", "tick": 0, "action": {"type": "receive", "port": "p7", "source": "02:00:00:00:10:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}},
+          {"id": "known-ineligible-port", "tick": 1, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "02:00:00:00:10:0a", "tagVid": null, "integrity": "good"}},
+          {"id": "discarding-ingress", "tick": 2, "action": {"type": "receive", "port": "p4", "source": "00:00:5e:00:53:0b", "destination": "00:00:5e:00:53:0a", "tagVid": null, "integrity": "good"}},
+          {"id": "bad-integrity", "tick": 3, "action": {"type": "receive", "port": "p2", "source": "00:00:5e:00:53:0b", "destination": "00:00:5e:00:53:0a", "tagVid": null, "integrity": "bad"}},
+          {"id": "still-unknown", "tick": 4, "action": {"type": "receive", "port": "p1", "source": "00:00:5e:00:53:0a", "destination": "00:00:5e:00:53:0b", "tagVid": null, "integrity": "good"}}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.iron-room .speaking-tube {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1em;
+  padding:.7em 1em;color:#fff0cb;overflow-wrap:anywhere;line-height:1.38;
+  background:
+    radial-gradient(circle at .5em .5em,#e8bd7f 0 .08em,#543620 .11em .16em,transparent .17em) 0 0/100% 100%,
+    linear-gradient(155deg,#18494c 0,#0d282b 58%,#143637);
+  border-block:3px ridge #d9a463;box-shadow:inset 0 0 0 2px #09181b;
+}
+.iron-room .speaking-tube:has(.tube-seal[hidden]) { grid-template-columns:minmax(0,1fr); }
+.iron-room .tube-seal {
+  grid-column:2;grid-row:1;width:8.5em;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  border:.22em ridge #edb96f;box-shadow:0 0 0 .17em #37251d,0 .25em .65em #021313;
+  background:radial-gradient(#316664 30%,#16383a 65%,#c58e4e);
+}
+.iron-room .tube-seal[hidden] { display:none; }
+.iron-room .tube-seal :is(svg,img) { width:100%;height:100%;object-fit:contain; }
+.iron-room .speaking-tube label { display:flex;gap:.4em .8em;align-items:center;flex-wrap:wrap;color:#ffd28e;font-weight:700; }
+.iron-room .speaking-tube select { flex:1 1 15em;min-width:0;max-width:100%;width:100%;background-color:#123335;color:#fff0cb; }
+.iron-room .speaking-tube [aria-live] { margin:.4em 0;font-size:1.06em; }
+.iron-room .speaking-tube strong { color:#ffcf86;margin-right:.6em; }
+.iron-room .tube-levers { display:flex;flex-wrap:wrap;gap:.3em;align-items:center; }
+.iron-room .tube-levers button { min-height:45px;border:2px outset #c98d4e;border-radius:.32em; }
+.iron-room .canopy-folio .tube-levers .tube-next {
+  color:#192121;background:linear-gradient(#ffe1a2,#efb66e);
+  border-color:#f2c07f;font-weight:bold;
+}
+.iron-room .tube-levers button[hidden] { display:none; }
+.iron-room .tube-levers button[aria-disabled=true] { color:#d4d7c6;background:#203a3b;border-color:#869182;cursor:default; }
+.iron-room .tube-levers small { color:#ffe2a5;font-size:.92em;margin-inline-start:.5em; }
+.iron-room .speaking-tube :focus-visible { outline:3px solid #ffdc8a;outline-offset:2px; }
+@container canopy (max-width:38em) {
+  .iron-room .speaking-tube { display:block;padding:.65em; }
+  .iron-room .tube-seal { width:3.75em;margin:0 auto .3em; }
+  .iron-room .speaking-tube label { display:block; }
+  .iron-room .speaking-tube select { margin-top:.45em; }
+  .iron-room .tube-levers button { flex:1 1 auto; }
+}
+
+.iron-room .speaking-tube label svg { width:2.9em;height:2.1em;vertical-align:middle; }
+.iron-room .tube-seal:has(.city-speaker) { border-radius:.35em 1.15em;background:#0d282b; }
+.iron-room .canopy-folio .tube-seal img.city-speaker { width:100%;height:100%;max-height:9em;padding:.18em;border:none; }
+.iron-room .speaking-tube .tube-seal button { white-space:normal;overflow-wrap:anywhere;width:100%; }
+@container canopy (max-width:38em) {
+  .iron-room .speaking-tube label svg { width:2em;margin-right:.3em; }
+}
+
+/* Open the keeper's reply alongside the current speaker when the inscription
+   and both portraits fit. The controls stay directly beneath their caption. */
+@container canopy (width > 72em) {
+  .iron-room .canopy-folio[open][data-kind="speech"]:has(> .speaking-tube) {
+    display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);width:min(72em,94%);
+    background:#0d282b;margin:auto auto 3dvh;
+  }
+  .iron-room .canopy-folio:has(> .speaking-tube) > .canopy-binding {
+    grid-column:1 / -1;background:linear-gradient(170deg,#225152,#0b2429);
+  }
+  .iron-room .speaking-tube {
+    gap:.75em;border-block:none;border-inline-end:4px ridge #c79555;
+    padding:.75em 1em;
+  }
+  .iron-room .speaking-tube label { gap:.4em; }
+  .iron-room .tube-seal { width:7.6em; }
+  .iron-room .speaking-tube + .post-speech p { font-size:1.08em;line-height:1.4; }
+  .iron-room .speaking-tube + .brass-sheet .brass-portrait { width:22%; }
+  .iron-room .speaking-tube + .canopy-pages .city-page { padding:.55em .9em; }
+  .iron-room .speaking-tube + .canopy-pages .city-speaker { width:24%; }
+}
+
+.iron-room .tube-picker { display:contents; }
+.iron-room .tube-subject { display:none; }
+@container canopy (max-width:38em) {
+  .iron-room .speaking-tube strong { display:block;margin-right:0; }
+}
+@container canopy (width < 25em) {
+  .iron-room .canopy-folio:has(> .speaking-tube) > .canopy-binding { padding-inline:.55em; }
+  .iron-room .canopy-folio:has(> .speaking-tube) .canopy-book-label { font-size:1em; }
+  /* The native select owns input and its complete option list. The same
+     current choice wraps over its single-line face at high magnification. */
+  .iron-room .tube-picker {
+    display:grid;grid-template-columns:minmax(0,1fr);width:100%;position:relative;
+  }
+  .iron-room .tube-picker select, .iron-room .tube-subject {
+    grid-area:1 / 1;margin:0;min-height:45px;
+  }
+  .iron-room .tube-picker select { height:100%;cursor:pointer; }
+  .iron-room .tube-subject {
+    display:flex;align-items:center;position:relative;pointer-events:none;
+    padding:.3em 1.4em .3em .45em;background:#123335;color:#fff0cb;
+    border:2px solid #c39b62;border-radius:.2em;line-height:1.25;
+  }
+  .iron-room .tube-subject::after {
+    content:"";position:absolute;right:.5em;top:calc(50% - .31em);
+    width:.37em;height:.37em;transform:rotate(45deg);border:solid currentColor;
+    border-width:0 .1em .1em 0;
+  }
+  .iron-room .tube-picker select:focus-visible + .tube-subject {
+    outline:3px solid #ffdc8a;outline-offset:2px;
+  }
+  @media (forced-colors: active) {
+    .iron-room .tube-picker select:focus-visible + .tube-subject { outline-color:Highlight; }
+  }
+}

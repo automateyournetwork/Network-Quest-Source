@@ -1,0 +1,28 @@
+{
+  "id": "spec002:QUEST-neighbor-delivery",
+  "name": "Neighbor delivery",
+  "roomId": "spec002:C03",
+  "speakerId": "spec002:CHAR-address-bellringer",
+  "profile": "spec002:neighbor-delivery-v1",
+  "revision": 1,
+  "observer": "Exchange",
+  "source": "DL10",
+  "license": "CC-BY-4.0",
+  "records": {
+    "leaf": {"protocol": "LLDP", "localPort": "brass-2", "neighborId": "Canopy", "remotePort": "leaf-7", "lastReceivedSec": 40, "holdSecAtReceipt": 30},
+    "bell": {"protocol": "CDP", "localPort": "brass-3", "neighborId": "Quay", "remotePort": "bell-5", "lastReceivedSec": 50, "holdSecAtReceipt": 40},
+    "oldBell": {"protocol": "LLDP", "localPort": "brass-6", "neighborId": "Quay", "remotePort": "bell-1", "lastReceivedSec": 10, "holdSecAtReceipt": 30}
+  },
+  "cases": [
+    {"id": "lldp-last-second", "target": "Canopy", "atSec": 69, "records": ["leaf", "bell"],
+     "parcel": "An acorn in a thimble", "speech": "The Tree ordered a spare oak. Tiny print on the wrapper. Which two ports go on the label?"},
+    {"id": "lldp-at-expiry", "target": "Canopy", "atSec": 70, "records": ["leaf", "bell"],
+     "parcel": "A watering can", "speech": "For the acorn. This slip is one second later. Check the clock before we give it to the runner."},
+    {"id": "cdp-current-on-another-port", "target": "Quay", "atSec": 70, "records": ["oldBell", "bell"],
+     "parcel": "A silver tide bell", "speech": "Two labels say Quay. We have one bell and the Seal is quite particular about where we hang it."},
+    {"id": "cdp-past-expiry", "target": "Quay", "atSec": 91, "records": ["bell"],
+     "parcel": "A pair of earmuffs", "speech": "The Seal would like a quieter shift. Can we still use this address for the earmuffs?"},
+    {"id": "empty-register", "target": "Quay", "atSec": 70, "records": [],
+     "parcel": "A jar of silence", "speech": "The last jar in stock. This is a separate register. What can we tell the runner from this page alone?"}
+  ]
+}

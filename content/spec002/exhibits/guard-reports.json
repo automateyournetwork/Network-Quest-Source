@@ -1,0 +1,113 @@
+{
+  "episodeId": "spec002",
+  "roomId": "spec002:C10",
+  "speakerId": "spec002:CHAR-mirror-inspector",
+  "sources": ["catalyst-stp-options", "cisco-loop-guard"],
+  "profile": "spec002:watch-desk-rapid-pvst-v1",
+  "observer": "Root Court",
+  "vid": 10,
+  "readOrder": "Read the port's effective configuration and initial role, then the single supplied event. Record the local control finding, residual condition and safe desk response. Each case has its own full-duplex copper link. Edge cards start at link-up. For a BPDU on an edge, step past its initial forwarding transition before inspecting the receipt. Other cases start settled. Only the named feature settings apply.",
+  "ports": {
+    "edge": {"localPort": "desk-1", "beforeRole": "designated", "portFast": true, "protection": "none"},
+    "guardedEdge": {"localPort": "desk-1", "beforeRole": "designated", "portFast": true, "protection": "bpdu-guard-interface"},
+    "defaultFilter": {"localPort": "desk-1", "beforeRole": "designated", "portFast": true, "protection": "bpdu-filter-global-default"},
+    "fixedFilter": {"localPort": "desk-1", "beforeRole": "designated", "portFast": false, "protection": "bpdu-filter-interface"},
+    "downstream": {"localPort": "limb-2", "beforeRole": "designated", "portFast": false, "protection": "root-guard"},
+    "alternate": {"localPort": "limb-3", "beforeRole": "alternate", "portFast": false, "protection": "loop-guard"},
+    "partial": {"localPort": "limb-3", "beforeRole": null, "portFast": null, "protection": null}
+  },
+  "events": {
+    "edgeUp": {"kind": "host-link-up", "ingressBpdus": 0, "report": "The host-facing link came up. The edge forwarded immediately and the bridge transmitted a BPDU."},
+    "wireBpdu": {"kind": "wire-receipt", "ingressBpdus": 1, "report": "A wire mirror recorded a valid VLAN 10 BPDU toward the port. Consult the port configuration for local handling."},
+    "westReport": {"kind": "root-advertisement", "localRootPriorityWithVid": 24586, "receivedRootPriorityWithVid": 20490, "report": "The link stayed up. Distinct priority components decide this comparison before MAC or path cost."},
+    "eastReport": {"kind": "root-advertisement", "localRootPriorityWithVid": 24586, "receivedRootPriorityWithVid": 32778, "report": "The link stayed up. Both priority components include this VLAN's extension."},
+    "refreshed": {"kind": "expected-peer-report", "linkUp": true, "receiveInfoExpired": false, "report": "The alternate's designated peer refreshed its BPDU. The other root path stayed preferred."},
+    "agedOut": {"kind": "expected-peer-report", "linkUp": true, "receiveInfoExpired": true, "report": "The designated peer's previously regular reports ceased for this VLAN through expiry. The other root path stayed preferred."},
+    "lamp": {"kind": "state-only", "linkUp": true, "report": "The port monitor reads discarding for VLAN 10. Its configuration, role history and BPDU log pages are unavailable."}
+  },
+  "responses": {
+    "file-edge": "Record the expected host-edge transition and continued STP participation.",
+    "inspect-edge": "Retain the protection and compare the attached peer with the approved edge inventory before authorized recovery.",
+    "review-filter": "Send the observed filter mode and link role to the fictional topology reviewer.",
+    "review-root": "Compare the superior advertisement with the intended root and downstream topology while protection holds.",
+    "file-normal": "Retain the current state and file the report for this VLAN.",
+    "inspect-peer": "Request the peer's transmit and link observations for the missing control reports.",
+    "request-port-report": "Request effective feature settings, port role and timed BPDU observations for VLAN 10."
+  },
+  "cases": [
+    {"id": "host-edge-up", "title": "Dawn bell", "port": "edge", "event": "edgeUp"},
+    {"id": "guard-armed", "title": "A second bell", "port": "guardedEdge", "event": "edgeUp"},
+    {"id": "guard-receipt", "title": "Wire mirror", "port": "guardedEdge", "event": "wireBpdu"},
+    {"id": "default-filter-receipt", "title": "Glasshouse", "port": "defaultFilter", "event": "wireBpdu"},
+    {"id": "interface-filter-receipt", "title": "Foundry", "port": "fixedFilter", "event": "wireBpdu"},
+    {"id": "lower-root-advertised", "title": "West span", "port": "downstream", "event": "westReport"},
+    {"id": "higher-root-advertised", "title": "East span", "port": "downstream", "event": "eastReport"},
+    {"id": "alternate-refresh", "title": "The regular", "port": "alternate", "event": "refreshed"},
+    {"id": "alternate-timeout", "title": "The late post", "port": "alternate", "event": "agedOut"},
+    {"id": "lit-discarding-only", "title": "Torn page", "port": "partial", "event": "lamp"}
+  ],
+  "features": {
+    "none": "None",
+    "bpdu-guard-interface": "BPDU Guard · interface",
+    "bpdu-filter-global-default": "BPDU Filter · global default",
+    "bpdu-filter-interface": "BPDU Filter · interface",
+    "root-guard": "Root Guard",
+    "loop-guard": "Loop Guard"
+  },
+  "findings": {
+    "portfast": "PortFast alone",
+    "bpdu-guard-idle": "BPDU Guard idle",
+    "bpdu-guard-triggered": "BPDU Guard triggered",
+    "interface-filter": "Interface filter in force",
+    "global-filter-loses-operational-edge": "Global filter · edge lost",
+    "root-guard-idle": "Root Guard idle",
+    "root-guard-triggered": "Root Guard triggered",
+    "loop-guard-idle": "Loop Guard idle",
+    "loop-guard-triggered": "Loop Guard triggered",
+    "insufficient-evidence": "Insufficient evidence"
+  },
+  "residuals": {
+    "edge-forwarding-with-stp": "Edge forwarding with STP",
+    "vlan-designated-forwarding": "Designated · forwarding",
+    "vlan-alternate-discarding": "Alternate · discarding",
+    "vlan-discarding-cause-unknown": "Discarding · cause unknown",
+    "vlan-root-inconsistent": "Root-inconsistent",
+    "vlan-loop-inconsistent": "Loop-inconsistent",
+    "bpdu-tx-rx-suppressed": "BPDU send and receive suppressed",
+    "filter-inactive-normal-stp": "Filter inactive · normal STP",
+    "interface-error-disabled": "Interface error-disabled"
+  },
+  "actions": {
+    "file-edge": "Log edge and STP",
+    "inspect-edge": "Verify edge inventory",
+    "review-filter": "Request filter review",
+    "review-root": "Check intended root",
+    "file-normal": "File normal state",
+    "inspect-peer": "Request peer records",
+    "request-port-report": "Request full port report"
+  },
+  "clues": {
+    "portfast": "The bridge sent a BPDU as the edge came up. Can a fast start coexist with spanning tree?",
+    "bpdu-guard-idle": "Which direction matters to the guard? Check the incoming count at link-up.",
+    "bpdu-guard-triggered": "Compare the second bell. Same protection, one incoming BPDU this time. How far does this guard reach?",
+    "global-filter-loses-operational-edge": "Look at the word “global”. The default depends on the port still operating as an edge.",
+    "interface-filter": "Look at the word “interface”. The mirror sits on the wire, outside the filter.",
+    "root-guard-triggered": "Read both priority components. The smaller number makes the better root claim.",
+    "root-guard-idle": "Did the visitor actually offer a better root? Compare the two numbers, lower first.",
+    "loop-guard-idle": "An alternate normally discards data. Did its peer refresh the information?",
+    "loop-guard-triggered": "The link light is steady. Check how long the alternate waited for its regular report.",
+    "insufficient-evidence": "Which pages are missing? A light and one state cannot tell us the earlier role."
+  },
+  "reasons": {
+    "portfast": "PortFast let this host edge forward at once. The outgoing BPDU shows that spanning tree stayed active.",
+    "bpdu-guard-idle": "The bridge sent a BPDU and received none. PortFast forwarded at once. The guard remained armed.",
+    "bpdu-guard-triggered": "A BPDU arrived on the protected edge after it began forwarding. In this profile the entire interface is error-disabled.",
+    "global-filter-loses-operational-edge": "The incoming BPDU ends operational edge status. Global default filtering no longer applies and normal STP takes over.",
+    "interface-filter": "This interface filter suppresses BPDU transmission and reception. A copy on the wire proves nothing about local processing.",
+    "root-guard-triggered": "The superior claim would displace the intended root. Root Guard holds this designated port root-inconsistent for this VLAN.",
+    "root-guard-idle": "The advertised claim is worse. This designated port keeps forwarding in this VLAN.",
+    "loop-guard-idle": "The alternate still hears its peer. Normal discarding prevents a loop while the preferred path carries data.",
+    "loop-guard-triggered": "Expected BPDUs expired while the link stayed up. Loop Guard holds the alternate loop-inconsistent for this VLAN.",
+    "insufficient-evidence": "Carrier and discarding alone fit several histories. We need the settings, earlier role and timed reports to tell them apart."
+  }
+}

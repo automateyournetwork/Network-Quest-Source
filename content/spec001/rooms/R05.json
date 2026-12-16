@@ -1,0 +1,668 @@
+{
+  "kind": "room",
+  "schemaVersion": 1,
+  "episodeId": "spec001",
+  "contentVersion": "1.0.0",
+  "id": "spec001:R05",
+  "presentationMode": "hybrid",
+  "description": "Luminous branches arch over a dock where Photon has organized a brush, a replacement tray and an absurdly serious inspection log. The original connection awaits inspection, while the selected candidate has a wavelength-direction mismatch. Both interventions remain available without another media branch.",
+  "walkRegions": [
+    {
+      "id": "spec001:WALK-R05",
+      "label": "Clear inspection walkway",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 6
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "toRoomId": "spec001:R02",
+      "label": "Walk to The Titan’s Workshop",
+      "walkRegionId": "spec001:WALK-R05"
+    },
+    {
+      "toRoomId": "spec001:R06",
+      "label": "Walk to The Prism Vault",
+      "walkRegionId": "spec001:WALK-R05"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr041",
+      "subjectId": "spec001:PR041",
+      "label": "Fiber grove trunk",
+      "description": "A glassy trunk divides into fine, labeled fibers. The illuminated branches represent light transmission, not electricity delivered to the far end. A maintenance ribbon points back to the workshop and its always obtainable inspection kit. No ally or optional reward is needed to follow this route.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr042",
+      "subjectId": "spec001:PR042",
+      "label": "Light blossom cluster",
+      "description": "The blossoms brighten when the exhibit is powered. Photon has hung a card among them: PRETTY IS NOT A MEASUREMENT. Visible light and a power indicator cannot establish a compatible data link, receiver reserve or working service. The useful evidence is written at the dock.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr043",
+      "subjectId": "spec001:PR043",
+      "label": "Connector inspection dock",
+      "description": "Inspect the original connection before changing it. The dock supplies a diagnosed connection defect for which both cleaning and compatible connector replacement are suitable. This is a declared exercise, not a field maintenance recipe. The reusable inspection tool observes; the dock and its stock perform the intervention. Reinspect afterward to confirm removal. Returning the original diagnostic connection lets you inspect and try again without erasing notes.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "Use the dock to inspect first. An intervention is available only after inspection; after it, reinspect and take a fresh preparation reading. To change profile candidates or interventions, restore the original diagnostic connection and inspect again.",
+      "evidenceIds": [
+        "spec001:FACT-O05-inspection"
+      ],
+      "actionIds": [
+        "spec001:ACTION-fiber-inspect-before",
+        "spec001:ACTION-fiber-restore-original",
+        "spec001:ACTION-fiber-reinspect-clean",
+        "spec001:ACTION-fiber-reinspect-replace"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr044",
+      "subjectId": "spec001:PR044",
+      "label": "Cleaning station",
+      "description": "A tiny brush stands beneath an enormous sign reading PATIENCE IS A TOOL. In this supplied scenario the cleaning station can remove the diagnosed defect after inspection. The adjacent replacement tray is an equally valid intervention. Neither choice is a reward for recruiting a creature. After the dock acts, reinspect to confirm removal; a choice alone is not a passing preparation reading.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "Choose either suitable intervention after inspecting the original connection. The reusable kit is never consumed and does not perform the cleaning or replacement. Reinspect and measure before submitting the preparation result.",
+      "evidenceIds": [
+        "spec001:FACT-O05-inspection"
+      ],
+      "actionIds": [
+        "spec001:ACTION-fiber-clean",
+        "spec001:ACTION-fiber-replace",
+        "spec001:ACTION-O05-inspected-connector-cleaning",
+        "spec001:ACTION-O05-inspected-connector-replacement"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr045",
+      "subjectId": "spec001:PR045",
+      "label": "Optical patch shelf and profile cards",
+      "description": "The supplied candidate cards explicitly compare five fields: fiber/media, wavelength direction, supported rate, connector/polarity and host support. The initial candidate has a wavelength-direction mismatch. One card matches all five; each other candidate fails exactly its named field. Choose a proposed set before intervention, without inferring compatibility from shell shape or a light level. After intervention, restore the original diagnostic connection to choose another set and inspect again.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [
+        "spec001:FACT-O05-matching"
+      ],
+      "actionIds": [
+        "spec001:ACTION-fiber-read-matching",
+        "spec001:ACTION-fiber-profile-matched",
+        "spec001:ACTION-fiber-profile-wrong-fiber",
+        "spec001:ACTION-fiber-profile-wrong-wavelength",
+        "spec001:ACTION-fiber-profile-wrong-rate",
+        "spec001:ACTION-fiber-profile-wrong-polarity",
+        "spec001:ACTION-fiber-profile-unsupported-host"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr046",
+      "subjectId": "spec001:PR046",
+      "label": "Fiber bend exhibit",
+      "description": "A wide loop and a pinched loop hang beside an intentionally unnumbered caution card. Real fiber handling and bend limits depend on the specified product. This exhibit supplies no universal bend radius or extra loss to add: the Prism Vault declares each path’s complete total loss. Do not quietly count this illustration as another measured component.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr047",
+      "subjectId": "spec001:PR047",
+      "label": "Split fiber coupler",
+      "description": "The coupler resembles a fork used by a very precise giant. Its branches illustrate a physical arrangement, not extra guaranteed payload channels. The supplied path totals already include every modeled loss. The exhibit offers no unsupported splitter gain, amplification or promise of free capacity.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr048",
+      "subjectId": "spec001:PR048",
+      "label": "Broken fiber stump",
+      "description": "The stump displays a separate visible break, labeled EXHIBIT ONLY. Cleaning cannot repair a physically broken strand. The active dock instead names a diagnosed connection defect with two suitable interventions. Match the intervention to that stated diagnosis; do not copy a remedy merely because two things look damaged.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr049",
+      "subjectId": "spec001:PR049",
+      "label": "Optical receiver altar",
+      "description": "The receiver altar has room for a lantern and a much more useful notebook. Complete inspection, intervention and reinspection at the dock, then use a fresh preparation reading. Receiver range and reserve still need their own Prism Vault proof; a compatible connection does not complete the optical budget.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-pr050",
+      "subjectId": "spec001:PR050",
+      "label": "Photon lantern and maintenance ribbon",
+      "description": "The lantern lights a fragment of the old maintenance ribbon. Its faded marks hint at a later optional record investigation, but no missing record blocks the garden. Method, worked-step and solution hints remain available from the objective panel, and assistance never makes a technically valid repair less valid.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-ch03",
+      "subjectId": "spec001:CH03",
+      "label": "Photon the Firefly",
+      "description": "Photon hovers beside the inspection dock, looking impressed by the brush. The firefly represents light transmission, not electrical power carried through fiber. These written notes contain all required clues. You can investigate with the ordinary kit without recruiting Photon or waiting for a conversation.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-ch05",
+      "subjectId": "spec001:CH05",
+      "label": "Single-Mode Unicorn",
+      "description": "The Unicorn studies a profile card through a monocle the size of a dinner plate. Single-mode names optical propagation behavior; it does not mean one guaranteed payload lane or universal compatibility. The supplied optic, media, wavelength direction, rate, polarity and host fields decide this exercise.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-fiber-r05-ch06",
+      "subjectId": "spec001:CH06",
+      "label": "Multimode Hydra",
+      "description": "The Hydra has several heads and one shared insistence: modes are propagation, not guaranteed independent data channels. Its card does not claim that multimode is always better or worse than single-mode. Follow the specified matching fields. Observation of this character does not recruit it or award an ability.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Look closely and read the supplied description. This exhibit offers context; the diagnostic dock and power meter provide the supported investigation actions.",
+      "evidenceIds": [],
+      "actionIds": []
+    }
+  ],
+  "characterIds": [
+    "spec001:CH03",
+    "spec001:CH05",
+    "spec001:CH06"
+  ],
+  "propInstances": [
+    {
+      "instanceId": "r05-pr041",
+      "propId": "spec001:PR041",
+      "description": "Fiber grove trunk.",
+      "assetId": "spec001:ASSET-PR041"
+    },
+    {
+      "instanceId": "r05-pr042",
+      "propId": "spec001:PR042",
+      "description": "Light blossom cluster.",
+      "assetId": "spec001:ASSET-PR042"
+    },
+    {
+      "instanceId": "r05-pr043",
+      "propId": "spec001:PR043",
+      "description": "Connector inspection dock.",
+      "assetId": "spec001:ASSET-PR043"
+    },
+    {
+      "instanceId": "r05-pr044",
+      "propId": "spec001:PR044",
+      "description": "Cleaning station.",
+      "assetId": "spec001:ASSET-PR044"
+    },
+    {
+      "instanceId": "r05-pr045",
+      "propId": "spec001:PR045",
+      "description": "Optical patch shelf and profile cards.",
+      "assetId": "spec001:ASSET-PR045"
+    },
+    {
+      "instanceId": "r05-pr046",
+      "propId": "spec001:PR046",
+      "description": "Fiber bend exhibit.",
+      "assetId": "spec001:ASSET-PR046"
+    },
+    {
+      "instanceId": "r05-pr047",
+      "propId": "spec001:PR047",
+      "description": "Split fiber coupler.",
+      "assetId": "spec001:ASSET-PR047"
+    },
+    {
+      "instanceId": "r05-pr048",
+      "propId": "spec001:PR048",
+      "description": "Broken fiber stump.",
+      "assetId": "spec001:ASSET-PR048"
+    },
+    {
+      "instanceId": "r05-pr049",
+      "propId": "spec001:PR049",
+      "description": "Optical receiver altar.",
+      "assetId": "spec001:ASSET-PR049"
+    },
+    {
+      "instanceId": "r05-pr050",
+      "propId": "spec001:PR050",
+      "description": "Photon lantern and maintenance ribbon.",
+      "assetId": "spec001:ASSET-PR050"
+    },
+    {
+      "instanceId": "r05-pr126",
+      "propId": "spec001:PR126",
+      "description": "Inspection lens mounted at its optical station.",
+      "assetId": "spec001:ASSET-PR126"
+    },
+    {
+      "instanceId": "r05-pr127",
+      "propId": "spec001:PR127",
+      "description": "Cleaning wand mounted at its optical station.",
+      "assetId": "spec001:ASSET-PR127"
+    },
+    {
+      "instanceId": "r05-pr149",
+      "propId": "spec001:PR149",
+      "description": "Magnifying visor mounted at its optical station.",
+      "assetId": "spec001:ASSET-PR149"
+    }
+  ],
+  "safePositions": [
+    {
+      "id": "spec001:R05.entry",
+      "walkRegionId": "spec001:WALK-R05",
+      "point": {
+        "x": 5,
+        "y": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "spec001:FACT-O05-matching",
+      "roomId": "spec001:R05",
+      "subjectIds": [
+        "spec001:PR045",
+        "spec001:PROFILE-OPTICAL"
+      ],
+      "kind": "context",
+      "text": "The Photon Gardens profile cards name the supplied optical pair, fiber type, wavelength direction, supported rate, connector/polarity and host support. All must match. Similar shells, a pleasing light level or a numerical budget do not establish compatibility.",
+      "ruleIds": [
+        "spec001:PHY03",
+        "spec001:PHY06"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-O05-inspection",
+      "roomId": "spec001:R05",
+      "subjectIds": [
+        "spec001:PR043",
+        "spec001:PR044"
+      ],
+      "kind": "observation",
+      "text": "Inspect the connection at the dock before any change. The supplied scenario records the connection defect and the suitable intervention: inspected cleaning or inspected connector replacement. Both reviewed alternatives remove the diagnosed defect and retain the matching profile. A missing inspection cannot be inferred from a later light level.",
+      "ruleIds": [
+        "spec001:PHY03",
+        "spec001:PHY06"
+      ],
+      "requiresFreshMeasurement": false
+    }
+  ],
+  "ambience": {
+    "text": "Leaves rustle like paper and the cleaning station hums. These sounds are described here; every diagnostic clue and action is available in text.",
+    "assetIds": [
+      "spec001:ASSET-AMBIENCE-R05"
+    ]
+  },
+  "futureDoorIds": [],
+  "illustrationBindings": [
+    {
+      "assetId": "spec001:ASSET-ILLUSTRATION-09",
+      "contentId": "spec001:ITEM-inspection-kit",
+      "use": "inventory-illustration",
+      "exportPath": "public/assets/illustrations/09.webp",
+      "interactiveOrEvidence": false,
+      "surface": "inventory",
+      "alt": "A mounted inspection lens sits over a disconnected connector. Three discs show a smooth end face, specks and a deep scratch.",
+      "caption": "At the inspection dock, compare the clean, contaminated and damaged example end faces before changing the connection. Use the inspection equipment with the source safely isolated. Never look into a live optical port."
+    },
+    {
+      "assetId": "spec001:ASSET-ILLUSTRATION-10",
+      "contentId": "spec001:O05",
+      "use": "diagnostic-illustration",
+      "exportPath": "public/assets/illustrations/10.webp",
+      "interactiveOrEvidence": false,
+      "surface": "diagnostic",
+      "alt": "The Unicorn and three-headed Hydra occupy separate profile cards with a triangular key and a rectangular key.",
+      "caption": "Use the supplied single-mode or multimode profile card and compare every required field. The fictional keys distinguish the cards. Matching the shape alone cannot establish compatibility, and propagation modes do not promise independent data channels."
+    }
+  ],
+  "mediaBindings": [
+    {
+      "assetId": "spec001:ASSET-ARCH-R05",
+      "contentId": "spec001:R05",
+      "use": "room-architecture",
+      "exportPath": "public/assets/models/R05-architecture.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH01",
+      "contentId": "spec001:R05",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH01.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH03",
+      "contentId": "spec001:R05",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH03-inspection.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH05",
+      "contentId": "spec001:R05",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH05.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH06",
+      "contentId": "spec001:R05",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH06.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR041",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR041.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR042",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR042.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR043",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR043.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR044",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR044.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR045",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR045.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR046",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR046.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR047",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR047.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR048",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR048.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR049",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR049.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR050",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/PR050.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR126",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR126.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR127",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR127.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR149",
+      "contentId": "spec001:R05",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR149.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R05-background",
+      "contentId": "spec001:R05",
+      "use": "background",
+      "exportPath": "public/assets/images/R05/background.webp",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R05-midground",
+      "contentId": "spec001:R05",
+      "use": "midground",
+      "exportPath": "public/assets/images/R05/midground.webp",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R05-foreground",
+      "contentId": "spec001:R05",
+      "use": "foreground",
+      "exportPath": "public/assets/images/R05/foreground.webp",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH04",
+      "contentId": "spec001:R05",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH04.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH07",
+      "contentId": "spec001:R05",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH07.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH16",
+      "contentId": "spec001:R05",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH16.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH19",
+      "contentId": "spec001:R05",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH19.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH20",
+      "contentId": "spec001:R05",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH20.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH22",
+      "contentId": "spec001:R05",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH22.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-MUSIC-fiber",
+      "contentId": "spec001:R05",
+      "use": "music",
+      "exportPath": "public/assets/audio/music/fiber.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-AMBIENCE-R05",
+      "contentId": "spec001:R05",
+      "use": "ambience",
+      "exportPath": "public/assets/audio/ambience/r05.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-011",
+      "contentId": "spec001:R05",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-011.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-017",
+      "contentId": "spec001:R05",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-017.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-023",
+      "contentId": "spec001:R05",
+      "use": "effect",
+      "exportPath": "public/assets/audio/auditions/effect-023.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-025",
+      "contentId": "spec001:R05",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/effect-025.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-026",
+      "contentId": "spec001:R05",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/effect-026.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-039",
+      "contentId": "spec001:DIALOGUE-VOICE-039",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-039.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-040",
+      "contentId": "spec001:DIALOGUE-VOICE-040",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-040.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-041",
+      "contentId": "spec001:DIALOGUE-VOICE-041",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-041.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-042",
+      "contentId": "spec001:DIALOGUE-VOICE-042",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/auditions/photon-042.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-043",
+      "contentId": "spec001:DIALOGUE-VOICE-043",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-043.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-044",
+      "contentId": "spec001:DIALOGUE-VOICE-044",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-044.mp3",
+      "interactiveOrEvidence": false
+    }
+  ]
+}

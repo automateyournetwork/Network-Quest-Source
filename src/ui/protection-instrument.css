@@ -1,0 +1,60 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.iron-room .city-protection {
+  font-weight:bold; color:#ffe6ae; border:3px ridge #efb66e;
+  background:linear-gradient(#235156,#0d282b);
+  box-shadow:inset 0 0 0 2px #0b272c,0 .22em .3em #08151ac9;
+}
+.city-protection::before {
+  content:""; display:inline-block; margin-right:.5em; vertical-align:-.08em;
+  width:.8em; height:1em; border:2px solid #e8ad5d; border-radius:50%;
+  background:linear-gradient(125deg,#176465,#9be3d6 41%,#fff2cb 44% 49%,#3e9286 54%,#112c31);
+  box-shadow:0 .16em 0 #784321,0 0 0 2px #111c1c;
+}
+.city-station[data-mode="text"] .city-protection::before { display:none; }
+.city-station[data-station="spec002:C11"]:has(.city-job) .city-scenery { flex:1 1 18em; }
+@container canopy (width > 72em) {
+  /* The empty Hall has a reading lamp on the left. A commissioned crew
+     takes that spot, so its ledger moves up to the existing control rail. */
+  .city-station:not([data-mode="text"]):not(:has(.city-job)) .city-legend:has(.city-protection) { position:static; }
+  .city-legend:has(.city-protection) > :is(.city-dial,.city-scenery,.city-retry) { position:relative; }
+  .city-station:not([data-mode="text"]):not(:has(.city-job)) .city-protection {
+    position:absolute; left:17%; top:69%; transform:translateX(-50%);
+  }
+}
+.iron-room .city-folio[data-kind="protection"] {
+  width:min(68em,96%); max-width:96%; max-height:94dvh; color:#fff0cb; background:#0d282b;
+  overflow-wrap:anywhere;
+}
+.city-folio[data-kind="protection"] .canopy-binding {
+  padding:.3em .9em; background:linear-gradient(120deg,#224546,#081d22);
+}
+.city-folio[data-kind="protection"] .canopy-binding::before {
+  content:""; flex:1; order:1; height:1em;
+  background:radial-gradient(circle,#ffe6a8 14%,#be7034 20%,#f1bf6e 29%,#101d1e 31% 38%,transparent 40%) center / 1.2em 1em no-repeat,
+    linear-gradient(90deg,transparent,#e0a155 12% 88%,transparent) center / 100% 2px no-repeat;
+}
+.city-folio[data-kind="protection"] .canopy-close { order:2; }
+.protection-roll .watch-handle { margin-top:.9em; }
+.protection-roll .watch-feedback { border-left:3px solid #d3a260; margin-top:.85em; padding-left:.65em; }
+.protection-roll .watch-sheet p:not(.watch-mark) { border-bottom:1px dotted #84653c; padding-bottom:.24em; }
+.protection-roll .watch-sheet h3 { font-variant:small-caps; }
+.protection-roll .watch-sheet b { color:#582910; }
+.protection-glass { margin-inline:auto; width:90%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.protection-glass svg { grid-column:1/-1; width:100%; }
+.protection-glass span { text-align:center; font-weight:bold; }
+.protection-glass em { display:block; font-weight:normal; color:#582910; }
+.protection-notes summary {
+  min-height:45px; padding:.6em .15em; cursor:pointer; border-bottom:1px dotted #84653c;
+  color:#582910; font-weight:bold; text-decoration:underline; text-underline-offset:.12em;
+}
+.protection-notes { min-width:0; padding:.22em .5em; }
+.protection-notes h4 { margin:.5em 0 .12em; color:#5d2c19; }
+.iron-room .protection-notes:focus-visible, .iron-room .protection-notes summary:focus-visible { outline-color:#673113; outline-offset:0; }
+@container canopy (max-width:28em) {
+  .protection-roll .watch-echo:not(:empty) { display:block; font-weight:normal; color:#fff0cb; }
+  .protection-glass { width:100%; }
+}
+@container canopy (max-width:19em) {
+  .protection-glass, .city-folio[data-kind="protection"] .canopy-binding::before { display:none; }
+  .city-folio[data-kind="protection"] .canopy-binding { padding:.4em; }
+}

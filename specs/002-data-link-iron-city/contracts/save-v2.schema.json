@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://network-quest.invalid/specs/002-data-link-iron-city/contracts/save-v2.schema.json",
+  "title": "Network Quest campaign save v2",
+  "description": "One safe snapshot. episodeId selects the active realm's saved anchor. The server owns the slot, account, revision, recognized run and binding choice records. Register the frozen relative v1 schema locally. Semantic policy verifies catalog membership, uniqueness, freshness and consistency with the current server records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["saveSchemaVersion", "contentVersion", "adventureId", "episodeId", "player", "notebook", "episodes", "outcomeHistory"],
+  "properties": {
+    "saveSchemaVersion": { "const": 2 },
+    "contentVersion": { "const": "2.0.0" },
+    "adventureId": { "$ref": "#/$defs/uuid" },
+    "episodeId": { "enum": ["spec001", "spec002"] },
+    "entry": { "const": "direct", "description": "Optional, additive (spec 005 T513). Present only on a Level 2 direct-start slot: episodeId spec002 anchored in the city with a pristine Level 1 world and no Level 1 handover. Absent on every handover slot and on every save written before this field existed. Semantic policy rejects it unless the Level 1 half is untouched." },
+    "player": {
+      "type": "object", "additionalProperties": false,
+      "description": "Shared inventory and permanent roster. Run-issued equipment and run recruits belong to their originating city run. The one active party draws from both.",
+      "required": ["inventory", "recruits", "activeAllyIds", "compendiumIds"],
+      "properties": {
+        "inventory": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/inventory" },
+        "recruits": { "type": "array", "items": { "$ref": "#/$defs/recruit" } },
+        "activeAllyIds": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/activeAllyIds" },
+        "compendiumIds": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/compendiumIds" }
+      }
+    },
+    "notebook": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/notebook", "description": "Shared personal notebook and existing Underworld observations. The city journal sections below retain the run that made each observation." },
+    "episodes": {
+      "type": "object", "additionalProperties": false, "required": ["spec001", "spec002"],
+      "properties": {
+        "spec001": { "$ref": "#/$defs/underworld" },
+        "spec002": {
+          "type": "object", "additionalProperties": false, "required": ["activeRun", "archivedRuns"],
+          "properties": {
+            "activeRun": { "$ref": "#/$defs/cityRun" },
+            "archivedRuns": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/archivedRun" }, "description": "Oldest retired first." }
+          }
+        }
+      }
+    },
+    "outcomeHistory": {
+      "type": "array", "description": "Campaign chronology in occurrence order. Each city entry refers to its run's signed verdict.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object", "additionalProperties": false, "required": ["episodeId", "event"],
+            "properties": {
+              "episodeId": { "const": "spec001" },
+              "event": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/outcomeHistory/items" }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["episodeId", "runId", "operationId"],
+            "properties": {
+              "episodeId": { "const": "spec002" }, "runId": { "$ref": "#/$defs/uuid" }, "operationId": { "$ref": "#/$defs/uuid" }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "uuid": { "type": "string", "format": "uuid" },
+    "id": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/$defs/id" },
+    "cityId": { "$ref": "#/$defs/id", "type": "string", "pattern": "^spec002:" },
+    "cityIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/cityId" } },
+    "cityRoom": { "type": "string", "pattern": "^spec002:C(0[1-9]|1[0-2])$" },
+    "attempt": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "counter": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "safeState": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/safeState" },
+    "recruit": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/recruits/items" },
+    "underworld": {
+      "type": "object", "additionalProperties": false,
+      "required": ["safeState", "roomId", "position", "configurationRevision", "attemptId", "route", "continueOutcome", "flags", "completedObjectiveIds", "completedQuestIds", "achievementIds", "dialogueEffectIds", "assistance"],
+      "properties": {
+        "safeState": { "$ref": "#/$defs/safeState" },
+        "roomId": { "type": "string", "pattern": "^spec001:R(0[1-9]|1[0-2])$" },
+        "position": {
+          "type": "object", "additionalProperties": false, "required": ["safePositionId"],
+          "properties": { "safePositionId": { "$ref": "#/$defs/id", "type": "string", "pattern": "^spec001:" } }
+        },
+        "configurationRevision": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/configurationRevision" },
+        "attemptId": { "$ref": "#/$defs/uuid" },
+        "route": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/route" },
+        "continueOutcome": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/continueOutcome" },
+        "flags": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/flags" },
+        "completedObjectiveIds": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/completedObjectiveIds" },
+        "completedQuestIds": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/completedQuestIds" },
+        "achievementIds": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/achievementIds" },
+        "dialogueEffectIds": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/dialogueEffectIds" },
+        "assistance": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/assistance" }
+      }
+    },
+    "cityRun": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "safeState", "roomId", "safePositionId", "attempt", "configurationRevision", "flags", "completedObjectiveIds", "completedQuestIds", "achievementIds", "dialogueEffectIds", "issuedInventory", "recruits", "choices", "journal"],
+      "properties": {
+        "runId": { "$ref": "#/$defs/uuid" }, "safeState": { "$ref": "#/$defs/safeState" },
+        "roomId": { "$ref": "#/$defs/cityRoom" },
+        "safePositionId": { "$ref": "#/$defs/cityId", "type": "string", "pattern": "^spec002:C(0[1-9]|1[0-2])\\.[A-Za-z0-9]" },
+        "attempt": { "$ref": "#/$defs/attempt" }, "configurationRevision": { "$ref": "#/$defs/counter" },
+        "flags": {
+          "type": "object", "propertyNames": { "$ref": "#/$defs/cityId" },
+          "additionalProperties": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/flags/additionalProperties" }
+        },
+        "completedObjectiveIds": { "$ref": "#/$defs/cityIds" }, "completedQuestIds": { "$ref": "#/$defs/cityIds" },
+        "achievementIds": { "$ref": "#/$defs/cityIds" }, "dialogueEffectIds": { "$ref": "#/$defs/cityIds" },
+        "issuedInventory": { "type": "array", "items": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/world/properties/inventory/items" } },
+        "recruits": { "type": "array", "items": { "$ref": "#/$defs/recruit" } },
+        "choices": { "$ref": "#/$defs/choices" }, "journal": { "$ref": "#/$defs/cityJournal" }
+      }
+    },
+    "archivedRun": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "choices", "journal", "achievementIds"],
+      "properties": {
+        "runId": { "$ref": "#/$defs/uuid" },
+        "choices": { "$ref": "#/$defs/choices", "type": "object", "properties": { "IC-B1": { "type": "object" } } },
+        "journal": { "$ref": "#/$defs/cityJournal" }, "achievementIds": { "$ref": "#/$defs/cityIds" }
+      }
+    },
+    "choices": {
+      "type": "object", "additionalProperties": false, "required": ["IC-B1", "IC-B2"],
+      "properties": {
+        "IC-B1": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/dispatch" }] },
+        "IC-B2": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/verdict" }] }
+      },
+      "oneOf": [
+        { "properties": { "IC-B1": { "type": "null" }, "IC-B2": { "type": "null" } } },
+        { "properties": {
+          "IC-B1": { "type": "object", "properties": { "option": { "const": "span-works" } } },
+          "IC-B2": { "type": ["null", "object"], "properties": { "option": { "enum": ["IC-E1", "IC-E3"] } } }
+        } },
+        { "properties": {
+          "IC-B1": { "type": "object", "properties": { "option": { "const": "courier-escort" } } },
+          "IC-B2": { "type": ["null", "object"], "properties": { "option": { "enum": ["IC-E2", "IC-E3"] } } }
+        } }
+      ]
+    },
+    "warningVersion": { "type": "string", "minLength": 1 },
+    "evidenceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/uuid" } },
+    "dispatch": {
+      "type": "object", "additionalProperties": false, "required": ["warningVersion", "evidenceIds", "operationId", "attempt", "option"],
+      "properties": {
+        "warningVersion": { "$ref": "#/$defs/warningVersion" }, "evidenceIds": { "$ref": "#/$defs/evidenceIds" },
+        "operationId": { "$ref": "#/$defs/uuid" }, "attempt": { "$ref": "#/$defs/attempt" },
+        "option": { "enum": ["span-works", "courier-escort"] }
+      }
+    },
+    "verdict": {
+      "type": "object", "additionalProperties": false, "required": ["warningVersion", "evidenceIds", "operationId", "attempt", "option", "repair", "caveatIds"],
+      "properties": {
+        "warningVersion": { "$ref": "#/$defs/warningVersion" }, "evidenceIds": { "$ref": "#/$defs/evidenceIds" },
+        "operationId": { "$ref": "#/$defs/uuid" }, "attempt": { "$ref": "#/$defs/attempt" },
+        "option": { "enum": ["IC-E1", "IC-E2", "IC-E3"] },
+        "repair": { "enum": [null, "port-reassignment", "spare-jack"] }, "caveatIds": { "$ref": "#/$defs/cityIds" }
+      },
+      "if": { "properties": { "option": { "enum": ["IC-E1", "IC-E2"] } } },
+      "then": { "properties": { "repair": { "type": "string" } } }
+    },
+    "cityJournal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["personalNotes", "factIds", "mapRoomIds", "hypotheses", "evidence", "assistance"],
+      "properties": {
+        "personalNotes": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/notebook/properties/personalNotes" },
+        "factIds": { "$ref": "#/$defs/cityIds" },
+        "mapRoomIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/cityRoom" } },
+        "hypotheses": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "text", "roomId", "profileId", "caseId", "observerId", "attempt", "configurationRevision", "nextIndex", "assessment"],
+            "properties": {
+              "id": { "$ref": "#/$defs/uuid" }, "text": { "type": "string", "minLength": 1, "maxLength": 512 },
+              "roomId": { "$ref": "#/$defs/cityRoom" }, "profileId": { "$ref": "#/$defs/cityId" }, "caseId": { "$ref": "#/$defs/cityId" },
+              "observerId": { "$ref": "#/$defs/id" }, "attempt": { "$ref": "#/$defs/attempt" }, "configurationRevision": { "$ref": "#/$defs/counter" },
+              "nextIndex": { "$ref": "#/$defs/counter" },
+              "assessment": {
+                "anyOf": [
+                  { "type": "null" },
+                  { "type": "object", "additionalProperties": false, "required": ["evidenceId", "interpretation"],
+                    "properties": { "evidenceId": { "$ref": "#/$defs/uuid" }, "interpretation": { "enum": ["supports", "contradicts"] } } }
+                ]
+              }
+            }
+          }
+        },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+        "assistance": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["roomId", "objectiveId", "hintId", "level", "attempt"],
+            "properties": {
+              "roomId": { "$ref": "#/$defs/cityRoom" }, "objectiveId": { "$ref": "#/$defs/cityId" },
+              "hintId": { "$ref": "#/$defs/cityId" }, "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+              "attempt": { "$ref": "#/$defs/attempt" }
+            }
+          }
+        }
+      }
+    },
+    "scalar": { "type": ["string", "number", "boolean", "null"] },
+    "observedValue": {
+      "anyOf": [
+        { "$ref": "#/$defs/scalar" },
+        { "type": "array", "items": { "anyOf": [
+          { "$ref": "#/$defs/scalar" },
+          { "type": "object", "additionalProperties": { "$ref": "#/$defs/scalar" } }
+        ] } }
+      ]
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "roomId", "observerId", "profileId", "caseId", "attempt", "configurationRevision", "stepId", "tick", "fields", "result", "stale", "staleReason"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" }, "roomId": { "type": "string", "pattern": "^(spec001:R|spec002:C)(0[1-9]|1[0-2])$" }, "observerId": { "$ref": "#/$defs/id" },
+        "profileId": { "$ref": "#/$defs/id" }, "caseId": { "$ref": "#/$defs/id" },
+        "attempt": { "$ref": "#/$defs/attempt" }, "configurationRevision": { "$ref": "#/$defs/counter" },
+        "stepId": { "type": "string", "minLength": 1 }, "tick": { "$ref": "#/$defs/counter" },
+        "traceIndex": { "$ref": "#/$defs/counter", "description": "Zero-based position in the original played trace, before journal selection. Earlier observations can omit this field." },
+        "fields": { "type": "object", "minProperties": 1, "propertyNames": { "type": "string", "minLength": 1 },
+          "additionalProperties": { "$ref": "#/$defs/observedValue" } },
+        "result": { "type": "string", "minLength": 1 },
+        "stale": { "type": "boolean" }, "staleReason": { "type": ["null", "string"], "minLength": 1 }
+      },
+      "if": { "properties": { "stale": { "const": true } } },
+      "then": { "properties": { "staleReason": { "type": "string" } } },
+      "else": { "properties": { "staleReason": { "type": "null" } } }
+    }
+  }
+}

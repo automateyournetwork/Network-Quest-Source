@@ -1,0 +1,82 @@
+{
+  "id": "spec002:C10",
+  "name": "Chain Ferry",
+  "profileId": "spec002:C10-lacp-v1",
+  "observerId": "spec002:C10-twin-capstans",
+  "lessonId": "spec002:DL08",
+  "speaker": "LACP Chainwright",
+  "dialogue": [
+    "“The clerk counted two chains, so he charged us two fares. I showed him the single port on my ticket.”",
+    "“One chain went slack. The clerk cancelled the ferry. Then his cancellation arrived aboard it.”",
+    "“Try crossings I and II. Can the remaining chain carry a letter? Check the desk stamp before you promise anything.”"
+  ],
+  "inspection": "Each drum watches one copper link. The shared dial reads port-channel 7, or Po7. Ask which links can carry letters together and how many the ferry requires. Then send three marked frames to the desk.",
+  "destination": "02:00:00:00:20:aa",
+  "frames": [
+    { "mark": "F1", "source": "02:00:00:00:20:10" },
+    { "mark": "F2", "source": "02:00:00:00:20:11" },
+    { "mark": "F3", "source": "02:00:00:00:20:10" }
+  ],
+  "readings": {
+    "normal": { "carrier": true, "peer": "Quay", "speedMbps": 100, "duplex": "full", "accessVid": 20 },
+    "lost": { "carrier": false, "peer": "Quay", "speedMbps": null, "duplex": null, "accessVid": 20 },
+    "slow": { "carrier": true, "peer": "Quay", "speedMbps": 10, "duplex": "full", "accessVid": 20 },
+    "half": { "carrier": true, "peer": "Quay", "speedMbps": 100, "duplex": "half", "accessVid": 20 },
+    "district": { "carrier": true, "peer": "Quay", "speedMbps": 100, "duplex": "full", "accessVid": 10 },
+    "otherPeer": { "carrier": true, "peer": "Elsewhere", "speedMbps": 100, "duplex": "full", "accessVid": 20 }
+  },
+  "crossings": {
+    "dock-initiates": {
+      "name": "I · First departure", "dock": "active", "quay": "passive", "m1": "normal", "m2": "normal", "minimum": null, "desk": true,
+      "worked": "Dock starts the negotiation and Quay can answer. Look for two eligible links and only one spanning-tree port."
+    },
+    "lose-second": {
+      "name": "II · A slack chain", "dock": "active", "quay": "passive", "m1": "normal", "m2": "lost", "minimum": null, "desk": true,
+      "worked": "Compare I with II. The same minimum of one still applies. Can m1 handle F2 as well as F1?"
+    },
+    "minimum-met": {
+      "name": "III · A stricter tide", "dock": "active", "quay": "passive", "m1": "normal", "m2": "normal", "minimum": 2, "desk": true,
+      "worked": "Both members qualify. Check whether the minimum of two is met. Count one hundred per carrying link."
+    },
+    "below-minimum": {
+      "name": "IV · Stranded", "dock": "active", "quay": "passive", "m1": "normal", "m2": "lost", "minimum": 2, "desk": true,
+      "worked": "The same chain went slack as in II. This time the ferry requires two eligible links. See which links carry data after that check."
+    },
+    "desk-offline": {
+      "name": "V · No clerk", "dock": "active", "quay": "passive", "m1": "normal", "m2": "normal", "minimum": null, "desk": false,
+      "worked": "Start at the Quay column. Now read one more column to the right. The desk has its own separate cable."
+    },
+    "both-initiate": {
+      "name": "VI · Two callers", "dock": "active", "quay": "active", "m1": "normal", "m2": "normal", "minimum": null, "desk": true,
+      "worked": "Both ends can initiate. Which marks share the same source address and use the same member?"
+    },
+    "quay-initiates": {
+      "name": "VII · Quay calls", "dock": "passive", "quay": "active", "m1": "normal", "m2": "normal", "minimum": null, "desk": true,
+      "worked": "Quay can start the exchange even when Dock waits. Check Po7 before counting the marks at the desk."
+    },
+    "no-initiator": {
+      "name": "VIII · After you", "dock": "passive", "quay": "passive", "m1": "normal", "m2": "normal", "minimum": null, "desk": true,
+      "worked": "Both carriers are present. Look at the two modes. Who begins the negotiation on a fresh start?"
+    },
+    "lose-first": {
+      "name": "IX · Other chain", "dock": "active", "quay": "passive", "m1": "lost", "m2": "normal", "minimum": null, "desk": true,
+      "worked": "The first link is down this time. Check whether F1 and F3 can use the second link instead."
+    },
+    "different-peer": {
+      "name": "X · Wrong pier", "dock": "active", "quay": "passive", "m1": "normal", "m2": "otherPeer", "minimum": null, "desk": true,
+      "worked": "The other pier belongs to an independent bridge. Which links actually reach Quay?"
+    },
+    "different-speed": {
+      "name": "XI · Slow drum", "dock": "active", "quay": "passive", "m1": "normal", "m2": "slow", "minimum": null, "desk": true,
+      "worked": "Dock requires 100 Mb/s per member here. Count only the compatible links that Po7 can use."
+    },
+    "half-duplex": {
+      "name": "XII · Taking turns", "dock": "active", "quay": "passive", "m1": "normal", "m2": "half", "minimum": null, "desk": true,
+      "worked": "Po7 requires full duplex on each member. Check the duplex of both links before counting them."
+    },
+    "different-access-vlan": {
+      "name": "XIII · Stranger’s key", "dock": "active", "quay": "passive", "m1": "normal", "m2": "district", "minimum": 2, "desk": true,
+      "worked": "Both lamps show carrier. Compare each access VLAN with the group’s 20, then check the minimum of two."
+    }
+  }
+}

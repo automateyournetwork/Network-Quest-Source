@@ -1,0 +1,57 @@
+/* Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: Apache-2.0 */
+.nq-game .nq-window-active.nq-credits {
+  color: #fff0cb;
+  background: linear-gradient(115deg, #12383b, #0d282b 46%);
+  border-color: #d7ac70;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 1em;
+}
+.nq-game .nq-window-active.nq-credits h2 {
+  font-size: 1.8em;
+  color: #efb66e;
+  padding-bottom: .22em;
+  border-bottom: 3px double #9d835d;
+  margin-bottom: .36em;
+}
+.nq-game .nq-window-active.nq-credits h3 {
+  font: 600 1.22em/1.24 Georgia, serif;
+  margin: .9em 0 .28em;
+  color: #efb66e;
+}
+.nq-game .nq-window-active.nq-credits p {
+  margin: .32em 0 .75em;
+}
+.nq-game .nq-credits button.nq-sticky-close {
+  position: static;
+  box-shadow: none;
+  margin: 0 0 .65em 1em;
+}
+.nq-game .nq-credits .nq-credit-links {
+  border-top: 1px solid #9d835d;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4em;
+}
+.nq-game .nq-credit-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .42em .3em;
+  text-underline-offset: .2em;
+}
+@media (max-width: 40rem) {
+  .nq-game .nq-credits button.nq-sticky-close {
+    float: none;
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
+/* The menu's base size otherwise resets the player's Text size when the
+   outer title window yields to the credits dialog. */
+.nq-game .nq-menu:has(> .nq-credits.nq-window-active) {
+  font-size: inherit;
+}
+.nq-game .nq-credits h2:focus-visible {
+  outline-offset: .08em;
+}

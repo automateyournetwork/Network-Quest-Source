@@ -1,0 +1,46 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* The mounted camera retires the engraving only after its first frame.
+   The menu, target names, doors and staff calls remain native controls. */
+.city-print[data-model=ready] > :not(.iron-model) { visibility:hidden; }
+.city-station[data-mode=text] .city-recast { display:none; }
+.city-street:has(.city-recast) .city-scenery {
+  border:3px ridge #c69453; padding:.42em .9em; border-radius:.42em;
+  font-weight:bold; color:var(--ivory);
+  background:repeating-linear-gradient(117deg,#071c2130 0 1px,transparent 1px 4px),#103536ed;
+}
+.city-station:has(.city-recast) .city-folio[data-kind=speech] .city-speaker {
+  border:3px ridge #ce8f47; border-radius:.35em 1.15em; padding:.32em;
+  background:radial-gradient(#286664,#0b252f); object-fit:contain;
+}
+.city-station:has(.city-recast) .city-folio[data-kind=book] .city-page {
+  background:radial-gradient(ellipse 1em .23em at .27em 2em,#ffeabe 32%,#bd7844 52%,#502b1c 66%,transparent 76%) left top / 1.45em 3.96em repeat-y,
+    linear-gradient(90deg,#613523 .45em,#69311c .73em,#c7996d .8em,#fff0cc 1.62em,#ffe4b4);
+}
+@container canopy (width > 50em) {
+  .city-station .city-street:has(.city-print[data-model=ready]) .city-call {
+    left:var(--staff-seat,15%); top:calc(50% + 13.7cqw); transform:translate(-50%,-50%);
+    color:#ffebbd; border-radius:.22em;
+    background:linear-gradient(178deg,#24535a,#0a262c); border:3px ridge #eeb675;
+  }
+  .city-station[data-station="spec002:C06"] .city-call { --staff-seat:13%; }
+  .city-station .city-street:has(.city-print[data-model=ready]) .city-workbench {
+    top:calc(50% + 10.3cqw);
+  }
+  .city-station .city-street:has(.city-print[data-model=ready]) .city-call::before {
+    content:""; position:absolute; inset:auto 4% 100%; width:92%; height:10cqw; display:block;
+  }
+  .city-station .city-street:has(.city-print[data-model=ready]) .city-instrument {
+    position:relative; border-radius:.26em;
+  }
+  .city-station .city-street:has(.city-print[data-model=ready]) .city-instrument::before {
+    content:""; position:absolute; height:19cqw; width:29cqw; bottom:100%; left:50%; transform:translateX(-50%);
+  }
+  .city-station:has(.city-recast) .city-folio[data-kind=speech] { margin-block:auto 3.5%; }
+}
+@container canopy (max-width:50em) {
+  .city-station .city-print[data-model=ready] {
+    flex:0 0 auto; width:100%; height:auto; aspect-ratio:1200 / 540;
+  }
+  .city-station .city-street:has(.city-recast) { background:#0d272f; }
+  .city-station .city-street:has(.city-recast) .city-view { max-width:100%; }
+}

@@ -1,0 +1,50 @@
+{
+  "type": "review",
+  "assetId": "spec001:ASSET-PR024",
+  "hashes": [
+    "e020fe881715035e0c1c92efe8be0f2acb8da23eda240fb7e0e1e18a43b630fd",
+    "27d968a768c5b608fbd5d494208673de58e44c6b05b547ee768542e29812aa45"
+  ],
+  "status": "passed",
+  "actor": "tool",
+  "reviewer": "/root/loop128_t111",
+  "date": "2026-11-27",
+  "environment": "Mac16,7 arm64; Blender 5.2.1 LTS 9e2066aef7ef; strict local HTTPS, Firefox 159.0, Node 26.13.1, Three.js 0.187.0.",
+  "details": {
+    "findings": "Decoded embedded GLB positions and triangle indices. The export fits the native bounds after the Y-up axis conversion and fits the frozen candidate envelope.",
+    "methods": [
+      "binary-inspection",
+      "native-browser-decode"
+    ],
+    "tool": "Python struct, Firefox 159.0, Three.js 0.187.0",
+    "observedPaths": [
+      "assets-src/props/R03-R04/PR024.blend",
+      "public/assets/models/R03-R04/PR024.glb"
+    ],
+    "binaryReport": "docs/evidence/spec001/prop-production/T111/glb-structure.json",
+    "measurement": {
+      "glbSha256": "27d968a768c5b608fbd5d494208673de58e44c6b05b547ee768542e29812aa45",
+      "rootIdentity": "PR024",
+      "glbBoundsYUp": [
+        [
+          -0.5782592445611954,
+          0.0,
+          -0.29999664425849915
+        ],
+        [
+          0.5782592445611954,
+          0.6499999761581421,
+          0.29999662935733795
+        ]
+      ],
+      "nativeAxisConversionMaxErrorMetres": 4.4561195400305564e-08,
+      "embeddedImages": 0,
+      "drawPrimitives": 7,
+      "trianglesAcrossIndexedPrimitives": 2324,
+      "positionAndIndexDecoded": true,
+      "withinCandidateEnvelope": true,
+      "materialAlphaModeVerified": true
+    }
+  },
+  "check": "structure"
+}

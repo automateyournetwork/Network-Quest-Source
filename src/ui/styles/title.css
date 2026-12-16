@@ -1,0 +1,217 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* The title itself is a cover. Its nested dialogs still belong to the frame. */
+.nq-game[data-playing=false] {
+  --petrol: #092128;
+  --brass: #efbe70;
+  width: 100%;
+  max-height: none;
+  border: 0;
+  background: var(--petrol);
+}
+.nq-game[data-playing=false] > .nq-game-chrome {
+  position: absolute;
+  z-index: 21;
+  inset: 24px 24px auto auto;
+  max-width: calc(100% - 48px);
+  padding: 0;
+  border: 0;
+  background: none;
+  min-height: 0;
+}
+.nq-game[data-playing=false] .nq-game-chrome[inert] { visibility: hidden; }
+.nq-game[data-playing=false] :is(.nq-game-brand, .nq-game-location) { display: none; }
+.nq-game[data-playing=false] .nq-game-chrome button {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  padding-inline: .85em;
+  background: var(--petrol);
+  color: #ffedc3;
+  border-color: #e5b96f;
+  box-shadow: 0 2px 6px #0007;
+}
+.nq-game[data-playing=false] .nq-frame-key { display: block; width: 24px; height: 24px; flex-shrink: 0; }
+.nq-game[data-playing=false] .nq-game-chrome button:hover { background: #20474a; }
+
+.nq-game .nq-title-window.nq-window-active {
+  --gutter: clamp(18px, 4vw, 5rem);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(18px, 38vh - 255px, 190px) 50% 12px var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+  scrollbar-gutter: auto;
+  background: radial-gradient(ellipse at 27% 26%, #12383a, transparent 46%), var(--petrol);
+}
+.nq-title-window.nq-window-active > :not(.nq-window-bar) {
+  flex: none;
+  width: min(100%, 42em);
+}
+.nq-title-window:not(.nq-window-active) .nq-cover { display: none; }
+.nq-title-window.nq-window-active .nq-cover img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 51%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 67%;
+  mask-image: linear-gradient(90deg, transparent, #000a 11%, #000 23%);
+  pointer-events: none;
+  user-select: none;
+}
+.nq-title-window.nq-window-active .nq-cover svg {
+  display: block;
+  width: min(55%, 16em);
+  margin: 0 auto .35em;
+  stroke: var(--brass);
+  stroke-width: 1.3;
+  fill: none;
+}
+.nq-game .nq-title-window .nq-cover h1 {
+  margin: 0;
+  font: 700 min(5.95vw, 6.3em, max(4em, 10.8vh))/.95 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: #fff1cd;
+  text-shadow: 0 2px #96693c, 0 4px #3f2c20, 0 7px 10px #04171e;
+}
+.nq-cover h1 span {
+  display: block;
+  font-size: 1.29em;
+  letter-spacing: .065em;
+  color: #ffd78a;
+}
+.nq-game .nq-title-window .nq-cover p {
+  margin: .68em 0 0;
+  font: min(1.63vw, 1.45em)/1.3 Georgia, serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #ffda98;
+}
+.nq-game .nq-title-window .nq-menu > .nq-shell-controls {
+  container-type: inline-size;
+  width: min(100%, 17.5em);
+  justify-content: center;
+  align-items: center;
+  gap: .38em .25em;
+  margin: clamp(1em, 2.8vh, 2em) auto .25em;
+}
+.nq-title-window .nq-menu > .nq-shell-controls button {
+  flex-grow: 1;
+  max-width: 100%;
+  font: 1.1em/1.25 Georgia, serif;
+  padding: .4em;
+  margin: 0;
+  min-width: 0;
+  color: #ffedcd;
+  text-align: center;
+  background: none;
+  border: 1px solid transparent;
+}
+.nq-title-window .nq-menu > .nq-shell-controls button[aria-disabled=true] { color: #c7cbbb; }
+.nq-title-window .nq-menu > .nq-shell-controls button:hover {
+  color: #fff4d9;
+  background: #234346;
+  border-color: #b68b4c;
+}
+.nq-title-window .nq-menu > .nq-shell-controls button:first-child {
+  flex-basis: 100%;
+  font-size: 1.43em;
+  font-weight: bold;
+  padding: .51em .35em;
+  color: #13282b;
+  background:
+    radial-gradient(circle at 6% 50%, #734519 2px, transparent 3px),
+    radial-gradient(circle at 94% 50%, #734519 2px, transparent 3px),
+    linear-gradient(#ffdc94, #e8ac59);
+  border-color: #ffe4a8;
+  box-shadow: inset 0 0 0 3px #dc9f50, inset 0 0 0 4px #915e2c, 0 3px #734519, 0 6px 12px #03181c;
+}
+.nq-title-window .nq-menu > .nq-shell-controls button:first-child:hover {
+  background: linear-gradient(#fff0bc, #ffc668);
+}
+@container (width < 17em) {
+  .nq-title-window .nq-menu > .nq-shell-controls button {
+    flex-basis: 100%;
+  }
+  .nq-title-window .nq-menu > .nq-shell-controls button:first-child {
+    font-size: 1.25em;
+    background: #ffd080;
+  }
+}
+.nq-title-window .nq-menu > .nq-shell-controls button:focus-visible,
+.nq-title-window .nq-guide-links a:focus-visible {
+  outline: 3px solid #a2ffff;
+  outline-offset: 2px;
+}
+.nq-game .nq-title-window .nq-menu > p,
+.nq-game .nq-title-window .nq-save > p,
+.nq-game .nq-title-window .nq-guide-links > p {
+  font-size: .9em;
+  margin: .28em 0;
+  line-height: 1.35;
+  color: #c9d9d3;
+  text-wrap: pretty;
+}
+.nq-game .nq-title-window .nq-menu > .nq-edition {
+  color: #fff1d8;
+  font-size: 1em;
+  line-height: 1.45;
+  margin-block: .65em;
+}
+.nq-game .nq-title-window .nq-guide-links {
+  order: 1;
+  max-width: 36em;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
+  gap: 0 1em;
+  margin-top: .55em;
+  padding: .4em 0 0;
+  font-size: .93em;
+  border-top: 1px solid #a48f62;
+}
+.nq-game .nq-title-window .nq-guide-links > p { grid-column: 1 / -1; }
+.nq-game .nq-title-window .nq-guide-links a {
+  justify-content: center;
+  line-height: 1.35;
+  padding-block: .22em;
+  text-wrap: balance;
+}
+
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .nq-game[data-playing=false]:has(.nq-title-window.nq-window-active) { overflow: auto; }
+  .nq-game[data-playing=false] > .nq-game-chrome { inset: 12px auto auto 12px; }
+  .nq-game[data-playing=false] .nq-game-chrome button { flex: none; max-width: 100%; }
+  .nq-game .nq-title-window.nq-window-active {
+    --opening: max(120px, min(31vh, 57vw, 365px));
+    position: relative;
+    padding: var(--opening) var(--gutter) 20px;
+    flex: none;
+    height: auto;
+    min-height: 100%;
+    isolation: isolate;
+  }
+  .nq-title-window.nq-window-active .nq-cover img {
+    z-index: -1;
+    width: 100%;
+    height: calc(var(--opening) + 58px);
+    object-position: 50% 46%;
+    mask-image: linear-gradient(#000 61%, transparent);
+  }
+  .nq-title-window.nq-window-active .nq-cover svg { width: min(50%, 13em); }
+  .nq-game .nq-title-window .nq-cover h1 { font-size: min(12.4vw, 4.65em); }
+  .nq-game .nq-title-window .nq-cover p {
+    font-size: clamp(.85em, 4.25vw, 1.25em);
+    letter-spacing: min(.14em, .55vw);
+    text-wrap: balance;
+  }
+}

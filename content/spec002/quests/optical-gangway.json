@@ -1,0 +1,56 @@
+{
+  "id": "spec002:X2",
+  "title": "One gangway short",
+  "profile": "spec002:X2-optical-ferry-v1",
+  "ferry": "spec002:C10",
+  "vault": "spec001:R06",
+  "loan": "spec001:R06-prism-meter",
+  "bench": "spec002:C10-optical-bench",
+  "observer": "spec002:C10-Po7-desk",
+  "premise": "“I can still post a letter,” says the Optical Diver. “Can you tell me which gangway took it? I’d like to know before I dive.”",
+  "readings": {
+    "optical-low": { "compatible": true, "receiveDbm": -13 },
+    "optical-boundary": { "compatible": true, "receiveDbm": -12 },
+    "optical-wrong-pair": { "compatible": false, "receiveDbm": -12 }
+  },
+  "setups": {
+    "weak-member": {
+      "name": "I · Slack chain",
+      "change": "Inspect the absent second member.",
+      "revision": 1, "tick": 0, "physical": "optical-low", "m2Carrier": false, "m2AccessVid": 10, "minimum": null
+    },
+    "misassigned": {
+      "name": "II · Repair the optical connection",
+      "change": "Refit the matched optical connection. Keep the local assignment.",
+      "revision": 2, "tick": 10, "physical": "optical-boundary", "m2Carrier": true, "m2AccessVid": 10, "minimum": null
+    },
+    "rejoined": {
+      "name": "III · Set Dock d2 to VLAN 20",
+      "change": "Use the repaired connection. Match Dock d2 to Po7 on VLAN 20.",
+      "revision": 3, "tick": 20, "physical": "optical-boundary", "m2Carrier": true, "m2AccessVid": 20, "minimum": null
+    },
+    "two-required": {
+      "name": "IV · Require both members",
+      "change": "Take setup II and require two eligible links at both ends.",
+      "revision": 4, "tick": 30, "physical": "optical-boundary", "m2Carrier": true, "m2AccessVid": 10, "minimum": 2
+    },
+    "low-margin-delivers": {
+      "name": "V · Add loss",
+      "change": "Take setup III and increase loss on the second member.",
+      "revision": 5, "tick": 40, "physical": "optical-low", "m2Carrier": true, "m2AccessVid": 20, "minimum": null
+    },
+    "wrong-pair": {
+      "name": "VI · Swap the module",
+      "change": "Take setup III and fit a different optical module.",
+      "revision": 6, "tick": 50, "physical": "optical-wrong-pair", "m2Carrier": false, "m2AccessVid": 20, "minimum": null
+    }
+  },
+  "findings": {
+    "repaired": "Both carrying · m2 meets reserve",
+    "degraded-optical-reserve": "Only m1 carrying · m2 short on reserve",
+    "delivered-reserve-unmet": "F2 via m2 · reserve short",
+    "degraded-incompatible-optics": "Only m1 carrying · mismatched optics",
+    "degraded-member-excluded": "Only m1 carrying · local VLAN mismatch",
+    "below-minimum": "Too few eligible · Po7 down"
+  }
+}

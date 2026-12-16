@@ -1,0 +1,574 @@
+{
+  "kind": "room",
+  "schemaVersion": 1,
+  "episodeId": "spec001",
+  "contentVersion": "1.0.0",
+  "id": "spec001:R01",
+  "presentationMode": "realtime-3d",
+  "description": "The lift descends through basalt ribs and stops with the dignified cough of a machine hoping nobody heard that. Its cage opens onto a broad landing. Photon waits by the call panel: POWER lit, LINK unlit. Your satchel hangs within reach, the labeled training conduit runs toward the workshop, and a clear doorway lets you leave or return at any time.",
+  "walkRegions": [
+    {
+      "id": "spec001:WALK-R01",
+      "label": "Clear lift landing",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 6
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "toRoomId": "spec001:R02",
+      "label": "Walk to The Titan's Workshop",
+      "walkRegionId": "spec001:WALK-R01"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "spec001:HOTSPOT-power",
+      "subjectId": "spec001:PR002",
+      "label": "Power indication",
+      "description": "The call panel carries a lit indicator explicitly labeled POWER. The separate LINK indicator is farther right.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "The power lamp is an indicator, not a switch or a conversationalist. Look at it to record what it says, then compare the separate link indication.",
+      "evidenceIds": [
+        "spec001:FACT-power"
+      ],
+      "actionIds": [
+        "spec001:ACTION-observe-power"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-link",
+      "subjectId": "spec001:PR006",
+      "label": "Link indication",
+      "description": "A dark indicator labeled LINK sits beside the arrival tube. Its label and state are available as text.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "Talking to the lamp produces no additional illumination. Look at the link indication, then inspect the path; do not infer a cause from darkness alone.",
+      "evidenceIds": [
+        "spec001:FACT-link"
+      ],
+      "actionIds": [
+        "spec001:ACTION-observe-link"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-path",
+      "subjectId": "spec001:PR003",
+      "label": "Physical path",
+      "description": "A safely isolated training selector and labeled conduits lead toward the workshop. Service loop: 95 m; direct conduit: 85 m; shared workshop patch lead: 10 m. Use the inspection kit for a current reading. Change physical path moves the selector, so old readings become stale.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "Walk along the marked floor, not into the conduit. Look at its labels or Use the inspection kit; the supported selector changes this fictional training path without consuming a tool.",
+      "evidenceIds": [
+        "spec001:FACT-inspection"
+      ],
+      "actionIds": [
+        "spec001:ACTION-inspect-path",
+        "spec001:ACTION-path-short",
+        "spec001:ACTION-path-long"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-photon",
+      "subjectId": "spec001:CH03",
+      "label": "Photon the Firefly",
+      "description": "Photon hovers beside the labels rather than covering them. An enthusiastic guide with no required magical diagnostic power.",
+      "verbs": [
+        "look",
+        "talk"
+      ],
+      "unsupportedVerbText": "Photon politely declines to be inserted into a socket. Talk for a clue, or use the ordinary inspection kit on the path.",
+      "evidenceIds": [
+        "spec001:FACT-photon-clue"
+      ],
+      "actionIds": [
+        "spec001:ACTION-talk-photon"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-satchel",
+      "subjectId": "spec001:PR005",
+      "label": "Apprentice satchel",
+      "description": "Your satchel contains one reusable inspection kit. Take it here or accept Photon's pointing-out; either route issues the same single kit. Inventory displays Quantity: 1.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "The satchel is already on your side. Use Take inspection kit; it is yours without a puzzle, purchase or recruited ally.",
+      "evidenceIds": [],
+      "actionIds": [
+        "spec001:ACTION-take-kit"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-capsule",
+      "subjectId": "spec001:PR009",
+      "label": "Message capsule",
+      "description": "A transparent window highlights two payload bytes inside a larger opaque frame. The highlighted bytes belong to this message; the rest of the frame stays outside this exercise.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "That approach will not help here. Look for a description, or choose one of the listed actions; every useful action also has a labeled control.",
+      "evidenceIds": [
+        "spec001:FACT-packet-context"
+      ],
+      "actionIds": [
+        "spec001:ACTION-packet-context"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-plaque",
+      "subjectId": "spec001:PR004",
+      "label": "Orientation plaque",
+      "description": "Walk moves between safe floor anchors. Look describes or records. Talk opens readable dialogue. Use applies an offered tool or action. W/L/T/U select those verbs; I opens Inventory, N Notebook, C Compendium. Tab and Enter reach the same controls. Typing in a note never triggers a shortcut.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "That approach will not help here. Look for a description, or choose one of the listed actions; every useful action also has a labeled control.",
+      "evidenceIds": [],
+      "actionIds": []
+    }
+  ],
+  "characterIds": [
+    "spec001:CH01",
+    "spec001:CH03"
+  ],
+  "propInstances": [
+    {
+      "instanceId": "r01-pr001",
+      "propId": "spec001:PR001",
+      "description": "Lift cage.",
+      "assetId": "spec001:ASSET-PR001"
+    },
+    {
+      "instanceId": "r01-pr002",
+      "propId": "spec001:PR002",
+      "description": "lift call panel.",
+      "assetId": "spec001:ASSET-PR002"
+    },
+    {
+      "instanceId": "r01-pr003",
+      "propId": "spec001:PR003",
+      "description": "signal arrival tube.",
+      "assetId": "spec001:ASSET-PR003"
+    },
+    {
+      "instanceId": "r01-pr004",
+      "propId": "spec001:PR004",
+      "description": "orientation plaque.",
+      "assetId": "spec001:ASSET-PR004"
+    },
+    {
+      "instanceId": "r01-pr005",
+      "propId": "spec001:PR005",
+      "description": "apprentice satchel.",
+      "assetId": "spec001:ASSET-PR005"
+    },
+    {
+      "instanceId": "r01-pr006",
+      "propId": "spec001:PR006",
+      "description": "broken link lamp.",
+      "assetId": "spec001:ASSET-PR006"
+    },
+    {
+      "instanceId": "r01-pr007",
+      "propId": "spec001:PR007",
+      "description": "insulated handrail.",
+      "assetId": "spec001:ASSET-PR007"
+    },
+    {
+      "instanceId": "r01-pr008",
+      "propId": "spec001:PR008",
+      "description": "entry turnstile.",
+      "assetId": "spec001:ASSET-PR008"
+    },
+    {
+      "instanceId": "r01-pr009",
+      "propId": "spec001:PR009",
+      "description": "message capsule.",
+      "assetId": "spec001:ASSET-PR009"
+    },
+    {
+      "instanceId": "r01-pr010",
+      "propId": "spec001:PR010",
+      "description": "welcome automaton pedestal.",
+      "assetId": "spec001:ASSET-PR010"
+    }
+  ],
+  "safePositions": [
+    {
+      "id": "spec001:R01.entry",
+      "walkRegionId": "spec001:WALK-R01",
+      "point": {
+        "x": 5,
+        "y": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "spec001:FACT-power",
+      "roomId": "spec001:R01",
+      "subjectIds": [
+        "spec001:PR002"
+      ],
+      "kind": "observation",
+      "text": "Power indication: lit. The call panel reports power at the lift. Power indication does not prove a data link. Source: lift call panel; observed in The Arrival Lift.",
+      "ruleIds": [
+        "spec001:PHY01"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-link",
+      "roomId": "spec001:R01",
+      "subjectIds": [
+        "spec001:PR006"
+      ],
+      "kind": "observation",
+      "text": "Link indication: unlit. The separate link lamp reports no indicated link. The lamp is not a diagnosis of the cause. End-to-end service is not proven. Source: link indicator beside the arrival tube; observed in The Arrival Lift.",
+      "ruleIds": [
+        "spec001:PHY01"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-inspection",
+      "roomId": "spec001:R01",
+      "subjectIds": [
+        "spec001:PR003",
+        "spec001:PROFILE-COPPER-100"
+      ],
+      "kind": "measurement",
+      "text": "Physical inspection. Trace Lift Sender A through the selected conduit and the 10 m workshop patch lead to Workshop Receiver B. The service-loop conduit is 95 m (105 m total); the direct conduit is 85 m (95 m total). These are the supplied T02/T01 lengths in the fictional PROFILE-COPPER-100, whose inclusive limit is 100 m. Record the selected path and measured result at the current configuration and attempt. Valid inspection recorded means the inspection was performed, even when length exceeds the profile. It does not mean the link or a service works. A changed path leaves the old result stale until a new inspection. Source: labeled training conduit and inspection kit in The Arrival Lift; PHY04; T01/T02.",
+      "ruleIds": [
+        "spec001:PHY04",
+        "spec001:STATE01"
+      ],
+      "requiresFreshMeasurement": true,
+      "readings": [
+        {
+          "name": "Channel length",
+          "unit": "m"
+        }
+      ]
+    },
+    {
+      "id": "spec001:FACT-photon-clue",
+      "roomId": "spec001:R01",
+      "subjectIds": [
+        "spec001:CH03"
+      ],
+      "kind": "context",
+      "text": "Power and communication. Power indication does not prove a data link. Look at power and link separately, then inspect the physical path. A clue can suggest a test without supplying its result. Source: Photon the Firefly in The Arrival Lift; PHY01 / S08.",
+      "ruleIds": [
+        "spec001:PHY01"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-packet-context",
+      "roomId": "spec001:R01",
+      "subjectIds": [
+        "spec001:PR009",
+        "spec001:PROFILE-PACKET"
+      ],
+      "kind": "context",
+      "text": "The capsule window highlights payload bytes 0x4E 0x51: 01001110 01010001 (NQ), inside an opaque upper-interface frame. These highlighted bytes are not the whole frame. The packet journey will compare a supplied known pattern after the physical path is evaluated; that toy comparison is not universal error detection or a simulation of higher-layer service. Source: PROFILE-PACKET; PHY11 / S01, S02, S12.",
+      "ruleIds": [
+        "spec001:PHY11"
+      ],
+      "requiresFreshMeasurement": false
+    }
+  ],
+  "ambience": {
+    "text": "The lift motor settles to a hum; the link lamp remains dark. Nothing essential depends on hearing the motor.",
+    "assetIds": [
+      "spec001:ASSET-AMBIENCE-R01"
+    ]
+  },
+  "futureDoorIds": [],
+  "mediaBindings": [
+    {
+      "assetId": "spec001:ASSET-ARCH-R01",
+      "contentId": "spec001:R01",
+      "use": "room-architecture",
+      "exportPath": "public/assets/models/R01-architecture.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR001",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR001.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR002",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR002.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR006",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR006.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR003",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR003.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR004",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR004.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR005",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR005.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR007",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR007.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR008",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR008.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR009",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR009.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR010",
+      "contentId": "spec001:R01",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R01-PR010.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH01",
+      "contentId": "spec001:R01",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH01.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH03",
+      "contentId": "spec001:R01",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH03.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R01-background",
+      "contentId": "spec001:R01",
+      "use": "background",
+      "exportPath": "public/assets/images/R01/background.png",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R01-midground",
+      "contentId": "spec001:R01",
+      "use": "midground",
+      "exportPath": "public/assets/images/R01/midground.png",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R01-foreground",
+      "contentId": "spec001:R01",
+      "use": "foreground",
+      "exportPath": "public/assets/images/R01/foreground.png",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-001",
+      "contentId": "spec001:DIALOGUE-VOICE-001",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/auditions/narrator-001.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-035",
+      "contentId": "spec001:DIALOGUE-VOICE-035",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/auditions/photon-035.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-MUSIC-title",
+      "contentId": "spec001:TITLE",
+      "use": "music",
+      "exportPath": "public/assets/audio/music/title.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-001",
+      "contentId": "spec001:ACTION-observe-power",
+      "use": "effect",
+      "exportPath": "public/assets/audio/auditions/effect-001.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-023",
+      "contentId": "spec001:ACTION-talk-photon",
+      "use": "effect",
+      "exportPath": "public/assets/audio/auditions/effect-023.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-AMBIENCE-R01",
+      "contentId": "spec001:R01",
+      "use": "ambience",
+      "exportPath": "public/assets/audio/ambience/r01.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-003",
+      "contentId": "spec001:R01",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-003.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-005",
+      "contentId": "spec001:R01",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-005.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-009",
+      "contentId": "spec001:R01",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-009.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-013",
+      "contentId": "spec001:R01",
+      "use": "effect",
+      "exportPath": "public/assets/audio/auditions/effect-013.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-002",
+      "contentId": "spec001:DIALOGUE-VOICE-002",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-002.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-003",
+      "contentId": "spec001:DIALOGUE-VOICE-003",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-003.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-004",
+      "contentId": "spec001:DIALOGUE-VOICE-004",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-004.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-005",
+      "contentId": "spec001:DIALOGUE-VOICE-005",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/auditions/narrator-005.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-006",
+      "contentId": "spec001:DIALOGUE-VOICE-006",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-006.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-036",
+      "contentId": "spec001:DIALOGUE-VOICE-036",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-036.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-037",
+      "contentId": "spec001:DIALOGUE-VOICE-037",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-037.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-038",
+      "contentId": "spec001:DIALOGUE-VOICE-038",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-038.mp3",
+      "interactiveOrEvidence": false
+    }
+  ],
+  "illustrationBindings": [
+    {
+      "assetId": "spec001:ASSET-ILLUSTRATION-01",
+      "contentId": "spec001:FACT-link",
+      "use": "diagnostic-illustration",
+      "exportPath": "public/assets/illustrations/01.webp",
+      "interactiveOrEvidence": false,
+      "surface": "journal",
+      "alt": "Two separate brass-rimmed lamps. The left lens glows and the right lens is dark.",
+      "caption": "The lift’s power lamp is lit. Its separate link lamp is unlit. Power alone cannot establish communication; these two observations do not identify the fault."
+    },
+    {
+      "assetId": "spec001:ASSET-ILLUSTRATION-02",
+      "contentId": "spec001:FACT-packet-context",
+      "use": "diagnostic-illustration",
+      "exportPath": "public/assets/illustrations/02.webp",
+      "interactiveOrEvidence": false,
+      "surface": "diagnostic",
+      "alt": "A capsule extends beyond a window that exposes just two eight-cell payload tiles.",
+      "caption": "Inside the supplied opaque frame, two highlighted payload bytes spell NQ: 0x4E = 01001110 and 0x51 = 01010001. The capsule continues on both sides of the window. Comparing the highlight tests only the supplied pattern."
+    }
+  ]
+}

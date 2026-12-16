@@ -1,0 +1,238 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+
+/* The front page shares these controls, but has its own composition. */
+.nq-lift-badge, .nq-frame-key, .nq-lift-post {
+  pointer-events: none;
+  user-select: none;
+}
+.nq-lift-badge, .nq-frame-key { display: none; }
+
+.nq-game[data-playing=true] {
+  container: frame / inline-size;
+  border: 3px solid #785134;
+  border-image: linear-gradient(115deg, #543124, #dfa863 17%, #845332 34%, #d8a265 60%, #74432a 89%, #c4995f) 1;
+  background: #0d282b;
+}
+
+/* The hoist runs behind the room. Only unused margins expose the works. */
+.nq-game[data-playing=true] .nq-game-stage {
+  background:
+    radial-gradient(ellipse at center, #163537 18%, transparent 72%),
+    repeating-linear-gradient(124deg, #48807f0b 0 1px, transparent 1px 5px),
+    #071b20;
+  box-shadow: inset 0 0 18px 3px #000a;
+}
+.nq-game[data-playing=true] .nq-game-stage .nq-graybox { background: transparent; }
+.nq-game[data-playing=true] .nq-room-background,
+.nq-game[data-playing=true] .nq-sprite-stage {
+  box-shadow: 0 0 0 1px #0c1515, 0 0 0 2px #997545, 0 0 0 4px #102727, 0 0 25px 5px #000d;
+}
+.nq-lift-post {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  width: auto;
+  opacity: .48;
+}
+.nq-lift-post + .nq-lift-post {
+  inset-inline: auto 0;
+  transform: scaleX(-1);
+}
+
+.nq-game[data-playing=true] > .nq-game-chrome {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 3.85em 18% minmax(0, 1fr) repeat(3, max-content);
+  gap: 0;
+  padding: 5px 12px 6px;
+  border: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fff1cb;
+  text-shadow: 0 2px 1px #001415;
+  background:
+    radial-gradient(ellipse at 42% -60%, #4e716780 2%, transparent 65%),
+    repeating-linear-gradient(123deg, #a3dac509 0 1px, transparent 1px 4px),
+    linear-gradient(#143337, #0d292b 62%, #091e22);
+  box-shadow:
+    inset 0 1px #ffdea666, inset 0 3px #071c1d, inset 0 4px #629d944d,
+    inset 0 -1px #251615, inset 0 -2px #a36d43, inset 0 -3px #e7bd7b,
+    inset 0 -5px #05191b, inset 0 -6px #49797455;
+}
+.nq-game[data-playing=true] .nq-lift-badge {
+  display: block;
+  grid-area: 1 / 1 / 3 / 2;
+  width: 90%;
+  max-height: 48px;
+  filter: drop-shadow(0 2px 1px #0009);
+}
+.nq-game[data-playing=true] .nq-game-brand {
+  display: block;
+  grid-area: 1 / 2;
+  align-self: end;
+  font-size: .85em;
+  letter-spacing: .14em;
+  font-weight: bold;
+  line-height: 1.25;
+  color: #f8cb84;
+}
+.nq-game[data-playing=true] .nq-save-indicator {
+  grid-area: 2 / 2;
+  align-self: start;
+  width: fit-content;
+  max-width: 100%;
+  max-height: calc(2.5em + 4px);
+  padding: 2px 4px;
+  margin-inline-start: -4px;
+  color: #f2e3ca;
+  overflow-wrap: anywhere;
+  font: .8em/1.25 system-ui, sans-serif;
+}
+.nq-game[data-playing=true] .nq-save-indicator:focus-visible {
+  outline-offset: -1px;
+  outline-width: 2px;
+}
+.nq-game[data-playing=true] .nq-game-location {
+  grid-area: 1 / 3 / 3 / 4;
+  display: flex;
+  align-items: center;
+  gap: .68em;
+  margin-inline: .5em .9em;
+  font: 600 1.48em/1.15 Georgia, 'Times New Roman', serif;
+  letter-spacing: .015em;
+  color: #fff2d1;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.nq-game[data-playing=true] .nq-game-location::before,
+.nq-game[data-playing=true] .nq-game-location::after {
+  content: '';
+  flex: 1;
+  height: 12px;
+  background:
+    linear-gradient(45deg, transparent 25%, #f3c484 26% 74%, transparent 75%) right center / 8px 8px no-repeat,
+    linear-gradient(to right, transparent, #d59858) left center / calc(100% - 12px) 1px no-repeat,
+    linear-gradient(to right, transparent, #a67244) calc(100% - 17px) 9px / 35% 1px no-repeat;
+}
+.nq-game[data-playing=true] .nq-game-location::after { transform: scaleX(-1); }
+
+/* One enamel strip, divided by fine copper cuts. */
+.nq-game[data-playing=true] .nq-game-chrome button {
+  display: flex;
+  grid-row: 1 / 3;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  gap: .4em;
+  padding: 3px .77em;
+  border: 0;
+  border-radius: 0;
+  color: #ffedc7;
+  font: 600 .94em/1.18 Georgia, 'Times New Roman', serif;
+  text-shadow: inherit;
+  background:
+    linear-gradient(transparent, #d7ab6f 50%, transparent) left center / 1px 88% no-repeat,
+    linear-gradient(#ffe5b212, #39626211, #06161855);
+  box-shadow: inset 0 1px #dab77d44, inset 0 -1px #0c1311;
+}
+.nq-game[data-playing=true] .nq-game-chrome button:last-of-type {
+  border-right: 1px solid #a27a49;
+}
+.nq-game[data-playing=true] .nq-frame-key {
+  display: block;
+  width: 2.1em;
+  height: 2.1em;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 1px #001213);
+}
+.nq-game[data-playing=true] .nq-game-chrome button:is(:hover, :focus-visible) {
+  color: #fff5dd;
+  background-color: #235456;
+  box-shadow: inset 0 1px #ffd18a, inset 0 -2px #d4aa67;
+}
+.nq-game[data-playing=true] .nq-game-chrome button:active {
+  background-color: #05181a;
+  box-shadow: inset 0 2px 6px #000b;
+}
+
+/* Container em units follow both the game's text slider and browser zoom. */
+@container frame (width < 63em) {
+  .nq-game[data-playing=true] > .nq-game-chrome {
+    grid-template-columns: 3.25em minmax(0, 1fr) repeat(3, max-content);
+    padding-inline: 5px;
+  }
+  .nq-game[data-playing=true] .nq-game-brand,
+  .nq-game[data-playing=true] .nq-game-location::before,
+  .nq-game[data-playing=true] .nq-game-location::after { display: none; }
+  .nq-game[data-playing=true] .nq-game-location {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin: 0;
+    font-size: 1.19em;
+    text-align: start;
+  }
+  .nq-game[data-playing=true] .nq-game-chrome button { padding-inline: .55em; }
+  .nq-game[data-playing=true] .nq-frame-key { width: 1.8em; height: 1.8em; }
+}
+@container frame (width < 42em) {
+  .nq-game[data-playing=true] > .nq-game-chrome {
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1.1fr) minmax(0, .95fr);
+    row-gap: 4px;
+  }
+  .nq-game[data-playing=true] .nq-lift-badge { display: none; }
+  .nq-game[data-playing=true] .nq-game-location {
+    grid-area: 1 / 1;
+    align-self: center;
+    margin-inline-start: 3px;
+    font-size: 1.05em;
+  }
+  .nq-game[data-playing=true] .nq-save-indicator {
+    grid-area: 1 / 2 / 2 / 4;
+    align-self: center;
+    justify-self: end;
+    text-align: end;
+  }
+  .nq-game[data-playing=true] .nq-game-chrome button:is(:first-of-type, .nq-guides-button, :last-of-type) {
+    grid-area: 2 / auto;
+    gap: .25em;
+    padding-inline: 3px;
+    font-size: .88em;
+    overflow-wrap: anywhere;
+  }
+  .nq-game[data-playing=true] .nq-frame-key { width: 1.6em; height: 1.6em; }
+}
+@container frame (width < 22em) {
+  .nq-game[data-playing=true] .nq-frame-key { display: none; }
+  .nq-game[data-playing=true] > .nq-game-chrome {
+    grid-template-columns: minmax(0, 1fr) minmax(3.4em, auto) minmax(2.95em, auto);
+    row-gap: 1px;
+  }
+  .nq-game[data-playing=true] .nq-game-location,
+  .nq-game[data-playing=true] .nq-save-indicator {
+    grid-column: 1 / -1;
+    margin: 0;
+    justify-self: center;
+    text-align: center;
+  }
+  .nq-game[data-playing=true] .nq-save-indicator { grid-row: 2; }
+  .nq-game[data-playing=true] .nq-game-chrome button:is(:first-of-type, .nq-guides-button, :last-of-type) {
+    grid-row: 3;
+  }
+}
+/* At 320 px and doubled text the longest label needs its own line. */
+@container frame (width < 11.5em) {
+  .nq-game[data-playing=true] > .nq-game-chrome {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nq-game[data-playing=true] .nq-game-chrome button:first-of-type {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+  .nq-game[data-playing=true] .nq-game-chrome button:is(.nq-guides-button, :last-of-type) {
+    grid-row: 4;
+  }
+}
+@media (forced-colors: active) {
+  .nq-game[data-playing=true] { border-image: none; }
+  .nq-game[data-playing=true] .nq-game-chrome button { border: 1px solid ButtonText; }
+  .nq-game[data-playing=true] :is(.nq-frame-key, .nq-lift-badge, .nq-lift-post) { visibility: hidden; }
+}

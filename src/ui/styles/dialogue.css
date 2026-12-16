@@ -1,0 +1,208 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+
+/* Keep the conversation below the actors, on top of the inactive command rail. */
+.nq-game:has(.nq-dialogue.nq-window-active) .nq-game-stage[inert] .nq-graybox-pins,
+.nq-game:has(.nq-dialogue.nq-window-active) .nq-game-toolbar[inert] button {
+  visibility: hidden;
+}
+.nq-game .nq-dialogue.nq-window-active {
+  --portrait-size: clamp(156px, 14.5vw, 202px);
+  --inlay: linear-gradient(112deg, #986032, #ffe19c 19%, #9b6633 40%, #f5d087 67%, #a36d39 89%, #ffe6a6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto var(--portrait-size);
+  grid-template-areas:
+    "name    name    portrait"
+    "words   words   portrait"
+    "actions status  portrait";
+  align-items: center;
+  gap: 12px 22px;
+  inset: auto 0 14px;
+  margin: 0 auto;
+  width: min(1090px, calc(100% - 40px));
+  padding: 15px 24px 21px;
+  scrollbar-gutter: auto;
+  scroll-padding-block: 1em;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fff2d6;
+  border: 3px solid transparent;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 89% 0%, #26636355, transparent 60%) padding-box,
+    linear-gradient(135deg, #153638, #0b242a 65%, #102e30) padding-box,
+    var(--inlay) border-box;
+  box-shadow: inset 0 0 0 4px #071b20, inset 0 0 0 5px #b8854c,
+    inset 0 0 32px #0009, 0 0 0 2px #160f0a, 0 8px 36px #000b, 0 0 0 100vmax #020e1547;
+}
+.nq-game .nq-dialogue.nq-window-active:not(:has(.nq-dialogue-portrait)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name name" "words words" "actions status";
+}
+.nq-dialogue-heading {
+  grid-area: name;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+/* A tiny lantern between tapering brass rules. */
+.nq-dialogue-heading::after {
+  content: '';
+  flex: 1;
+  height: 20px;
+  background:
+    radial-gradient(circle, #fff6c8 1px, #e6aa54 2px, #d8974433 4px, transparent 10px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='20' fill='none' stroke='%23c79555'%3E%3Cpath d='M0 10h14l12-3 7 3 7-9 7 9 7-3 12 3h14M14 10l12 3 7-3 7 9 7-9 7 3 12-3'/%3E%3C/svg%3E") center no-repeat,
+    linear-gradient(90deg, transparent, #b07c40 35%, transparent 49% 51%, #b07c40 65%, transparent) center / 100% 1px no-repeat;
+}
+.nq-game .nq-dialogue.nq-window-active h2 {
+  min-width: 0;
+  margin: 0;
+  padding-left: 8px;
+  font-size: 1.65em;
+  letter-spacing: .012em;
+  color: #ffda91;
+  text-shadow: 0 2px 3px #061217;
+}
+.nq-game .nq-dialogue.nq-window-active h2:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: -4px 0 #ffda91;
+}
+.nq-game .nq-dialogue.nq-window-active .nq-dialogue-line {
+  grid-area: words;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1.2em;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.nq-dialogue-portrait {
+  grid-area: portrait;
+  width: 100%;
+  max-width: var(--portrait-size, 180px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid transparent;
+  border-radius: 22px 4px;
+  background: var(--inlay) border-box;
+  box-shadow: 0 0 0 3px #082127, 0 0 0 4px #b88a56, 0 5px 14px #0009;
+}
+.nq-game .nq-dialogue.nq-window-active > .nq-shell-status {
+  grid-area: status;
+  width: fit-content;
+  max-width: 15em;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #b9d7cd;
+  font-style: italic;
+}
+.nq-dialogue-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nq-game .nq-dialogue.nq-window-active button {
+  position: static;
+  float: none;
+  max-width: 100%;
+  margin: 0;
+  min-height: 45px;
+  text-align: center;
+  line-height: 1.2;
+  color: #fae8c7;
+  border: 1px solid #b18850;
+  border-radius: 4px;
+  background: linear-gradient(#244b4d, #153338);
+  box-shadow: inset 0 1px #ffffff16, 0 2px 2px #061218;
+}
+.nq-game .nq-dialogue.nq-window-active .nq-dialogue-heading button {
+  order: 1;
+  background: #0e2529;
+  box-shadow: inset 0 0 0 2px #06161955;
+  border-color: #88754e;
+  padding-inline: .55em;
+  color: #e6cfaa;
+}
+.nq-game .nq-dialogue.nq-window-active button:not([data-action="choose-dialogue"]):hover {
+  color: #fff6dc;
+  background: #285559;
+  border-color: #ffe4af;
+}
+.nq-game .nq-dialogue.nq-window-active [data-action="choose-dialogue"] {
+  font-weight: bold;
+  color: #10272a;
+  background: linear-gradient(115deg, transparent 18%, #ffefba88 28%, transparent 46%),
+    linear-gradient(#ffe4a1, #ddae62);
+  border-color: #ffe9ba;
+  box-shadow: inset 0 0 0 2px #996636, inset 0 -4px #c08c45, 0 2px 3px #071519;
+}
+.nq-game .nq-dialogue.nq-window-active [data-action="choose-dialogue"]:hover {
+  background: #ffebb5;
+}
+.nq-game .nq-dialogue.nq-window-active button:focus-visible {
+  outline: 3px solid #a6f3eb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 940px) {
+  .nq-game .nq-dialogue.nq-window-active {
+    --portrait-size: clamp(96px, 14.5vw, 130px);
+    gap: 9px 16px;
+    inset-block-end: 9px;
+    width: calc(100% - 20px);
+    padding: 15px 18px;
+    grid-template-areas: "name name portrait" "words words portrait" "actions status status";
+  }
+  .nq-game .nq-dialogue.nq-window-active .nq-dialogue-line { font-size: 1.1em; }
+}
+
+/* Reflow on the player's chosen text size as well as the physical viewport. */
+@container frame (max-width: 45em) {
+  .nq-game .nq-dialogue.nq-window-active {
+    --portrait-size: clamp(64px, 21vw, 148px);
+    grid-template-columns: minmax(0, 1fr) var(--portrait-size);
+    grid-template-areas: "name portrait" "words words" "actions actions" "status status";
+  }
+  .nq-game .nq-dialogue.nq-window-active:not(:has(.nq-dialogue-portrait)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "words" "actions" "status";
+  }
+  .nq-game .nq-dialogue.nq-window-active > .nq-shell-status { max-width: 100%; justify-self: center; }
+  .nq-game .nq-dialogue.nq-window-active h2 { font-size: 1.35em; }
+  .nq-dialogue-heading::after { display: none; }
+  .nq-dialogue-actions button { flex: 1 1 4.8em; padding: .3em .25em; }
+  .nq-dialogue-actions [data-action="choose-dialogue"] { flex: 1.5 1 6.6em; }
+}
+@container frame (max-width: 38em) {
+  .nq-game .nq-dialogue.nq-window-active h2 { flex-basis: 100%; }
+}
+@container frame (max-width: 17em) {
+  .nq-game .nq-dialogue.nq-window-active {
+    column-gap: 8px;
+    padding-inline: 12px;
+    grid-template-columns: minmax(0, 1fr) 3.1em;
+    grid-template-areas: "name portrait" "close menu" "words words" "actions actions" "status status";
+  }
+  .nq-game .nq-dialogue.nq-window-active:not(:has(.nq-dialogue-portrait)) {
+    grid-template-columns: minmax(0, 1fr) 3.1em;
+    grid-template-areas: "name name" "close menu" "words words" "actions actions" "status status";
+  }
+  .nq-dialogue-heading { display: contents; }
+  .nq-dialogue-heading h2 { grid-area: name; }
+  .nq-dialogue-portrait { justify-self: center; }
+  .nq-game .nq-dialogue.nq-window-active .nq-dialogue-heading button {
+    font-size: .94em;
+    padding-inline: .15em;
+  }
+  .nq-dialogue-heading .nq-sticky-close { grid-area: close; }
+  .nq-dialogue-heading .nq-panel-game { grid-area: menu; }
+}
+@media (forced-colors: active) {
+  .nq-game .nq-dialogue.nq-window-active { border-color: CanvasText; }
+  .nq-dialogue-heading::after { display: none; }
+  .nq-game .nq-dialogue.nq-window-active :focus-visible { outline: 3px solid Highlight; }
+}

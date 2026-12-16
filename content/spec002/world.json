@@ -1,0 +1,47 @@
+{
+  "episodeId": "spec002",
+  "rooms": [
+    { "id": "spec002:C01", "name": "Threshold Customs", "instrument": "Receiving bench", "scene": "The clerk waits beside the copper lead. A gate behind the bench returns to the Iron Threshold.", "tip": "Check the carrier, then carry the NQ strip to the Foundry." },
+    { "id": "spec002:C02", "name": "Frame Foundry", "instrument": "Frame press", "scene": "Two dies share one press. A brass cradle catches the receipts.", "tip": "Compare both receipts at the ledger before you take the bell stairs." },
+    { "id": "spec002:C03", "name": "Brass Address Exchange", "instrument": "Bell register", "scene": "A bellrope from each district reaches the clerk’s register.", "tip": "The district keys come from the bell register. Follow the reply and compare a cold send with a learned one." },
+    { "id": "spec002:C04", "name": "The Seal’s Quay", "instrument": "Quay stamp", "scene": "A wax seal swings over two moorings. The tide rocks a letter in its cradle.", "tip": "Both charters can ask the Seal for a local answer. Compare a neighbour on this quay with a letter bound for a distant address." },
+    { "id": "spec002:C05", "name": "District Dyers", "instrument": "Dye vats", "scene": "Two enamel vats stand beneath a rack of numbered district tags. A spare jack hangs on a hook.", "tip": "Read the number, even if the dye looks familiar. The next district check is at Tagbridge." },
+    { "id": "spec002:C06", "name": "Tagbridge", "instrument": "Tag loom", "scene": "A pair of looms face each other across the lifting span. The shuttle carries a brass tag.", "tip": "Inspect both ends of the trunk. The Court is uphill, and the Aviary is an optional stop." },
+    { "id": "spec002:C07", "name": "The Root Court", "instrument": "Bridge ID scales", "scene": "Three identity plaques hang beneath the Court clock. The Bailiff’s scales stand ready.", "tip": "Both charters can compare the bridge IDs here. The winning root will matter up at the Canopy." },
+    { "id": "spec002:C08", "name": "Rooftop Aviary", "instrument": "Association register", "scene": "Above the chimneys, a radio vane turns over a roost of letter swifts.", "tip": "This stop is optional. A usable signal and an entry in the association register answer different questions." },
+    { "id": "spec002:C09", "name": "Spanning Tree Canopy", "instrument": "Speaking bowl", "scene": "The Tree listens to Alder, Birch and Cedar. Three spans cross the air.", "tip": "Follow the letter and its return. The crew can take only one assignment." },
+    { "id": "spec002:C10", "name": "Chain Ferry", "instrument": "Twin capstans", "scene": "Two chains wind onto separate drums. A single gangway joins the ferry to the Hall.", "tip": "This stop is optional. Compare the two members with the state of the whole bundle." },
+    { "id": "spec002:C11", "name": "Hall of Echoes", "instrument": "Docket reader", "scene": "A reading lens hangs over the hearing desk. Beyond it the gallery falls silent.", "tip": "Bring the crew’s evidence with the address sheet and port ledger. The clerk checks the active docket here." },
+    { "id": "spec002:C12", "name": "Wilderness Postern", "instrument": "Handover desk", "scene": "The last city gate looks out on a distant road. The return stair descends to the Hall.", "tip": "The gateway’s local receipt can travel in the book. The far address stays on the letter." }
+  ],
+  "walkEdges": [
+    { "from": "spec002:C01", "to": "spec002:C02", "name": "Copper yard" },
+    { "from": "spec002:C02", "to": "spec002:C03", "name": "Bell stairs", "requires": "spec002:O01" },
+    { "from": "spec002:C03", "to": "spec002:C04", "name": "Tide lift", "requires": "spec002:O02" },
+    { "from": "spec002:C03", "to": "spec002:C05", "name": "Ochre alley", "requires": "spec002:O02" },
+    { "from": "spec002:C04", "to": "spec002:C06", "name": "Quay steps" },
+    { "from": "spec002:C05", "to": "spec002:C06", "name": "Spindle walk" },
+    { "from": "spec002:C06", "to": "spec002:C07", "name": "Bailiff’s ramp" },
+    { "from": "spec002:C06", "to": "spec002:C08", "name": "Swift ladder" },
+    { "from": "spec002:C07", "to": "spec002:C09", "name": "Crown lift" },
+    { "from": "spec002:C08", "to": "spec002:C09", "name": "Nest bridge" },
+    { "from": "spec002:C09", "to": "spec002:C10", "name": "Chain steps" },
+    { "from": "spec002:C09", "to": "spec002:C11", "name": "High viaduct" },
+    { "from": "spec002:C10", "to": "spec002:C11", "name": "Ferry gangway" },
+    { "from": "spec002:C11", "to": "spec002:C12", "name": "Postern stair" }
+  ],
+  "door": { "from": "spec001:R12", "to": "spec002:C01", "name": "Iron Threshold" },
+  "boundary": { "roomId": "spec002:C12", "name": "Endless Wilderness", "notice": "Future realm · No passage beyond the Postern" },
+  "charters": {
+    "span-works": {
+      "name": "Span Works", "roomId": "spec002:C07", "questId": "spec002:QUEST-span-work-order",
+      "job": "Replacement span work order", "jobNote": "The Root Bailiff needs both ends of the replacement span matched before sealing the order.",
+      "action": "Install the replacement span", "actionNote": "Verify both the restored path and a fresh delivery after a rehearsed loss."
+    },
+    "courier-escort": {
+      "name": "Courier Escort", "roomId": "spec002:C04", "questId": "spec002:QUEST-courier-receipt",
+      "job": "Escorted gateway receipt", "jobNote": "Escort the priority letter from the working quay station and identify its gateway before the Seal signs.",
+      "action": "Retest the surviving path", "actionNote": "After the access repair, verify service with the spare span still unavailable."
+    }
+  }
+}

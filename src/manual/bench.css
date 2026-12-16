@@ -1,0 +1,69 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-inspection-bench {
+  display: block;
+  color: #293e37;
+  container: inspection-bench / inline-size;
+}
+.bench-intro { max-width: 65ch; margin: 0 0 1.6rem; font: 1.22rem/1.5 var(--display, Georgia, serif); }
+.bench-specimen {
+  margin: 1rem 0 1.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .8rem 1.55rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #baaa8b;
+}
+.bench-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border: 1px solid #afa68a;
+  background-color: #e2e4d4;
+  background-image: linear-gradient(#777b6121 1px, transparent 1px), linear-gradient(90deg,#777b6121 1px, transparent 1px),
+    radial-gradient(ellipse at 48% 38%,#f1eddd,#d5dbca 85%);
+  background-size: 1.2rem 1.2rem, 1.2rem 1.2rem, 100% 100%;
+}
+.bench-stage img, .bench-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.bench-stage img { object-fit: contain; }
+.bench-stage canvas { cursor: grab; touch-action: none; }
+.bench-stage canvas:active { cursor: grabbing; }
+.bench-live img { visibility: hidden; }
+.bench-source { margin: .1rem 0 .35rem; font: 600 .87rem/1.4 var(--sans, system-ui); color: #79432e; }
+.bench-copy .bench-name { margin: 0 0 .5rem; color: #214b43; font: 600 clamp(1.4rem, 3.5cqi, 2.15rem)/1.12 var(--display, Georgia, serif); }
+.bench-detail, .bench-question p, .bench-print-answer { margin: .45rem 0 .8rem; font: 1.04rem/1.5 var(--display, Georgia, serif); }
+.bench-question { margin: .85rem 0 .25rem; }
+.bench-question summary { color: #28554b; cursor: pointer; font: 600 1.02rem/1.4 var(--display, Georgia, serif); }
+.bench-print-answer { display: none; }
+.bench-controls { grid-column: 1 / -1; }
+.bench-controls > button, .bench-motion button {
+  appearance: none;
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: 2px;
+  border: 1px solid #47655a;
+  padding: .52rem .78rem;
+  background: #f8efdc;
+  color: #24473f;
+  font: 600 .94rem/1.28 var(--sans, system-ui);
+  cursor: pointer;
+}
+.bench-controls > button { background: #284d44; color: #fff4db; }
+.bench-controls :is(button,summary):hover { filter: brightness(.94); }
+.bench-specimen :is(button,summary):focus-visible { outline: 3px solid #8d4c2b; outline-offset: 3px; }
+.bench-motion { display: inline-flex; flex-wrap: wrap; gap: .4rem; margin: .35rem .35rem .35rem 0; }
+.bench-motion[hidden] { display: none; }
+.bench-message { margin: .35rem 0 0; color: #554f43; font: .94rem/1.35 var(--sans, system-ui); }
+.bench-message:empty { display: none; }
+@container inspection-bench (max-width: 35rem) {
+  .bench-specimen { display: flex; flex-direction: column; gap: .65rem; }
+  .bench-stage, .bench-copy, .bench-controls { width: 100%; }
+}
+@media print {
+  .bench-controls, .bench-stage canvas, .bench-question p { display: none !important; }
+  .bench-live img { visibility: visible; }
+  .bench-print-answer { display: block; }
+  .bench-specimen { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.2fr); gap: .65rem 1rem; break-inside: avoid; margin-block: .5rem; padding-block: .5rem; }
+  .bench-question summary { list-style: none; }
+}

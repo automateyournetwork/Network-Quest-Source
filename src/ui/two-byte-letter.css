@@ -1,0 +1,31 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.letter-seal {
+  display:inline-block; color:#fff0cb; background:linear-gradient(#23474a,#0d282b);
+  border:.22em double #efb66e; border-radius:.25em; padding:.35em .75em;
+  box-shadow:0 .1em .12em #33160977; font-variant:small-caps;
+}
+.letter-tape {
+  display:flex; flex-wrap:wrap; justify-content:center; padding:.3em .52em;
+  border:.16em solid #57341e; border-radius:.28em; overflow:hidden;
+  background:linear-gradient(#412515,#805028 12%,#eed199 16%,#b47537 24%,#d8a763 80%,#efb66e 85%,#613819 93%);
+  box-shadow:0 .18em .17em #3c251755,inset 0 0 0 .08em #ffe5ad;
+}
+.letter-tape > div {
+  display:grid; grid-template-columns:auto 1fr; align-items:center; color:#402012;
+  padding:.3em .42em; flex:1 0 6em; text-shadow:0 .06em .03em #f9d88b;
+}
+.letter-tape strong { font-weight:900; font-size:1.9em; }
+.letter-tape strong + span { font:bold 1.15em ui-monospace,monospace; justify-self:end; }
+.letter-punches {
+  grid-column:1/-1; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:.12em;
+  padding:.23em 0; border-top:.12em dotted #6d431d;
+}
+.letter-punches i {
+  aspect-ratio:1; border:.05em solid #6a3617; border-radius:50%; background:#efbf7e;
+  box-shadow:0 .05em #fff4c0,inset 0 .09em .05em #4c231890;
+}
+.letter-punches i[data-hole="1"] { background:#0d282b; box-shadow:0 .09em #ffe9be,inset 0 .2em .08em #020812; }
+.letter-key { text-align:center; font-weight:bold; font-variant-numeric:tabular-nums; }
+@media (forced-colors:active) {
+  .letter-tape { display:none; }
+}

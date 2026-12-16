@@ -1,0 +1,24 @@
+{
+  "id": "spec002:EXHIBIT-voice-port",
+  "roomId": "spec002:C05",
+  "ruleId": "spec002:DL04",
+  "profileId": "spec002:C06-tagbridge-v1",
+  "speaker": "spec002:CHAR-voice-finch",
+  "title": "One cord, two districts",
+  "description": "The workstation plugs into the phone. One cord runs from the phone to west-office. Inspect both directions on that cord.",
+  "scope": "This bench sends a diagnostic letter on the selected VLAN. A copy proves transmission only. A caller would still need a working voice service.",
+  "configurations": {
+    "phone": { "revision": 5, "dataVid": 10, "voiceVid": 20 },
+    "plain": { "revision": 1, "dataVid": 10, "voiceVid": null }
+  },
+  "letters": {
+    "phone-workstation": { "label": "Workstation", "port": "west-office", "tag": null, "setup": "phone", "prompt": "A workstation sends a plain letter through the phone. Which district receives it?" },
+    "phone-voice": { "label": "Phone", "port": "west-office", "tag": { "vid": 20, "pcp": 5, "dei": 0 }, "setup": "phone", "prompt": "The phone adds its own tag. Compare the office counter with the two desks." },
+    "phone-voice-dei": { "label": "Phone · DEI 1", "port": "west-office", "tag": { "vid": 20, "pcp": 5, "dei": 1 }, "setup": "phone", "prompt": "Mark the same letter as eligible for dropping. Does that change its district?" },
+    "phone-other-tag": { "label": "Other tag · 99", "port": "west-office", "tag": { "vid": 99, "pcp": 0, "dei": 0 }, "setup": "phone", "prompt": "Try the registry tag at the shared jack. The trunk allows 99. Does the jack?" },
+    "plain-port-voice-tag": { "label": "Plain jack", "port": "west-office", "tag": { "vid": 20, "pcp": 5, "dei": 0 }, "setup": "plain", "prompt": "Switch off voice support at this jack and try the same tagged phone letter." },
+    "toward-phone": { "label": "To phone", "port": "east-desk", "tag": null, "setup": "phone", "prompt": "Send a fresh letter from east-desk. Inspect the tag leaving west-office." },
+    "toward-workstation": { "label": "To workstation", "port": "east-office", "tag": null, "setup": "phone", "prompt": "Send from east-office. Which wire carries a tag on the way to the workstation?" }
+  },
+  "rights": "Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: CC-BY-4.0."
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "spec002:TOPOLOGY-tagbridge",
+    "roomId": "spec002:C06",
+    "vlans": [
+      { "id": "spec002:VLAN-10", "vid": 10 },
+      { "id": "spec002:VLAN-20", "vid": 20 },
+      { "id": "spec002:VLAN-99", "vid": 99 }
+    ],
+    "devices": [
+      {
+        "id": "spec002:west-bridge",
+        "kind": "bridge",
+        "ports": [
+          { "id": "spec002:west-desk", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-20" } },
+          { "id": "spec002:west-span", "medium": "fiber", "membership": {
+            "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10", "spec002:VLAN-20", "spec002:VLAN-99"],
+            "nativeVlanId": "spec002:VLAN-99", "tagNative": false
+          } }
+        ]
+      },
+      {
+        "id": "spec002:east-bridge",
+        "kind": "bridge",
+        "ports": [
+          { "id": "spec002:east-desk", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-20" } },
+          { "id": "spec002:east-span", "medium": "fiber", "membership": {
+            "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10", "spec002:VLAN-20", "spec002:VLAN-99"],
+            "nativeVlanId": "spec002:VLAN-99", "tagNative": false
+          } }
+        ]
+      },
+      {
+        "id": "spec002:sender", "kind": "host",
+        "ports": [{ "id": "spec002:sender-nic", "medium": "copper", "membership": { "mode": "endpoint" } }]
+      },
+      {
+        "id": "spec002:receiver", "kind": "host",
+        "ports": [{ "id": "spec002:receiver-nic", "medium": "copper", "membership": { "mode": "endpoint" } }]
+      }
+    ],
+    "links": [
+      { "id": "spec002:west-drop", "medium": "copper", "ends": ["spec002:sender-nic", "spec002:west-desk"] },
+      { "id": "spec002:bridge-span", "medium": "fiber", "ends": ["spec002:west-span", "spec002:east-span"] },
+      { "id": "spec002:east-drop", "medium": "copper", "ends": ["spec002:east-desk", "spec002:receiver-nic"] }
+    ],
+    "observationPortIds": ["spec002:west-desk", "spec002:west-span", "spec002:east-span", "spec002:east-desk"]
+  },
+  {
+    "id": "spec002:TOPOLOGY-canopy",
+    "roomId": "spec002:C09",
+    "vlans": [{ "id": "spec002:VLAN-10", "vid": 10 }],
+    "devices": [
+      { "id": "spec002:A", "kind": "bridge", "ports": [
+        { "id": "spec002:A1", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } },
+        { "id": "spec002:A2", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } }
+      ] },
+      { "id": "spec002:B", "kind": "bridge", "ports": [
+        { "id": "spec002:B1", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } },
+        { "id": "spec002:B2", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } },
+        { "id": "spec002:B3", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-10" } },
+        { "id": "spec002:B4", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-10" } }
+      ] },
+      { "id": "spec002:C", "kind": "bridge", "ports": [
+        { "id": "spec002:C1", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } },
+        { "id": "spec002:C2", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } }
+      ] },
+      { "id": "spec002:birch-requester", "kind": "host", "ports": [
+        { "id": "spec002:birch-requester-nic", "medium": "copper", "membership": { "mode": "endpoint" } }
+      ] },
+      { "id": "spec002:birch-responder", "kind": "host", "ports": [
+        { "id": "spec002:birch-responder-nic", "medium": "copper", "membership": { "mode": "endpoint" } }
+      ] }
+    ],
+    "links": [
+      { "id": "spec002:AB", "medium": "copper", "ends": ["spec002:A1", "spec002:B1"] },
+      { "id": "spec002:AC", "medium": "copper", "ends": ["spec002:A2", "spec002:C1"] },
+      { "id": "spec002:BC", "medium": "copper", "ends": ["spec002:B2", "spec002:C2"] },
+      { "id": "spec002:B3-drop", "medium": "copper", "ends": ["spec002:B3", "spec002:birch-requester-nic"] },
+      { "id": "spec002:B4-drop", "medium": "copper", "ends": ["spec002:B4", "spec002:birch-responder-nic"] }
+    ],
+    "observationPortIds": ["spec002:A1", "spec002:B1", "spec002:A2", "spec002:C1", "spec002:B2", "spec002:C2"]
+  },
+  {
+    "id": "spec002:C09-crossed-ports",
+    "roomId": "spec002:C09",
+    "vlans": [{ "id": "spec002:VLAN-10", "vid": 10 }],
+    "devices": [
+      { "id": "spec002:A", "kind": "bridge", "ports": [
+        { "id": "spec002:A1", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } },
+        { "id": "spec002:A2", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } }
+      ] },
+      { "id": "spec002:C", "kind": "bridge", "ports": [
+        { "id": "spec002:C1", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } },
+        { "id": "spec002:C2", "medium": "copper", "membership": { "mode": "trunk", "allowedVlanIds": ["spec002:VLAN-10"], "nativeVlanId": "spec002:VLAN-10", "tagNative": false } }
+      ] }
+    ],
+    "links": [
+      { "id": "spec002:A1C2", "medium": "copper", "ends": ["spec002:A1", "spec002:C2"] },
+      { "id": "spec002:A2C1", "medium": "copper", "ends": ["spec002:A2", "spec002:C1"] }
+    ],
+    "observationPortIds": ["spec002:C1", "spec002:C2"]
+  }
+]

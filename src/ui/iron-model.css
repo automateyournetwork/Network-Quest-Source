@@ -1,0 +1,56 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.iron-model {
+  position:absolute; inset:0; width:100%; height:100%;
+  display:block; pointer-events:none;
+}
+:is(.post-view,.brass-art)[data-model=ready] > :is(svg,img) { visibility:hidden; }
+.iron-cutaway:not([hidden]) {
+  display:block; max-width:100%; width:36em; height:auto; margin:.35em auto .5em;
+  border:.22em ridge #895b38; border-radius:.5em;
+  box-shadow:0 .16em .25em #36261b8a;
+}
+.iron-room .iron-recast {
+  position:absolute; z-index:2; right:.75em; top:4.35em;
+  color:var(--ivory); background:#102b2b; border:1px solid #efb66e;
+  max-width:calc(100% - 1.5em); padding-inline:.6em;
+}
+.iron-room[data-mode=text] .iron-recast { display:none; }
+@container canopy (max-width:64em) {
+  .iron-room .iron-recast { position:static; display:block; order:1; }
+  .iron-room .iron-recast[hidden], .iron-room[data-mode=text] .iron-recast { display:none; }
+}
+.brass-stage:has([data-model=ready]) .brass-doors { top:var(--door-height); }
+/* On phones give the painted workshops more headroom. Keep the station
+   controls below each view and the Canopy's separate six-port layout intact. */
+@container canopy (max-width:480px) {
+  .iron-room:is([data-station],.post-room):not([data-mode=text]) :is(.post-stage .post-view,
+    .brass-stage .brass-art, .city-street .city-print) {
+    height:auto;
+    min-height:0;
+    max-height:none;
+    flex:0 0 auto;
+    aspect-ratio:7/4;
+  }
+  .iron-room.brass-exchange[data-station]:not([data-mode=text]) .brass-stage .brass-art { aspect-ratio:5/3; }
+}
+@container canopy (min-width:64.01em) {
+  .brass-exchange .brass-stage:has(.iron-model) .brass-instruments button::before {
+    height:clamp(10em,23vh,16em);
+  }
+}
+
+.quay-plate .iron-cameo {
+  flex:none; width:4.35em; height:4.35em; border:4px ridge #efb66e; border-radius:50%;
+  box-shadow:0 0 0 2px #061b1e, .22em .22em .36em #030d15c9;
+  background:#0d282b; pointer-events:none;
+}
+@container canopy (max-width:54em) {
+  .quay-plate .iron-cameo { display:none; }
+}
+
+/* Keep the witness caption above the copy count when the painting fails. */
+@container canopy (width > 64em) {
+  .city-station[data-station="spec002:C11"] .city-legend > .iron-paint-retry {
+    position:absolute; left:2%; top:4.25em;
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "purpose": "Authored expectations for the T145 parity harness (tests/services/campaign-migration-parity.test.ts). Written from the rules each case exercises, not from either reader. Kept outside tests/fixtures/spec002 so the frozen oracle register is unaffected.",
+  "migration": {
+    "sourceCount": 41,
+    "eligibleAnchors": 15,
+    "ineligibleAnchors": 21,
+    "readyCount": 21,
+    "readOnlyPriorVersions": [
+      "balcony 0.9.1 (relocated anchor)",
+      "Arrival Lift revisit 0.9.1 (relocated anchor)"
+    ]
+  },
+  "quay": {
+    "cases": [
+      {
+        "card": "peer-miss",
+        "caseId": "peer-miss",
+        "step": "arp-request",
+        "field": "requestTargetHardware",
+        "value": "02:02:02:02:02:02",
+        "expectedFcs": "93 3a cf 49"
+      },
+      {
+        "card": "peer-miss",
+        "caseId": "peer-delivery",
+        "step": "arp-request",
+        "field": "targetHardware",
+        "value": "0202.0202.0202",
+        "expectedFcs": "93 3a cf 49"
+      },
+      {
+        "card": "peer-unanswered",
+        "caseId": "peer-unanswered",
+        "step": "arp-request",
+        "field": "arp.targetHardware",
+        "value": "02-02-02-02-02-02",
+        "expectedFcs": "93 3a cf 49"
+      },
+      {
+        "card": "gateway-miss",
+        "caseId": "gateway-miss",
+        "step": "arp-request",
+        "field": "arpTargetHardware",
+        "value": "02:02:02:02:02:02",
+        "expectedFcs": null
+      },
+      {
+        "card": "gateway-unanswered",
+        "caseId": "gateway-unanswered",
+        "step": "arp-request",
+        "field": "requestTargetHardware",
+        "value": "02:02:02:02:02:02",
+        "expectedFcs": null
+      },
+      {
+        "card": "gateway-miss",
+        "caseId": "gateway-miss",
+        "step": "ipv4-letter",
+        "field": "destinationIp",
+        "value": "203.0.113.42",
+        "expectedFcs": "69 48 00 cc"
+      },
+      {
+        "card": "gateway-hit",
+        "caseId": "gateway-hit",
+        "step": "ipv4-letter",
+        "field": "ipDestination",
+        "value": "203.0.113.42",
+        "expectedFcs": "69 48 00 cc"
+      },
+      {
+        "card": "gateway-hit",
+        "caseId": "gateway-hit",
+        "step": "ipv4-letter",
+        "field": "ip.dst",
+        "value": "203.0.113.250",
+        "expectedFcs": null
+      },
+      {
+        "card": "gateway-miss",
+        "caseId": "gateway-miss",
+        "step": "ipv4-letter",
+        "field": "destinationIp",
+        "value": "198.18.255.255",
+        "expectedFcs": null
+      },
+      {
+        "card": "peer-miss",
+        "caseId": "peer-miss",
+        "step": "arp-request",
+        "field": "requestTargetHardware",
+        "value": "AA-BB-CC-DD-EE-FF",
+        "expectedFcs": null
+      }
+    ]
+  }
+}

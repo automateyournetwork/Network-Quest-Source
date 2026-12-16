@@ -1,0 +1,57 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* Place the native controls under their actual camera columns. Flowing
+   controls, the written scene and the etched fallback keep their own layout. */
+@container canopy (width > 50em) {
+  .city-station:is([data-station="spec002:C10"],[data-station="spec002:C12"]) .city-street:has(.city-print[data-model=ready]) .city-call {
+    top:calc(50% + 12.2cqw);
+  }
+  .city-station:is([data-station="spec002:C10"],[data-station="spec002:C12"]) .city-street:has(.city-print[data-model=ready]) .city-call::before {
+    height:14cqw;
+  }
+  .city-station[data-station="spec002:C10"] .city-street:has(.city-print[data-model=ready]) .city-watch {
+    top:calc(50% + 10.3cqw); left:31%;
+  }
+  .city-station[data-station="spec002:C10"] .city-street:has(.city-print[data-model=ready]) .city-instrument::before {
+    width:43cqw; height:20cqw;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-legend > .city-call {
+    transform:none; position:static;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-legend > .city-call::before {
+    content:none;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-workbench {
+    display:contents;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) :is(.city-instrument,.city-job,.hall-witness) {
+    position:absolute; top:calc(50% + 9cqw); transform:translateX(-50%);
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-instrument {
+    left:18%; max-width:24%;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-job {
+    left:49%; max-width:31%;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .hall-witness {
+    left:82.5%; max-width:24%;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) :is(.city-instrument,.city-job,.hall-witness)::before {
+    content:""; position:absolute; inset:auto auto 100% 50%; transform:translateX(-50%);
+    width:18cqw; height:20cqw;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-job::before {
+    width:25cqw;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) > .city-call {
+    left:82.5%; top:calc(50% + 11cqw);
+  }
+  .city-station[data-station="spec002:C11"]:not(:has(.city-job)) .city-street:has(.city-print[data-model=ready]) .city-protection {
+    position:static; transform:none;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-legend {
+    position:relative; z-index:1;
+  }
+  .city-station[data-station="spec002:C11"] .city-street:has(.city-print[data-model=ready]) .city-scenery {
+    flex:1 1 16em;
+  }
+}

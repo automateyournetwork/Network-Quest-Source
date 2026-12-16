@@ -1,0 +1,82 @@
+{
+  "id": "spec002:QUEST-protection-desk",
+  "name": "Protection desk",
+  "roomId": "spec002:C11",
+  "speakerId": "spec002:CHAR-mirror-inspector",
+  "source": "DL10",
+  "license": "CC-BY-4.0",
+  "revision": 1,
+  "platform": "Cisco Catalyst 9400 · IOS XE 17.14.x",
+  "admission": {
+    "profile": "spec002:protection-desk-admission-v1",
+    "observer": "Hall",
+    "vid": 20,
+    "frameSource": "02:00:00:00:20:14",
+    "securePort": "stamp-1",
+    "mode": "restrict",
+    "limit": 1,
+    "controlledPort": "seal-2",
+    "access": "single-host",
+    "cases": [
+      {"id":"permitted-source-pending-session", "secureMacs":["02:00:00:00:20:14"], "session":"authenticating-unauthorized",
+       "title":"The two doormen", "speech":"Two doors, one station. The doormen would like separate references. Can you oblige?"},
+      {"id":"permitted-source-authorized-session", "secureMacs":["02:00:00:00:20:14"], "session":"authenticated-authorized",
+       "title":"An extra signature", "speech":"The second doorman has a new slip. Does it tell us who’s at the keyboard?"},
+      {"id":"unlisted-source-at-capacity", "secureMacs":["02:00:00:00:20:09"], "session":"authenticated-authorized",
+       "title":"The crowded list", "speech":"There’s room for one address in the velvet book. Compare all six pairs of digits."},
+      {"id":"secure-list-only", "secureMacs":["02:00:00:00:20:14"], "session":null,
+       "title":"The empty hook", "speech":"A pigeon borrowed one slip to line a nest. Tell me which question can still be answered."}
+    ]
+  },
+  "inspection": {
+    "profile": "spec002:protection-desk-dai-v1",
+    "observer": "Hall",
+    "arp": {"ingress":"stamp-1", "vid":20, "senderIp":"192.0.2.20", "senderMac":"02:00:00:00:20:14"},
+    "inventory": {
+      "fixed": {"assignment":"approved-static", "asset":"Press", "vid":20, "port":"stamp-1", "ip":"192.0.2.20", "mac":"02:00:00:00:20:14"},
+      "leased": {"assignment":"dhcp-client", "asset":"Press", "vid":20, "port":"stamp-1", "ip":"192.0.2.20", "mac":"02:00:00:00:20:14"}
+    },
+    "bindingRows": {
+      "press": {"expiresSec":900, "port":"stamp-1", "vid":20, "ip":"192.0.2.20", "mac":"02:00:00:00:20:14"},
+      "previousStation": {"expiresSec":900, "port":"stamp-1", "vid":20, "ip":"192.0.2.20", "mac":"02:00:00:00:20:09"},
+      "otherDistrict": {"expiresSec":900, "port":"east-2", "vid":10, "ip":"192.0.2.20", "mac":"02:00:00:00:20:14"}
+    },
+    "aclRows": {
+      "pressPermit": {"appliedVid":20, "permitIp":"192.0.2.20", "permitMac":"02:00:00:00:20:14"},
+      "eastPermit": {"appliedVid":10, "permitIp":"192.0.2.20", "permitMac":"02:00:00:00:20:14"}
+    },
+    "atSec": 100,
+    "cases": [
+      {"id":"current-lease", "trust":"untrusted", "inventory":"leased", "bindings":["press"], "acls":[],
+       "title":"The Press speaks", "speech":"The printing press says it’s .20. Check its claim before it prints another thousand copies."},
+      {"id":"binding-in-other-vlan", "trust":"untrusted", "inventory":"leased", "bindings":["otherDistrict"], "acls":[],
+       "title":"A district away", "speech":"Same address, different street? Check where this lease was recorded."},
+      {"id":"lease-for-different-mac", "trust":"untrusted", "inventory":"leased", "bindings":["previousStation"], "acls":[],
+       "title":"The last tenant", "speech":"Someone left a nameplate on the door. Does it match the station speaking now?"},
+      {"id":"drop-without-asset-ticket", "trust":"untrusted", "inventory":null, "bindings":[], "acls":[],
+       "title":"A torn ticket", "speech":"We can read both registers. Which record would explain how the Press got its address?"},
+      {"id":"static-asset-with-permit", "trust":"untrusted", "inventory":"fixed", "bindings":[], "acls":["pressPermit"],
+       "title":"The brass seal", "speech":"The Press has had the same address for years. Find the permit that applies here."},
+      {"id":"static-asset-without-permit", "trust":"untrusted", "inventory":"fixed", "bindings":[], "acls":[],
+       "title":"Signed in ink", "speech":"The city approved the Press. What did the switch have to go on?"},
+      {"id":"permit-in-other-vlan", "trust":"untrusted", "inventory":"fixed", "bindings":[], "acls":["eastPermit"],
+       "title":"A traveling permit", "speech":"A declaration for one district has wandered into another file. Read the number on its seal."},
+      {"id":"static-asset-missing-policy-page", "trust":"untrusted", "inventory":"fixed", "bindings":[], "acls":null,
+       "title":"The missing page", "speech":"I can see the ticket through my mirror. Can you see what the switch decided?"},
+      {"id":"trusted-ingress-record", "trust":"trusted", "inventory":"fixed", "bindings":[], "acls":[],
+       "title":"A letter of trust", "speech":"Which check took place at this entrance? A very valuable question when filing a receipt."}
+    ]
+  },
+  "witnesses": {
+    "profile":"spec002:inspector-observer-v1",
+    "id":"quay-receipt-inquiry",
+    "title":"Four witnesses",
+    "speech":"My mirror saw a letter. The Quay remembers a different address. Separate what each witness actually saw.",
+    "records": {
+      "tap":{"observer":"Hall", "port":"stamp-1", "direction":"ingress-mirror", "sec":100, "vid":20, "frame":"arp-17", "senderIp":"192.0.2.20", "senderMac":"02:00:00:00:20:14"},
+      "fdb":{"observer":"Hall", "port":"stamp-1", "sec":101, "vid":20, "mac":"02:00:00:00:20:14", "kind":"dynamic"},
+      "cache":{"observer":"Quay", "port":"slip-1", "sec":75, "vid":20, "ip":"192.0.2.20", "mac":"02:00:00:00:20:09"},
+      "counters":{"observer":"Hall", "port":"stamp-1", "field":"inputErrors", "startSec":95, "start":8, "endSec":105, "end":10}
+    }
+  }
+}

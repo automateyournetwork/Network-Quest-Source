@@ -1,0 +1,405 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+
+/* The visitor stands in the same lift. The framing is independent of the
+   hidden adventure, its hit targets and the gameplay command rail. */
+.nq-scenic.nq-shell {
+  container: visit / inline-size;
+  display: flex;
+  flex-direction: column;
+  max-width: 1600px;
+  height: min(1100px, 100dvh);
+  overflow: auto;
+  padding: 0;
+  border: 3px solid #ad794a;
+  border-image: linear-gradient(115deg, #593324, #dfa863 17%, #845332 34%, #d8a265 60%, #74432a 89%, #c4995f) 1;
+  color: #fff0cb;
+  background: #0d282b;
+  line-height: 1.4;
+}
+.nq-scenic > * { flex: none; }
+.nq-scenic p { margin: 0; }
+.nq-scenic :focus-visible { outline-offset: -3px; }
+.nq-scenic summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .55em;
+  cursor: pointer;
+  list-style: none;
+}
+.nq-scenic summary::-webkit-details-marker { display: none; }
+
+.nq-scenic header, .nq-scenic nav {
+  padding: 4px 12px;
+  background:
+    repeating-linear-gradient(123deg, #a3dac509 0 1px, transparent 1px 4px),
+    linear-gradient(#1f4344, #0d292b 62%, #091e22);
+  font: bold 1em/1.15 Georgia, 'Times New Roman', serif;
+  text-shadow: 0 2px 1px #001415;
+}
+.nq-scenic header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 3.85em 11em minmax(0, 1fr) 14.85em;
+  align-items: center;
+  box-shadow: inset 0 1px #ffdea666, inset 0 -1px #251615, inset 0 -2px #a36d43, inset 0 -3px #e7bd7b;
+}
+.nq-scenic .nq-lift-badge { display: block; width: 90%; max-height: 44px; }
+.nq-scenic header > span { font-size: .85em; letter-spacing: .14em; color: #f8cb84; }
+.nq-scenic header > span > span {
+  display: block;
+  font: 1em/1.4 system-ui, sans-serif;
+  letter-spacing: normal;
+  color: #fff0cb;
+}
+.nq-scenic header h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  padding: 4px;
+  font: bold 1.48em/1.15 Georgia, 'Times New Roman', serif;
+  text-align: center;
+  text-wrap: balance;
+}
+.nq-scenic header h1:focus-visible {
+  outline: none;
+  text-decoration: underline 1px #f3c484;
+  text-underline-offset: .18em;
+}
+.nq-scenic h1::before, .nq-scenic h1::after {
+  content: '';
+  flex: 1;
+  height: 10px;
+  background:
+    linear-gradient(45deg, transparent 25%, #f3c484 26% 74%, transparent 75%) right center / 8px 8px no-repeat,
+    linear-gradient(to right, transparent, #d59858) left center / calc(100% - 12px) 1px no-repeat;
+}
+.nq-scenic h1::after { transform: scaleX(-1); }
+.nq-scenic header summary {
+  justify-content: center;
+  border-inline: 1px solid #99774f;
+  font-size: .94em;
+  text-align: center;
+}
+.nq-scenic .nq-frame-key { display: block; flex: none; width: 2em; height: 2em; }
+.nq-scenic header details > div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(100%, 42em);
+  max-height: 65dvh;
+  overflow: auto;
+  padding: .8em;
+  border: 3px ridge #d8a565;
+  background: #0d282b;
+  box-shadow: 0 8px 20px #0009;
+  font: 1em/1.4 system-ui, sans-serif;
+}
+.nq-scenic audio { display: block; max-width: 100%; margin-block: .5em; }
+.nq-scenic fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45em;
+  min-inline-size: 0;
+  margin: 0;
+  padding: .65em;
+  border: 1px solid #99774f;
+}
+.nq-scenic input, .nq-scenic select { min-height: 44px; accent-color: #efb66e; }
+.nq-scenic input[type=checkbox] { width: 1.4em; }
+.nq-scenic input[type=range] { flex: 1 1 6em; min-width: 4em; }
+.nq-scenic select { font: inherit; color: inherit; background: #143e41; }
+
+/* The live stage and its illustrated fallback use the same uncropped frame. */
+.nq-scenic .nq-scenic-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  flex: 1 0 auto;
+  min-height: min(56.25cqi, 22em);
+  overflow: hidden;
+  background: radial-gradient(ellipse, #184449, #061a1d);
+}
+.nq-scenic-layers { position: absolute; inset: 0; container-type: size; }
+.nq-scenic-layers > img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 177.7778cqh);
+  height: min(100cqh, 56.25cqw);
+}
+.nq-scenic-layers > img, .nq-tour-room .nq-room-background, .nq-tour-room .nq-sprite-stage { box-shadow: 0 0 0 2px #997545, 0 0 25px 5px #000d; }
+.nq-scenic .nq-scenic-stage:has(.nq-scenic-layers[hidden]) { justify-content: center; }
+.nq-tour-room, .nq-tour-room .nq-graybox, .nq-tour-room .nq-graybox-stage {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.nq-tour-room .nq-graybox-choices, .nq-tour-room .nq-graybox-position,
+.nq-tour-room .nq-graybox-pin:not([data-verb-target=available]) { display: none; }
+.nq-tour-room .nq-graybox-pin[data-verb-target=available] {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.nq-tour-room .nq-graybox-pin[data-verb-target]::before {
+  content: '';
+  width: 17px;
+  height: 13px;
+  background: linear-gradient(#fff2a7,#d58829);
+  clip-path: polygon(0 0, 50% 21%, 100% 0, 50% 100%);
+}
+.nq-tour-room .nq-graybox-pin[data-verb-target] { filter: drop-shadow(0 2px 1px #071815) drop-shadow(0 -1px 1px #051415); }
+.nq-tour-room .nq-graybox-pin[data-verb-target]:hover { z-index: 1; }
+.nq-tour-room .nq-verb-label {
+  position: absolute;
+  top: calc(100% + var(--label-y, 0px));
+  left: calc(50% + var(--label-x, 0px));
+  transform: translateX(-50%);
+  padding: .3em .6em;
+  background: #0d282bf5;
+  color: #fff0cb;
+  border: 1px solid #dba760;
+  border-radius: 4px;
+  font: bold 14px Georgia, serif;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nq-tour-room .nq-graybox-pin:hover .nq-verb-label { visibility: visible; }
+.nq-scenic-stage details, .nq-scenic-stage [role=status] {
+  position: relative;
+  max-width: min(57em, 95%);
+  margin-block: .75em;
+  background: #061c20ed;
+  border: 1px solid #e5b77d;
+  box-shadow: 0 2px 9px #0009;
+}
+/* Keep the caption below the cast. Expanded text and media recovery must
+   leave the entire room visible, including when the artwork cannot animate. */
+.nq-scenic-stage:has(details[open], [role=status]:not([hidden])) .nq-scenic-layers {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: clamp(22em, 100dvh - 15em, 55em);
+  flex: none;
+}
+@media (aspect-ratio > 1/1) {
+  .nq-scenic-stage details:not([open]) { margin-block-start: auto; }
+}
+.nq-scenic-stage [role=status] { padding: .5em; }
+.nq-scenic-stage summary { justify-content: space-between; padding: .55em .95em; gap: 1em; }
+.nq-scenic-stage summary span + span {
+  flex: none;
+  color: #ffce86;
+  font: bold .98em Georgia, 'Times New Roman', serif;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.nq-scenic-stage summary span + span::after {
+  content: '';
+  display: inline-block;
+  width: .42em;
+  height: .42em;
+  margin: 0 .3em .18em .64em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.nq-scenic-stage details[open] summary span + span::after { transform: rotate(225deg); margin-bottom: -.1em; }
+.nq-scenic-stage details p { padding: .65em 1em 1em; border-top: 1px solid #926639; }
+.nq-scenic summary:is(:hover,:focus-visible) { background-color: #194546; }
+
+/* Keep the original exit order, with a brass plate for the playable rooms. */
+.nq-scenic nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  box-shadow: inset 0 1px #301f13, inset 0 2px #ffdc99, inset 0 4px #93603b, inset 0 -1px #99734c;
+}
+.nq-scenic button {
+  padding: .35em .65em;
+  min-height: 44px;
+  border: 1px solid #a58251;
+  border-radius: 3px;
+  background: linear-gradient(#225753, #103536);
+  box-shadow: inset 0 1px #ffffff30, 0 2px 3px #0008;
+  color: #fff0cb;
+  text-align: center;
+}
+.nq-scenic button:is(:hover,:focus-visible) { background: #30605f; border-color: #ffd591; }
+.nq-scenic nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  max-width: 22em;
+  padding: 2px .55em;
+  gap: .55em;
+  text-align: start;
+  text-shadow: inherit;
+}
+.nq-scenic nav .nq-command-art { flex: none; width: 2em; height: 2em; }
+.nq-scenic nav button > span > span { display: block; font: .82em/1.15 system-ui, sans-serif; }
+.nq-scenic nav .nq-scenic-return {
+  color: #271a10;
+  text-shadow: 0 1px #fff4be;
+  border-color: #ffdf9c;
+  background: linear-gradient(#de9245, #ffd887 50%, #efb95d 75%, #ba7136);
+  box-shadow: inset 0 0 0 2px #975829, 0 1px 8px #f5b56c55;
+}
+.nq-scenic nav .nq-scenic-return:is(:hover,:focus-visible) { background: #ffe6ad; outline-color: #442c16; }
+
+.nq-tour-commands {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1.25fr 1.25fr 1.55fr repeat(3, 1fr);
+  gap: 1px;
+  padding: 3px 5px;
+  background: #071d21;
+  border-bottom: 2px ridge #ac7946;
+}
+.nq-tour-commands button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .08em;
+  padding: .17em;
+  font: bold 1em/1.2 Georgia, serif;
+}
+.nq-tour-commands button span { display: flex; align-items: center; gap: .25em; white-space: nowrap; }
+.nq-tour-commands .nq-command-art { width: 1.85em; height: 1.85em; }
+.nq-tour-commands .nq-tour-lock { width: .92em; height: 1em; }
+.nq-tour-commands button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  color: #d5e0d7;
+  border-color: #47605b;
+  background: repeating-linear-gradient(120deg, #76b5ac0a 0 1px, transparent 1px 4px), linear-gradient(#1c3a3b,#102a2d);
+  box-shadow: none;
+}
+.nq-tour-commands button:disabled .nq-command-art { opacity: .78; filter: saturate(.6); }
+.nq-tour-commands button:enabled {
+  background: linear-gradient(#e5a356,#ffde95 55%,#e69a44);
+  color: #211911;
+  border-color: #ffdf99;
+  box-shadow: inset 0 0 0 2px #935226, 0 0 7px #faad6e66;
+}
+.nq-tour-commands button:enabled:is(:focus-visible,:hover) { background: #ffe6ad; outline-color: #061d20; }
+.nq-tour-commands kbd { background: #0b2124; color: #ffe29b; border-radius: 3px; padding: 1px 3px; font: bold .8em system-ui; }
+.nq-tour-position { color: #ffda99; }
+@container visit (width < 72em) {
+  .nq-tour-commands { grid-template-columns: 1.1fr 1.33fr .92fr .92fr 1.13fr; }
+}
+@container visit (width < 41em) {
+  .nq-tour-commands { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .nq-tour-commands button { grid-column: span 5; font-size: .92em; }
+  .nq-tour-commands button:nth-child(n+5) { grid-column: span 6; }
+  .nq-tour-commands button:nth-child(7), .nq-tour-commands button:last-child { grid-column: span 8; }
+  .nq-tour-commands button:nth-child(n+5) > .nq-command-art { display: none; }
+  .nq-scenic-stage details:not([open]) summary span:first-child { display: none; }
+}
+@container visit (width < 23em) {
+  .nq-tour-commands button:nth-child(n) { grid-column: span 10; }
+  .nq-tour-commands button > .nq-command-art { display: none; }
+}
+@container visit (width < 16em) {
+  .nq-tour-commands button:nth-child(n+5) { grid-column: span 20; }
+}
+.nq-scenic footer {
+  display: grid;
+  align-content: center;
+  padding: 3px 1em;
+  background: #071d21;
+  color: #d3e2d9;
+  font-size: .9em;
+  line-height: 1.28;
+}
+.nq-scenic footer > p:first-child { color: #fff0cb; }
+.nq-scenic footer audio { margin: 0; place-self: center; }
+.nq-scenic .nq-visit-offer:not([hidden]) { display: contents; }
+.nq-scenic .nq-visit-offer > div { overflow-wrap: anywhere; }
+.nq-scenic .nq-visit-offer ul { margin: .25em 0; padding-inline-start: 1.35em; }
+.nq-scenic footer strong, .nq-scenic footer bdi { color: #ffd893; }
+.nq-scenic .nq-visit-account { text-align: center; }
+.nq-scenic .nq-visit-actions { display: flex; gap: .35em; flex-wrap: wrap; justify-content: center; }
+.nq-scenic .nq-visit-actions [aria-disabled="true"] {
+  border-style: dashed;
+  background: #163437;
+  cursor: progress;
+}
+.nq-scenic footer a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; }
+@container visit (width >= 63em) {
+  .nq-scenic footer { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1em; }
+  .nq-scenic footer audio { grid-area: 1 / 2 / 3 / 3; }
+  .nq-scenic .nq-visit-account {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    width: 29em;
+    padding-inline-start: .6em;
+    border-inline-start: 1px solid #94703e;
+  }
+}
+@container visit (width < 63em) {
+  .nq-scenic header { grid-template-columns: 3em auto minmax(0, 1fr) auto; gap: .5em; }
+  .nq-scenic header h1 { font-size: 1.2em; }
+  .nq-scenic h1::before, .nq-scenic h1::after { display: none; }
+  .nq-scenic header summary { padding-inline: .5em; }
+  .nq-scenic footer { gap: .5em; padding: .75em 1em; text-align: center; }
+}
+@container visit (width < 45em) {
+  .nq-scenic header { grid-template-columns: 2.5em minmax(0, 1fr) minmax(0, 1fr); padding-inline: 5px; gap: .25em; }
+  .nq-scenic header > span { font-size: .74em; letter-spacing: .07em; }
+  .nq-scenic header h1 { grid-area: 2 / 1 / 3 / -1; }
+  .nq-scenic header summary { font-size: .88em; padding-inline: .15em; }
+  .nq-scenic .nq-scenic-stage { flex-grow: 0; }
+  .nq-scenic-layers { position: relative; width: 100%; aspect-ratio: 16 / 9; flex: none; }
+  .nq-scenic-stage details { margin: 0; max-width: 100%; width: 100%; }
+  .nq-scenic-stage summary { flex-direction: column; gap: .45em; text-align: center; }
+  .nq-scenic nav { padding-inline: 5px; }
+  .nq-scenic nav button { flex-basis: 10em; gap: .3em; }
+}
+@container visit (width < 22em) {
+  .nq-scenic header { grid-template-columns: minmax(0, 1fr); }
+  .nq-scenic header > span { text-align: center; }
+  .nq-scenic header .nq-lift-badge { display: none; }
+  .nq-scenic header details > div, .nq-scenic fieldset { padding: .3em; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .nq-scenic .nq-scenic-stage { justify-content: center; }
+  .nq-scenic-layers { position: relative; width: 100%; aspect-ratio: 16 / 9; flex: none; }
+  .nq-scenic-stage details { margin-block: .6em 0; }
+  .nq-scenic footer {
+    flex: 1 0 auto;
+    gap: .5em;
+    font-size: 1em;
+    line-height: 1.4;
+    padding: .65em 1em;
+    background: radial-gradient(ellipse at top, #143239, #071d21);
+  }
+  .nq-scenic .nq-visit-account {
+    margin: 0 auto;
+    padding-top: .5em;
+    border-top: 1px solid #af854b;
+  }
+}
+@media (forced-colors: active) {
+  .nq-scenic.nq-shell { border-image: none; }
+  .nq-scenic :is(.nq-command-art, .nq-lift-post, .nq-frame-key, .nq-lift-badge) { visibility: hidden; }
+}

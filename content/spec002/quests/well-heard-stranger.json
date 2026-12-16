@@ -1,0 +1,51 @@
+{
+  "id": "spec002:X3",
+  "profile": "spec002:X3-skywell-aviary-v1",
+  "title": "A well-heard stranger",
+  "premise": "“The Swift swears the west tower heard W1. The clerk at Perch is still holding out a hand. Where did that letter stop?”",
+  "aviary": "spec002:C08",
+  "well": "spec001:R07",
+  "storm": "spec001:R08",
+  "observer": "spec002:C08-west-register",
+  "bench": "spec002:C08-radio-bench",
+  "sight": "spec001:R07-aviary-sight",
+  "receiver": "spec001:R08-aviary-receiver",
+  "readings": {
+    "rf-boundary": { "settingsCompatible": true, "viablePath": true, "signalDbm": -65, "noiseDbm": -85 },
+    "rf-blocked": { "settingsCompatible": true, "viablePath": false, "signalDbm": -65, "noiseDbm": -85 }
+  },
+  "setups": {
+    "wrong-district": {
+      "name": "I · An empty hand",
+      "change": "Check the missing west letter.",
+      "revision": 1, "tick": 0, "physical": "rf-boundary", "rowPresent": true, "registerRevision": 1, "policyVid": 10
+    },
+    "mapped": {
+      "name": "II · New enamel",
+      "change": "Correct the WLAN-to-VLAN mapping.",
+      "revision": 2, "tick": 10, "physical": "rf-boundary", "rowPresent": true, "registerRevision": 2, "policyVid": 20
+    },
+    "obstructed": {
+      "name": "III · Storm shutters",
+      "change": "Obstruct the radio path. Only the previous association slip is available.",
+      "revision": 3, "tick": 20, "physical": "rf-blocked", "rowPresent": true, "registerRevision": 2, "policyVid": 20
+    },
+    "empty-register": {
+      "name": "IV · Open sky",
+      "change": "Clear the RF obstruction. Inspect the new AP register.",
+      "revision": 4, "tick": 30, "physical": "rf-boundary", "rowPresent": false, "registerRevision": 4, "policyVid": 20
+    },
+    "reassociated": {
+      "name": "V · West again",
+      "change": "Associate and admit the station on the west BSSID.",
+      "revision": 5, "tick": 40, "physical": "rf-boundary", "rowPresent": true, "registerRevision": 5, "policyVid": 20
+    }
+  },
+  "findings": {
+    "wrong-wlan-mapping": "Wrong WLAN mapping",
+    "station-unassociated": "Swift absent from the register",
+    "radio-delivery-unproved": "Radio delivery unproved",
+    "local-delivery": "W1 reached the desk"
+  },
+  "rights": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0."
+}

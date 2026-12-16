@@ -1,0 +1,80 @@
+/* Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: Apache-2.0 */
+.field-reference h3 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+.field-reference :is(li, dt) {
+  overflow-wrap: anywhere;
+}
+.field-reference ul {
+  padding-inline-start: 1.2em;
+}
+.field-reference li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  line-height: 1.28;
+  padding-block: .4em;
+}
+.field-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
+  gap: 1.1rem 2.25rem;
+}
+.field-index section {
+  min-width: 0;
+  border-block-start: double var(--notes-rule);
+}
+.field-index h3 {
+  margin: .7em 0 .15em;
+}
+.field-index p {
+  margin: 0;
+  color: var(--notes-secondary);
+}
+.field-index ul {
+  list-style: none;
+  padding: 0;
+}
+.field-index li {
+  min-height: 44px;
+  border-bottom: 1px dotted var(--notes-rule);
+}
+.field-index li:not(:has(a)) {
+  padding-block: .45em;
+}
+.field-reference .field-example {
+  color: var(--notes-secondary);
+  margin-top: .25em;
+  padding-inline-start: .72em;
+  border-inline-start: .19em double var(--notes-rule);
+}
+.field-reference .field-example a {
+  font-weight: 600;
+}
+.chapter-sheet:has(> .field-reference) {
+  overflow-wrap: anywhere;
+}
+.chapter-sheet:has(> .field-reference) > .paper-head {
+  flex-wrap: wrap;
+  gap: .2rem .7rem;
+}
+@media print {
+  .field-reference, .field-index {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .field-reference :is(li, dl > div), .iron-notes dl > div,
+  .chapter-sheet[data-chapter="glossary"] .manual-notes dl > div {
+    break-inside: avoid;
+  }
+  .field-reference :is(h3, dt), .chapter-sheet:has(> .field-reference) > :is(h1, h2) {
+    break-after: avoid;
+  }
+  .field-reference li a, .field-index li, .field-index li:not(:has(a)) {
+    display: block;
+    min-height: 0;
+    padding-block: .08em;
+  }
+}

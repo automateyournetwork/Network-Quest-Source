@@ -1,0 +1,282 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-city-visit:has(.iron-room):not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  container: canopy / inline-size;
+  background: #102833;
+}
+.nq-city-visit:has(.iron-room) > section { display:flex; flex:1 0 auto; flex-direction:column; }
+.nq-city-visit:has(.iron-room) > div:not(:empty) {
+  flex:none; width:100%; max-width:none; margin:0;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.4em;
+  padding:.25em .5em; border-top:1px solid #c99952;
+}
+.nq-city-visit:has(.iron-room) > div > p { margin:.25em; }
+.nq-city-visit:has(.iron-room) > div > details { min-width:0; overflow-wrap:anywhere; }
+.iron-room {
+  --ivory:#fff0cb; --amber:#efb66e; --night:#0d282b;
+  display:flex; position:relative; flex:1; flex-direction:column;
+  color:var(--ivory); background:var(--night); font-family:Georgia,serif; line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.iron-room [hidden] { display:none!important; }
+.canopy-heading {
+  position:absolute; top:0; left:0; clip-path:inset(50%);
+  overflow:hidden; width:1px; height:1px; padding:0; margin:0;
+}
+.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-chrome {
+  background:repeating-linear-gradient(120deg,#26474a30 0 1px,transparent 1px 4px), linear-gradient(#204245,#0d282b);
+  border-bottom:3px ridge #c59657; display:flex; flex-wrap:wrap; overflow-wrap:anywhere;
+}
+/* The city uses its own network crest. The lift badge occupies 90% of a
+   grid cell in the Underworld but would take an entire row in this flex bar. */
+.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-lift-badge { display:none; }
+.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) :is(.nq-game-brand, .nq-save-indicator) {
+  align-self:center;
+}
+.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-location {
+  font:bold 1.25em/1.2 Georgia,serif; color:#fff0cb; text-shadow:0 2px 3px #08171c;
+  flex:1 1 max-content; max-width:100%;
+}
+.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-brand::before {
+  content:""; display:inline-block; width:2.2em; height:2.2em; margin-right:.65em; vertical-align:middle; border-radius:50%;
+  background:radial-gradient(circle at 50% 23%,#fff0cb 8%,#efb66e 9% 13%,transparent 14%),
+    radial-gradient(circle at 25% 65%,#fff0cb 8%,#efb66e 9% 13%,transparent 14%),
+    radial-gradient(circle at 75% 65%,#fff0cb 8%,#efb66e 9% 13%,transparent 14%),
+    linear-gradient(60deg,transparent 45%,#f0b469 46% 52%,transparent 53%) top 56% right 33% / 27% 40% no-repeat,
+    linear-gradient(-60deg,transparent 45%,#f0b469 46% 52%,transparent 53%) top 56% left 33% / 27% 40% no-repeat,
+    linear-gradient(#efb66e,#efb66e) center top 65% / 50% 8% no-repeat,#0d282b;
+  border:2px double #efb66e; box-shadow:0 0 0 2px #634120,0 0 0 3px #bd8750;
+}
+.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-chrome button {
+  font:bold .94em Georgia,serif; color:#fff1d0; min-width:45px; max-width:100%; flex-basis:max-content;
+}
+@media (max-width:480px) {
+  .nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-location { font-size:1.04em; }
+  .nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-save-indicator { flex:1 1 max-content; }
+}
+.iron-room button, .iron-room select, .iron-room .canopy-folio button {
+  min-height:45px; min-width:45px; max-width:100%; cursor:pointer;
+  color:var(--ivory); background:linear-gradient(#265154,#122c32); font:inherit;
+  border:1px solid #c09255; border-radius:3px; padding:.35em .65em;
+}
+.iron-room button:hover, .iron-room select:hover { border-color:#ffe8a6; background:#234d50; }
+.iron-room :focus-visible { outline:3px solid #ffe3a2; outline-offset:-4px; }
+.canopy-instrument {
+  position:absolute; top:.55em; right:1.25em; left:1.25em; z-index:2;
+  display:flex; align-items:center; gap:.45em; flex-wrap:wrap;
+  pointer-events:none;
+}
+.canopy-dial, .canopy-scope, .canopy-retry {
+  display:flex; align-items:center; gap:.45em; min-width:0; max-width:100%;
+  background:linear-gradient(130deg,#11323a,#102229); border:1px solid #c89d5f; border-radius:3px;
+  padding-left:.8em; box-shadow:0 3px 0 #030d11ab,inset 0 0 0 2px #152024; pointer-events:auto;
+}
+.canopy-dial:last-of-type { margin-left:auto; }
+.canopy-legend { color:var(--amber); font-size:.94em; font-weight:bold; }
+.canopy-room .canopy-select { border:0; border-left:1px solid #98764a; border-radius:0; padding-inline:.5em; min-width:0; }
+.canopy-select option { background:#122c32; color:var(--ivory); }
+.canopy-scope { padding:.5em .75em; font-size:.94em; }
+.canopy-stage {
+  position:relative; flex:1; min-height:21em; isolation:isolate; background:radial-gradient(ellipse at 50% 20%,#2f797c,#113a46 70%,#10242c);
+}
+.canopy-scenery, .canopy-engraving, .canopy-scenery > svg:not(.canopy-walker) {
+  position:absolute; inset:0; width:100%; height:100%; user-select:none; pointer-events:none;
+}
+.canopy-walker {
+  position:absolute; left:var(--place-x); top:var(--place-y);
+  transform:translate(-34%,-98%); width:7.7%; height:18.3%; overflow:visible;
+}
+.canopy-station, .canopy-room .canopy-leaf {
+  position:absolute; transform:translate(-50%,-50%); left:var(--x); top:var(--y);
+  text-shadow:0 1px #0c1c20; background:linear-gradient(#275458,#0c272c);
+  color:#fff2cd; box-shadow:0 0 0 2px #221816,0 4px 3px 2px #09121799,inset 0 0 0 2px #132b2f;
+  border:2px solid #e0b063; border-radius:4px;
+}
+.canopy-station {
+  font:bold 1.16em/1 Georgia,serif; padding:.32em .68em; letter-spacing:.05em; white-space:nowrap;
+  background:radial-gradient(circle at 6% 50%,#e8c083 1.5px,transparent 2px),
+    radial-gradient(circle at 94% 50%,#e8c083 1.5px,transparent 2px),linear-gradient(#185257,#0a3036);
+}
+.canopy-station:nth-of-type(1) { left:50%; top:20%; }
+.canopy-station:nth-of-type(2) { left:15%; top:56%; }
+.canopy-station:nth-of-type(3) { left:85%; top:56%; }
+.canopy-room .canopy-leaf { display:flex; align-items:center; gap:.3em; padding:.3em .55em; border-radius:1.8em; width:max-content; }
+.canopy-leaf .canopy-signal {
+  display:grid; place-items:center; min-width:1.65em; aspect-ratio:1; border-radius:50%;
+  font:700 .83em/1 system-ui,sans-serif; color:#082e33;
+  background:radial-gradient(circle at 38% 15%,#f2ffe3,#85ffe6 40%,#279797 95%);
+  box-shadow:0 0 0 2px #624329,0 0 .55em #62feec;
+}
+.canopy-leaf[data-state="discarding"] .canopy-signal { background:#ffbf5d; box-shadow:0 0 0 2px #78482a,0 0 .55em #ffbf5d; }
+.canopy-leaf[data-state="down"] .canopy-signal { background:#b3bec2; box-shadow:none; }
+.canopy-room .canopy-leaf[aria-current="true"] {
+  background:linear-gradient(#fff1b4,#eaaa50);
+  color:#202221; border-color:#ffe7aa; text-shadow:none;
+  box-shadow:0 0 0 3px #482e1d,0 0 0 5px #facd69,0 4px 12px 7px #e3983199;
+}
+.canopy-leaf[data-token="true"]::after { content:"◆"; position:absolute; left:40%; bottom:-1.2em; color:#ffe29b; text-shadow:0 0 4px #0c141a; }
+.canopy-room .canopy-leaf:focus-visible {
+  outline:3px solid #fff; outline-offset:4px; box-shadow:0 0 0 4px #0e181c,0 0 0 8px #123336;
+}
+.canopy-port { font:bold 1.1em/1.25 system-ui,sans-serif; white-space:nowrap; }
+.canopy-key { display:inline-block; padding:0 .22em; border:1px solid #b9955d; border-radius:.25em; color:#f6cc81; background:#0b2029; font:bold .78em/1.15 system-ui,sans-serif; }
+.canopy-key::after { content:attr(data-key); }
+.canopy-step::after { content:" ›"; }
+.canopy-leaf .canopy-signal::before { content:attr(data-mark); }
+.canopy-reading { display:none; }
+.canopy-room:is([data-mode="low"],[data-mode="text"]) .canopy-engraving { display:none; }
+.canopy-room[data-mode="text"] .canopy-stage { display:flex; flex-direction:column; gap:.5em; padding:.8em; }
+.canopy-room[data-mode="text"] .canopy-leaf {
+  position:static; transform:none; width:100%; border-radius:4px; padding:.5em .65em; flex-wrap:wrap; text-align:left;
+}
+.canopy-room[data-mode="text"] .canopy-reading { display:inline; flex:1 1 15em; padding-left:.4em; }
+.canopy-room[data-mode="text"] .canopy-scenery, .canopy-room[data-mode="text"] .canopy-station { display:none; }
+.canopy-room[data-mode="text"] .canopy-instrument { position:static; padding:.55em; }
+.canopy-room[data-mode="text"] .canopy-leaf::after { position:static; }
+.canopy-chain, .canopy-rail {
+  display:flex; gap:.45em; align-items:center; padding:.4em .7em; position:relative;
+  border-top:4px ridge #cf995c;
+  background:repeating-linear-gradient(120deg,#43747414 0 1px,transparent 1px 4px),linear-gradient(#1d4043,#101f2a);
+}
+.canopy-chain { background:linear-gradient(#152e32,#0a1b22); }
+.canopy-caption { display:flex; flex:1; min-width:0; align-items:center; gap:.8em; }
+.canopy-phase { padding-right:.8em; border-right:1px solid #b89155; color:var(--amber); white-space:nowrap; }
+.canopy-room .canopy-step, .iron-room .canopy-command[aria-pressed="true"] {
+  font-weight:bold; color:#15272b; background:linear-gradient(#ffdfa0,#e6b766 67%,#d59d49); border-color:#fff1bd;
+  box-shadow:inset 0 0 0 2px #996734,inset 0 -5px 0 #864d2b;
+}
+.canopy-room button[aria-disabled="true"] { background:#27373a; color:#bcbab0; cursor:default; }
+.canopy-rail { padding:.32em .45em; gap:.88em; }
+.canopy-commands { display:flex; flex:1 1 52%; gap:.2em; min-width:0; flex-wrap:wrap; }
+.iron-room .canopy-command { display:flex; flex:1 0 auto; align-items:center; flex-direction:column; justify-content:center; padding:.17em .55em .3em; font-weight:bold; }
+.canopy-command svg { width:2.25em; height:1.9em; }
+.canopy-command-name .canopy-key { margin-left:.3em; }
+/* The compact rail sits against the screen edge. Keep focus inside the brass. */
+.iron-room .canopy-command[aria-pressed="true"]:focus-visible {
+  outline:3px solid #0d282b; outline-offset:-5px; box-shadow:inset 0 0 0 2px #fff1bd;
+}
+.canopy-command[aria-pressed="true"] .canopy-command-name {
+  text-decoration:underline; text-decoration-thickness:.1em; text-underline-offset:.12em;
+}
+.canopy-output { flex:1 1 46%; min-width:0; }
+.canopy-target { font-size:1.16em; color:#ffda92; }
+.canopy-pin { margin-left:.7em; }
+.canopy-indicators { display:flex; gap:.28em .88em; font:.93em/1.35 system-ui,sans-serif; flex-wrap:wrap; margin-top:.2em; }
+.canopy-carrier { color:#ffde9d; }
+.canopy-state { color:#acf6ed; }
+.iron-room .canopy-folio {
+  width:min(56em,94%); max-width:94%; max-height:90dvh; padding:0; color:#2b211a;
+  border:5px ridge #b27d3c; border-radius:6px; background:#f4dfb0; box-shadow:0 .8em 2em #0008;
+  font:inherit; overflow:auto; overscroll-behavior:contain;
+}
+.canopy-folio::backdrop { background:#020c16a8; }
+.canopy-binding { display:flex; align-items:center; flex-wrap:wrap; gap:.5em; justify-content:space-between; background:#39241c; color:#ffeabe; border-bottom:4px ridge #c99951; padding:.38em .9em; }
+.canopy-book-label { margin:0; font-size:1.25em; }
+/* Keep the Postern cross beside the engraved tower. At doubled type
+   the room code needs the full width of the notebook tile. */
+.canopy-folio .walk-ink .future-stop b::after {
+  position:absolute; top:2px; right:5px; font:700 17px/1 Georgia,serif;
+}
+.canopy-pages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.canopy-pages section { padding:.55em 1.25em 1em; min-width:0; background:linear-gradient(90deg,#d9b885,#f5dfaf 8%,#fae8bf 90%,#c79f68); }
+.canopy-pages section+section { border-left:4px double #543421; }
+.canopy-pages h3 { margin:.4em 0; font-size:1.06em; color:#62321e; border-bottom:1px solid #865634; }
+.canopy-pages dl { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); margin:0; }
+.canopy-pages dd { text-align:right; margin:0; font-variant-numeric:tabular-nums; }
+.canopy-pages dd, .canopy-pages dt { padding:.18em 0; border-bottom:1px dotted #805e35aa; }
+.canopy-pages p { margin:.35em 0; }
+.canopy-pages summary { padding-block:.65em; min-height:45px; font-weight:bold; cursor:pointer; }
+.canopy-pages summary:focus-visible { outline-color:#64310d; }
+.canopy-id { font-family:monospace; font-size:.93em; }
+@container canopy (width > 72em) {
+  .canopy-chain, .canopy-rail { padding-block:.15em; }
+  .iron-room .canopy-command { flex-direction:row; gap:.3em; padding:.16em .36em; }
+  .canopy-command svg { width:1.96em; height:1.7em; }
+  .canopy-indicators { margin-top:.06em; }
+  .canopy-target { font-size:1.12em; }
+}
+@container canopy (max-width: 72em) {
+  .canopy-station:nth-of-type(1) { top:9%; }
+  .canopy-station:nth-of-type(2), .canopy-station:nth-of-type(3) { top:54%; }
+  .canopy-leaf:is([data-leaf="B1"],[data-leaf="C1"]) { top:40%; }
+  .canopy-leaf:is([data-leaf="B2"],[data-leaf="C2"]) { top:68%; }
+  .canopy-rail { flex-wrap:wrap; }
+  .canopy-output { flex:1 0 100%; text-align:center; }
+  .canopy-indicators { justify-content:center; }
+  .canopy-dial { padding-left:.45em; }
+  .canopy-scope { order:3; }
+  .canopy-room .canopy-instrument { position:static; padding:.45em; flex-wrap:wrap; }
+}
+@container canopy (max-width: 55em) {
+  .canopy-scope { flex:1 0 auto; }
+  .canopy-pages { grid-template-columns:minmax(0,1fr); }
+  .canopy-pages section+section { border-top:4px double #543421; border-left:none; }
+  .canopy-command svg { width:1.85em; height:1.6em; }
+  .canopy-chain { flex-wrap:wrap; justify-content:center; }
+  .canopy-caption { flex:1 0 100%; order:-1; justify-content:center; }
+  .canopy-walker { width:10%; }
+}
+.canopy-wires-close, .canopy-footing { display:none; }
+@container canopy (max-width: 36em) {
+  .canopy-wires-wide { display:none; }
+  .canopy-wires-close, .canopy-footing { display:inline; }
+  .canopy-walker { top:95%; height:14%; }
+  .canopy-walker[data-place="A"] { left:49%; top:47%; }
+  .canopy-walker[data-place="B"] { left:14%; top:97%; }
+  .canopy-walker[data-place="C"] { left:86%; top:97%; }
+  .canopy-dial { flex:1 1 51%; flex-direction:column; padding:0; gap:0; }
+  .canopy-dial:last-of-type { flex-basis:39%; }
+  .canopy-legend { margin:.07em; }
+  .canopy-room .canopy-select { width:100%; padding:.22em; border-left:none; border-top:1px solid #a87848; }
+  .canopy-scope { justify-content:center; padding:.14em; }
+  .canopy-stage { min-height:18.4em; }
+  .canopy-station { font-size:1em; padding:.28em .44em; }
+  .canopy-station:nth-of-type(1) { top:8%; }
+  .canopy-station:nth-of-type(2) { top:56.5%; left:19%; }
+  .canopy-station:nth-of-type(3) { top:56.5%; left:81%; }
+  .canopy-room .canopy-leaf { padding:.22em; gap:.12em; }
+  .canopy-leaf[data-leaf="A1"] { left:33%; }
+  .canopy-leaf[data-leaf="A2"] { left:67%; }
+  .canopy-leaf[data-leaf="B1"] { top:41.5%; }
+  .canopy-leaf[data-leaf="C1"] { top:41.5%; }
+  .canopy-leaf[data-leaf="B2"] { left:22%; top:71.5%; }
+  .canopy-leaf[data-leaf="C2"] { left:78%; top:71.5%; }
+  .canopy-chain, .canopy-rail { padding:.45em; }
+  .canopy-caption { display:block; text-align:center; }
+  .canopy-phase { display:block; padding:0; border:0; }
+  .canopy-rail { gap:.4em; }
+  .iron-room .canopy-command { padding:.25em; }
+  .canopy-pin { display:block; margin:0; }
+  .canopy-pages section { padding:.6em; }
+  .canopy-pages dl { display:block; }
+  .canopy-pages dt { font-weight:bold; border:0; }
+  .canopy-pages dd { text-align:left; }
+}
+/* Leave room for the three readings when a sound caption wraps. */
+@container canopy (min-width:23em) and (max-width:36em) {
+  .canopy-commands { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) minmax(5.75em,1.42fr); }
+  .iron-room .canopy-command { position:relative; padding-inline:.1em; }
+  .canopy-command svg { margin-right:1.3em; }
+  .canopy-command-name .canopy-key { position:absolute; top:.5em; right:.4em; margin:0; }
+  .canopy-pin { display:inline; margin-left:.7em; }
+}
+@container canopy (max-width: 20em) {
+  .canopy-station { padding:.25em .38em; }
+  .canopy-station:nth-of-type(2) { left:25%; }
+  .canopy-station:nth-of-type(3) { left:75%; }
+  .canopy-leaf:is([data-leaf="A1"],[data-leaf="B1"],[data-leaf="B2"]) { left:25%; }
+  .canopy-leaf:is([data-leaf="A2"],[data-leaf="C1"],[data-leaf="C2"]) { left:75%; }
+  .iron-room .canopy-command { min-width:0; max-width:100%; }
+}
+@container canopy (max-width: 15em) {
+  .canopy-dial, .canopy-dial:last-of-type { flex-basis:100%; }
+  .canopy-stage { min-height:21em; }
+  .canopy-room:not([data-mode="text"]) .canopy-leaf {
+    display:grid; grid-template-columns:auto auto; justify-items:center;
+    min-width:0; max-width:46%; border-radius:.5em; padding:.16em;
+  }
+  .canopy-leaf .canopy-key { grid-column:1/-1; }
+  .canopy-indicators { display:block; }
+  .canopy-indicators span { display:block; }
+}

@@ -1,0 +1,203 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.manual-notes {
+  --notes-ink: #342b21;
+  --notes-rule: #b8ac8e;
+  --notes-secondary: #594d3d;
+  --notes-emphasis: #245754;
+  display: flow-root;
+  color: var(--notes-ink);
+  font-size: 1.06rem;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+
+.manual-notes > p {
+  max-width: 72ch;
+  margin: .6rem 0 1.15rem;
+}
+
+.manual-notes > p:first-child {
+  max-width: 68ch;
+  margin: 0 0 1.7rem;
+  font-size: 1.16em;
+  line-height: 1.52;
+}
+
+.chapter-sheet[data-chapter="first-steps"] .manual-notes > p:nth-of-type(-n+3) {
+  font: 1.3rem/1.5 var(--display);
+}
+.chapter-sheet[data-chapter="first-steps"] .manual-notes > p:nth-of-type(3) {
+  font-style: italic;
+  color: var(--rust);
+}
+
+.manual-notes :is(h2, h3) {
+  color: var(--notes-emphasis);
+  margin: 1.7rem 0 .5rem;
+  font-size: 1.35em;
+  line-height: 1.2;
+}
+
+.manual-notes :is(h2, h3):has(+ .notes-plate) {
+  clear: both;
+  padding-top: .6rem;
+}
+
+.notes-plate {
+  width: min(38%, 22rem);
+  float: right;
+  padding: .58rem;
+  border: 1px solid var(--notes-rule);
+  margin: 0 0 1.3rem 1.65rem;
+  background: #f7eed8;
+  break-inside: avoid;
+}
+
+.notes-plate img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+}
+
+.notes-plate figcaption {
+  margin: .6em .2em .2em;
+  color: var(--notes-secondary);
+  font-size: .93em;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.manual-notes dl {
+  margin: .75rem 0 1.2rem;
+}
+
+.manual-notes dl > div {
+  margin: 0 0 .95rem;
+}
+
+.manual-notes dt {
+  color: var(--notes-emphasis);
+  font-weight: 700;
+}
+
+.manual-notes dd {
+  max-width: 72ch;
+  margin: .12em 0 0;
+}
+
+.manual-notes dd p {
+  margin: .15em 0;
+}
+
+.notes-location {
+  color: var(--notes-secondary);
+  font-size: .9em;
+  font-style: italic;
+}
+
+.manual-notes details {
+  clear: both;
+  padding: .7rem 0;
+  border-block: 1px solid var(--notes-rule);
+}
+
+.manual-notes summary {
+  cursor: pointer;
+  min-height: 44px;
+  color: var(--notes-emphasis);
+  font-weight: bold;
+}
+
+.manual-notes a {
+  color: var(--notes-emphasis);
+  text-decoration: underline;
+}
+
+.notes-crosslink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 1.4rem .6rem 0;
+  font-weight: 600;
+  scroll-margin-block-start: 6rem;
+}
+
+.manual-notes :is(summary, a):focus-visible {
+  outline: 3px solid #246a67;
+  outline-offset: 3px;
+}
+
+.notes-register {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: .65rem 1rem;
+  align-items: start;
+}
+
+.notes-register details {
+  padding: .5rem;
+  border: 1px solid var(--notes-rule);
+}
+
+.notes-register summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 44px;
+  gap: .6rem;
+}
+
+.notes-register summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes-register summary::after {
+  content: '+';
+  margin-inline-start: auto;
+}
+
+.notes-register details[open] summary::after {
+  content: '−';
+}
+
+.notes-register img {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.notes-register details p {
+  margin: .7em .2em .2em;
+}
+
+@media (max-width: 46rem) {
+  .notes-plate {
+    margin: 1rem 0 1.4rem;
+    width: auto;
+    max-width: 26rem;
+    float: none;
+  }
+}
+
+/* Size the binding by the reader’s actual measure, including enlarged text. */
+.desk { container-type: inline-size; }
+.binding, .toolbar, .pager, .companion, .desk footer, #contents { overflow-wrap: anywhere; }
+.contents-head, .desk footer { flex-wrap: wrap; }
+#contents { padding-inline: min(2rem, 5vw); }
+#contents-list a { min-height: 44px; }
+@container (max-width: 21rem) {
+  .toolbar { grid-template-columns: 1fr; gap: .25rem; padding-block: .35rem; }
+  .toolbar button { width: 100%; padding: .15rem .2rem; }
+  .list-mark, #reading-position { display: none; }
+  .pager { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  .pager button { width: 100%; padding-inline: .15rem; }
+  #page-status { grid-area: 1 / 1 / 2 / -1; }
+  .title-leaf, .chapter-sheet { padding-inline: .6rem; }
+  .paper-head, .paper-foot { flex-wrap: wrap; gap: .25rem; }
+  .title-block h1 { font-size: min(3rem, 17cqi); }
+  .chapter-sheet > :is(h1, h2) { font-size: 1.8rem; }
+  .notes-crosslink { margin-inline-end: 0; }
+}

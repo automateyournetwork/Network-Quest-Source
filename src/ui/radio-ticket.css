@@ -1,0 +1,109 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.iron-room .canopy-folio .x3-tab {
+  display:flex; align-items:center; gap:.58em; margin-inline-start:auto;
+  border:2px ridge #df9956; padding:.3em .7em; font-weight:bold; color:#ffdb9a;
+  background:linear-gradient(115deg,#104146,#0d282b 75%,#1b4347); box-shadow:0 .2em .25em #07191f;
+}
+.iron-room .canopy-folio .x3-tab::before {
+  content:''; width:1.14em; height:1.14em; border-radius:50%; flex:none;
+  background:radial-gradient(ellipse at center,#fff0b6 0 12%,#c47938 15% 21%,transparent 24% 36%,#efb66e 39% 48%,transparent 51% 62%,#efb66e 65% 73%,transparent 76%);
+}
+.iron-room .canopy-folio .x3-tab:is(:hover,:focus-visible) { color:#fff0cb; background:#2a5a59; text-decoration:underline; }
+dialog.field-loan:has(.x3-machine) {
+  box-sizing:border-box; inline-size:min(66em,96vw); max-inline-size:96vw; max-block-size:92dvh;
+  border:4px ridge #efb66e; background:#0d282b; color:#fff0cb; padding:.5em;
+  font:inherit; overflow:auto; overscroll-behavior:contain; box-shadow:0 .25em 1.4em #071419cc;
+}
+dialog.field-loan:has(.x3-machine)::backdrop { background:#0617239c; }
+dialog.field-loan:has(.x3-machine) > button { display:block; margin-inline-start:auto; }
+dialog.field-loan:has(.x3-machine) button {
+  min-height:45px; min-width:45px; max-width:100%; cursor:pointer; font:inherit; padding:.35em .65em;
+  color:#fff0cb; background:linear-gradient(#265154,#122c32); border:1px solid #c09255; border-radius:3px;
+}
+.x3-machine, .x3-machine * { box-sizing:border-box; }
+.x3-machine {
+  container:x3 / inline-size;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,25em),1fr));
+  align-items:start; gap:1em; padding:.94em; color:#fff0cb; line-height:1.33;
+  overflow-wrap:anywhere; font-family:Georgia, 'Times New Roman', serif;
+  background:repeating-linear-gradient(125deg,#ffe4bb05 0 1px,transparent 1px 4px),
+    linear-gradient(150deg,#244f52,#0d282b 48%,#081e27);
+}
+.x3-machine :is(p,h3,summary,code) { margin:0; user-select:text; }
+.x3-machine :is(section,div,label,details) { min-width:0; }
+.x3-engraving { display:block; width:100%; max-height:11em; margin-inline:auto; }
+.x3-dials { display:grid; gap:.65em; }
+.x3-dials h3 { color:#ffdc9e; font-size:1.14em; }
+.x3-key {
+  display:grid; grid-template-columns:repeat(3,1fr); width:75%; margin:.12em auto 0;
+  text-align:center; color:#ffda98; font-weight:bold;
+}
+.field-loan .x3-paper { min-height:16em; }
+.x3-paper code { font-family:ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+.x3-dials label {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+  gap:.4em; font-weight:bold; color:#ffdb99;
+}
+.iron-room .x3-dials select {
+  width:100%; min-width:0; padding-inline:.45em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  color:#fff0cb; font-weight:normal; background:#0b2329;
+}
+.x3-dials option { color:#fff0cb; background:#0d282b; }
+.x3-echo,.x3-jump { display:none; }
+.x3-levers, .x3-actions { display:flex; gap:.52em; flex-wrap:wrap; }
+.x3-actions label { flex:1 0 100%; }
+.x3-actions .x3-primary { flex:1 1 auto; }
+.iron-room .canopy-folio .x3-machine .x3-primary, dialog.field-loan .x3-machine button.x3-primary {
+  color:#281a14; font-weight:bold; border:2px outset #ffe2a1; border-radius:5px;
+  background:linear-gradient(#ffedb6,#e3a04e); box-shadow:0 .16em 0 #7b4426,0 .22em .24em #051d26;
+}
+.iron-room .canopy-folio .x3-machine .x3-primary:is(:hover,:focus-visible),
+dialog.field-loan .x3-machine button.x3-primary:is(:hover,:focus-visible) {
+  background:#ffdfa0; text-decoration:underline; outline-color:#321d14; outline-offset:-6px;
+}
+dialog.field-loan:has(.x3-machine) :focus-visible { outline:3px solid #ffe3a2; outline-offset:-4px; }
+.x3-status { border-inline-start:.25em solid #efb66e; padding-inline:.55em; }
+.x3-dials > div:last-child { display:flex; align-items:start; flex-wrap:wrap; gap:.3em .9em; }
+.x3-dials > div:last-child details { flex:1 1 15em; }
+.x3-machine summary { min-height:45px; cursor:pointer; text-decoration:underline; font-weight:bold; padding:.62em .24em; }
+.x3-dials summary { color:#ffda9b; }
+.x3-dials details p:not(:empty) { margin-bottom:.5em; }
+.x3-paper {
+  min-height:20em; padding:.8em 1em; color:#2b1d16; border:3px ridge #ca8a42; border-radius:.4em;
+  background:repeating-linear-gradient(0deg,#7032180c 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,#dfb67d,#fff0ca 7%,#ffefc6 93%,#dfb67d);
+  box-shadow:0 0 0 4px #4e2e22,0 0 0 6px #c98949,0 .5em .58em #061822ca;
+}
+.x3-paper h3 {
+  text-align:center; font-size:1.16em; color:#522516; font-weight:bold;
+  border-bottom:3px double #934725; padding-bottom:.3em; margin-bottom:.52em;
+}
+.x3-paper :is(p,div) + :is(p,div,details) { margin-top:.44em; }
+.x3-paper details { border-top:1px solid #986040; }
+.x3-paper summary { color:#572916; }
+.x3-paper :is(h3,summary):focus-visible { outline:3px solid #744126; outline-offset:-2px; }
+.x3-paper .x3-quote { font-style:italic; font-size:1.14em; }
+.x3-paper .x3-stamp { border-inline-start:4px solid #9a4c2c; background:#dda0522e; padding:.27em .54em; }
+@container x3 (max-width:51em) {
+  .x3-jump { display:inline-block; }
+  .x3-paper { min-height:0; }
+}
+@container x3 (max-width:29em) {
+  .x3-dials label { grid-template-columns:minmax(0,1fr); }
+  .x3-paper { padding:.55em; }
+  .x3-machine .x3-actions > button { width:100%; }
+}
+@container x3 (max-width:19em) {
+  .x3-echo { display:block; font-weight:normal; color:#fff0cb; }
+  .x3-key { display:none; }
+}
+@container x3 (max-width:17em) {
+  .x3-paper { padding:.36em; }
+  .x3-paper .x3-stamp { padding:.25em; }
+  .x3-machine summary { padding-inline:.12em; }
+}
+@container canopy (max-width:31em) {
+  .city-station[data-station="spec002:C08"] .city-folio[data-kind="instrument"] .canopy-binding { padding:.36em; }
+  .iron-room .canopy-folio .x3-tab { margin-inline-start:0; }
+  .x3-machine { padding:.52em; }
+}

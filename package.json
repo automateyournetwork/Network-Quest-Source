@@ -1,0 +1,45 @@
+{
+  "name": "network-quest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "npm@11.20.0",
+  "engines": {
+    "node": "26.13.1",
+    "npm": "11.20.0"
+  },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "dev:verify": "node tools/verify-dev.mjs",
+    "dev:client": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && node tools/validate-content.ts && npm run save-policy:check",
+    "test:domain": "vitest run",
+    "test:api": "node tools/test-api.mjs",
+    "test:e2e": "npm run build && playwright test",
+    "package:release": "node tools/package-release.mjs",
+    "build": "npm run typecheck && npm run save-policy:check && vite build",
+    "preview:client": "vite preview --host 127.0.0.1",
+    "save-policy:generate": "node tools/generate-save-content-policy.ts --generate",
+    "save-policy:check": "node tools/generate-save-content-policy.ts",
+    "assets:verify": "node tools/validate-assets.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.10",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "fsevents": false
+  }
+}

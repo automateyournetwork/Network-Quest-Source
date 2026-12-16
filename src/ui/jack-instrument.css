@@ -1,0 +1,71 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.hall-bench .jack-rig {
+  padding:.65em .76em .76em; border:.29em ridge #cf965a; border-radius:.5em;
+  color:#fff0cb; background:
+    radial-gradient(circle at .4em .42em,#efb66e 1px,#091c1f 3px,transparent 4px),
+    radial-gradient(circle at calc(100% - .4em) .42em,#efb66e 1px,#091c1f 3px,transparent 4px),
+    repeating-linear-gradient(105deg,#cbdfff04 0 1px,transparent 1px 4px),
+    linear-gradient(#285354,#0d282b);
+  box-shadow:inset 0 0 .5em #071216,0 .13em .16em #623919;
+}
+.jack-sockets,.jack-extra { display:flex; flex-wrap:wrap; align-items:stretch; gap:.55em; }
+.jack-extra { margin-top:.5em; }
+.iron-room .canopy-folio .jack-sockets button {
+  flex:1 1 11em; display:flex; align-items:center; gap:.48em; text-align:left;
+  background:linear-gradient(#204b50,#082125); color:#fff0cb;
+  border:.16em outset #d69c5f; padding:.36em .5em; font-weight:bold;
+}
+.iron-room .canopy-folio .jack-sockets button[aria-pressed=true] {
+  color:#2b1a13; background:linear-gradient(#fff2c1,#efb66e); text-decoration:underline; border-style:inset;
+}
+.iron-room .canopy-folio .jack-sockets button::before {
+  content:""; flex:0 0 1.7em; height:1.65em; border:.13em ridge #cfab69; border-radius:.18em;
+  background:
+    repeating-linear-gradient(90deg,#0c1e27 0 8%,#ecbb67 9% 12%) center 83% / 87% 20% no-repeat,
+    linear-gradient(#132d33,#08191b);
+  box-shadow:inset 0 .15em .27em #080c12,0 0 0 .13em #1d1a1b;
+}
+.iron-room .canopy-folio .jack-sockets button[aria-pressed=true]::before {
+  background:linear-gradient(#b4e8cc,#528786) center / 31% 96% no-repeat,
+    repeating-linear-gradient(#673819 0 18%,#dd8740 19% 28%);
+}
+.jack-rig .canopy-key { margin-inline-start:auto; }
+.hall-bench p.jack-signal { margin:.55em 0; text-align:center; }
+.iron-room .canopy-folio button.jack-send {
+  width:100%; display:flex; align-items:center; gap:.5em; text-align:left; font-weight:bold;
+  color:#fff0cb; border:.16em outset #c7965f; background:linear-gradient(#994423,#601f14);
+}
+.iron-room .canopy-folio .jack-send::before {
+  content:""; flex:0 0 1em; height:1em; border-radius:50%; border:2px solid #140b10;
+  background:radial-gradient(ellipse at 32% 20%,#fff7e6,#ffca68 19%,#b84e17 55%,#54221b);
+  box-shadow:0 0 0 2px #dbab65;
+}
+.iron-room .canopy-folio button.jack-send[aria-disabled=true] {
+  background:#10272b; color:#efdcb9; border-style:inset;
+}
+.iron-room .canopy-folio .jack-send[aria-disabled=true]::before { background:#0c1b24; }
+.iron-room .canopy-folio .jack-rig button:is(:focus-visible,:hover) { outline:3px solid #fff3b2; outline-offset:2px; }
+.iron-room .canopy-folio .jack-extra button:is(:focus-visible,:hover),.iron-room .jack-tray:focus-visible {
+  outline:3px solid #134f53; outline-offset:2px;
+}
+.jack-route { font-variant-numeric:tabular-nums; font-weight:bold; }
+.iron-room .jack-tray { margin:.62em 0 .45em; }
+.jack-proof { display:inline-block; border:3px double; padding:.21em .64em; font-variant:small-caps; color:#074842; }
+.jack-clue:empty { display:none; }
+@container canopy (width > 57em) {
+  .hall-bench:has(.jack-rig) .hall-switches { gap:.55em; }
+  .hall-bench:has(.jack-rig) .hall-desk { padding-block:.9em; }
+}
+@container canopy (width <= 24em) {
+  .hall-bench .jack-rig { padding:.6em .38em; }
+  .iron-room .canopy-folio .jack-sockets button,.iron-room .canopy-folio button.jack-send {
+    display:block; text-align:center; padding:.5em .18em;
+  }
+  .iron-room .canopy-folio .jack-sockets button::before,.iron-room .canopy-folio button.jack-send::before { content:none; }
+}
+.hall-gauge[data-district="10"] span:first-child {
+  background:radial-gradient(ellipse at 35% 21%,#dcfff2,#84eed3 55%,#37ad9f);
+}
+.hall-slip > h3 { scroll-margin-block-start:.6em; }
+.jack-spool { padding:.45em 0; border-block:3px double #9f7446; margin:.6em 0; }
+.jack-spool button { margin:.25em .5em .25em 0; }

@@ -1,0 +1,761 @@
+{
+  "kind": "room",
+  "schemaVersion": 1,
+  "episodeId": "spec001",
+  "contentVersion": "1.0.0",
+  "id": "spec001:R02",
+  "presentationMode": "realtime-3d",
+  "description": "The workshop smells, imaginatively, of warm iron and unfinished paperwork. The Titan has cleared a broad aisle between the bench and topology relief table. Two bench cards name the endpoints; a raised line follows their physical path. A hypothesis board waits for an idea brave enough to be tested. Five outward doors lead to the three media branches and shared preparation; the Arrival Lift doorway remains available.",
+  "walkRegions": [
+    {
+      "id": "spec001:WALK-R02",
+      "label": "Clear workshop aisle",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 6
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "toRoomId": "spec001:R01",
+      "label": "Walk to The Arrival Lift",
+      "walkRegionId": "spec001:WALK-R02"
+    },
+    {
+      "toRoomId": "spec001:R03",
+      "label": "Walk to The Copper Warrens",
+      "walkRegionId": "spec001:WALK-R02"
+    },
+    {
+      "toRoomId": "spec001:R05",
+      "label": "Walk to The Photon Gardens",
+      "walkRegionId": "spec001:WALK-R02"
+    },
+    {
+      "toRoomId": "spec001:R07",
+      "label": "Walk to The Skywell",
+      "walkRegionId": "spec001:WALK-R02"
+    },
+    {
+      "toRoomId": "spec001:R09",
+      "label": "Walk to The Shell Market",
+      "walkRegionId": "spec001:WALK-R02"
+    },
+    {
+      "toRoomId": "spec001:R10",
+      "label": "Walk to The Clockworks",
+      "walkRegionId": "spec001:WALK-R02"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "spec001:HOTSPOT-titan",
+      "subjectId": "spec001:CH02",
+      "label": "The Titan",
+      "description": "An immense mentor sets aside the furnace work and makes room for your notebook.",
+      "verbs": [
+        "look",
+        "talk"
+      ],
+      "unsupportedVerbText": "The Titan is not an inventory tool. Talk for the briefing, or inspect the table yourself; his advice never replaces your observations.",
+      "evidenceIds": [
+        "spec001:FACT-titan-clue"
+      ],
+      "actionIds": [
+        "spec001:ACTION-talk-titan"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-endpoints",
+      "subjectId": "spec001:PR012",
+      "label": "Known-good endpoints",
+      "description": "Two signed bench cards identify Lift Sender A and Workshop Receiver B as known good for the supplied exercise. Their local checks do not establish the connecting path.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "That approach will not help here. Look for a description, or choose one of the listed actions; every useful action also has a labeled control.",
+      "evidenceIds": [
+        "spec001:FACT-endpoints",
+        "spec001:FACT-endpoint-a",
+        "spec001:FACT-endpoint-b"
+      ],
+      "actionIds": [
+        "spec001:ACTION-endpoints"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-declared-path",
+      "subjectId": "spec001:PR012",
+      "label": "Physical path under test",
+      "description": "Raised arrows and ordered text show Lift Sender A → selected training conduit → workshop patch lead → Workshop Receiver B. The legend retains both selectable conduit lengths.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "That approach will not help here. Look for a description, or choose one of the listed actions; every useful action also has a labeled control.",
+      "evidenceIds": [
+        "spec001:FACT-path"
+      ],
+      "actionIds": [
+        "spec001:ACTION-declare-path"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-hypothesis",
+      "subjectId": "spec001:PR018",
+      "label": "Hypothesis board",
+      "description": "Pin your own testable idea after identifying the endpoints and path. Try stating what may explain the symptom and how an inspection could challenge it. The board is for speculation, not awarded facts.",
+      "verbs": [
+        "look",
+        "use"
+      ],
+      "unsupportedVerbText": "The board cannot invent your idea. Open Hypotheses in the notebook, write a testable possibility in your own words, and use Pin hypothesis. No exact phrase is required.",
+      "evidenceIds": [],
+      "actionIds": [
+        "spec001:ACTION-pin-hypothesis"
+      ]
+    },
+    {
+      "id": "spec001:HOTSPOT-routes",
+      "subjectId": "spec001:PR016",
+      "label": "Investigation routes",
+      "description": "The easel has three equally sized routes: Copper Warrens and Echo Cavern; Photon Gardens and Prism Vault; Skywell and Storm Observatory. Choose any one after O02. The Shell Market and Clockworks are shared preparation. Completing other branches is optional.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "That approach will not help here. Look for a description, or choose one of the listed actions; every useful action also has a labeled control.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-golem",
+      "subjectId": "spec001:CH12",
+      "label": "Iron Golem",
+      "description": "The Iron Golem holds a stack of maintenance cards. “I am a support structure,” its placard says, “not a substitute for a test.” Team recruitment is a later workshop activity; no ally gates this introduction.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "The Golem has no introductory dialogue transaction yet. Look at its maintenance placard, then use the conventional tools and table; no recruitment is required.",
+      "evidenceIds": [],
+      "actionIds": []
+    },
+    {
+      "id": "spec001:HOTSPOT-workbench",
+      "subjectId": "spec001:PR011",
+      "label": "Workshop length exercise",
+      "description": "A leather bellows breathes beside the workbench furnace. The Titan has posted a maker’s warranty: “A malformed challenge is our authoring problem. It is not a mistake you should be punished for.” The workbench mirrors the lift training path: compare the fictional 100 m inclusive limit with the initial 95 m + 10 m path or the direct 85 m + 10 m path. Return to the Arrival Lift to change and inspect the actual selector. A length pass proves length only; it does not finish the copper branch.",
+      "verbs": [
+        "look"
+      ],
+      "unsupportedVerbText": "That approach will not help here. Look for a description, or choose one of the listed actions; every useful action also has a labeled control.",
+      "evidenceIds": [],
+      "actionIds": []
+    }
+  ],
+  "characterIds": [
+    "spec001:CH02",
+    "spec001:CH12"
+  ],
+  "propInstances": [
+    {
+      "instanceId": "r02-pr011",
+      "propId": "spec001:PR011",
+      "description": "Titan workbench.",
+      "assetId": "spec001:ASSET-PR011"
+    },
+    {
+      "instanceId": "r02-pr012",
+      "propId": "spec001:PR012",
+      "description": "topology relief table.",
+      "assetId": "spec001:ASSET-PR012"
+    },
+    {
+      "instanceId": "r02-pr013",
+      "propId": "spec001:PR013",
+      "description": "tool cabinet.",
+      "assetId": "spec001:ASSET-PR013"
+    },
+    {
+      "instanceId": "r02-pr014",
+      "propId": "spec001:PR014",
+      "description": "dispatch console.",
+      "assetId": "spec001:ASSET-PR014"
+    },
+    {
+      "instanceId": "r02-pr015",
+      "propId": "spec001:PR015",
+      "description": "recruit perch.",
+      "assetId": "spec001:ASSET-PR015"
+    },
+    {
+      "instanceId": "r02-pr016",
+      "propId": "spec001:PR016",
+      "description": "repair-plan easel.",
+      "assetId": "spec001:ASSET-PR016"
+    },
+    {
+      "instanceId": "r02-pr017",
+      "propId": "spec001:PR017",
+      "description": "media comparison rack.",
+      "assetId": "spec001:ASSET-PR017"
+    },
+    {
+      "instanceId": "r02-pr018",
+      "propId": "spec001:PR018",
+      "description": "hypothesis board.",
+      "assetId": "spec001:ASSET-PR018"
+    },
+    {
+      "instanceId": "r02-pr019",
+      "propId": "spec001:PR019",
+      "description": "parts carousel.",
+      "assetId": "spec001:ASSET-PR019"
+    },
+    {
+      "instanceId": "r02-pr020",
+      "propId": "spec001:PR020",
+      "description": "workshop furnace.",
+      "assetId": "spec001:ASSET-PR020"
+    },
+    {
+      "instanceId": "r02-pr121",
+      "propId": "spec001:PR121",
+      "description": "Open apprentice notebook on the bench; UI notebook remains authoritative",
+      "assetId": "spec001:ASSET-PR121"
+    },
+    {
+      "instanceId": "r02-pr130",
+      "propId": "spec001:PR130",
+      "description": "Insulated gloves folded beside tools, not a power/link verdict",
+      "assetId": "spec001:ASSET-PR130"
+    },
+    {
+      "instanceId": "r02-pr136",
+      "propId": "spec001:PR136",
+      "description": "Hanging workshop lamp above the board; does not obscure labels",
+      "assetId": "spec001:ASSET-PR136"
+    },
+    {
+      "instanceId": "r02-pr139",
+      "propId": "spec001:PR139",
+      "description": "Pipe valve on furnace return; handle distinct from whole furnace",
+      "assetId": "spec001:ASSET-PR139"
+    },
+    {
+      "instanceId": "r02-pr144",
+      "propId": "spec001:PR144",
+      "description": "Bench stool tucked beside rather than across the aisle",
+      "assetId": "spec001:ASSET-PR144"
+    },
+    {
+      "instanceId": "r02-pr146",
+      "propId": "spec001:PR146",
+      "description": "Map scroll beside raised topology, no extra route-authority",
+      "assetId": "spec001:ASSET-PR146"
+    },
+    {
+      "instanceId": "r02-pr147",
+      "propId": "spec001:PR147",
+      "description": "Maintenance key hangs from cabinet hook; no new required pickup",
+      "assetId": "spec001:ASSET-PR147"
+    }
+  ],
+  "safePositions": [
+    {
+      "id": "spec001:R02.entry",
+      "walkRegionId": "spec001:WALK-R02",
+      "point": {
+        "x": 5,
+        "y": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "spec001:FACT-endpoints",
+      "roomId": "spec001:R02",
+      "subjectIds": [
+        "spec001:PR012"
+      ],
+      "kind": "context",
+      "text": "Known-good endpoints: Lift Sender A — known good; Workshop Receiver B — known good. Each passed the supplied local bench check before this exercise. Their known-good status is a declared scenario premise, not proof that the connecting path or an end-to-end service works. Source: signed bench cards on the topology relief table in The Titan's Workshop; PHY02 / C-SCOPE.",
+      "ruleIds": [
+        "spec001:PHY02"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-endpoint-a",
+      "roomId": "spec001:R02",
+      "subjectIds": [
+        "spec001:PR012"
+      ],
+      "kind": "context",
+      "text": "Lift Sender A — known good. Near endpoint: the labeled sender behind the lift call panel. Bench card A declares the local sender functional for this fictional exercise.",
+      "ruleIds": [
+        "spec001:PHY02"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-endpoint-b",
+      "roomId": "spec001:R02",
+      "subjectIds": [
+        "spec001:PR012"
+      ],
+      "kind": "context",
+      "text": "Workshop Receiver B — known good. Far endpoint: the receiver in the workshop dispatch console. Bench card B declares the local receiver functional for this fictional exercise.",
+      "ruleIds": [
+        "spec001:PHY02"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-path",
+      "roomId": "spec001:R02",
+      "subjectIds": [
+        "spec001:PR012",
+        "spec001:PR003",
+        "spec001:PR014"
+      ],
+      "kind": "context",
+      "text": "Physical path under test, in order: Lift Sender A → selected training conduit → workshop patch lead → Workshop Receiver B. Initial conduit: service loop, 95 m; alternative direct conduit: 85 m. The patch lead is 10 m in either configuration. The fixture declares compatible endpoints, media and terminations; the inspection grades length only. This path is the declared-path role of C-SCOPE, not the whole Iron City network. Source: topology relief table and matching conduit labels, The Titan's Workshop.",
+      "ruleIds": [
+        "spec001:PHY02",
+        "spec001:PHY04"
+      ],
+      "requiresFreshMeasurement": false
+    },
+    {
+      "id": "spec001:FACT-titan-clue",
+      "roomId": "spec001:R02",
+      "subjectIds": [
+        "spec001:CH02"
+      ],
+      "kind": "context",
+      "text": "Investigation scope. Inspect the physical path between known-good endpoints. Pin a testable hypothesis, keep it separate from observed evidence, and decide what observation would support or challenge it. Physical transmission represents bits; it does not select an IP route or verify an application login. Source: the Titan in The Titan's Workshop; PHY02 / S01, S02, S04.",
+      "ruleIds": [
+        "spec001:PHY02"
+      ],
+      "requiresFreshMeasurement": false
+    }
+  ],
+  "ambience": {
+    "text": "The furnace gives a steady low rumble, described here in text. A quiet workspace preserves every clue.",
+    "assetIds": [
+      "spec001:ASSET-AMBIENCE-R02"
+    ]
+  },
+  "futureDoorIds": [],
+  "illustrationBindings": [
+    {
+      "assetId": "spec001:ASSET-ILLUSTRATION-03",
+      "contentId": "spec001:ITEM-inspection-kit",
+      "use": "inventory-illustration",
+      "exportPath": "public/assets/illustrations/03.webp",
+      "interactiveOrEvidence": false,
+      "surface": "inventory",
+      "alt": "An open notebook pairs a square eye card with a round question balloon and a separate clock tab.",
+      "caption": "Use the eye card to record what you observed, the question balloon for a testable hypothesis and the clock tab to check the reading’s freshness. Changing the configuration can leave an earlier measurement stale."
+    },
+    {
+      "assetId": "spec001:ASSET-ILLUSTRATION-04",
+      "contentId": "spec001:FACT-endpoints",
+      "use": "diagnostic-illustration",
+      "exportPath": "public/assets/illustrations/04.webp",
+      "interactiveOrEvidence": false,
+      "surface": "journal",
+      "alt": "A braided copper lead, a glass fiber and two facing radio dishes span the same two endpoint posts.",
+      "caption": "Lift Sender A and Workshop Receiver B are known good in this exercise. A copper, fiber or radio route can join the endpoints if its own physical requirements and validation checks pass."
+    }
+  ],
+  "mediaBindings": [
+    {
+      "assetId": "spec001:ASSET-ARCH-R02",
+      "contentId": "spec001:R02",
+      "use": "room-architecture",
+      "exportPath": "public/assets/models/R02-architecture.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR011",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR011.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR012",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR012.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR013",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR013.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR014",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR014.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR015",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR015.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR016",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR016.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR017",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR017.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR018",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR018.glb",
+      "interactiveOrEvidence": true
+    },
+    {
+      "assetId": "spec001:ASSET-PR019",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR019.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR020",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/R02/PR020.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR121",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR121.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR130",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR130.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR136",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR136.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR139",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR139.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR144",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR144.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR146",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR146.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-PR147",
+      "contentId": "spec001:R02",
+      "use": "prop-placement",
+      "exportPath": "public/assets/models/shared/PR147.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH01",
+      "contentId": "spec001:R02",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH01.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH02",
+      "contentId": "spec001:R02",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH02.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH12",
+      "contentId": "spec001:R02",
+      "use": "character-placement",
+      "exportPath": "public/assets/models/CH12.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R02-background",
+      "contentId": "spec001:R02",
+      "use": "background",
+      "exportPath": "public/assets/images/R02/background.webp",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R02-midground",
+      "contentId": "spec001:R02",
+      "use": "midground",
+      "exportPath": "public/assets/images/R02/midground.webp",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-LAYER-R02-foreground",
+      "contentId": "spec001:R02",
+      "use": "foreground",
+      "exportPath": "public/assets/images/R02/foreground.webp",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH03",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH03.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH04",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH04.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH05",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH05.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH06",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH06.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH07",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH07.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH16",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH16.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH19",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH19.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH20",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH20.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-CH22",
+      "contentId": "spec001:R02",
+      "use": "party-placement",
+      "exportPath": "public/assets/models/CH22.glb",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-MUSIC-workshop",
+      "contentId": "spec001:R02",
+      "use": "music",
+      "exportPath": "public/assets/audio/music/workshop.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-AMBIENCE-R02",
+      "contentId": "spec001:R02",
+      "use": "ambience",
+      "exportPath": "public/assets/audio/ambience/r02.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-002",
+      "contentId": "spec001:R02",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-002.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-004",
+      "contentId": "spec001:R02",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-004.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-007",
+      "contentId": "spec001:R02",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-007.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-008",
+      "contentId": "spec001:R02",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-008.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-012",
+      "contentId": "spec001:R02",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-012.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-EFFECT-014",
+      "contentId": "spec001:R02",
+      "use": "effect",
+      "exportPath": "public/assets/audio/effects/fx-014.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-019",
+      "contentId": "spec001:DIALOGUE-VOICE-019",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/auditions/titan-019.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-020",
+      "contentId": "spec001:DIALOGUE-VOICE-020",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-020.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-021",
+      "contentId": "spec001:DIALOGUE-VOICE-021",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-021.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-022",
+      "contentId": "spec001:DIALOGUE-VOICE-022",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-022.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-023",
+      "contentId": "spec001:DIALOGUE-VOICE-023",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-023.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-024",
+      "contentId": "spec001:DIALOGUE-VOICE-024",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-024.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-025",
+      "contentId": "spec001:DIALOGUE-VOICE-025",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/auditions/titan-025.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-026",
+      "contentId": "spec001:DIALOGUE-VOICE-026",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-026.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-027",
+      "contentId": "spec001:DIALOGUE-VOICE-027",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-027.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-028",
+      "contentId": "spec001:DIALOGUE-VOICE-028",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-028.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-029",
+      "contentId": "spec001:DIALOGUE-VOICE-029",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-029.mp3",
+      "interactiveOrEvidence": false
+    },
+    {
+      "assetId": "spec001:ASSET-VOICE-030",
+      "contentId": "spec001:DIALOGUE-VOICE-030",
+      "use": "voice-line",
+      "exportPath": "public/assets/audio/voices/voice-030.mp3",
+      "interactiveOrEvidence": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+/* Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: Apache-2.0 */
+/* Leave the first volume and the reader's navigation alone. On a narrow
+   page let the folio drop below the section name before splitting words. */
+.chapter-sheet:has(> .iron-notes) {
+  overflow-wrap: anywhere;
+}
+
+.chapter-sheet:has(> .iron-notes) > .paper-head {
+  flex-wrap: wrap;
+  gap: .2rem .7rem;
+}
+
+@media screen and (max-width: 40rem) {
+  .chapter-sheet:has(> .iron-notes) {
+    padding-inline: min(1rem, 4vw);
+    padding-block-start: .8rem;
+  }
+
+  .chapter-sheet:has(> .iron-notes) > .paper-head {
+    letter-spacing: .06em;
+    margin-bottom: .8rem;
+  }
+
+  .chapter-sheet:has(> .iron-notes) > :is(h1, h2) {
+    font-size: 1.5rem;
+    line-height: 1.16;
+    margin-bottom: .8rem;
+    text-wrap: balance;
+  }
+}

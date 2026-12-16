@@ -1,0 +1,38 @@
+{
+  "id": "spec002:C11",
+  "profileId": "spec002:C11-hearing-v1",
+  "caseId": "spec002:C11-misfiled",
+  "speaker": "The Recursive",
+  "scene": "A voice in the witness mirror counts every echo as a customer.",
+  "line": "“One letter. Two lights. That makes two happy customers, surely?”",
+  "challenge": "Name the jack that saw the copy. Then ask the mirror where the gateway’s answer went.",
+  "stations": {
+    "messenger": { "name": "Messenger", "bridge": "C", "port": "C3", "vid": 20, "address": "192.0.2.31", "mac": "02:00:00:00:10:31" },
+    "spare": { "name": "Spare", "bridge": "C", "port": "C4", "vid": 10, "address": null, "mac": null },
+    "comparison": { "name": "Comparison", "bridge": "C", "port": "C5", "vid": 20, "address": "192.0.2.35", "mac": "02:00:00:00:20:35" },
+    "gateway": { "name": "Gateway", "bridge": "A", "port": "A3", "vid": 10, "address": "192.0.2.1", "mac": "02:00:00:00:10:01" }
+  },
+  "requestHex": "ff ff ff ff ff ff 02 00 00 00 10 31 08 06 00 01 08 00 06 04 00 01 02 00 00 00 10 31 c0 00 02 1f 00 00 00 00 00 00 c0 00 02 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 69 72 a9 ce",
+  "crews": {
+    "span-works": {
+      "scene": "Span Works rolls in a replacement for A2–C1.",
+      "reply": "“We matched the sockets at the Court. Your messenger will still be in the wrong district even if we bolt that span in.”",
+      "order": "The Root Bailiff’s work order covers the direct span from Alder A2 to Cedar C1. The replacement is ready on the trolley. The old span is still out.",
+      "test": "After installation, let the tree settle. Verify local service, then rehearse one failure on an exercise copy. Look for a fresh reply over the remaining line."
+    },
+    "courier-escort": {
+      "scene": "The courier lifts a sealed letter from the Quay.",
+      "reply": "“That was my working station down at the Quay. This messenger is up here at Cedar. Show me the answer to this letter.”",
+      "order": "The Seal’s receipt covers the Quay station. This letter must travel from Cedar to Alder through Birch. The direct span stays out.",
+      "test": "After the access repair, verify local service over the surviving path. Record the unavailable span for the next shift. A single route cannot provide a spare."
+    }
+  },
+  "repairs": [
+    "Reassign C3 to access VLAN 10.",
+    "Move the messenger lead to spare C4 on VLAN 10."
+  ],
+  "checks": "Repeat the gateway request. Check for a matching answer, a directed return to the messenger and zero copies of the VLAN 10 broadcast at C5.",
+  "isolation": "Isolate the segment",
+  "notice": "The messenger would lose local service and the Postern would close. Signing would end this hearing. Only a new Iron City run from Threshold Customs could reopen it.",
+  "rights": "Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: CC-BY-4.0."
+}

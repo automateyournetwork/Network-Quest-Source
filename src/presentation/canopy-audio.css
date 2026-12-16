@@ -1,0 +1,57 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.canopy-sound-mark { color: #f6d198; font-style:italic; }
+.nq-game :is(.canopy-phonograph, .city-sounds) {
+  border: 4px ridge #ba8654; border-radius: .6em;
+  color: #fff0cb; font-family: Georgia, serif;
+  background: radial-gradient(ellipse at 20% -15%,#285057,#0d282b 68%);
+  box-shadow: inset 0 0 0 2px #0e191c;
+  padding: clamp(.52em,2.3vw,1.15em); margin: .8em 0;
+  overflow-wrap: anywhere; min-width:0;
+}
+.nq-game :is(.canopy-phonograph, .city-sounds) label { color:#efb66e; font-weight:bold; }
+.nq-game :is(.canopy-phonograph, .city-sounds) p { line-height:1.45; margin:.55em 0; }
+.nq-game :is(.canopy-phonograph, .city-sounds) small { display:block; margin-top:.4em; color:#cde6db; font-size:.94em; }
+.nq-game :is(.canopy-phonograph, .city-sounds) button, .nq-game :is(.canopy-phonograph, .city-sounds) select {
+  background: linear-gradient(#265154,#122c32); color:#fff0cb; border:1px solid #c09255;
+  min-height:45px; max-width:100%; min-width:0; margin:0;
+  padding:.38em .52em; border-radius: .18em; font:inherit;
+}
+.nq-game :is(.canopy-phonograph, .city-sounds) select { flex:1 1 14em; text-overflow:ellipsis; }
+.nq-game :is(.canopy-phonograph, .city-sounds) div { display:flex; gap:.36em; flex-wrap:wrap; }
+.nq-game :is(.canopy-phonograph, .city-sounds) button:first-child {
+  background:linear-gradient(#fff0bf,#edb057); color:#14292a; font-weight:bold;
+}
+.nq-game :is(.canopy-phonograph, .city-sounds) button[aria-disabled="true"] { background:#193036; color:#c0c7c3; }
+.canopy-caption .canopy-sound-mark { flex:none; max-width:40%; }
+.nq-game .nq-media:has(:is(.canopy-phonograph, .city-sounds)) fieldset {
+  padding:.6em; gap:.55em; border:1px solid #bd925c;
+  font-family:Georgia,serif; color:#fff0cb; background:#0d282b;
+}
+.nq-game .nq-media:has(:is(.canopy-phonograph, .city-sounds)) legend { padding-inline:.4em; color:#efb66e; background:#0d282b; }
+.nq-game .nq-media:has(:is(.canopy-phonograph, .city-sounds)) input { accent-color:#eeb56b; }
+.nq-game .nq-media:has(:is(.canopy-phonograph, .city-sounds)) fieldset :is(button,select) {
+  background:linear-gradient(#265154,#10282b); color:#fff0cb;
+  border-color:#c79b64; max-width:100%; margin:.12em 0;
+}
+.nq-game :is(.canopy-phonograph, .city-sounds) label::before {
+  content:""; display:inline-block;
+  width:3.9em; aspect-ratio:148 / 106; flex:none;
+  background:url('./canopy-phonograph.svg') center/contain no-repeat;
+}
+@container canopy (max-width:36em) {
+  .canopy-caption .canopy-sound-mark { max-width:none; }
+}
+
+.nq-game .nq-media .city-mix { margin-block: .5em; }
+.nq-game .city-mix small { flex-basis: 100%; color: #cde6db; font-size: .95em; }
+.nq-game .city-mix input[type=range] { min-height: 44px; min-width: 0; }
+.nq-game .city-sound-mark {
+  color: #fff0cb; font: italic .94em/1.32 Georgia, serif; background: #0d282b;
+  border-inline-start: 2px solid #efb66e; padding: .18em .48em; overflow-wrap: anywhere;
+}
+.nq-game .canopy-binding .city-sound-mark { flex: 1 1 12em; min-width: 0; }
+/* A new caption must not move the close control away from the pointer.
+ * Narrow bindings retain their first row and wrap the caption below it. */
+@container canopy (width > 50em) {
+  .nq-game .canopy-binding:has(.city-sound-mark) > button { order: 1; }
+}

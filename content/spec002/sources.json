@@ -1,0 +1,483 @@
+{
+  "recordVersion": 1,
+  "episode": "spec002",
+  "date": "2026-12-04",
+  "purpose": "Curriculum and technical source crosswalk for the Iron City. Exam objectives locate the lesson in a syllabus. The cited technical sections and the declared scenario determine what a player can infer.",
+  "modelBoundary": "Each exercise supplies its initial state, observer, configuration and supported protocol. Ambiguous or unsupported fixtures are authoring errors. Equivalent observations and answers must receive the same credit.",
+  "review": {
+    "reviewer": "codex-exec/004-T004",
+    "kind": "Software review of source sections and curriculum scope",
+    "scope": "Compared DL01–DL10 at the assignment revision with the two published exam outlines and the cited technical sections. Independent case derivation and second review belong to T006–T015."
+  },
+  "exams": {
+    "ccna": {
+      "title": "Cisco CCNA",
+      "exam": "200-301",
+      "version": "v1.1",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"
+    },
+    "networkPlus": {
+      "title": "CompTIA Network+",
+      "exam": "N10-009",
+      "version": "V9",
+      "objectivesDocumentVersion": "6.0",
+      "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+    }
+  },
+  "standardsEditions": {
+    "ethernet": {
+      "title": "IEEE Std 802.3-2022",
+      "rule": "DL01",
+      "section": "3.1–3.2, MAC frame format and fields",
+      "url": "https://standards.ieee.org/ieee/802.3/10422/"
+    },
+    "vlanBridging": {
+      "title": "IEEE Std 802.1Q-2022",
+      "rule": "DL04",
+      "url": "https://standards.ieee.org/ieee/802.1q/10323/"
+    }
+  },
+  "sources": {
+    "intel-ethernet": {
+      "title": "Intel Triple-Speed Ethernet FPGA IP User Guide, IP 19.2.0",
+      "url": "https://cdrdv2-public.intel.com/705253/ug_ethernet-19-2-0-683402-705253.pdf"
+    },
+    "rfc894": {
+      "title": "RFC 894, IPv4 datagrams over Ethernet",
+      "url": "https://www.rfc-editor.org/rfc/rfc894.html"
+    },
+    "rfc9542": {
+      "title": "RFC 9542, IANA and IEEE 802 parameters",
+      "url": "https://www.rfc-editor.org/rfc/rfc9542.html"
+    },
+    "catalyst-tables": {
+      "title": "Cisco Catalyst 9000 CDP, LLDP, MAC, and UDLD Configuration Guide, first published 2025-09-15",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide.pdf"
+    },
+    "ieee-group-addresses": {
+      "title": "IEEE Registration Authority, Standards Group MAC Public Listing",
+      "url": "https://saforms.ieee.org/products-programs/regauth/grpmac/public/"
+    },
+    "catalyst-trunks": {
+      "title": "Cisco Catalyst 9300 VLAN Configuration Guide, IOS XE 17.14.x, Configuring VLAN Trunks",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/vlan/b_1714_vlan_9300_cg/configuring_vlan_trunks.html"
+    },
+    "catalyst-voice": {
+      "title": "Cisco Catalyst 9300 VLAN Configuration Guide, IOS XE 17.14.x, Configuring Voice VLANs",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/vlan/b_1714_vlan_9300_cg/configuring_voice_vlans.html"
+    },
+    "rfc826": {
+      "title": "RFC 826, Ethernet Address Resolution Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc826.html"
+    },
+    "rfc1122": {
+      "title": "RFC 1122, Internet host communication layers",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122.html"
+    },
+    "rfc4861": {
+      "title": "RFC 4861, IPv6 Neighbor Discovery",
+      "url": "https://www.rfc-editor.org/rfc/rfc4861.html"
+    },
+    "iana-ethertypes": {
+      "title": "IANA, IEEE 802 Numbers, EtherType list",
+      "url": "https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml"
+    },
+    "catalyst-stp": {
+      "title": "Cisco Catalyst 9300 Layer 2 Configuration Guide, IOS XE 17.15.x, Configuring Spanning Tree Protocol",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_spanning_tree_protocol.html"
+    },
+    "cisco-rstp": {
+      "title": "Cisco document 24062, Understand Rapid Spanning Tree Protocol (802.1w), 2023-02-09",
+      "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html"
+    },
+    "h3c-stp": {
+      "title": "H3C S7500X-G, R7748Pxx-6W100, Layer 2 LAN Switching Configuration Guide, Spanning tree configuration",
+      "url": "https://www.h3c.com/en/Support/Resource_Center/HK/Switches/S7500X-G/S7500X-G/Technical_Documents/Configure___Deploy/Configuration_Guides/H3C_CG-11846/04/202306/1879763_294551_0.htm"
+    },
+    "catalyst-stp-options": {
+      "title": "Cisco Catalyst 9300 Layer 2 Configuration Guide, IOS XE 17.15.x, Configuring Optional Spanning-Tree Features",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_optional_spanning_tree_features.html"
+    },
+    "catalyst-lacp": {
+      "title": "Cisco Catalyst 9300 Layer 2 Configuration Guide, IOS XE 17.15.x, Configuring EtherChannels",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/lyr2/b_1715_lyr2_9300_cg/configuring_etherchannels.html"
+    },
+    "cisco-wlan-frames": {
+      "title": "Cisco document 200527, Analyze and Troubleshoot 802.11 Wireless Sniffing, 2024-01-16",
+      "url": "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/80211/200527-Fundamentals-of-802-11-Wireless-Sniffing.html"
+    },
+    "cisco-flexconnect": {
+      "title": "Cisco document 217043, Dynamic VLAN Assignment with ISE and Catalyst 9800 Wireless LAN Controller, 2024-04-11",
+      "url": "https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wlan-security/217043-configure-dynamic-vlan-assignment-with-c.html"
+    },
+    "catalyst-dai": {
+      "title": "Cisco Catalyst 9400 Security Configuration Guide, IOS XE 17.14.x, Configuring Dynamic ARP Inspection",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-14/configuration_guide/sec/b_1714_sec_9400_cg/configuring_dynamic_arp_inspection.html"
+    },
+    "catalyst-port-security": {
+      "title": "Cisco Catalyst 9400 Security Configuration Guide, IOS XE 17.14.x, Port Security",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-14/configuration_guide/sec/b_1714_sec_9400_cg/port_security.html"
+    },
+    "catalyst-8021x": {
+      "title": "Cisco Catalyst 9400 Security Configuration Guide, IOS XE 17.14.x, Configuring IEEE 802.1x Port-Based Authentication",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-14/configuration_guide/sec/b_1714_sec_9400_cg/configuring_ieee_802_1x_port_based_authentication.html"
+    },
+    "cisco-loop-guard": {
+      "title": "Cisco document 218321, Understand STP Loop Guard and UDLD Features",
+      "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol-stp-8021d/218321-configure-stp-with-loop-guard-and-bpdu-s.html"
+    }
+  },
+  "rules": [
+    {
+      "id": "DL01",
+      "title": "Frame Foundry",
+      "examObjectives": {
+        "ccna": {
+          "1.4": "Receive errors",
+          "1.13.b": "Frame switching"
+        },
+        "networkPlus": {
+          "1.1": "Data link layer",
+          "2.2": "MTU and jumbo frames",
+          "5.2": "CRC error counters"
+        }
+      },
+      "scope": "Count a store-and-forward Ethernet II frame from destination address through FCS. A 40-byte IPv4 packet takes six pad bytes to reach 64 bytes untagged. A 1,500-byte packet occupies 1,518 bytes untagged or 1,522 with one 802.1Q tag. Compare the NQ highlight with the receiver's whole-frame integrity result.",
+      "scopeLimit": "The count excludes preamble, start delimiter and interpacket gap. The path declares its MTU. A receiver with a supplied bad FCS drops the frame. A capture that omits FCS leaves integrity unobserved. A good FCS establishes neither sender identity nor guaranteed delivery. A bad FCS alone cannot locate a physical fault.",
+      "primarySections": [
+        {
+          "source": "intel-ethernet",
+          "section": "A.1, A.2 (single VLAN tag) and 4.1.4.6 (receive CRC check)",
+          "supports": "Field widths, counted frame boundaries, four-byte tag and CRC check at reception."
+        },
+        {
+          "source": "rfc894",
+          "section": "Frame Format",
+          "supports": "IPv4-over-Ethernet type and payload limits. Padding lies outside the IP total length."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL02",
+      "title": "Read a MAC aloud",
+      "examObjectives": {
+        "ccna": {
+          "1.13.a": "Addresses used in MAC learning",
+          "1.13.d": "Recognizing entries in a MAC table"
+        },
+        "networkPlus": {
+          "1.4": "Unicast, multicast and broadcast",
+          "5.5": "Reading MAC tables"
+        }
+      },
+      "scope": "Interpret all six octets. The low two bits of the first displayed octet encode individual/group and universal/local administration respectively. Treat the all-ones destination as broadcast. Normalize case and colon, hyphen or dotted notation before comparing addresses.",
+      "scopeLimit": "The notation choices belong to the game. Ordinary host data requires an individual source. Malformed fixture addresses and group sources are authoring errors. A local or randomized address does not establish a vendor, a person or global uniqueness.",
+      "primarySections": [
+        {
+          "source": "rfc9542",
+          "section": "2.1 figure 1, 2.1.1 and 2.1.4",
+          "supports": "Bit positions and the distinct documentation ranges for individual and multicast examples."
+        },
+        {
+          "source": "catalyst-tables",
+          "section": "MAC Address and MAC Address Table Management, printed p. 18, Frame forwarding",
+          "supports": "The all-ones Ethernet destination is broadcast."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL03",
+      "title": "Brass Address Exchange",
+      "examObjectives": {
+        "ccna": {
+          "1.1.b": "Layer 2 switches",
+          "1.13.a": "Source learning and expiry",
+          "1.13.b": "Known destination and same-port filter",
+          "1.13.c": "Flooding",
+          "1.13.d": "MAC table"
+        },
+        "networkPlus": {
+          "1.1": "Link-local forwarding",
+          "2.2": "VLAN-scoped switching",
+          "5.5": "Inspecting MAC table rows"
+        }
+      },
+      "scope": "Learn an individual source on its ingress port and VLAN. Source traffic can move a dynamic entry. Look up the destination on that VLAN. Filter same-ingress hits, send known unicast to its eligible port, and flood unknown unicast or broadcast to eligible ports except ingress. A flooded unicast keeps its destination.",
+      "scopeLimit": "The fixture supplies membership, trunk admission, port state and a virtual ageing interval. Static rows survive dynamic ageing. Learning state may update a row while withholding ordinary data. Reserved control groups have separate treatment. Other multicast forwarding needs a declared profile.",
+      "primarySections": [
+        {
+          "source": "catalyst-tables",
+          "section": "MAC Address and MAC Address Table Management, printed pp. 17–19, and static MAC addresses, p. 20",
+          "supports": "Per-VLAN source learning, moves, filtering, flooding and dynamic versus static entries."
+        },
+        {
+          "source": "cisco-rstp",
+          "section": "New Port States and Port Roles, Port States table",
+          "supports": "Source learning and ordinary forwarding are separate port capabilities."
+        },
+        {
+          "source": "ieee-group-addresses",
+          "section": "IEEE 802.1 listing, Bridge Group address 01-80-C2-00-00-00",
+          "supports": "Identifies a reserved control destination. The ordinary multicast data rule cannot decide BPDU handling."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL04",
+      "title": "District Dyers and Tagbridge",
+      "examObjectives": {
+        "ccna": {
+          "2.1.a": "Data and voice access ports",
+          "2.1.b": "Default VLAN terminology",
+          "2.1.c": "Inter-VLAN boundary",
+          "2.2.a": "Trunks",
+          "2.2.b": "802.1Q tags",
+          "2.2.c": "Native VLAN"
+        },
+        "networkPlus": {
+          "2.2": "VLANs, SVIs, native and voice VLANs, 802.1Q",
+          "5.3": "Incorrect VLAN membership"
+        }
+      },
+      "scope": "Classify an untagged station frame at access ingress. Show a single VID tag across an eligible trunk and untagged delivery at the destination access port. Compare both trunk ends and both districts. The phone profile permits tagged voice alongside untagged workstation data.",
+      "scopeLimit": "The example allows 10/20/99 and sends native 99 untagged. Removing 20 still permits 10. A native mismatch requires evidence from both ends. Native, default and management VLANs describe different properties. An SVI provides a logical interface. Inter-VLAN forwarding requires a Layer 3 function.",
+      "primarySections": [
+        {
+          "source": "catalyst-trunks",
+          "section": "Allowed VLANs on a Trunk and Configuring the Native VLAN for Untagged Traffic",
+          "supports": "Per-trunk membership and the native classification and egress behavior for the stated configuration."
+        },
+        {
+          "source": "intel-ethernet",
+          "section": "A.2, VLAN and Stacked VLAN Frame Format, single-tag illustration",
+          "supports": "Position and width of the added VLAN information."
+        },
+        {
+          "source": "catalyst-voice",
+          "section": "Cisco IP Phone Data Traffic and Configuring Cisco IP Phone Voice Traffic",
+          "supports": "An access port may carry tagged voice for a configured VID and untagged data from an attached workstation."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL05",
+      "title": "The ARP Seal",
+      "examObjectives": {
+        "ccna": {
+          "1.6": "IPv4 addressing context",
+          "1.9.c": "IPv6 multicast contrast",
+          "2.1.c": "Local VLAN boundary",
+          "3.1.d": "Supplied next hop"
+        },
+        "networkPlus": {
+          "1.4": "Broadcast requests and individual replies",
+          "5.3": "Gateway faults",
+          "5.5": "ARP cache inspection"
+        }
+      },
+      "scope": "Use the supplied on-link decision. On an IPv4 cache miss, broadcast for the local peer or the gateway. An ordinary reply supplies the individual MAC. A usable hit allows immediate data. Off-link data keeps the remote IP destination inside a frame addressed to the gateway. Compare the host cache with the bridge FDB. Contrast IPv6 multicast solicitation and a neighbor advertisement.",
+      "scopeLimit": "One route, one VLAN per exchange, no NAT or proxy ARP. Leave the request's target hardware address ungraded. An unanswered request leaves the mapping unresolved. Credit ends at the last observed local receipt. Route selection, the far-side receipt and service beyond the gateway fall outside the case.",
+      "primarySections": [
+        {
+          "source": "rfc826",
+          "section": "Packet Generation, Packet Reception and Example",
+          "supports": "Target protocol address, Ethernet broadcast, reply and host mapping. The request leaves the target hardware field unspecified."
+        },
+        {
+          "source": "rfc1122",
+          "section": "3.3.1.1, Local/Remote Decision",
+          "supports": "A sender distinguishes a directly connected destination from one reached through a gateway."
+        },
+        {
+          "source": "rfc4861",
+          "section": "4.3–4.4 and 7.2.2–7.2.5",
+          "supports": "IPv6 address resolution uses ICMPv6 NS/NA and the solicited-node multicast destination on initial resolution."
+        },
+        {
+          "source": "iana-ethertypes",
+          "section": "IEEE 802 Numbers, Ethertypes table, entries 0800, 0806, 86DD",
+          "supports": "Registry cross-check for IPv4, ARP and IPv6 labels."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL06",
+      "title": "The living Spanning Tree",
+      "examObjectives": {
+        "ccna": {
+          "2.5.a": "Root election and port selection",
+          "2.5.b": "Roles and states"
+        },
+        "networkPlus": {
+          "2.2": "Spanning tree",
+          "5.3": "Loop symptoms, root selection, port roles and states"
+        }
+      },
+      "scope": "Compare the complete per-VLAN bridge IDs, advertised root path costs and sender IDs for three bridges. Label the role and state at each of six port ends. A healthy alternate can receive BPDUs while discarding ordinary data. Learned stations on the same bridge can exchange frames locally.",
+      "scopeLimit": "Cisco Rapid PVST+, VLAN 10, full-duplex point-to-point links. Each receiving port has configured cost 4 and priority 128. Decisions apply to this instance. The walk map does not determine egress. A forwarding cycle is shown through a finite authored trace. Backup ports on shared segments and classic STP states are glossary comparisons.",
+      "primarySections": [
+        {
+          "source": "catalyst-stp",
+          "section": "Spanning-Tree Topology and Bridge Protocol Data Units, Bridge ID, Device Priority, and Extended System ID, and Spanning Tree and Redundant Connectivity",
+          "supports": "Per-instance root election, advertised costs and the effect of redundant forwarding paths."
+        },
+        {
+          "source": "cisco-rstp",
+          "section": "New Port States and Port Roles, including Root Port, Designated Port and Alternate and Backup Port Roles",
+          "supports": "Root, designated and alternate roles are distinct from discarding, learning and forwarding states. Control reception can continue on a quiet branch."
+        },
+        {
+          "source": "catalyst-tables",
+          "section": "MAC Address and MAC Address Table Management, printed p. 18, Frame forwarding",
+          "supports": "Known unicast uses the eligible learned output on the local bridge."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL07",
+      "title": "Change one fact and predict again",
+      "examObjectives": {
+        "ccna": {
+          "2.5.a": "Root and port reselection",
+          "2.5.b": "Role and state changes",
+          "2.5.c": "PortFast",
+          "2.5.d": "STP guards and filtering"
+        },
+        "networkPlus": {
+          "2.2": "Spanning tree",
+          "5.3": "Root and role changes after a fault"
+        }
+      },
+      "scope": "After link or root loss, compare reports within one instance. Rank root BID, advertised cost plus receiving cost, sender BID, sender port ID, then receiving port ID. A crossed pair can select the higher-numbered local port. Confirm service with a fresh post-convergence frame and reply. At the watch desk, interpret an authored report against its configured guard and port role.",
+      "scopeLimit": "Separate VLAN instances may settle on different trees. A settled topology alone cannot establish delivery or a universal convergence time. PortFast alone retains STP. BPDU Guard handles unexpected reception, root guard handles a superior advertisement and loop guard handles loss of expected reports. BPDU filtering depends on how it was enabled.",
+      "primarySections": [
+        {
+          "source": "h3c-stp",
+          "section": "Calculation process of the STP algorithm, Root port and designated ports selection on the non-root bridges, configuration BPDU comparison",
+          "supports": "Add receiving port cost and apply sender-side tie breakers before the receiving port ID. This comparison supplies the ordering only."
+        },
+        {
+          "source": "cisco-rstp",
+          "section": "Rapid Transition to Forwarding State",
+          "supports": "Alternate-path transition under RSTP after a topology change."
+        },
+        {
+          "source": "catalyst-stp",
+          "section": "Bridge ID, Device Priority, and Extended System ID",
+          "supports": "VLAN-specific bridge identity and root election."
+        },
+        {
+          "source": "catalyst-stp-options",
+          "section": "PortFast, Bridge Protocol Data Unit Guard, Bridge Protocol Data Unit Filtering, Root Guard and Loop Guard",
+          "supports": "Check the configured feature and observed BPDU event before attributing a protected-port state."
+        },
+        {
+          "source": "cisco-loop-guard",
+          "section": "STP Loop Guard, Feature Description",
+          "supports": "Loss of expected BPDUs on a protected non-designated port can produce loop-inconsistent state in the affected instance."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL08",
+      "title": "Chain Ferry",
+      "examObjectives": {
+        "ccna": {
+          "2.4": "Layer 2 EtherChannel using LACP"
+        },
+        "networkPlus": {
+          "2.2": "Link aggregation and interface settings"
+        }
+      },
+      "scope": "Compare peer, duplex, speed, VLAN settings and negotiation mode for two members of one Layer 2 bundle. Active/active and active/passive can form it. Passive/passive cannot initiate. With one member lost, an effective threshold of one retains the port-channel at reduced aggregate capacity. A threshold of two takes it down. STP treats the operational bundle as one port.",
+      "scopeLimit": "Count bundled members eligible to carry data. Carrier alone does not qualify one. The fixture's effective one-member threshold represents operation without an additional minimum. The cited platform accepts configured minimums from two to eight. A declared hash can keep a flow on one member. Check actual delivery separately from aggregate capacity. Static aggregation and routed EtherChannel are outside the scored profile.",
+      "primarySections": [
+        {
+          "source": "catalyst-lacp",
+          "section": "EtherChannel Overview, Link Aggregation Control Protocol Modes (table 2), Load-Balancing and Forwarding Methods, and Configuring the Link Aggregation Control Protocol Port Channel Min-Links",
+          "supports": "Member compatibility and initiation, one logical port, flow distribution and the minimum operational membership."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL09",
+      "title": "Rooftop Aviary",
+      "examObjectives": {
+        "ccna": {
+          "1.11.b": "SSID",
+          "1.11.c": "RF as a physical premise",
+          "2.6": "AP mode",
+          "2.7": "AP uplink and trunk"
+        },
+        "networkPlus": {
+          "2.3": "SSID, BSSID, infrastructure WLAN",
+          "5.4": "Client disassociation and RF symptoms"
+        }
+      },
+      "scope": "Read the advertised SSID and BSSID, the station's association and its authorization record. Follow an admitted station through the local AP bridge, configured WLAN-to-VLAN mapping and wired uplink. Compare a missing association with an associated station mapped to the wrong district.",
+      "scopeLimit": "This infrastructure profile switches client traffic locally. A good radio reading alone proves neither association nor authorization. A BSSID identifies a basic service set, and an SSID supplies no VID. 802.11 address fields, medium access and link acknowledgements apply on the wireless side. Central tunneling, controller setup and end-to-end reachability are outside the case.",
+      "primarySections": [
+        {
+          "source": "cisco-wlan-frames",
+          "section": "802.11 Client Authentication Process, Management Frames, Control Frames and Data Frames",
+          "supports": "Beacons, association exchange, address fields and wireless link acknowledgements are distinct observations."
+        },
+        {
+          "source": "cisco-flexconnect",
+          "section": "Flexconnect and Flexconnect Policy Profile configuration",
+          "supports": "Local switching bridges client traffic at the AP using the WLAN's policy and the VLAN permitted on the wired trunk."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    },
+    {
+      "id": "DL10",
+      "title": "Inspector’s desk",
+      "examObjectives": {
+        "ccna": {
+          "2.3": "Direct-neighbor discovery with LLDP and CDP",
+          "5.7": "Port security, DHCP snooping and DAI"
+        },
+        "networkPlus": {
+          "3.2": "Packet capture as an observation",
+          "4.3": "Port security and 802.1X admission",
+          "5.2": "Interface counters",
+          "5.5": "Discovery records, protocol analyzer, MAC and ARP tables"
+        }
+      },
+      "scope": "Read the local and remote ports, neighbor ID and remaining lifetime of an advertisement. Compare the supplied capture, interface counters, FDB and host ARP cache at their observation points. For a defensive case, distinguish a permitted source MAC, an 802.1X admission decision and the IP/MAC/VLAN/port evidence available to DAI.",
+      "scopeLimit": "Only authored offline records are inputs. Expiry or an empty discovery table cannot prove an absent cable. An allowed MAC cannot establish a person's identity. DAI's verdict depends on interface trust, VLAN and the applicable binding or ARP ACL. A legitimate static host can lack a DHCP lease. Missing observations can justify an insufficient-evidence answer.",
+      "primarySections": [
+        {
+          "source": "catalyst-tables",
+          "section": "Chapters 1–3, CDP neighbor detail (printed p. 6), Verify LLDP (pp. 14–15) and MAC Address and MAC Address Table Management (pp. 17–18)",
+          "supports": "Neighbor advertisements carry port identifiers and lifetimes. The forwarding table records observed sources by VLAN."
+        },
+        {
+          "source": "catalyst-dai",
+          "section": "Interface Trust States and Network Security, Relative Priority of ARP ACLs and DHCP Snooping Entries, and Configuring ARP ACLs for Non-DHCP Environments",
+          "supports": "Interface trust determines checking. Applicable ARP ACLs and snooping bindings supply evidence, including the non-DHCP case."
+        },
+        {
+          "source": "catalyst-port-security",
+          "section": "Port Security and Types of Secure MAC Addresses",
+          "supports": "A secure port can limit which source MAC addresses it admits."
+        },
+        {
+          "source": "catalyst-8021x",
+          "section": "Port-Based Authentication Process",
+          "supports": "802.1X uses a separate authentication exchange and port authorization state."
+        }
+      ],
+      "reviewer": "codex-exec/004-T004"
+    }
+  ]
+}

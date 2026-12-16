@@ -1,0 +1,29 @@
+{
+  "id": "spec002:C06",
+  "name": "Tagbridge",
+  "profileId": "spec002:C06-tagbridge-v1",
+  "plateProfileId": "spec002:C06-trunk-plates-v1",
+  "objectiveId": "spec002:O04",
+  "ruleId": "spec002:DL04",
+  "speaker": "Tag Weaver",
+  "dialogue": [
+    "“See that shuttle? It carries a whole letter over the gorge. I weave the district number onto the envelope. The far loom takes it off again.”",
+    "“Bring a filed swatch from the Dyer. Read both brass stencils here, send the letter and tell me what the last jack saw.”"
+  ],
+  "inspection": "Each loom guards one end of a trunk, a link shared by several virtual local area networks (VLANs). Lift both stencils. The allowed list controls which districts can cross. The native setting tells each loom where to file an untagged arrival.",
+  "trials": {
+    "swatch": { "dial": "Swatch", "label": "Dyer’s crossing", "case": "allowed-20", "revision": 1, "jack": "desk", "description": "Check one desk copy and a silent office." },
+    "omit": { "dial": "Try 20", "label": "Omit 20 · try 20", "case": "omitted-20", "revision": 2, "jack": "desk", "description": "Remove 20 at both ends. Test the desk. Which loom stops it?" },
+    "control": { "dial": "Try 10", "label": "Omit 20 · try 10", "case": "still-allowed-10", "revision": 2, "jack": "office", "description": "Keep 20 out on both sides. Try the office on 10. Does another district still cross?" },
+    "receiver": { "dial": "East only", "label": "East omits 20", "case": "omitted-at-receiver", "revision": 3, "jack": "desk", "description": "Allow 20 only at West. Compare the span copy with the east links." },
+    "native": { "dial": "Plain 99", "label": "Registry · try 99", "case": "native-99", "revision": 1, "jack": "registry", "description": "Send from the registry. What does East do with a letter that has no tag?" },
+    "inspect": { "dial": "Plaques", "label": "Ferryman’s plaques", "case": "native-mismatch", "revision": 4, "jack": null, "description": "The Native Ferryman asks which district each end gives an untagged arrival. Read both plaques without sending." }
+  },
+  "spare": { "case": "spare-access-20", "revision": 6, "jack": "office" },
+  "hints": [
+    { "id": "spec002:HINT-C06-read", "name": "Method", "text": "Start at the Dyers. File a swatch that gets one letter to the east desk and none to the office. Choose Dyer’s crossing here and read both looms." },
+    { "id": "spec002:HINT-C06-check", "name": "Worked step", "text": "Send the letter. The access jack takes a plain letter on 20. The trunk allows 20, but the native number on both plaques is 99. Find the identifier in the four extra bytes on the span." },
+    { "id": "spec002:HINT-C06-file", "name": "Solution", "text": "After both readings and a fresh send, enter 20 or 0x014 as the span VID. Both ends send native 99 untagged. The east desk gets one untagged copy. File the crossing." }
+  ],
+  "rights": "Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: CC-BY-4.0."
+}

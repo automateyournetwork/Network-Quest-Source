@@ -1,0 +1,179 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+
+/* The four switches and the tool belt share a single brass lip. Buttons
+   remain in DOM and keyboard order as the rail wraps with the text size. */
+.nq-game .nq-game-toolbar {
+  min-height: 0;
+  /* Extra activity controls must stay reachable even in a short viewport. */
+  max-height: max(56px, calc(100% - 25dvh));
+  overflow-y: auto;
+  padding: 7px 8px 5px;
+  border: 0;
+  gap: 0;
+  background:
+    repeating-linear-gradient(121deg, #a9f0da08 0 1px, transparent 1px 4px),
+    linear-gradient(#133538, #0a282c 58%, #071b1e);
+  box-shadow: inset 0 1px #301f13, inset 0 2px #ffdc99, inset 0 4px #93603b, inset 0 6px #041318,
+    inset 0 -1px #99734c, inset 0 -3px #06191b;
+  font: bold 1em/1.15 Georgia, 'Times New Roman', serif;
+}
+.nq-game-toolbar .nq-shell-control > button,
+.nq-game-toolbar .nq-frame-tools button {
+  --divide: linear-gradient(transparent, #ffc17c80 30% 70%, transparent) left center / 1px 100% no-repeat;
+  display: flex;
+  position: relative;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  padding: 4px 8px;
+  gap: 0 5px;
+  min-height: 62px;
+  font: inherit;
+  color: #fff0cb;
+  border: 0;
+  border-radius: 0;
+  background: var(--divide), radial-gradient(ellipse at 50% 22%, #30786950, transparent 72%);
+  text-shadow: 0 2px 1px #011214;
+  box-shadow: inset 0 1px #c7eecf24, inset 0 -1px #000a;
+}
+.nq-game-toolbar .nq-shell-control > button[aria-pressed] {
+  background: var(--divide), radial-gradient(ellipse at 50% 20%, #387a71, #144544 55%, #0b2828);
+  font-size: 1.06em;
+}
+.nq-game-toolbar .nq-shell-control > button[aria-pressed=true] {
+  color: #281a0e;
+  background:
+    radial-gradient(circle, #57351d 1px, #fff1bc 1.5px, transparent 2.5px) left 4px top 4px / 6px 6px no-repeat,
+    radial-gradient(circle, #57351d 1px, #fff1bc 1.5px, transparent 2.5px) right 4px top 4px / 6px 6px no-repeat,
+    linear-gradient(120deg, transparent 14%, #ffefbb5e 21%, transparent 45%),
+    linear-gradient(#d88939, #ffd887 50%, #efb95d 75%, #ba7136);
+  text-shadow: 0 1px #fff4be;
+  box-shadow: inset 0 0 0 1px #ffedb6, inset 0 0 0 3px #975829, inset 0 -5px #ffd88e,
+    0 0 9px #ffae4799;
+  border-radius: 5px;
+}
+.nq-game-toolbar .nq-shell-control > button[aria-pressed=true] > span {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-thickness: 2px;
+}
+.nq-game-toolbar .nq-shell-control > button > .nq-command-art,
+.nq-game-toolbar .nq-frame-tools button > .nq-command-art {
+  position: absolute;
+  inset: 3px 0 auto;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  stroke: none;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px #04101199);
+}
+.nq-game-toolbar .nq-shell-control > button > kbd:not([hidden]) {
+  display: inline-block;
+  font: bold .72em/1.15 system-ui, sans-serif;
+  background: #06181c;
+  color: #ffd58b;
+  border: 1px solid #b5915b;
+  border-radius: 4px;
+  box-shadow: 0 1px #030b0c;
+  min-width: 1.43em;
+  padding: 0 2px;
+  opacity: 1;
+  text-align: center;
+  text-shadow: none;
+}
+.nq-game .nq-game-toolbar button:is(:hover, :focus-visible):not([aria-pressed=true]) {
+  color: #fff6dc;
+  background: var(--divide), linear-gradient(#275a59, #20645a, #0d3635);
+  box-shadow: inset 0 -2px #ecb26e;
+}
+.nq-game .nq-game-toolbar button:focus-visible {
+  outline: 3px solid #fff5c7;
+  outline-offset: -3px;
+}
+.nq-game .nq-game-toolbar button[aria-pressed=true]:focus-visible {
+  outline: 3px solid #081b20;
+  outline-offset: -5px;
+}
+.nq-game .nq-game-toolbar button:active .nq-command-art {
+  transform: translateY(1px);
+}
+@container frame (width >= 22em) {
+  .nq-game-toolbar .nq-shell-control > button:has(.nq-command-art),
+  .nq-game-toolbar .nq-frame-tools button:has(.nq-command-art) {
+    padding-block: 37px 6px;
+  }
+}
+@container frame (width >= 62em) {
+  .nq-game-toolbar .nq-shell-control:has([aria-pressed]) { flex-basis: 9%; }
+  .nq-game-toolbar .nq-shell-control:has([data-emblem=inventory]) { margin-inline-start: 7px; }
+  .nq-game-toolbar .nq-frame-tools button:first-child { margin-inline-start: 7px; }
+}
+@container frame (width < 62em) {
+  .nq-game-toolbar .nq-shell-control > button, .nq-game-toolbar .nq-frame-tools button {
+    min-height: 44px;
+    padding: 2px 4px;
+    gap: 0 3px;
+  }
+  .nq-game-toolbar .nq-shell-control > button > .nq-command-art,
+  .nq-game-toolbar .nq-frame-tools button > .nq-command-art { height: 28px; }
+}
+@container frame (22em <= width < 62em) {
+  .nq-game-toolbar .nq-shell-control > button:has(.nq-command-art),
+  .nq-game-toolbar .nq-frame-tools button:has(.nq-command-art) {
+    padding-block: 30px 5px;
+  }
+}
+/* Once a single row is too tight, keep the four verbs together and
+   give the tools the next row instead of stranding Evidence on its own. */
+@container frame (22em <= width < 52em) {
+  .nq-game-toolbar .nq-shell-control:has([aria-pressed]) { flex-basis: 24%; }
+}
+@container frame (width < 38em) {
+  .nq-game .nq-game-toolbar { padding-inline: 3px; }
+  .nq-game-toolbar .nq-shell-control > button { font-size: .91em; padding-inline: 3px; }
+}
+@container frame (22em <= width < 38em) {
+  .nq-game-toolbar .nq-shell-control,
+  .nq-game-toolbar .nq-frame-tools > button { flex-basis: 27%; }
+  /* Keep the room in view at high browser zoom and text scale. */
+  @media (max-height: 540px) {
+    .nq-game-toolbar .nq-shell-control > button:has(.nq-command-art),
+    .nq-game-toolbar .nq-frame-tools button:has(.nq-command-art) { padding-block: 3px; }
+    .nq-game-toolbar .nq-shell-control > button > .nq-command-art,
+    .nq-game-toolbar .nq-frame-tools button > .nq-command-art {
+      position: static;
+      width: .75em;
+      height: .75em;
+    }
+  }
+}
+@container frame (width < 22em) {
+  .nq-game .nq-game-toolbar { padding-inline: 2px; }
+  .nq-game-toolbar .nq-shell-control > button > .nq-command-art,
+  .nq-game-toolbar .nq-frame-tools button > .nq-command-art { display: none; }
+}
+@media (forced-colors: active) {
+  /* Use the system palette for every state, including hover and keycaps. */
+  .nq-game .nq-game-toolbar :is(button, kbd) {
+    color: ButtonText !important;
+    background: ButtonFace !important;
+  }
+  .nq-game .nq-game-toolbar button:has(.nq-command-art) { padding-block: 4px; }
+  .nq-game .nq-game-toolbar button { border: 1px solid ButtonText; }
+  .nq-game .nq-game-toolbar button[aria-pressed=true] { border: 3px double Highlight; }
+  .nq-game .nq-game-toolbar button:focus-visible { outline: 3px solid Highlight; }
+  .nq-game .nq-game-toolbar button > .nq-command-art { display: none; }
+}
+
+/* At enlarged text sizes the caption and feedback each need a line above
+   and below the two-line scene button. Keep the command rail scrollable. */
+.nq-game[data-text-scene=true] .nq-game-toolbar {
+  max-height: max(76px, calc(100% - max(25dvh, 8.5em)));
+}
+.nq-game[data-text-scene=true] .nq-scene-fallback {
+  top: 50%;
+  padding: .2em .35em;
+  line-height: 1.15;
+}

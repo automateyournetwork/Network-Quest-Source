@@ -1,0 +1,17 @@
+{
+  "roomId": "spec002:C03",
+  "objectiveId": "spec002:O02",
+  "ruleId": "spec002:DL03",
+  "method": {
+    "id": "spec002:HINT-O02-method",
+    "text": "Before ringing a bell, find the ingress door and its VLAN. Read the source and destination on the letter. The bridge learns the source at the ingress door, then looks up the destination in that VLAN. Which other doors can forward an unknown destination?"
+  },
+  "workedStep": {
+    "id": "spec002:HINT-O02-workedStep",
+    "text": "Start with an empty register. A’s letter enters p1 in VLAN 10, so the first row records A at p1. B has no row yet. Cross out the ingress door, p3 in VLAN 20, and p4, which discards ordinary frames in VLAN 10. Check the remaining doors against your prediction."
+  },
+  "solution": {
+    "id": "spec002:HINT-O02-solution",
+    "text": "From an empty register, predict p2 and p5, then send A to B. Both copies keep B’s individual destination MAC. Predict p1 only and send B to A. The bridge learns B at p2 and looks up A at p1. Predict p2 only and send A to B again. Compare the first and third receipts to see what B’s reply changed."
+  }
+}

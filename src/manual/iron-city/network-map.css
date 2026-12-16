@@ -1,0 +1,175 @@
+/* Copyright 2026 John Capobianco and Network Quest contributors. SPDX-License-Identifier: Apache-2.0 */
+@media screen {
+  .chapter-sheet[data-chapter="network"] { padding:.5rem min(2rem,3vw) 1.5rem; }
+  .chapter-sheet[data-chapter="network"] .paper-head { padding-bottom:.25rem; margin-bottom:.3rem; }
+  #heading-network { font-size:clamp(1.6rem,2.85vw,2.65rem); margin-bottom:.22em; }
+  .binding:not(.continuous):has(> [data-chapter=network]) { scroll-margin-top:calc(var(--toolbar-space,5em) - 12px); }
+  @container desk (width >= 48em) {
+    .chapter-sheet[data-chapter=network] { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+    .chapter-sheet[data-chapter=network] .paper-head { grid-area:1/2; gap:1.6em; }
+    #heading-network { grid-area:1/1; }
+    .network-map { grid-column:1/-1; }
+  }
+  .network-map { display:flex; flex-direction:column; }
+  .network-map .net-reading { order:1; }
+  .network-map .net-notes,.network-map nav { order:2; }
+  .net-identity { display:none; }
+}
+.network-map { container:network / inline-size; font:1rem/1.35 Georgia,serif; }
+.network-map :is(p,h3,h4) { margin:.45em 0; }
+.net-dials,.net-scope {
+  display:flex; flex-wrap:wrap; align-items:end; gap:.3em .8em; background:linear-gradient(#214445,#0d282b);
+  border:3px ridge #c49459; color:#fff0cb; padding:.35em .7em .5em;
+}
+.net-dials label {
+  display:flex; flex-direction:column; min-width:0; flex:1 1 10em; gap:.18em;
+  color:#ffcb87; font:600 .94em/1.25 var(--sans);
+}
+.net-dials label>span>span { display:none; }
+.net-dials select { width:100%;
+  display:block; max-width:100%; min-width:0; min-height:44px; padding:.3em .45em;
+  font:600 1.06em/1.3 Georgia,serif; background:#103237; color:#fff0cb; border:1px solid #cd995c; cursor:pointer;
+}
+.net-dials :focus-visible { outline-color:#fff0cb; outline-offset:2px; }
+.net-scope {
+  padding:.4em .8em; align-items:center; font-weight:600; justify-content:space-between; border-block-start:0;
+  background:repeating-linear-gradient(135deg,#244f511f 0 1px,transparent 1px 4px),#0d282b;
+}
+.net-scope p { margin:0; }
+.net-scope strong { color:#ffd992; }
+.net-scope .confirmed { color:#88ffdd; }
+.net-field { display:grid; grid-template-columns:minmax(0,1fr) 19em; border:3px ridge #c49459; border-top:none; }
+.net-art { position:relative; isolation:isolate; min-height:21em; aspect-ratio:1200/540; width:100%;
+  background:radial-gradient(ellipse at 50% 30%,#328482,#173d46 65%,#07222d); }
+.net-pair { display:contents; }
+.net-art button b,.net-pin { display:none; }
+.net-art button span::before { content:attr(data-mark); }
+.net-pin circle { fill:#0d282b; stroke:#efb66e; stroke-width:6; }
+.net-pin text { text-anchor:middle; font:700 52px Georgia,serif; fill:#fff0cb; }
+.net-window { position:absolute; inset:0; }
+.net-window>img,.net-window>svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; user-select:none; }
+.net-window .net-travellers { left:57%; top:65%; width:7.7%; height:18.3%; overflow:visible; }
+.net-art .canopy-footing { display:none; }
+.net-art [data-span] { fill:none; }
+.net-art .iron { stroke:#071b23; stroke-width:26; }
+.net-art .brass { stroke:#c88c48; stroke-width:21; }
+.net-art .glass { stroke:#ffd382; stroke-width:12; }
+.net-art .marks { stroke:#452616; stroke-width:5; stroke-dasharray:3 28; }
+.net-art .eligible .glass { stroke:#95fee4; }
+.net-art .eligible .marks { stroke:#136155; stroke-dasharray:16 14; }
+.net-art .down .glass { stroke:#1f363b; }
+.net-art .down .marks { stroke:#c8d2cb; stroke-dasharray:12 15; }
+.net-art .quiet .glass { stroke:#392119; }
+.net-art .quiet .marks { stroke:#ffcf81; stroke-dasharray:4 5 4 22; }
+.net-art .tagged .marks { stroke:#113237; stroke-width:9; stroke-dasharray:11 9; }
+.net-sign,.net-art button {
+  position:absolute; transform:translate(-50%,-50%); left:var(--x); top:var(--y);
+  background:linear-gradient(#235757,#09252a); color:#fff0cb; font:700 1.07em/1.15 Georgia,serif; white-space:nowrap;
+  border:2px solid #e1aa62; padding:.32em .6em; box-shadow:0 0 0 2px #231916,0 4px 4px 2px #061b20a1,inset 0 0 0 2px #0b282b;
+}
+.net-sign { border-radius:3px; padding:.32em .8em; letter-spacing:.01em; }
+.net-A { --x:50%; --y:9.5%; }
+.net-B { --x:9%; --y:59%; }
+.net-C { --x:91%; --y:59%; }
+.net-art button { display:flex; align-items:center; justify-content:center; min-height:45px; min-width:45px; gap:.42em; border-radius:2em; }
+.net-art button span { display:grid; place-items:center; font:700 .9em/1 var(--sans); width:1.7em; height:1.7em; border-radius:50%;
+  color:#102829; background:radial-gradient(circle at 35% 25%,#fffbe6,#ffe3a6 24%,#eda445 67%,#8f542a); box-shadow:0 0 0 2px #5b361a,0 0 .55em #ffae52; }
+.net-art button[data-signal=down] span { background:#c5cecd; box-shadow:0 0 0 2px #203331; }
+.net-art button[aria-pressed=true] { text-decoration:underline; text-underline-offset:.16em; background:linear-gradient(#fff5bd,#edac59);
+  color:#172422; border-color:#ffe8aa; box-shadow:0 0 0 3px #65371c,0 0 0 5px #efb66e,0 0 12px 8px #e58f36a3; }
+.net-art button:hover { border-color:white; }
+.net-art button:focus-visible { outline:3px solid white; outline-offset:4px; box-shadow:0 0 0 8px #10242d; }
+.net-art .tag-weaver { inset:25% 0 auto 4%; width:18%; height:45%; object-fit:contain; }
+.net-art .tag-looms { inset:12% auto auto 22%; width:68%; height:70%; }
+.net-art [data-end=west-span] { --x:29%; --y:84%; }
+.net-art [data-end=east-span] { --x:81%; --y:84%; }
+.net-plate { padding:.45em 1em; border-left:3px double #816a43; font-size:.99em;
+  background:repeating-linear-gradient(92deg,#9a5b1d0a 0 1px,transparent 1px 5px),linear-gradient(100deg,#e6cd9f,#fff0cb 15%,#f7e6bd 98%,#e0bd8b); }
+.net-plate h3 { margin:.18em 0; font:600 1.4em/1.15 var(--display); color:#642d12; }
+.net-plate h4 { color:#6d3114; padding-top:.45em; border-top:1px solid #957950; }
+.net-plate p { margin:.28em 0; }
+.net-key { color:#422a1f; }
+.net-cables { display:flex; gap:.4em 1.15em; list-style:none; padding:.29em 0; margin:0;
+  border-block:1px solid var(--rule); flex-wrap:wrap; }
+.net-cables li { flex:1 1 15em; }
+.net-cables strong { color:#74341a; }
+.net-reading summary,.network-map nav a { cursor:pointer; min-height:44px; color:#174c49; padding:.65em .25em; font-weight:700; }
+.net-reading summary:focus-visible { outline:3px solid #803917; }
+.net-reading details { border-bottom:1px solid var(--rule); }
+.network-map nav { display:flex; flex-wrap:wrap; gap:.25em 1.25em; }
+.net-reading table { width:100%; table-layout:fixed; border-collapse:collapse; font:1rem/1.35 var(--sans); text-align:left; }
+.net-reading caption { font-weight:700; margin:.25em 0 .7em; }
+.net-reading :is(th,td) { padding:.6em; vertical-align:top; border:1px solid #a89272; }
+.net-reading th { text-align:left; }
+.net-reading thead th:first-child { width:16%; }
+.net-reading tbody :is(th,td)>span { display:none; }
+.net-reading thead,.net-reading tr.chosen { background:#f3dfb7; }
+.net-reading tr.chosen th { text-decoration:underline; text-underline-offset:.2em; }
+.net-reading tbody td>div:first-of-type { font-weight:600; }
+@container network (width < 64em) {
+  .net-field { grid-template-columns:minmax(0,1fr); }
+  .net-dials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .net-reading :is(table,tbody,tr,th,td) { display:block; }
+  .net-reading thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .net-reading tbody :is(td,th)>span { display:block; color:#713112; font-weight:700; }
+  .net-reading caption { display:block; }
+}
+@container network (width < 44em) {
+  .net-dials { grid-template-columns:minmax(0,1fr); }
+  .net-art { min-height:0; aspect-ratio:auto; padding-bottom:.55em; }
+  .net-window { position:relative; aspect-ratio:1200/540; }
+  .net-sign { display:none; }
+  .net-pin { display:inline; }
+  .net-pair { display:flex; position:relative; justify-content:space-between; padding:.55em .5em .2em; }
+  .net-pair::before {
+    content:""; position:absolute; top:50%; inset-inline:13%; height:7px;
+    border:3px ridge #c48b4d; box-shadow:0 2px 3px 2px #1c1918;
+    background:repeating-linear-gradient(90deg,#d8d2bb 0 5px,#183c3c 5px 9px);
+  }
+  .net-pair.through::before { background:#ffd382; }
+  .net-art button {
+    display:flex; position:relative; left:auto; top:auto; transform:none; flex-wrap:wrap;
+    width:43%; padding:.28em .15em; gap:.25em; border-radius:.35em; font-size:1em; white-space:normal;
+  }
+  .net-art button b { display:block; flex-basis:100%; }
+  .net-art[data-scene=tagbridge] button { width:45%; }
+  .net-art[data-scene=tagbridge] button b { display:none; }
+  .net-plate { border:0; }
+}
+@container network (width < 17em) {
+  .net-plate,.net-dials,.net-scope { padding:.37em; }
+  .net-art button { font-size:.95em; gap:.14em; width:45%; padding-inline:.05em; }
+  .net-art button span { width:1.35em; height:1.35em; }
+  .net-dials label>span { display:grid; }
+  .net-dials label>span>span {
+    display:block; grid-area:1/1; pointer-events:none; font:600 1.06em/1.3 Georgia,serif;
+    color:#fff0cb; background:#103237; border:1px solid #cd995c; padding:.35em;
+  }
+  .net-dials label>span>span::after { content:" ▾"; color:#efb66e; }
+  .net-dials select { grid-area:1/1; background:none; appearance:none; color:transparent; border:0; height:100%; }
+  .net-dials option { color:#111; background:white; }
+}
+@media print {
+  .network-map { container-type:normal; font:10pt/1.2 Georgia,serif; }
+  .chapter-sheet[data-chapter=network] { padding:.5em; }
+  #heading-network { font-size:23pt; margin:0; }
+  .net-identity { font-weight:bold; }
+  .network-map :is(p,h3,h4) { margin:.3em 0; }
+  .network-map .net-scope strong { color:black; }
+  .net-plate>div { columns:2; column-gap:1.5em; }
+  .net-plate h4 { padding-top:.2em; }
+  .net-plate { border:0; padding:.2em; }
+  .net-cables li { flex:1; }
+  .net-reading { break-before:page; }
+  .net-reading tbody :is(td,th) { font-size:9pt; }
+  .network-map .net-dials,.net-reading summary,.net-reading details:nth-of-type(2),.network-map nav { display:none; }
+  .net-reading details::details-content { content-visibility:visible; }
+
+  .net-field { display:block; }
+  .net-art { min-height:0; }
+  .net-scope,.net-plate,.net-scope strong { color:#222; background:none; }
+  .net-sign,.net-art button,.net-art { print-color-adjust:exact; }
+  .net-reading table { font:9pt/1.2 Georgia,serif; }
+  .net-reading tr { break-inside:avoid; }
+  .net-reading :is(th,td) { padding:.25em; }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "spec002:C02",
+  "name": "Frame Foundry",
+  "description": "The press feeds a complete Ethernet frame into the Customs end of the bench. The Foundry receiving instrument records what arrives. Two dies share the same address plates and NQ letter. One die nicks the last padding octet after the seal is set.",
+  "scene": "A stamping press stands on the left. A winding drum plays back the frame ride in the middle. The receiving clerk’s ledger rests on the right.",
+  "photon": [
+    "Use the press with our NQ strip. Run both dies. One nicks the padding after the seal goes on. Keep an eye on those two little letters.",
+    "The drum remembers what arrived. Stop at each receipt and inspect its fields. A dark lamp leaves us with no frame to inspect.",
+    "Check both seals against the receiver’s figures. The Frame Check Sequence can catch damage. It can’t tell us which hand did it. Or which wing."
+  ],
+  "frame": {
+    "destination": "00 00 5e 00 53 0b", "source": "00 00 5e 00 53 0a", "etherType": "08 00",
+    "networkAndTransport": "45 00 00 28 00 01 00 00 40 11 f6 a5 c0 00 02 0a c0 00 02 14 9c 40 9c 41 00 14 00 00",
+    "letterSuffix": "2d 49 52 4f 4e 2d 43 49 54 59",
+    "padding": { "intact": "00 00 00 00 00 00", "damaged": "00 00 00 00 00 01" },
+    "seal": "f2 a2 5e 6b"
+  },
+  "topology": {
+    "id": "spec002:TOPOLOGY-foundry", "roomId": "spec002:C02",
+    "vlans": [{ "id": "spec002:VLAN-10", "vid": 10 }],
+    "devices": [
+      { "id": "spec002:foundry-receiver", "kind": "bridge", "ports": [
+        { "id": "spec002:bench-in", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-10" } },
+        { "id": "spec002:receipt-desk", "medium": "copper", "membership": { "mode": "access", "dataVlanId": "spec002:VLAN-10" } }
+      ] },
+      { "id": "spec002:customs-press", "kind": "host", "ports": [
+        { "id": "spec002:press-nic", "medium": "copper", "membership": { "mode": "endpoint" } }
+      ] },
+      { "id": "spec002:foundry-clerk", "kind": "host", "ports": [
+        { "id": "spec002:clerk-nic", "medium": "copper", "membership": { "mode": "endpoint" } }
+      ] }
+    ],
+    "links": [
+      { "id": "spec002:customs-bench", "medium": "copper", "ends": ["spec002:press-nic", "spec002:bench-in"] },
+      { "id": "spec002:clerk-drop", "medium": "copper", "ends": ["spec002:receipt-desk", "spec002:clerk-nic"] }
+    ],
+    "observationPortIds": ["spec002:bench-in"]
+  }
+}

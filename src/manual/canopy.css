@@ -1,0 +1,177 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.canopy {
+  container: canopy / inline-size;
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  overflow-wrap: anywhere;
+  margin-block: 1em 2em;
+}
+.canopy .canopy-intro {
+  font: italic 1.3em/1.36 var(--display);
+  margin: 0 0 .65em;
+}
+.canopy-intro strong {
+  color: var(--rust);
+  font: 650 .72em/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-right: .75em;
+}
+.canopy-study {
+  display: grid;
+  grid-template:
+    "map steps" auto
+    "map reading" 1fr / minmax(0, 3fr) minmax(22em, 2fr);
+  gap: 1em 1.6em;
+  align-items: start;
+}
+.canopy .canopy-map { grid-area: map; margin: 0; }
+.canopy-plate {
+  width: 100%;
+  display: block;
+  border: 2px solid #1c312c;
+  border-radius: 6px;
+  box-shadow: 0 2px #ae8954, 0 4px 8px #81542933;
+  forced-color-adjust: none;
+}
+.canopy-name { font: 700 30px Georgia, serif; fill: #fff0cb; }
+.canopy-port {
+  font: 700 24px var(--mono);
+  fill: #fff2d2;
+}
+.canopy-lost, .canopy-open,
+.canopy[data-step="Settled"] .canopy-gate,
+.canopy:not([data-step="Intact"]) .canopy-ac .canopy-lit { display: none; }
+.canopy[data-step="Settled"] .canopy-open,
+.canopy:not([data-step="Intact"]) .canopy-ac .canopy-lost { display: inline; }
+.canopy-map figcaption {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: .2em .7em;
+  margin-top: .7em;
+  font-size: .95em;
+}
+.canopy-map figcaption i {
+  font: bold 1.15em/1 var(--sans);
+  color: #8b3b1b;
+}
+.canopy-steps {
+  grid-area: steps;
+  display: flex;
+  padding: 4px;
+  border: 1px solid #936338;
+  border-radius: 6px;
+  background: #0d282b;
+  box-shadow: inset 0 0 0 1px #efb66e;
+}
+.canopy button {
+  cursor: pointer;
+  min-height: 44px;
+  scroll-margin-top: 6rem;
+  border: none;
+  font-weight: bold;
+}
+.canopy-steps button {
+  flex: 1 1 auto;
+  border-radius: 3px;
+  color: #fff0cb;
+  background: transparent;
+  padding: .3em .42em;
+  line-height: 1.25;
+}
+.canopy-steps button:hover { background: #245754; }
+.canopy-steps button[aria-pressed="true"] {
+  color: #112b27;
+  background: linear-gradient(#ffdf9e, #efb66e);
+  box-shadow: inset 0 -3px #a45e2b;
+  text-decoration: underline .12em;
+  text-underline-offset: .16em;
+}
+.canopy-steps button:focus-visible {
+  outline: solid 3px #98ffef;
+  outline-offset: -3px;
+}
+.canopy-steps button[aria-pressed="true"]:focus-visible {
+  outline-color: #112b27;
+  outline-offset: -5px;
+}
+.canopy-reading { grid-area: reading; }
+.canopy-reading strong { font: 650 1.42em/1.2 var(--display); }
+.canopy-reading p { margin: .6em 0; }
+.canopy-reading p:last-child {
+  border-inline-start: .2em solid #a27140;
+  padding-inline-start: .8em;
+}
+.canopy[data-step="Settled"] .canopy-reading p:last-child {
+  border-color: #245754;
+  color: #184f43;
+}
+.canopy[data-step="Settled"] .canopy-reading p:last-child::before {
+  content: "✓ " / "";
+  font-weight: bold;
+}
+.canopy .canopy-toggle {
+  width: 100%;
+  text-align: left;
+  margin-top: .85em;
+  border-block: 1px solid var(--rule);
+  color: #245754;
+  background: transparent;
+  padding: .62em .25em;
+}
+.canopy-toggle::before { content: "+ " / ""; }
+.canopy-toggle[aria-expanded="true"]::before { content: "− " / ""; }
+.canopy-toggle:hover { text-decoration: underline; }
+.canopy-toggle:focus-visible { outline: solid 3px #245754; outline-offset: 2px; }
+#canopy-log p { max-width: 77ch; }
+.canopy table { border-collapse: collapse; width: 100%; }
+.canopy caption { text-align: left; color: var(--rust); font-weight: bold; margin-bottom: .5em; }
+.canopy th, .canopy td {
+  text-align: left;
+  vertical-align: top;
+  padding: .55em .6em;
+  border-bottom: 1px solid var(--rule);
+}
+.canopy thead { background: #e6dac0; }
+.canopy th:first-child { width: 18%; }
+.canopy td span { display: block; font: 600 1em/1.5 var(--mono); color: #245754; }
+
+@media screen {
+  .canopy-toggle[aria-expanded="false"] + #canopy-log { display: none; }
+}
+@container canopy (max-width: 54em) {
+  .canopy-study { grid-template: "steps" "map" "reading" / minmax(0, 1fr); gap: .85em; }
+  .canopy-map { width: min(100%, 39em); justify-self: center; }
+}
+@container canopy (max-width: 30em) {
+  .canopy-map figcaption { display: grid; grid-template-columns: auto auto; }
+  .canopy-intro strong { display: block; margin-bottom: .5em; }
+  .canopy th:first-child { width: 34%; padding-inline: 0 .25em; }
+  .canopy td { padding-inline: .1em; }
+}
+@container canopy (max-width: 18em) {
+  .canopy-steps { flex-direction: column; }
+  .canopy-map figcaption { display: block; }
+  .canopy-map figcaption span { display: block; }
+  .canopy thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .canopy tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .canopy tbody th:first-child { width: auto; padding-bottom: 0; border: none; color: #245754; }
+  .canopy tbody td { padding: .1em 0 .6em; }
+}
+@media (forced-colors: active) {
+  .canopy button:focus-visible { outline-color: Highlight; }
+  .canopy-steps button[aria-pressed="true"] { border: 2px solid ButtonText; }
+}
+@media print {
+  .canopy { font-size: 10pt; line-height: 1.35; container-type: normal; }
+  .canopy .canopy-toggle, .canopy-steps { display: none; }
+  .canopy-study { grid-template: "map reading" / minmax(0, 1fr) minmax(0, 1fr); break-inside: avoid; }
+  .canopy-reading strong { font-size: 1.2em; }
+  .canopy-plate { box-shadow: none; }
+  .canopy-map figcaption { font-size: 9pt; margin-block: .3em; }
+  .canopy th, .canopy td { padding-block: .35em; }
+  .canopy td span { line-height: 1.35; }
+  .canopy tr, .canopy table { break-inside: avoid; }
+  .canopy p, .canopy caption { break-after: avoid; }
+}

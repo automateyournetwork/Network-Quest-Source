@@ -1,0 +1,27 @@
+# Network Quest game directory only. SPDX-License-Identifier: Apache-2.0
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# Keep the application revision ETag stable for every negotiated API response.
+<Files "index.php">
+  SetEnv no-gzip 1
+  SetEnv no-brotli 1
+</Files>
+RewriteEngine On
+RewriteRule ^api/v1(?:/.*)?$ api/v1/index.php [END]
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "no-referrer"
+  </FilesMatch>
+  <FilesMatch "\.(?:html|json|mp3|png|jpg|webp|glb|txt|pdf)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(?:js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <Files "index.php">
+    Header onsuccess unset Cache-Control
+    Header always set Cache-Control "no-store"
+  </Files>
+</IfModule>

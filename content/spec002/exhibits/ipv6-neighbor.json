@@ -1,0 +1,57 @@
+{
+  "id": "spec002:C04-ipv6-lantern",
+  "profileId": "spec002:C04-neighbors-v1",
+  "roomId": "spec002:C04",
+  "ruleId": "spec002:DL05",
+  "caseId": "ipv6-miss",
+  "vlan": 10,
+  "boundary": "This link only. The Quay can witness a local handoff. The far shore is out of sight.",
+  "frames": [
+    {
+      "wire": "solicitation",
+      "dial": "NS · Ask",
+      "name": "Neighbor Solicitation",
+      "motion": "Solicited-node multicast",
+      "voice": "“Who holds the target address?” The sender calls a group. Only the peer belongs to it here.",
+      "note": "The last 24 bits of the IPv6 target, 12 34 56, pick the group. Ethernet uses 33:33 plus the group’s last four bytes.",
+      "ethernet": {"type": "0x86dd", "src": "00:00:5e:00:53:0a", "dst": "33:33:ff:12:34:56"},
+      "ip": {"src": "2001:db8:10::10", "dst": "ff02::1:ff12:3456", "nextHeader": 58, "hopLimit": 255},
+      "icmpv6": {"type": 135, "code": 0, "target": "2001:db8:10::12:3456", "sourceLinkLayer": "00:00:5e:00:53:0a"},
+      "ingress": "p1", "egress": ["p2","p3"], "acceptedAt": "peer",
+      "cache": {"sender": "INCOMPLETE", "peer": "STALE"}
+    },
+    {
+      "wire": "advertisement",
+      "dial": "NA · Answer",
+      "name": "Neighbor Advertisement",
+      "motion": "Solicited unicast reply",
+      "voice": "“That address is mine.” The peer returns its hardware address directly to the sender.",
+      "note": "The target stays the same. The sender now knows which envelope to use. The queued letter has yet to move.",
+      "ethernet": {"type": "0x86dd", "src": "00:00:5e:00:53:0b", "dst": "00:00:5e:00:53:0a"},
+      "ip": {"src": "2001:db8:10::12:3456", "dst": "2001:db8:10::10", "nextHeader": 58, "hopLimit": 255},
+      "icmpv6": {"type": 136, "code": 0, "target": "2001:db8:10::12:3456", "targetLinkLayer": "00:00:5e:00:53:0b", "router": false, "solicited": true, "override": true},
+      "ingress": "p2", "egress": ["p1"], "acceptedAt": "sender",
+      "cache": {"sender": "REACHABLE", "peer": "DELAY"}
+    },
+    {
+      "wire": "ipv6-letter",
+      "dial": "IPv6 letter",
+      "name": "Local data receipt",
+      "motion": "Unicast to the peer",
+      "voice": "“A letter for the lamp keeper.” The peer takes the envelope at the third step.",
+      "note": "The newly learned MAC goes on the envelope. The IPv6 letter keeps its original destination. Only this frame carries the letter.",
+      "ethernet": {"type": "0x86dd", "src": "00:00:5e:00:53:0a", "dst": "00:00:5e:00:53:0b"},
+      "ip": {"src": "2001:db8:10::10", "dst": "2001:db8:10::12:3456"},
+      "ingress": "p1", "egress": ["p2"], "acceptedAt": "peer",
+      "cache": {"sender": "REACHABLE", "peer": "DELAY"},
+      "receipt": {"observer": "peer", "step": 3}
+    }
+  ],
+  "comparison": [
+    {"name": "ARP", "type": "0x0806", "line": "Address Resolution Protocol uses an Ethernet broadcast for this IPv4 lookup. The reply goes to one sender. Neither carries an IP header."},
+    {"name": "IPv4", "type": "0x0800", "line": "The IPv4 letter travels in a separate frame once its sender has a local mapping."},
+    {"name": "IPv6", "type": "0x86dd", "line": "Neighbor Discovery uses ICMPv6 inside IPv6. Here the request goes to a multicast group, the answer to one host. The data frame also carries IPv6."}
+  ],
+  "credit": "Copyright 2026 John Capobianco.",
+  "license": "CC-BY-4.0"
+}

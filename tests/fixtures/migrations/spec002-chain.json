@@ -1,0 +1,60 @@
+{
+  "license": "CC-BY-4.0",
+  "task": "T039",
+  "description": "Synthetic 0.9.1 adventure on the signal ledge. The apprentice has taken a copper reading and has yet to complete O12.",
+  "input": {
+    "saveSchemaVersion": 1,
+    "contentVersion": "0.9.1",
+    "episodeId": "spec001",
+    "adventureId": "00000039-0000-4000-8000-000000000001",
+    "safeState": "stable-exploration",
+    "world": {
+      "roomId": "spec001:R12-balcony",
+      "position": { "safePositionId": "spec001:R12.signal-ledge" },
+      "configurationRevision": 17,
+      "attemptId": "00000039-0000-4000-8000-000000000002",
+      "flags": { "spec001:FLAG-kit-issued": true },
+      "completedObjectiveIds": ["spec001:O01", "spec001:O02", "spec001:O03", "spec001:O04", "spec001:O09", "spec001:O10", "spec001:O11"],
+      "completedQuestIds": [],
+      "achievementIds": [],
+      "dialogueEffectIds": [],
+      "inventory": [{ "itemId": "spec001:ITEM-field-case", "quantity": 1 }],
+      "recruits": [],
+      "activeAllyIds": [],
+      "compendiumIds": [],
+      "route": "copper",
+      "continueOutcome": null
+    },
+    "notebook": {
+      "factIds": ["spec001:FACT-path"],
+      "mapRoomIds": ["spec001:R01", "spec001:R02", "spec001:R03", "spec001:R04", "spec001:R09", "spec001:R10", "spec001:R11", "spec001:R12-balcony"],
+      "personalNotes": "My map called this spot spec001:R12.signal-ledge. Repeat the channel reading here.",
+      "hypotheses": [],
+      "measurements": [{
+        "id": "00000039-0000-4000-8000-000000000003",
+        "ruleId": "spec001:PHY04",
+        "roomId": "spec001:R12-balcony",
+        "subjectIds": ["spec001:R12-balcony", "spec001:PROFILE-COPPER-100"],
+        "configurationRevision": 17,
+        "attemptId": "00000039-0000-4000-8000-000000000002",
+        "stale": false,
+        "readings": [{ "name": "Channel length", "value": 95, "unit": "m" }],
+        "conclusionCode": "length-within-profile"
+      }]
+    },
+    "assistance": [],
+    "outcomeHistory": []
+  },
+  "expected": {
+    "underworldContentVersion": "1.0.0",
+    "saveSchemaVersion": 2,
+    "contentVersion": "2.0.0",
+    "episodeId": "spec001",
+    "roomId": "spec001:R12",
+    "safePositionId": "spec001:R12.entry",
+    "configurationRevision": 18,
+    "inventory": [{ "itemId": "spec001:ITEM-inspection-kit", "quantity": 1 }],
+    "measurementSubjects": ["spec001:R12", "spec001:PROFILE-COPPER-100"],
+    "notice": "The old signal ledge was removed. Resume at the Iron Threshold entrance. Your observations remain in the notebook. Take new measurements to verify the current setup."
+  }
+}

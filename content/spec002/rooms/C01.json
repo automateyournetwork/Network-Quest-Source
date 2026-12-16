@@ -1,0 +1,18 @@
+{
+  "id": "spec002:C01",
+  "name": "Threshold Customs",
+  "description": "Photon slides the NQ strip through the customs grille. Across the yard a receiver waits in the Frame Foundry. The bench connects the two rooms.",
+  "scene": "A brass meter sits to the left of a hooded carrier lamp. The NQ strip waits on the right by the grille. The supply tray below holds three connections.",
+  "photon": [
+    "That cable came out of the drawer marked ‘Probably Fine’. Test it. We can fit another lead or a matched pair from the tray.",
+    "The lamp tells us whether there’s a signal. I glow too, and nobody would trust me to check a whole frame.",
+    "Two bytes, all the way from the Underworld. Carry them to the Frame Foundry. I’ll fly ahead and warn the press."
+  ],
+  "ticket": "The two-byte letter",
+  "strip": { "origin": "spec001:R12", "label": "NQ", "octets": [78, 81] },
+  "bench": {
+    "open": { "label": "Open copper lead", "lengthM": 95, "requiredConductors": [true, false], "carrier": false },
+    "repaired": { "label": "Replacement copper lead", "lengthM": 95, "requiredConductors": [true, true], "carrier": true },
+    "fiber": { "label": "Matched fiber pair", "receiveDbm": -12, "carrier": true }
+  }
+}

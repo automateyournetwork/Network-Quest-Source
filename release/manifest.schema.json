@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Network Quest Spec001 package manifest",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "oneOf": [
+    { "properties": { "manifestVersion": { "const": 1 }, "web": false } },
+    { "properties": { "manifestVersion": { "const": 2 }, "web": {} }, "required": ["web"] }
+  ],
+  "required": [
+    "manifestVersion",
+    "episode",
+    "releaseVersion",
+    "codeRevision",
+    "gamePath",
+    "contentVersion",
+    "api",
+    "save",
+    "database",
+    "source",
+    "hashes"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "enum": [1, 2]
+    },
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edition", "launchGeneration", "migrations"],
+      "oneOf": [
+        { "properties": { "edition": { "const": "standard" }, "launchGeneration": { "const": 0 } } },
+        { "properties": { "edition": { "const": "commercial-web" }, "launchGeneration": { "const": 1 }, "migrations": { "type": "array", "minItems": 4 } } }
+      ],
+      "properties": {
+        "edition": { "enum": ["standard", "commercial-web"] },
+        "launchGeneration": { "enum": [0, 1] },
+        "migrations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "episode": {
+      "const": "spec001"
+    },
+    "releaseVersion": {
+      "type": "string",
+      "pattern": "^(?:spec001-1\\.0\\.0|spec002-2\\.0\\.0)-[0-9a-f]{12}-[0-9a-f]{12}$"
+    },
+    "codeRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "gamePath": {
+      "type": "string",
+      "pattern": "^/(?:[A-Za-z0-9_-]+/)+$"
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "realms"],
+      "properties": {
+        "id": { "const": "network-quest-underworld-iron-city" },
+        "name": { "type": "string", "minLength": 1 },
+        "realms": { "const": ["spec001", "spec002"] }
+      }
+    },
+    "contentVersion": {
+      "const": "1.0.0"
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "version",
+        "contractVersion"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/(?:[A-Za-z0-9_-]+/)+api/v1$"
+        },
+        "version": {
+          "const": 1
+        },
+        "contractVersion": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "save": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "readContent",
+        "writeContent"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "readContent": {
+          "const": [
+            "0.9.1",
+            "1.0.0"
+          ]
+        },
+        "writeContent": {
+          "const": [
+            "1.0.0"
+          ]
+        }
+      }
+    },
+    "database": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "migrateFrom",
+        "ledger"
+      ],
+      "properties": {
+        "current": {
+          "const": 2
+        },
+        "migrateFrom": {
+          "const": [
+            0,
+            1
+          ]
+        },
+        "ledger": {
+          "const": 1
+        },
+        "campaignCurrent": {
+          "const": 5
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "mediaRevision",
+        "index"
+      ],
+      "properties": {
+        "repository": {
+          "const": "https://github.com/automateyournetwork/Network-Quest-Source"
+        },
+        "mediaRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "index": {
+          "const": "assets-src/source-index.json"
+        }
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "client",
+        "policy",
+        "index",
+        "schema",
+        "npm",
+        "composer",
+        "recipe",
+        "ledger",
+        "migrations"
+      ],
+      "properties": {
+        "client": {
+          "$ref": "#/$defs/sha256"
+        },
+        "policy": {
+          "$ref": "#/$defs/sha256"
+        },
+        "index": {
+          "$ref": "#/$defs/sha256"
+        },
+        "schema": {
+          "$ref": "#/$defs/sha256"
+        },
+        "npm": {
+          "$ref": "#/$defs/sha256"
+        },
+        "composer": {
+          "$ref": "#/$defs/sha256"
+        },
+        "recipe": {
+          "$ref": "#/$defs/sha256"
+        },
+        "ledger": {
+          "$ref": "#/$defs/sha256"
+        },
+        "migrations": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "inventory": {
+          "$ref": "#/$defs/sha256"
+        },
+        "campaignMigrations": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "campaignPolicy": {
+          "$ref": "#/$defs/sha256"
+        },
+        "campaignSchema": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "volumes",
+        "faq",
+        "pdf",
+        "bench",
+        "atlas"
+      ],
+      "properties": {
+        "volumes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)*\\.[a-z0-9]+$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "faq": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)*\\.[a-z0-9]+$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "pdf": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)*\\.[a-z0-9]+$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "bench": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)*\\.[a-z0-9]+$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "atlas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)*\\.[a-z0-9]+$"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
