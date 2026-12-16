@@ -1,0 +1,250 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+main { max-width: 90rem; margin: .25rem auto; padding: 0; }
+[hidden] { display: none !important; }
+.nq-shell [role="dialog"] { border: 1px solid #8399b8; border-radius: 0.4rem; padding: 1rem; margin-block: 1rem; }
+.nq-shell [role="dialog"] > button { margin: 0.25rem; }
+.nq-shell a { color: #aeeae4; }
+.nq-shell textarea { max-width: 100%; color: #edf1f8; background: #172338; border: 1px solid #8399b8; border-radius: 0.25rem; padding: 0.5rem; font: inherit; }
+.nq-graybox-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.75rem; }
+.nq-graybox { border: 1px solid #8399b8; border-radius: 0.4rem; overflow: hidden; background: #172332; }
+.nq-graybox > p { padding: 0.5rem 0.75rem; margin: 0; }
+.nq-graybox-stage { position: relative; width: 100%; height: 23rem; overflow: hidden; }
+.nq-graybox-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.nq-graybox-pins { position: absolute; inset: 0; pointer-events: none; }
+.nq-graybox-pin, .nq-graybox-position { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; padding: 0.1rem 0.35rem; background: #172332; border: 1px solid #d5e3ec; color: #fff; line-height: 1.3; }
+/* These redundant diagram markers scale with geometry; the full object labels
+   and every semantic control below remain scalable text. */
+.nq-graybox-pin { pointer-events: auto; cursor: pointer; font-size: 13px; min-width: 22px; padding: 2px 5px; text-align: center; }
+.nq-graybox-position { background: #f5d78c; color: #172332; border-radius: 4px; font-size: 13px; padding: 2px 5px; }
+.nq-graybox-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; padding: 0.75rem; }
+.nq-graybox-label, .nq-graybox-choice { display: flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 1px solid #8399b8; border-radius: 0.3rem; cursor: pointer; background: #213048; overflow-wrap: anywhere; }
+.nq-graybox-label:hover, .nq-graybox-choice:hover, .nq-graybox-pin:hover { background: #16444b; border-color: #91e5e0; }
+.nq-graybox [data-unavailable] { border-style: dashed; color: #d2c5b4; cursor: default; }
+.nq-graybox-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 0.75rem 0.75rem; }
+.nq-graybox-feedback:empty { display: none; }
+@media (max-width: 30rem) { .nq-graybox-legend { grid-template-columns: minmax(0, 1fr); } }
+/* R01's registered layers share the orthographic camera plane. */
+.nq-room { border-color: #aa8751; background: #182532; box-shadow: 0 12px 32px #0005; }
+.nq-room-stage { isolation: isolate; }
+.nq-room-layer { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.nq-room-background { z-index: 0; }
+.nq-room-midground { z-index: 1; }
+.nq-room-focal { position: relative; z-index: 2; }
+.nq-room-foreground { z-index: 3; }
+.nq-room-pins { z-index: 4; }
+.nq-room .nq-graybox-pin { background: #172332; border-color: #e4bd74; color: #fff3d5; box-shadow: 0 1px 4px #0009; }
+.nq-room .nq-graybox-pin:hover { background: #7c4c1f; }
+.nq-room-instructions { color: #e3d1b3; font-size: .9em; }
+.nq-media { display: flex; flex-wrap: wrap; align-items: start; gap: .25rem 1rem; margin: .25rem 1rem; padding: .25rem .75rem; border: 1px solid #53667c; border-radius: .5rem; background: #182332; }
+.nq-media details { min-width: 0; max-width: 100%; }
+.nq-media details[open] { flex: 1 0 100%; }
+.nq-media summary { box-sizing: border-box; cursor: pointer; color: #f0d398; min-height: 2.75rem; padding-block: .5rem; }
+.nq-media > p { flex: 1 1 25rem; min-width: 0; margin: .5rem 0; }
+.nq-media fieldset { display: flex; flex-wrap: wrap; gap: 1rem; border: 1px solid #53667c; }
+.nq-media label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.nq-media input[type=range] { max-width: 10rem; }
+.nq-media input, .nq-media select { min-height: 2.75rem; }
+.nq-media-cue { padding: .75rem 0; border-top: 1px solid #53667c; }
+.nq-media button, .nq-media select { font: inherit; color: #fff; border: 1px solid #8399b8; background: #213048; border-radius: .3rem; padding: .5rem .8rem; margin: .25rem; min-height: 2.75rem; }
+.nq-media :focus-visible { outline: 3px solid #ffd77b; outline-offset: 3px; }
+.nq-media-caption:empty, .nq-media > [role=status]:empty { display: none; }
+.nq-media-caption { color: #f0d398; }
+.nq-media fieldset, .nq-media legend { background: #182332; color: #edf1f8; }
+/* Keep the live room above the fold without hiding reading or account controls.
+   Flex wrapping and normal document order remain usable at narrow/zoomed sizes. */
+.nq-menu[data-adventure=true] { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding: .5rem 1rem; }
+.nq-menu[data-adventure=true] > p { margin: 0; }
+.nq-menu[data-adventure=true] > #continue-unavailable,
+.nq-menu[data-adventure=true] > [role=dialog] { flex: 1 0 100%; }
+.nq-menu > p:empty, .nq-save > p:empty { display: none; }
+.nq-save { padding: .25rem 1rem; }
+.nq-save > p { margin: 0; }
+.nq-adventure-host > .nq-shell { padding: .5rem 1rem; }
+.nq-adventure-host > .nq-shell > .nq-shell-controls,
+.nq-adventure-host > .nq-shell > .nq-graybox-controls { display: inline-flex; vertical-align: top; margin-block: .5rem; }
+.nq-adventure-host > .nq-shell > .nq-graybox-controls { margin-inline-end: .5rem; }
+.nq-adventure-host > .nq-shell > .nq-shell-controls { margin-inline-end: .75rem; }
+
+/* The live adventure is one bounded screen. Reading is composed into windows. */
+main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
+.nq-game { --ink:#f5e7cc; --muted:#c8c0ae; --gold:#d9b56e; box-sizing:border-box; position:relative; isolation:isolate; color:var(--ink); background:#101b22; font:1rem/1.45 system-ui,sans-serif; width:min(100vw,1600px); height:100dvh; max-height:1100px; margin:auto; border:6px ridge #9b8054; overflow:hidden; display:flex; flex-direction:column; }
+.nq-game *, .nq-game *::before, .nq-game *::after { box-sizing:border-box; }
+.nq-game button, .nq-game select { color:var(--ink); background:#25383e; border:1px solid #a28e69; border-radius:2px; min-height:44px; min-width:44px; padding:.45em .7em; font:inherit; cursor:pointer; }
+/* Desktop Safari otherwise sizes native popup menus to 24px even with
+   min-height. Let fitted instrument overlays keep their own heights. */
+.nq-game :where(select:not([multiple], [size])) { height:max(45px, 2.35em); }
+.nq-city-audio-note { flex:1 0 100%; grid-column:1/-1; color:#fff0cb; line-height:1.35; text-align:center; }
+.nq-city-audio-note:empty { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.nq-game button:hover { background:#364e50; border-color:#f4d394; }
+.nq-game button[aria-pressed=true] { color:#182528; background:#e1bd79; border-color:#fff0bb; box-shadow:inset 0 -3px #94733d; }
+.nq-game button[aria-disabled=true] { color:#d2c9b8; background:#293237; }
+.nq-game :focus-visible { outline:3px solid #ffe09a; outline-offset:-4px; }
+.nq-game-chrome { display:flex; align-items:center; gap:.6em; padding:4px 10px; border-bottom:2px solid #796646; background:linear-gradient(#293a3d,#15262d); min-height:50px; flex-shrink:0; }
+.nq-game-brand { font-family:Georgia,serif; letter-spacing:.13em; color:#f0cb83; font-size:.85em; white-space:nowrap; }
+.nq-game-location { flex:1; min-width:0; color:#d7ccaf; font-family:Georgia,serif; text-align:center; }
+.nq-game-chrome button { font-size:.85em; }
+.nq-adventure-host { flex:1; min-height:0; }
+.nq-adventure-host > .nq-framed-shell { font:inherit; padding:0; margin:0; max-width:none; height:100%; display:flex; flex-direction:column; background:#14242c; color:var(--ink); }
+.nq-room-heading { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+.nq-game-stage { position:relative; flex:1; min-height:0; background:#101e29; overflow:hidden; }
+.nq-workshop-decoration {
+  position: absolute; top: 0; left: 0; width: 180px; height: 120px; transform-origin: top left;
+  pointer-events: none; user-select: none; box-sizing: border-box;
+  border: 4px ridge #b28a50; background: #263533; box-shadow: 2px 3px 4px #0008;
+}
+.nq-game-stage .nq-shell-presentation { position:absolute; inset:0; }
+.nq-game-stage .nq-graybox { position:absolute; inset:0; border:0; border-radius:0; box-shadow:none; }
+.nq-game-stage .nq-graybox-stage { position:absolute; inset:0; width:100%; height:100%; }
+.nq-game-toolbar { display:flex; align-items:stretch; gap:.5em; padding:6px; border-top:3px ridge #ac8c56; background:linear-gradient(#314044,#172b32); min-height:68px; flex-shrink:0; }
+.nq-game-toolbar .nq-shell-controls { display:flex; flex:1; gap:4px; flex-wrap:wrap; align-items:stretch; }
+.nq-game-toolbar .nq-shell-control { display:flex; flex:1; min-width:min-content; overflow-wrap:normal; }
+.nq-game-toolbar .nq-shell-control > button { width:100%; text-align:center; padding:.3em .45em; }
+.nq-game-toolbar kbd { font-size:.7em; margin-left:.45em; color:inherit; opacity:.85; }
+.nq-frame-tools { display:flex; flex-wrap:wrap; gap:4px; }
+.nq-frame-tools button { font-size:.9em; white-space:nowrap; overflow-wrap:normal; }
+.nq-game .nq-shell-status { position:absolute; z-index:6; bottom:8px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px); max-height:25%; overflow:auto; overscroll-behavior:contain; border:1px solid #b19360; padding:.5em .8em; margin:0; min-height:0; background:#14242eee; color:#fff0d3; box-shadow:0 3px 12px #0008; }
+.nq-game .nq-shell-status:empty { display:none; }
+.nq-game .nq-media-caption { position:absolute; z-index:5; left:16px; right:16px; top:12px; width:fit-content; max-width:calc(100% - 32px); max-height:25%; overflow:auto; margin:0 auto; padding:.5em .8em; background:#10202de8; border:1px solid #a58c60; color:#fff0d5; }
+.nq-game .nq-media-caption:empty { display:none; }
+.nq-game-windows, .nq-frame-panels { display:contents; }
+.nq-game .nq-frame-window:not(.nq-window-active) { visibility:hidden; }
+.nq-game .nq-window-active { visibility:visible; position:absolute; z-index:20; inset:14px; width:min(52em,calc(100% - 28px)); height:fit-content; max-height:calc(100% - 28px); margin:auto; padding:1em; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; background:#172b33; border:4px ridge #c6a367; border-radius:2px; box-shadow:0 0 0 100vmax #07101899,0 12px 40px #000a; font:inherit; color:var(--ink); }
+.nq-game .nq-window-active .nq-shell { padding:0; margin:0; background:transparent; font:inherit; color:inherit; max-width:none; }
+.nq-game .nq-window-active [role=dialog]:not(.nq-window-active) { margin:0; }
+.nq-game .nq-window-active h1 { font:2.4em/1.15 Georgia,serif; color:#f0cb83; }
+.nq-game .nq-window-active h2 { font:1.4em/1.25 Georgia,serif; color:#f0cb83; margin:.1em 0 .7em; }
+.nq-game .nq-window-active h3 { color:#e6d2a6; }
+.nq-game .nq-window-active p { margin:.5em 0 1em; }
+.nq-game .nq-window-active ul, .nq-game .nq-window-active ol { list-style:none; margin:0; padding:0; }
+.nq-game .nq-window-active li { border-top:1px solid #63716a; padding:1em 0; }
+.nq-window-bar { display:flex; align-items:start; gap:1em; margin-bottom:.6em; border-bottom:1px solid #7f775c; }
+.nq-window-bar h2 { flex:1; }
+.nq-window-close { font-size:.8em!important; margin-left:auto; }
+.nq-game .nq-window-active button { margin:2px; }
+.nq-game .nq-title-window { width:min(43em,calc(100% - 28px)); padding:1em 1.5em; }
+/* The title menu is a region. Its live header controls need full contrast. */
+.nq-game .nq-title-window[role=region] {
+  /* Account status can add lines below the controls during a native click. */
+  --title-top: max(4em, calc(50% - 18em));
+  inset-block-start:var(--title-top); margin-block:0; max-height:calc(100% - var(--title-top) - 14px);
+  box-shadow:0 12px 40px #000a;
+}
+.nq-game .nq-title-window .nq-menu .nq-shell-controls { gap:.5em; }
+.nq-game .nq-menu[data-adventure=true] { display:block; padding:0; }
+.nq-game .nq-menu[data-adventure=true] > p { margin:.6em 0; }
+.nq-game .nq-media { border:0; margin:0; padding:0; display:block; font:inherit!important; background:transparent; }
+.nq-game .nq-media summary { display:none; }
+.nq-game .nq-media fieldset { background:transparent; gap:.8em; padding:1em; }
+.nq-game .nq-media fieldset label { flex:1 1 16em; }
+.nq-game .nq-media input { max-width:100%; }
+.nq-game .nq-graybox-controls { margin:0 0 1em; }
+.nq-game-stage .nq-graybox-choices { position:absolute; z-index:7; left:12px; bottom:70px; display:flex; flex-direction:column; flex-wrap:nowrap; max-width:min(30em,calc(100% - 24px)); max-height:40%; overflow:auto; padding:6px; gap:4px; background:#152731ed; border:2px ridge #bd9b64; }
+.nq-game-stage .nq-graybox-choices:empty { display:none; }
+.nq-game-stage .nq-graybox-choice { color:#fff0d5; background:#243c43; border-color:#a58c60; border-radius:0; }
+.nq-game-stage .nq-graybox-pin { width:23px; height:23px; display:grid; place-content:center; padding:0; background:#1c3038d9; border-color:#d1ac68; box-shadow:0 1px 4px #0008; }
+.nq-scene-fallback { display:none; width:max-content; max-width:calc(100% - 24px); text-align:center; position:absolute; top:45%; left:50%; transform:translate(-50%,-50%); }
+.nq-game[data-text-scene=true] .nq-scene-fallback { display:block; }
+.nq-game a { color:#aeeae4; }
+@media (max-width:800px) {
+  .nq-game { border-width:3px; }
+  .nq-game-brand { display:none; }
+  .nq-game-chrome { gap:4px; padding:4px; }
+  .nq-game-location { text-align:left; font-size:.9em; }
+  .nq-game-toolbar { flex-wrap:wrap; gap:4px; min-height:0; }
+  .nq-game-toolbar .nq-shell-controls { flex-basis:100%; }
+  .nq-game-toolbar .nq-shell-control { flex:1 1 20%; }
+  .nq-frame-tools { width:100%; }
+  .nq-frame-tools button { flex:1 0 auto; }
+  .nq-frame-tools .nq-optional-openers { display:contents; }
+  .nq-game .nq-window-active { inset:6px; width:calc(100% - 12px); max-height:calc(100% - 12px); padding:.6em; }
+  .nq-game .nq-title-window { padding:1em; }
+}
+@media (max-width:480px) {
+  .nq-game-chrome { flex-wrap:wrap; }
+  .nq-game-location { flex-basis:100%; }
+  .nq-game-chrome button { flex:1; }
+  .nq-game-toolbar .nq-shell-control { flex:1 1 25%; }
+  .nq-game-toolbar kbd { display:none; }
+  .nq-window-bar { flex-wrap:wrap; gap:.3em; }
+  .nq-window-bar h2 { min-width:0; }
+}
+.nq-game-toolbar button svg { width:24px; height:24px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; margin-right:.4em; vertical-align:middle; }
+.nq-game .nq-window-active > .nq-shell-status { position:static; clear:both; transform:none; width:100%; max-width:100%; max-height:none; overflow:visible; margin:.6em 0; }
+.nq-game [aria-label=Notebook] > button[aria-keyshortcuts=Escape], .nq-game [aria-label=Inventory] > button[aria-keyshortcuts=Escape] { margin-bottom:1em; }
+@media (max-width:480px) { .nq-game-toolbar button svg { width:20px; height:20px; margin-right:.15em; } }
+.nq-game:not([data-hotspots=true]) .nq-graybox-pin { opacity:0; }
+.nq-game:not([data-hotspots=true]) .nq-graybox-pin:hover { opacity:1; }
+.nq-game .nq-graybox-pin[data-verb-target] { opacity:1; }
+.nq-game:not([data-hotspots=true]) .nq-graybox-pin[data-verb-target=available] { z-index:2; border:2px solid #ffdf89; background:#283c40; }
+.nq-game .nq-graybox-pin[data-verb-target=current],
+.nq-game .nq-graybox-pin[data-verb-target=unavailable] { border-style:dashed; background:#253038; font-size:0; }
+.nq-game .nq-graybox-pin[data-verb-target=current] { width:32px; border-radius:9px; }
+.nq-game .nq-graybox-pin[data-verb-target=current]::before { content:attr(data-position-label); white-space:nowrap; font:600 10px/1 sans-serif; }
+.nq-game .nq-graybox-pin[data-verb-target=unavailable]::before { content:'×'; font:700 17px/1 sans-serif; }
+.nq-game .nq-verb-label {
+  position:absolute; top:calc(100% + var(--label-y, 0px)); left:calc(50% + var(--label-x, 0px)); transform:translateX(-50%);
+  padding:2px 5px; white-space:nowrap; background:#172b33; color:#ffedbc; border:1px solid #bd9b64;
+  border-radius:3px; font:600 12px/1.2 sans-serif; pointer-events:auto; cursor:pointer;
+}
+.nq-game:not([data-hotspots=true]) .nq-graybox-position { display:none; }
+.nq-game .nq-window-bar { position:sticky; top:-1em; z-index:9; background:#172b33; padding-top:.5em; }
+.nq-game .nq-sticky-close { position:sticky; top:0; z-index:9; float:right; box-shadow:0 0 0 4px #172b33; }
+.nq-game .nq-save-indicator { margin:0; max-width:26%; max-height:4em; overflow:auto; color:#ddc99e; font-size:.75em; line-height:1.3; }
+.nq-game .nq-save-indicator:empty { display:none; }
+@media (max-width:800px) { .nq-game .nq-save-indicator { max-width:40%; font-size:.7em; } }
+@media (max-width:480px) { .nq-game .nq-save-indicator { max-width:100%; flex-basis:100%; } }
+.nq-frame-panels [role=dialog]:not(.nq-window-active) { position:absolute; visibility:hidden; }
+.nq-game .nq-panel-game { float:right; position:sticky; top:0; z-index:9; }
+/* A full CSS pixel above the 44px touch minimum avoids fractional layout rounding. */
+.nq-game .nq-sticky-close { min-width:45px!important; min-height:45px!important; }
+/* Wrapped panel controls must not stick on top of each other at enlarged text. */
+@media (max-width:800px) { .nq-game .nq-panel-game { position:static; } }
+
+/* The title shows the two opening leaves. In play, the brass tab
+   identifies the room behind the guide, even on a different map stop. */
+.city-book-tabs:not([hidden]) { display:contents; }
+.nq-game [aria-label="Player guides"] {
+  width:min(31em,calc(100% - 28px)); max-height:calc(100dvh - 40px);
+  padding:clamp(10px,2vw,1em); overflow:auto; overscroll-behavior:contain;
+  color:#fff0cb; background:linear-gradient(135deg,#204447,#0d282b 76%);
+  border:4px ridge #d29a56; font:inherit; overflow-wrap:anywhere;
+}
+.nq-game dialog[aria-label="Player guides"]::backdrop { background:#021116ad; }
+.nq-game dialog[aria-label="Player guides"] { width:min(31em,calc(100vw - 20px)); max-width:calc(100vw - 20px); }
+.nq-game [aria-label="Player guides"] .nq-window-bar {
+  position:static; align-items:center; flex-wrap:wrap; gap:.35em; margin:0; border:0; background:none; padding:0;
+}
+.nq-game [aria-label="Player guides"] h2 { flex:1 1 max-content; margin:0; font:bold 1.35em/1.2 Georgia,serif; color:#fff0cb; }
+.nq-game [aria-label="Player guides"] h2:focus-visible { outline:2px solid #efb66e; outline-offset:2px; }
+.nq-game [aria-label="Player guides"] .nq-window-bar button { margin-left:auto; }
+.nq-game .nq-guide-links { display:grid; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.nq-game .nq-title-window .nq-guide-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr)); }
+.nq-game .nq-guide-links > p { grid-column:1/-1; margin:.55em 0; color:#fff0cb; }
+.nq-game .nq-guide-links section {
+  padding:0 .85em .55em; color:#39241c; border:1px solid #a4763d;
+  background:linear-gradient(90deg,#c19762,#f9e6bb 6%,#fff0cb 88%,#e3c38b);
+  box-shadow:0 3px 0 #8d643b,0 5px 0 #351e14; font:1em/1.4 Georgia,serif;
+}
+.nq-game .nq-guide-links :is(h2,h3) {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.3em; margin:0; padding:.55em 0;
+  color:#612d16; font:bold 1.1em/1.25 Georgia,serif; border-bottom:3px double #93633c;
+}
+.nq-guide-links h3 span {
+  margin-left:auto; color:#fff0cb; background:#0d282b; border:2px ridge #efb66e;
+  padding:.1em .55em; box-shadow:0 1px 2px #54342180;
+}
+.nq-game .nq-guide-links a {
+  display:flex; align-items:center; min-height:45px; padding:.3em .25em; color:#113e3e;
+  text-underline-offset:.18em; font-weight:bold; border-bottom:1px solid #a37e53;
+}
+.nq-game .nq-guide-links a:is(:hover,:focus-visible) { color:#fff0cb; background:#0d282b; outline-color:#efb66e; }
+.nq-game .nq-guide-links section p { margin:.6em 0 0; color:#39241c; }
+.nq-guide-links strong { color:#612d16; }
+.nq-guide-links strong, .nq-guide-links h3 span { font-family:ui-monospace,monospace; }
+@media (max-width:480px) {
+  .nq-game .nq-title-window, .nq-game .nq-frame-window[aria-label="Game menu"] { padding-inline:8px; }
+  .nq-game .nq-guide-links section { padding-inline:10px; }
+  .nq-game .nq-guide-links a { padding-inline:4px; }
+  .nq-game .nq-guide-links :is(h2,h3) { font-size:1em; }
+  .nq-game [aria-label="Player guides"] h2 { font-size:1.15em; }
+}
