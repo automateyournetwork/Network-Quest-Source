@@ -1,0 +1,214 @@
+{
+  "episodeId": "spec002",
+  "license": "CC-BY-4.0",
+  "residents": [
+    {
+      "id": "spec002:CHAR-switchmaster",
+      "name": "Switchmaster",
+      "roomId": "spec002:C07",
+      "role": "Keeper of the brass signal keys",
+      "dialogue": "A mirror lets you watch the copies on a port. Bring the name of the port. Spare me the tale about your favourite cable.",
+      "note": "A copy in a mirror tells you where you watched. Check who received it."
+    },
+    {
+      "id": "spec002:CHAR-arp-seal",
+      "name": "ARP Seal",
+      "roomId": "spec002:C04",
+      "role": "Quay registrar",
+      "dialogue": "My whiskers reach the edge of this quay. For the far shore I can sign for a handoff right here. Shall I mark the address in your book?",
+      "note": "A local neighbour’s MAC goes on the envelope. The letter keeps its IPv4 destination.",
+      "companion": {
+        "progressFlag": "spec002:FLAG-quay-stamp",
+        "abilityId": "spec002:ABILITY-compare-neighbours"
+      }
+    },
+    {
+      "id": "spec002:CHAR-spanning-tree",
+      "name": "Spanning Tree",
+      "roomId": "spec002:C09",
+      "role": "Witness of the overhead spans",
+      "dialogue": "I speak in leaves. Try one at each end of a branch. Even the quiet leaves have reports to give.",
+      "note": "Each bridge makes its own choice from the reports it hears. A span can have carrier while a port discards data."
+    },
+    {
+      "id": "spec002:CHAR-recursive",
+      "name": "The Recursive",
+      "roomId": "spec002:C11",
+      "role": "Collector of copies",
+      "dialogue": "One paying customer per copy! What do you mean, they all signed the same name?",
+      "note": "A forwarding cycle can multiply copies of one frame. Count receipts at the intended station."
+    },
+    {
+      "id": "spec002:CHAR-ledger-moth",
+      "name": "Ledger Moth",
+      "roomId": "spec002:C03",
+      "role": "Binder of the bridge register",
+      "dialogue": "Two silk threads, two pages. Show me a name that changed platforms and I’ll keep your place on both.",
+      "note": "A bridge learns a source on arrival. Match VLAN and MAC before you compare ports.",
+      "companion": {
+        "progressFlag": "spec002:FLAG-moved-entry",
+        "abilityId": "spec002:ABILITY-compare-rows"
+      }
+    },
+    {
+      "id": "spec002:CHAR-customs-heron",
+      "name": "Customs Heron",
+      "roomId": "spec002:C01",
+      "role": "Keeper of the threshold",
+      "dialogue": "One foot on the platform, one eye on the signal. The receiving clerk still has to check the letter.",
+      "note": "Carrier alone cannot prove a frame arrived intact."
+    },
+    {
+      "id": "spec002:CHAR-copper-postmouse",
+      "name": "Copper Postmouse",
+      "roomId": "spec002:C01",
+      "role": "Runner of the short lead",
+      "dialogue": "My satchel has two buckles. One for the wire, one for the message. I check both before I run.",
+      "note": "A working link can carry a damaged frame."
+    },
+    {
+      "id": "spec002:CHAR-preamble-drummer",
+      "name": "Preamble Drummer",
+      "roomId": "spec002:C02",
+      "role": "Caller at the frame press",
+      "dialogue": "I count them in. The address clerk starts writing after my last beat.",
+      "note": "Check where the preamble and start delimiter end and the destination field begins."
+    },
+    {
+      "id": "spec002:CHAR-padding-tailor",
+      "name": "Padding Tailor",
+      "roomId": "spec002:C02",
+      "role": "Cutter of short frame cloth",
+      "dialogue": "Even the smallest letter must fit the press. Mind the hem when you read the payload.",
+      "note": "Padding fills out short frames. Check the enclosed protocol for the length of the actual message."
+    },
+    {
+      "id": "spec002:CHAR-crc-smith",
+      "name": "CRC Smith",
+      "roomId": "spec002:C02",
+      "role": "Keeper of the check die",
+      "dialogue": "Dents I can spot. For a clean replacement, take the letter back to its author.",
+      "note": "The receiver compares the frame check sequence with its own calculation. A mismatch rejects the frame."
+    },
+    {
+      "id": "spec002:CHAR-address-bellringer",
+      "name": "Address Bellringer",
+      "roomId": "spec002:C03",
+      "role": "Keeper of five bell ropes",
+      "dialogue": "Ring once while the book is cold. Wait for an answer. Now ring again and count the doors.",
+      "note": "A reply can teach the bridge a new source. Look up the next destination in the right VLAN."
+    },
+    {
+      "id": "spec002:CHAR-cache-otter",
+      "name": "Cache Otter",
+      "roomId": "spec002:C04",
+      "role": "Keeper of the sender’s address book",
+      "dialogue": "Check the name on the cover before you look inside. I’ve caught three apprentices filing ports in my book.",
+      "note": "The host records a local IP to MAC mapping per interface. The bridge keeps a separate forwarding table."
+    },
+    {
+      "id": "spec002:CHAR-quay-lamplighter",
+      "name": "Quay Lamplighter",
+      "roomId": "spec002:C04",
+      "role": "Attendant of the moorings",
+      "dialogue": "My lamp burned all night. Still no answer to that call.",
+      "note": "An unanswered request can leave the sender without a usable mapping even on a live link."
+    },
+    {
+      "id": "spec002:CHAR-district-dyer",
+      "name": "District Dyer",
+      "roomId": "spec002:C05",
+      "role": "Mixer of district enamels",
+      "dialogue": "Two colours in one yard. Follow the stamped number if the light gets low.",
+      "note": "VLAN membership bounds ordinary broadcast forwarding. Sharing a switch alone does not join districts."
+    },
+    {
+      "id": "spec002:CHAR-voice-finch",
+      "name": "Voice Finch",
+      "roomId": "spec002:C05",
+      "role": "Singer on the handset line",
+      "dialogue": "Two tunes, one cord. Listen with your eyes. Read the port rules.",
+      "note": "The voice and data paths on a shared port can use different VLANs."
+    },
+    {
+      "id": "spec002:CHAR-native-ferryman",
+      "name": "Native Ferryman",
+      "roomId": "spec002:C06",
+      "role": "Pilot of the unmarked ferry",
+      "dialogue": "An unmarked parcel? Ask the receiving pier where it puts those.",
+      "note": "Check both ends of the trunk. An untagged arrival is classified by the receiving port’s rules."
+    },
+    {
+      "id": "spec002:CHAR-tag-weaver",
+      "name": "Tag Weaver",
+      "roomId": "spec002:C06",
+      "role": "Keeper of the crossing loom",
+      "dialogue": "I sew a number into the hem for the crossing. Check the cloth on each side of the bridge.",
+      "note": "Tag handling can change at egress. Read the VLAN and the actual wire separately."
+    },
+    {
+      "id": "spec002:CHAR-root-bailiff",
+      "name": "Root Bailiff",
+      "roomId": "spec002:C07",
+      "role": "Marshal of the bridge court",
+      "dialogue": "The first chair goes to the lowest bridge ID. Your top hat has no bearing on the matter.",
+      "note": "Compare the reported root before comparing path cost. Each bridge keeps its own best information."
+    },
+    {
+      "id": "spec002:CHAR-bpdu-courier",
+      "name": "BPDU Courier",
+      "roomId": "spec002:C07",
+      "role": "Bearer of bridge reports",
+      "dialogue": "A quiet branch still gets my mail. Allow me through.",
+      "note": "A discarding port can still process bridge reports while withholding ordinary data."
+    },
+    {
+      "id": "spec002:CHAR-rooftop-swift",
+      "name": "Rooftop Swift",
+      "roomId": "spec002:C08",
+      "role": "Runner between the roofs",
+      "dialogue": "A fine perch, a loud beacon, and a locked door. I’ll wait for the keeper’s signal.",
+      "note": "Hearing a beacon alone cannot establish association or delivery."
+    },
+    {
+      "id": "spec002:CHAR-association-keeper",
+      "name": "Association Keeper",
+      "roomId": "spec002:C08",
+      "role": "Keeper of the rooftop register",
+      "dialogue": "Find the perch in my book. Then bring me the receipt from the other side.",
+      "note": "Association to an access point and receipt of a particular message are separate observations."
+    },
+    {
+      "id": "spec002:CHAR-lacp-chainwright",
+      "name": "LACP Chainwright",
+      "roomId": "spec002:C10",
+      "role": "Foreman of the linked chains",
+      "dialogue": "Count the working links. A polished chain can still be waiting for a partner.",
+      "note": "Check aggregation state as well as physical carrier on each member."
+    },
+    {
+      "id": "spec002:CHAR-optical-diver",
+      "name": "Optical Diver",
+      "roomId": "spec002:C10",
+      "role": "Inspector beneath the spans",
+      "dialogue": "I can follow a beam underwater. Ask the clerk which traffic took it.",
+      "note": "A physical connection alone cannot show which member carried a frame."
+    },
+    {
+      "id": "spec002:CHAR-mirror-inspector",
+      "name": "Mirror Inspector",
+      "roomId": "spec002:C11",
+      "role": "Witness at the Hall",
+      "dialogue": "Write down where you stood. I’ve seen three copies and one very surprised messenger.",
+      "note": "A mirrored copy can show traffic at the observation point. Check acceptance at the receiver."
+    },
+    {
+      "id": "spec002:CHAR-wilderness-postmistress",
+      "name": "Wilderness Postmistress",
+      "roomId": "spec002:C12",
+      "role": "Keeper of the last post",
+      "dialogue": "We sign the handoff. What becomes of that far address beyond the gate is a story for another day.",
+      "note": "The gateway can take local delivery while the final destination remains beyond the city’s evidence."
+    }
+  ]
+}

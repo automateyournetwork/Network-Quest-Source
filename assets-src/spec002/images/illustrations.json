@@ -1,0 +1,2799 @@
+{
+  "id": "spec002:illustrations",
+  "task": "T120",
+  "dateUtc": "2026-12-13",
+  "requirements": [
+    "IC-MEDIA",
+    "IC-ACCESS",
+    "IC-PERF",
+    "IC-A03",
+    "IC-A07",
+    "IC-A08"
+  ],
+  "inventory": {
+    "path": "assets-src/spec002/asset-manifest.json",
+    "bytes": 290761,
+    "sha256": "ca512797debf42f4df2224ed52687f25de0da790ff4e88038ca7aad4879f5bc0"
+  },
+  "canopy": {
+    "path": "assets-src/spec002/images/canopy/manifest.json",
+    "bytes": 9323,
+    "sha256": "1b287fada701a6553a6886df149a3a2ba6b093045b5f9d824edd3189a6d9c52d"
+  },
+  "rosters": [
+    {
+      "path": "assets-src/spec002/characters/roster-01-05.json",
+      "bytes": 11713,
+      "sha256": "604add3c2ddbc72ac5baa7d7b5e16ee280009157a8d200eda1f39892b043339d"
+    },
+    {
+      "path": "assets-src/spec002/characters/roster-06-12.json",
+      "bytes": 13140,
+      "sha256": "d47651866333b69a1d2e44cbd1a7ec885028b54925523a11d63a9e75eb21df3b"
+    },
+    {
+      "path": "assets-src/spec002/characters/roster-13-19.json",
+      "bytes": 16920,
+      "sha256": "0ee851ff9f7573863f828a020b1dee288c45e47576b9ec5460e5e42ff519c304"
+    },
+    {
+      "path": "assets-src/spec002/characters/roster-20-25.json",
+      "bytes": 14993,
+      "sha256": "48315cc76d79df688f4dcecc4b8394219885aa27dd236cfdf57396f0c33b1991"
+    }
+  ],
+  "allocation": "T106",
+  "credit": "John Capobianco / Network Quest, with Codex-assisted art direction and OpenAI image generation",
+  "license": "CC-BY-4.0",
+  "rights": "Project-controlled rights. See illustrations/NOTICE.md for scope, references and tool terms.",
+  "review": "docs/evidence/spec002/T120/verification.md",
+  "ownerVisualReview": "pending",
+  "generator": "OpenAI image_gen__imagegen",
+  "toolVersion": "not-exposed",
+  "seed": "not-exposed",
+  "modelRevision": "not-exposed",
+  "paths": "Repository relative. The 47 new text-only jobs had no image inputs. Original T063 portrait edit targets are preserved in the Canopy register. Local home normalized to $CODEX_HOME in the returned hints.",
+  "export": "cwebp 1.6.0, quality 90, method 6. Full image, aspect preserved. Deterministic instrument marks are separate from the exported art.",
+  "adapters": [
+    "src/ui/resident-portraits.ts",
+    "src/ui/city-paintings.ts",
+    "src/ui/city-compendium.ts",
+    "src/ui/city-plates.ts",
+    "src/ui/city-plate-readings.ts",
+    "src/ui/city-plate-marks.ts",
+    "src/ui/canopy-dialogue.ts",
+    "src/ui/speaking-tube.ts"
+  ],
+  "assets": [
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-switchmaster",
+      "name": "switchmaster",
+      "title": "The Switchmaster",
+      "kind": "portrait",
+      "roomId": "spec002:C09",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C09",
+      "camera": "C09_camera",
+      "visualModels": [
+        "spec002:ASSET-CH01"
+      ],
+      "subject": "spec002:ASSET-CH01",
+      "residentId": "spec002:CHAR-switchmaster",
+      "compendiumRoomId": "spec002:C07",
+      "open": "C · choose Switchmaster in Resident, then Talk.",
+      "eventId": "T063-C09-switchmaster-v1",
+      "request": {
+        "path": "assets-src/spec002/images/canopy/records/switchmaster.request.json",
+        "bytes": 1781,
+        "sha256": "a6860358a3104023fead135c810c4252874e5aad88994979b01ff30ff1f8dbb1"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/canopy/records/switchmaster.return.json",
+        "bytes": 936,
+        "sha256": "c16f5c88728939cb511dbeea7d36586e706a7fb8e2fdec02b2b70bb1066bc56c"
+      },
+      "inputs": [
+        {
+          "path": "assets-src/spec002/images/canopy/inputs/switchmaster.png",
+          "bytes": 337229,
+          "sha256": "8677a7f6da8e1c54013a1f9644482c931287a59c01283c694d393762ff74d056",
+          "from": {
+            "path": "src/ui/canopy-switchmaster.svg",
+            "bytes": 6695,
+            "sha256": "837f816a6584c178eb8ab3c766ce69076f1e65b54005625b0a6981f8c0dd4b5c"
+          },
+          "width": 720,
+          "height": 720,
+          "role": "edit-target"
+        }
+      ],
+      "original": {
+        "path": "assets-src/spec002/images/canopy/originals/switchmaster.png",
+        "bytes": 2653297,
+        "sha256": "ca98484df941ac580ab7b67e91d4e706911bae097f94d061c58f037c39d6819f",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/canopy/switchmaster.webp",
+        "bytes": 34382,
+        "sha256": "bbdd47b64ff725bbbfa83f45b7e3ddfcc657087a0a4b5478e5ecf6aa9857992c",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/canopy-dialogue.ts",
+        "slot": "switchmaster",
+        "placement": "Advance once after speaking to Cedar. The Switchmaster explains exchanged reports.",
+        "interactiveOrEvidence": false
+      },
+      "date": "2026-12-12"
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-arp-seal",
+      "name": "arp-seal",
+      "title": "ARP Seal portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C04",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C04",
+      "camera": "C04_camera",
+      "visualModels": [
+        "spec002:ASSET-CH02"
+      ],
+      "subject": "spec002:ASSET-CH02",
+      "residentId": "spec002:CHAR-arp-seal",
+      "compendiumRoomId": "spec002:C04",
+      "open": "C · choose ARP Seal in Resident, then Talk.",
+      "eventId": "T120-arp-seal-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/arp-seal.request.json",
+        "bytes": 1466,
+        "sha256": "01fb590f94e770fb22448a23e7d04cd8b560248dda9139dcaede0813e5221027"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/arp-seal.return.json",
+        "bytes": 928,
+        "sha256": "08b8263b4cc25b0781b7ce5b0e5a60eb674809d630953cda7532690e6514df6a"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/arp-seal.png",
+        "bytes": 2785218,
+        "sha256": "fcae2441535b217bd9e4ab1310fbb2320d628ee889ba1af6b9854a0c1608f1d4",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/arp-seal.webp",
+        "bytes": 39892,
+        "sha256": "c88966d6591f1feb70e9d9f83bb75fced0d36ccd145a17cb06bb2abd7d0d5459",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "arp-seal",
+        "placement": "Identify the speaker when talking to ARP Seal.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-tree",
+      "name": "tree",
+      "title": "The Spanning Tree",
+      "kind": "portrait",
+      "roomId": "spec002:C09",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C09",
+      "camera": "C09_camera",
+      "visualModels": [
+        "spec002:ASSET-CH03"
+      ],
+      "subject": "spec002:ASSET-CH03",
+      "residentId": "spec002:CHAR-spanning-tree",
+      "compendiumRoomId": "spec002:C09",
+      "open": "C · choose Spanning Tree in Resident, then Talk.",
+      "eventId": "T063-C09-tree-v1",
+      "request": {
+        "path": "assets-src/spec002/images/canopy/records/tree.request.json",
+        "bytes": 1926,
+        "sha256": "ae4b104777e42d457aea0b14bc25f1018ce5045cd6fcdd6e7c933df5fc81d1f1"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/canopy/records/tree.return.json",
+        "bytes": 928,
+        "sha256": "cbc92426ce48303f04cc934d81d851e178c0b2d328389e3ce6467238b58727c5"
+      },
+      "inputs": [
+        {
+          "path": "assets-src/spec002/images/canopy/inputs/tree.png",
+          "bytes": 417592,
+          "sha256": "cd1da1e31a352c63ad489e12fab934fae3da9607719a33358780063e5e2ef615",
+          "from": {
+            "path": "src/ui/canopy-tree.svg",
+            "bytes": 5286,
+            "sha256": "8741b26a73dd6d41b99f47b66174f552e2942fcdb3ebc6082d0d14fab6b31e22"
+          },
+          "width": 720,
+          "height": 720,
+          "role": "edit-target"
+        }
+      ],
+      "original": {
+        "path": "assets-src/spec002/images/canopy/originals/tree.png",
+        "bytes": 2736522,
+        "sha256": "e4be0f831f424b170e9c1c264e0d0c00f674ac9f87767ae13c1ffdfea98346e0",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/canopy/tree.webp",
+        "bytes": 53982,
+        "sha256": "8215cd1ca4d2a906fb9b83d6d38047bd4522eff232e143282cd4a98c778daade",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/canopy-dialogue.ts",
+        "slot": "tree",
+        "placement": "Talk to Cedar at C2 in the intact rehearsal. The Tree speaks first.",
+        "interactiveOrEvidence": false
+      },
+      "date": "2026-12-12"
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-recursive",
+      "name": "recursive",
+      "title": "The Recursive portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C11",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C11",
+      "camera": "C11_camera",
+      "visualModels": [
+        "spec002:ASSET-CH04"
+      ],
+      "subject": "spec002:ASSET-CH04",
+      "residentId": "spec002:CHAR-recursive",
+      "compendiumRoomId": "spec002:C11",
+      "open": "C · choose The Recursive in Resident, then Talk.",
+      "eventId": "T120-recursive-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/recursive.request.json",
+        "bytes": 1448,
+        "sha256": "89f280aab0495481b973fef5c6f1e19fd34712db0ed52b5e764a0a27ba6132aa"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/recursive.return.json",
+        "bytes": 929,
+        "sha256": "87a3f1581d504e7356eaca2bd7573712e21d353accb49c78ac45d540c9322be6"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/recursive.png",
+        "bytes": 2759673,
+        "sha256": "a8ebb79c1e43b15b89d6a36f728ade552d85a8f5a4bf86a7fffb68903f523f61",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/recursive.webp",
+        "bytes": 38782,
+        "sha256": "c4b1c8b7560f961a9c5602878ee2db8c61a2e0903db1dccc5860310c4d566b3c",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "recursive",
+        "placement": "Identify the speaker when talking to The Recursive.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-ledger-moth",
+      "name": "ledger-moth",
+      "title": "Ledger Moth portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C03",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C03",
+      "camera": "C03_camera",
+      "visualModels": [
+        "spec002:ASSET-CH05"
+      ],
+      "subject": "spec002:ASSET-CH05",
+      "residentId": "spec002:CHAR-ledger-moth",
+      "compendiumRoomId": "spec002:C03",
+      "open": "C · choose Ledger Moth in Resident, then Talk.",
+      "eventId": "T120-ledger-moth-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/ledger-moth.request.json",
+        "bytes": 1494,
+        "sha256": "0f8811c77561699e240dfaef66f9eed554b7fe0a64ee8593d073b655032e51d4"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/ledger-moth.return.json",
+        "bytes": 931,
+        "sha256": "69abcdc40202ca48454a2e778a6e987268014d1883f64a19225f05796ee94a47"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/ledger-moth.png",
+        "bytes": 3132749,
+        "sha256": "2d66f63337eadb69ae233067c6a556f9147d028a0314e41a0302f429f74565a5",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/ledger-moth.webp",
+        "bytes": 53516,
+        "sha256": "088724a22137f84ace16c8ca2f759af6b51881407891c0a6f0f67841ca16c361",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "ledger-moth",
+        "placement": "Identify the speaker when talking to Ledger Moth.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-customs-heron",
+      "name": "customs-heron",
+      "title": "Customs Heron portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C01",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C01",
+      "camera": "C01_camera",
+      "visualModels": [
+        "spec002:ASSET-CH06"
+      ],
+      "subject": "spec002:ASSET-CH06",
+      "residentId": "spec002:CHAR-customs-heron",
+      "compendiumRoomId": "spec002:C01",
+      "open": "C · choose Customs Heron in Resident, then Talk.",
+      "eventId": "T120-customs-heron-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/customs-heron.request.json",
+        "bytes": 1472,
+        "sha256": "a3a7100daeb91bc9c5bf0fbd84d3fde64e6a090f7af1f592c187916db2480558"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/customs-heron.return.json",
+        "bytes": 933,
+        "sha256": "2eedb09bde7658bc53baeac766e7ee8d51c2e5c3925a266bacb292f55b577b7a"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/customs-heron.png",
+        "bytes": 2543502,
+        "sha256": "cbf5fb63d45133bc9c283302731b357596f0d2d9c06fef83c68e348d82321258",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/customs-heron.webp",
+        "bytes": 31342,
+        "sha256": "716075fd42add2a41f3bf105842d3405f6a63dcbfe03f188e7b3b5dd66001dd2",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "customs-heron",
+        "placement": "Identify the speaker when talking to Customs Heron.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-copper-postmouse",
+      "name": "copper-postmouse",
+      "title": "Copper Postmouse portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C01",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C01",
+      "camera": "C01_camera",
+      "visualModels": [
+        "spec002:ASSET-CH07"
+      ],
+      "subject": "spec002:ASSET-CH07",
+      "residentId": "spec002:CHAR-copper-postmouse",
+      "compendiumRoomId": "spec002:C01",
+      "open": "C · choose Copper Postmouse in Resident, then Talk.",
+      "eventId": "T120-copper-postmouse-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/copper-postmouse.request.json",
+        "bytes": 1394,
+        "sha256": "e0eddf40500df70fd28a71f6d919bcb88f0ad37e320113cb5ca25033d2d9a27d"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/copper-postmouse.return.json",
+        "bytes": 936,
+        "sha256": "7fd88fb0a7332625a19fd2a1dc0bd803908449e8d4ce835770980461b13d2773"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/copper-postmouse.png",
+        "bytes": 2720374,
+        "sha256": "04d5e6e9a02a20c4b02389fb9b90f454ba56f33ab1fb92d7594c309674b846a2",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/copper-postmouse.webp",
+        "bytes": 34038,
+        "sha256": "4d4343f11bf080501058b49d30c812b83a3d8b1ee2ea7324be0c47689a8e5170",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "copper-postmouse",
+        "placement": "Identify the speaker when talking to Copper Postmouse.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-preamble-drummer",
+      "name": "preamble-drummer",
+      "title": "Preamble Drummer portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C02",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C02",
+      "camera": "C02_camera",
+      "visualModels": [
+        "spec002:ASSET-CH08"
+      ],
+      "subject": "spec002:ASSET-CH08",
+      "residentId": "spec002:CHAR-preamble-drummer",
+      "compendiumRoomId": "spec002:C02",
+      "open": "C · choose Preamble Drummer in Resident, then Talk.",
+      "eventId": "T120-preamble-drummer-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/preamble-drummer.request.json",
+        "bytes": 1396,
+        "sha256": "17bcede27cba9f6b52097322e6b77b5bb6632c98d63d348feeed7cdee77c9727"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/preamble-drummer.return.json",
+        "bytes": 936,
+        "sha256": "6e3263075f721519496d983ee37bb673393f1395f01d8079ea88dae71b7d53d0"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/preamble-drummer.png",
+        "bytes": 2588505,
+        "sha256": "571b2a70177b50aefb9265bc601fe23ee227d255a9a43a5aa4c626acdcca3dcc",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/preamble-drummer.webp",
+        "bytes": 37888,
+        "sha256": "27eb9558f286f01b68ad4fae66a00e7e0e74ff13183c30f73f609d31566addb1",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "preamble-drummer",
+        "placement": "Identify the speaker when talking to Preamble Drummer.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-padding-tailor",
+      "name": "padding-tailor",
+      "title": "Padding Tailor portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C02",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C02",
+      "camera": "C02_camera",
+      "visualModels": [
+        "spec002:ASSET-CH09"
+      ],
+      "subject": "spec002:ASSET-CH09",
+      "residentId": "spec002:CHAR-padding-tailor",
+      "compendiumRoomId": "spec002:C02",
+      "open": "C · choose Padding Tailor in Resident, then Talk.",
+      "eventId": "T120-padding-tailor-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/padding-tailor.request.json",
+        "bytes": 1361,
+        "sha256": "8b991d7a37e25924bafd5711c4fdc6ed65f92e78b20ca1d058bce321cb66c50a"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/padding-tailor.return.json",
+        "bytes": 934,
+        "sha256": "46d8e6dedd0952d3044d4823a0ec8758d7a4ab820174280d01d77caf5bbe2aa7"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/padding-tailor.png",
+        "bytes": 2912772,
+        "sha256": "593d30b62de230020087297040779c090189e43a8df280b5533bdd6a89f4bf3d",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/padding-tailor.webp",
+        "bytes": 36140,
+        "sha256": "a6e47557ef34e1a2cc44a1af2cacb24fc8c6085d151240629389e49727788388",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "padding-tailor",
+        "placement": "Identify the speaker when talking to Padding Tailor.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-crc-smith",
+      "name": "crc-smith",
+      "title": "CRC Smith portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C02",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C02",
+      "camera": "C02_camera",
+      "visualModels": [
+        "spec002:ASSET-CH10"
+      ],
+      "subject": "spec002:ASSET-CH10",
+      "residentId": "spec002:CHAR-crc-smith",
+      "compendiumRoomId": "spec002:C02",
+      "open": "C · choose CRC Smith in Resident, then Talk.",
+      "eventId": "T120-crc-smith-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/crc-smith.request.json",
+        "bytes": 1381,
+        "sha256": "616a8e1e864642ac2bc06ab26ced027470e5ce61cc5475d4d1bea214ab783b7a"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/crc-smith.return.json",
+        "bytes": 929,
+        "sha256": "7db7c0c6eca79a0f645ac60d979a881ce0f98bb35e6811b8311f73e88eb1179a"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/crc-smith.png",
+        "bytes": 2664115,
+        "sha256": "2e8235c664f1b11f6307da3395388d8b86c161335f28da13c1f4b43bf959dc83",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/crc-smith.webp",
+        "bytes": 35808,
+        "sha256": "76da2de026e6b5d35140a0b1637f0a9b01fd5db468f88dd709c0063fb298f53e",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "crc-smith",
+        "placement": "Identify the speaker when talking to CRC Smith.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-address-bellringer",
+      "name": "address-bellringer",
+      "title": "Address Bellringer portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C03",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C03",
+      "camera": "C03_camera",
+      "visualModels": [
+        "spec002:ASSET-CH11"
+      ],
+      "subject": "spec002:ASSET-CH11",
+      "residentId": "spec002:CHAR-address-bellringer",
+      "compendiumRoomId": "spec002:C03",
+      "open": "C · choose Address Bellringer in Resident, then Talk.",
+      "eventId": "T120-address-bellringer-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/address-bellringer.request.json",
+        "bytes": 1372,
+        "sha256": "650a340101126e4af4c82d2f8190673b0747439e97a79712f8720924cd2175ee"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/address-bellringer.return.json",
+        "bytes": 938,
+        "sha256": "5b764908868890fc4ef431aa8e11207e4aa056febd03d09df4f54f0951674e46"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/address-bellringer.png",
+        "bytes": 2693423,
+        "sha256": "d7ea4dc0779373c44d06d1e44c291c2157d7835d1994df9c720b14e58588edfe",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/address-bellringer.webp",
+        "bytes": 37350,
+        "sha256": "d5074e26f475ec56a3f5569f855c794bfe081292f9ec736e5d123ee0a6a146d4",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "address-bellringer",
+        "placement": "Identify the speaker when talking to Address Bellringer.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-cache-otter",
+      "name": "cache-otter",
+      "title": "Cache Otter portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C04",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C04",
+      "camera": "C04_camera",
+      "visualModels": [
+        "spec002:ASSET-CH12"
+      ],
+      "subject": "spec002:ASSET-CH12",
+      "residentId": "spec002:CHAR-cache-otter",
+      "compendiumRoomId": "spec002:C04",
+      "open": "C · choose Cache Otter in Resident, then Talk.",
+      "eventId": "T120-cache-otter-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/cache-otter.request.json",
+        "bytes": 1367,
+        "sha256": "7fb3dfd188300708d17d8f01a48bb56435c27f184fe4003a8d67c781731f0aaa"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/cache-otter.return.json",
+        "bytes": 931,
+        "sha256": "501e9d9d72643ed576056f76c66116e7fee56dc45527a8380585edd2028e39a2"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/cache-otter.png",
+        "bytes": 2807739,
+        "sha256": "2245ac8a5d39de68aae02c0136c8bc4a057ba9b3b7a1777308afa4217d857c8b",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/cache-otter.webp",
+        "bytes": 38932,
+        "sha256": "5d225678b209539cfe081a41061cfe76948dd4da75be96d87d411eb2cfa47cce",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "cache-otter",
+        "placement": "Identify the speaker when talking to Cache Otter.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-quay-lamplighter",
+      "name": "quay-lamplighter",
+      "title": "Quay Lamplighter portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C04",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C04",
+      "camera": "C04_camera",
+      "visualModels": [
+        "spec002:ASSET-CH13"
+      ],
+      "subject": "spec002:ASSET-CH13",
+      "residentId": "spec002:CHAR-quay-lamplighter",
+      "compendiumRoomId": "spec002:C04",
+      "open": "C · choose Quay Lamplighter in Resident, then Talk.",
+      "eventId": "T120-quay-lamplighter-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/quay-lamplighter.request.json",
+        "bytes": 1394,
+        "sha256": "e59a8d5d1ab7edf412658018183a55816c77749e7d9c4cef610c84009531377f"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/quay-lamplighter.return.json",
+        "bytes": 936,
+        "sha256": "3890c5dea95303d46197cb7281c640aa305f351b83ebe090302cc4aacfd4764a"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/quay-lamplighter.png",
+        "bytes": 2725405,
+        "sha256": "acd7aba78a12ed57e090c2a019c511d5fde2ea27850b5af1fab25bd4057d7bbd",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/quay-lamplighter.webp",
+        "bytes": 39578,
+        "sha256": "ce7fc29fb4d0470126ba1ea1ed0b2b227ebf2cd41bc0c3e5c557e837e97dc84e",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "quay-lamplighter",
+        "placement": "Identify the speaker when talking to Quay Lamplighter.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-district-dyer",
+      "name": "district-dyer",
+      "title": "District Dyer portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C05",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C05",
+      "camera": "C05_camera",
+      "visualModels": [
+        "spec002:ASSET-CH14"
+      ],
+      "subject": "spec002:ASSET-CH14",
+      "residentId": "spec002:CHAR-district-dyer",
+      "compendiumRoomId": "spec002:C05",
+      "open": "C · choose District Dyer in Resident, then Talk.",
+      "eventId": "T120-district-dyer-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/district-dyer.request.json",
+        "bytes": 1462,
+        "sha256": "059433f9b42ea42601856cbf48a11c12d839971a6582bdf1ea753a71d99e267f"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/district-dyer.return.json",
+        "bytes": 933,
+        "sha256": "6e82246bc2332f365c37bbe9583614cc3c8173a057e76674182285fe6a048faa"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/district-dyer.png",
+        "bytes": 2812160,
+        "sha256": "67aaf4f27dd551c3acc7d13e3f1e096557f47b05584716c1cdb611d964564eb6",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/district-dyer.webp",
+        "bytes": 44864,
+        "sha256": "14770f1ecb41f0bca52361a5d2925051c2c585be11372cee7c8885b5b2964bba",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "district-dyer",
+        "placement": "Identify the speaker when talking to District Dyer.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-voice-finch",
+      "name": "voice-finch",
+      "title": "Voice Finch portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C05",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C05",
+      "camera": "C05_camera",
+      "visualModels": [
+        "spec002:ASSET-CH15"
+      ],
+      "subject": "spec002:ASSET-CH15",
+      "residentId": "spec002:CHAR-voice-finch",
+      "compendiumRoomId": "spec002:C05",
+      "open": "C · choose Voice Finch in Resident, then Talk.",
+      "eventId": "T120-voice-finch-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/voice-finch.request.json",
+        "bytes": 1351,
+        "sha256": "cbac20302b82224064fb258a6836affdd5ea8f2758bcd434d7f8aaeab251b6d3"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/voice-finch.return.json",
+        "bytes": 931,
+        "sha256": "f0242dbd743fa89015b819e862c8c9f9fdcdf97db742f1b88d2eae8badafa923"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/voice-finch.png",
+        "bytes": 2717207,
+        "sha256": "441bfce7c10888c07961e61b11011d21d33e2875dc0c636225ba5b52536eee28",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/voice-finch.webp",
+        "bytes": 29802,
+        "sha256": "e5bb0da02481bbefd911651d5145f3c0385e9e735546996a1a16997cff9ed7f7",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "voice-finch",
+        "placement": "Identify the speaker when talking to Voice Finch.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-native-ferryman",
+      "name": "native-ferryman",
+      "title": "Native Ferryman portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C06",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C06",
+      "camera": "C06_camera",
+      "visualModels": [
+        "spec002:ASSET-CH16"
+      ],
+      "subject": "spec002:ASSET-CH16",
+      "residentId": "spec002:CHAR-native-ferryman",
+      "compendiumRoomId": "spec002:C06",
+      "open": "C · choose Native Ferryman in Resident, then Talk.",
+      "eventId": "T120-native-ferryman-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/native-ferryman.request.json",
+        "bytes": 1379,
+        "sha256": "25bc6bca3114e710b478bc3e279b800884b6c11a705eb71301eb00d51a8f6255"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/native-ferryman.return.json",
+        "bytes": 935,
+        "sha256": "8cf1d109499a9868307dacf68ba2eb9a7e45b0b1381b09454dad959a57738a8d"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/native-ferryman.png",
+        "bytes": 2879047,
+        "sha256": "6de4e1a8c25557984995d4e3e51a1f80f2afc6f0f0b70885c0e10c753be3a3b2",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/native-ferryman.webp",
+        "bytes": 44504,
+        "sha256": "6c9522300045a9baec40da76f3a1fa74abfdd5e09f42d1165b3523a443f94d4f",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "native-ferryman",
+        "placement": "Identify the speaker when talking to Native Ferryman.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-tag-weaver",
+      "name": "tag-weaver",
+      "title": "Tag Weaver portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C06",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C06",
+      "camera": "C06_camera",
+      "visualModels": [
+        "spec002:ASSET-CH17"
+      ],
+      "subject": "spec002:ASSET-CH17",
+      "residentId": "spec002:CHAR-tag-weaver",
+      "compendiumRoomId": "spec002:C06",
+      "open": "C · choose Tag Weaver in Resident, then Talk.",
+      "eventId": "T120-tag-weaver-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/tag-weaver.request.json",
+        "bytes": 1436,
+        "sha256": "5e18eeac677e677e2bb69e835fdc60a8b55d72541a0885369c41b869d12d4a55"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/tag-weaver.return.json",
+        "bytes": 930,
+        "sha256": "7debad2428a193cc6f872f047af791b07a7f61222d3188745c44047334228c4b"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/tag-weaver.png",
+        "bytes": 2925307,
+        "sha256": "38a618331d2c82c4217ef38a383c949e170c5b61ca69eebe805b71045cdb13cd",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/tag-weaver.webp",
+        "bytes": 46578,
+        "sha256": "456cd5d7822fff772193bdae0e5c513324b9bafe71a9ddba95f05e73beb0be9a",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "tag-weaver",
+        "placement": "Identify the speaker when talking to Tag Weaver.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-root-bailiff",
+      "name": "root-bailiff",
+      "title": "Root Bailiff portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C07",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C07",
+      "camera": "C07_camera",
+      "visualModels": [
+        "spec002:ASSET-CH18"
+      ],
+      "subject": "spec002:ASSET-CH18",
+      "residentId": "spec002:CHAR-root-bailiff",
+      "compendiumRoomId": "spec002:C07",
+      "open": "C · choose Root Bailiff in Resident, then Talk.",
+      "eventId": "T120-root-bailiff-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/root-bailiff.request.json",
+        "bytes": 1424,
+        "sha256": "3779e8bb28e809742230a29e2cad336e2763d62387e319673e2e8810dcb1375b"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/root-bailiff.return.json",
+        "bytes": 932,
+        "sha256": "d92abea67e12f328354f7d3a67db73b5154023ae6d6e10b43b39cabb90c20007"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/root-bailiff.png",
+        "bytes": 2644696,
+        "sha256": "2b04a02c5b23d953f3e10011e858dcb1825e33b24512f60da22642b19b78fe15",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/root-bailiff.webp",
+        "bytes": 39236,
+        "sha256": "53003aa59e33b4aed7cf5bd9d497d456ffac253f5d17117f5fe9f00aa9902135",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "root-bailiff",
+        "placement": "Identify the speaker when talking to Root Bailiff.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-bpdu-courier",
+      "name": "bpdu-courier",
+      "title": "BPDU Courier portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C07",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C07",
+      "camera": "C07_camera",
+      "visualModels": [
+        "spec002:ASSET-CH19"
+      ],
+      "subject": "spec002:ASSET-CH19",
+      "residentId": "spec002:CHAR-bpdu-courier",
+      "compendiumRoomId": "spec002:C07",
+      "open": "C · choose BPDU Courier in Resident, then Talk.",
+      "eventId": "T120-bpdu-courier-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/bpdu-courier.request.json",
+        "bytes": 1425,
+        "sha256": "b0fbea79643aad778873089eb8029684e52cbcb8d76771aa013ceaff590f7fc5"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/bpdu-courier.return.json",
+        "bytes": 932,
+        "sha256": "0823e68535ebbe58440eac384c16344ef3eb2cb045d75a38c4d38d2fb46a971a"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/bpdu-courier.png",
+        "bytes": 2741774,
+        "sha256": "988875c8613dfe706e8234aa9db7ca2259bb6f16550438fcd36d61c5f1ecebd3",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/bpdu-courier.webp",
+        "bytes": 39902,
+        "sha256": "ddb0655d6d99f7e17a3a1b193b6570926a751080ddcdfc0e2382c90f5365eb26",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "bpdu-courier",
+        "placement": "Identify the speaker when talking to BPDU Courier.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-rooftop-swift",
+      "name": "rooftop-swift",
+      "title": "Rooftop Swift portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C08",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C08",
+      "camera": "C08_camera",
+      "visualModels": [
+        "spec002:ASSET-CH20"
+      ],
+      "subject": "spec002:ASSET-CH20",
+      "residentId": "spec002:CHAR-rooftop-swift",
+      "compendiumRoomId": "spec002:C08",
+      "open": "C · choose Rooftop Swift in Resident, then Talk.",
+      "eventId": "T120-rooftop-swift-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/rooftop-swift.request.json",
+        "bytes": 1380,
+        "sha256": "04e3c8dc924f5459278f2f9e0543c60c37fce9f624f0191f94de7399de078b37"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/rooftop-swift.return.json",
+        "bytes": 933,
+        "sha256": "470cba606f8f65588cc0c5cdd71a74a94cef13a21f7df5253f6b47f9b88d83b6"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/rooftop-swift.png",
+        "bytes": 2849950,
+        "sha256": "aadd68f844c356a1d1db7fd461481ed4e6fd942476ad0ee00f9f10dd9eecc8d4",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/rooftop-swift.webp",
+        "bytes": 37528,
+        "sha256": "04c8bf75bc83298f8f7a92f639834c2a7866720e20b526044d8d33c9c78a68da",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "rooftop-swift",
+        "placement": "Identify the speaker when talking to Rooftop Swift.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-association-keeper",
+      "name": "association-keeper",
+      "title": "Association Keeper portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C08",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C08",
+      "camera": "C08_camera",
+      "visualModels": [
+        "spec002:ASSET-CH21"
+      ],
+      "subject": "spec002:ASSET-CH21",
+      "residentId": "spec002:CHAR-association-keeper",
+      "compendiumRoomId": "spec002:C08",
+      "open": "C · choose Association Keeper in Resident, then Talk.",
+      "eventId": "T120-association-keeper-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/association-keeper.request.json",
+        "bytes": 1429,
+        "sha256": "009d25bfd135531f0124b99b1cda01c6d5f8c6b01ac89f54bc818af61b8cbcd5"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/association-keeper.return.json",
+        "bytes": 938,
+        "sha256": "4b3fe4a761bfeab8169af61c3cfed46893bef60d66a89c3b394d47544a3206c7"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/association-keeper.png",
+        "bytes": 2952573,
+        "sha256": "a7f8128d88663c8011c5c14b1c43e3871be0b495ad65851a35f9653a4e2d37b8",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/association-keeper.webp",
+        "bytes": 45694,
+        "sha256": "83ad6fd764eeab7469bcb1d8f9be71c015e78710b4522989307daf64948ae3ef",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "association-keeper",
+        "placement": "Identify the speaker when talking to Association Keeper.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-lacp-chainwright",
+      "name": "lacp-chainwright",
+      "title": "LACP Chainwright portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C10",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C10",
+      "camera": "C10_camera",
+      "visualModels": [
+        "spec002:ASSET-CH22"
+      ],
+      "subject": "spec002:ASSET-CH22",
+      "residentId": "spec002:CHAR-lacp-chainwright",
+      "compendiumRoomId": "spec002:C10",
+      "open": "C · choose LACP Chainwright in Resident, then Talk.",
+      "eventId": "T120-lacp-chainwright-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/lacp-chainwright.request.json",
+        "bytes": 1401,
+        "sha256": "23bff1c4b803196462e9ae5bf14c082c3a2fca2049f17d6f1423050163f57aee"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/lacp-chainwright.return.json",
+        "bytes": 936,
+        "sha256": "7e622f4e6c95be287b90652d0d6439ff1cd2ceeeb0bdaa2a3fc631acb61e311b"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/lacp-chainwright.png",
+        "bytes": 2723638,
+        "sha256": "a9fec6a86489f586588e701d727ad865f1890cbe6679b4218c9dd78b870b10c9",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/lacp-chainwright.webp",
+        "bytes": 41778,
+        "sha256": "f68de55bc65710fa4ae603f363c0ea71ebd834733ae179c5bddbf0057c585424",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "lacp-chainwright",
+        "placement": "Identify the speaker when talking to LACP Chainwright.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-optical-diver",
+      "name": "optical-diver",
+      "title": "Optical Diver portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C10",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C10",
+      "camera": "C10_camera",
+      "visualModels": [
+        "spec002:ASSET-CH23"
+      ],
+      "subject": "spec002:ASSET-CH23",
+      "residentId": "spec002:CHAR-optical-diver",
+      "compendiumRoomId": "spec002:C10",
+      "open": "C · choose Optical Diver in Resident, then Talk.",
+      "eventId": "T120-optical-diver-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/optical-diver.request.json",
+        "bytes": 1463,
+        "sha256": "667b6f8adfe9e61c2cb5dfdbdd5ee3b32e9cbda41c85d9a15c6d41a372e32d73"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/optical-diver.return.json",
+        "bytes": 933,
+        "sha256": "4f66d9cc1958b4ce5c26e43e20fd8dadc1355180b5f521203b0b25a316fbc380"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/optical-diver.png",
+        "bytes": 2680954,
+        "sha256": "ccde9ac736043dccf1c009531d4125c0900e2ad0977604bbbd57f97dcb140c8e",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/optical-diver.webp",
+        "bytes": 40562,
+        "sha256": "73bac32295560e23bcaa84b0bf683c28b113294ef67895cdf3bc16182c7b9207",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "optical-diver",
+        "placement": "Identify the speaker when talking to Optical Diver.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-mirror-inspector",
+      "name": "mirror-inspector",
+      "title": "Mirror Inspector portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C11",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C11",
+      "camera": "C11_camera",
+      "visualModels": [
+        "spec002:ASSET-CH24"
+      ],
+      "subject": "spec002:ASSET-CH24",
+      "residentId": "spec002:CHAR-mirror-inspector",
+      "compendiumRoomId": "spec002:C11",
+      "open": "C · choose Mirror Inspector in Resident, then Talk.",
+      "eventId": "T120-mirror-inspector-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/mirror-inspector.request.json",
+        "bytes": 1401,
+        "sha256": "23efa4303bf750886ac63aa14c91fa9613c4c26877ab55f16955ad2903432464"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/mirror-inspector.return.json",
+        "bytes": 936,
+        "sha256": "3af96f28be60ee5917a5782d3a9ce3aef6cf73a398f353439837b9b2edd6fd53"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/mirror-inspector.png",
+        "bytes": 2668090,
+        "sha256": "a13ca89ee81a7fc53b79bac9e3072a349801127f05e713376526eebcb21b5419",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/mirror-inspector.webp",
+        "bytes": 33730,
+        "sha256": "6c89c6587390fb35f9be4d95ad1ec758d87ffb0c9cb174600f5d43a34f010bac",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "mirror-inspector",
+        "placement": "Identify the speaker when talking to Mirror Inspector.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-PORTRAIT-wilderness-postmistress",
+      "name": "wilderness-postmistress",
+      "title": "Wilderness Postmistress portrait",
+      "kind": "portrait",
+      "roomId": "spec002:C12",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C12",
+      "camera": "C12_camera",
+      "visualModels": [
+        "spec002:ASSET-CH25"
+      ],
+      "subject": "spec002:ASSET-CH25",
+      "residentId": "spec002:CHAR-wilderness-postmistress",
+      "compendiumRoomId": "spec002:C12",
+      "open": "C · choose Wilderness Postmistress in Resident, then Talk.",
+      "eventId": "T120-wilderness-postmistress-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/portraits/wilderness-postmistress.request.json",
+        "bytes": 1426,
+        "sha256": "fecfcb40dc1c81a4120dc1ca05afa1c66542dff2076ca01ac9b235935255674d"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/portraits/wilderness-postmistress.return.json",
+        "bytes": 943,
+        "sha256": "9acb7cbed35baf9840f56c3fa7197d5a9593f754885292c467fa5aa3770983e8"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/portraits/wilderness-postmistress.png",
+        "bytes": 2787795,
+        "sha256": "c4279d53d2e78044adf8e179f4dd03fa7af7efa9ad315bb98e4e048e996ad907",
+        "width": 1254,
+        "height": 1254,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/portraits/wilderness-postmistress.webp",
+        "bytes": 34852,
+        "sha256": "53f22291e48995474ddb27fb310b5bc35e9dff91f95bf3ec3e5328b78ad9cd66",
+        "width": 384,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/resident-portraits.ts",
+        "slot": "wilderness-postmistress",
+        "placement": "Identify the speaker when talking to Wilderness Postmistress.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C01-receiving-instrument",
+      "name": "receiving-instrument",
+      "title": "Receiving instrument",
+      "kind": "illustration",
+      "roomId": "spec002:C01",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C01",
+      "camera": "C01_camera",
+      "visualModels": [
+        "spec002:ASSET-PR007",
+        "spec002:ASSET-PR003"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C01-receiving-instrument-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C01/receiving-instrument.request.json",
+        "bytes": 1693,
+        "sha256": "4f644eb2328adb06020155ca3edbe54adc2b5b8f71e1a4669f26720331a2784b"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C01/receiving-instrument.return.json",
+        "bytes": 944,
+        "sha256": "5b18676f20525d503f2e7dfa300b1933a09b568198065b8e11b86efd6cb18ef5"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C01/receiving-instrument.png",
+        "bytes": 2888135,
+        "sha256": "f9aada7635836b5bb1b8d2b22bd36b0b1dd25503baf08b7849385f01279d94c8",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C01/receiving-instrument.webp",
+        "bytes": 70540,
+        "sha256": "78ae1fd119afbb7674b693917b2d3837353a5ab7cca6cd34acc4b7b6044663dc",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C01/receiving-instrument",
+        "placement": "Compare the missing carrier indication with the replacement reading.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C01-two-byte-letter",
+      "name": "two-byte-letter",
+      "title": "Two-byte letter",
+      "kind": "illustration",
+      "roomId": "spec002:C01",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C01",
+      "camera": "C01_camera",
+      "visualModels": [
+        "spec002:ASSET-PR002"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C01-two-byte-letter-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C01/two-byte-letter.request.json",
+        "bytes": 1703,
+        "sha256": "8cd0e4fa90bc4d9e339460144493bbf69b2c2739a687d014821a1bc8fd133153"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C01/two-byte-letter.return.json",
+        "bytes": 939,
+        "sha256": "608bcc87c308d095cd54adb46261093ce34194cc6c480f9e7b9bc6b2258437bb"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C01/two-byte-letter.png",
+        "bytes": 2576087,
+        "sha256": "4f0e16ad5a59036070845b26f83388994c0cbda0654969af0d8bd99c49de014e",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C01/two-byte-letter.webp",
+        "bytes": 62790,
+        "sha256": "f36b34d12f24502ace4858f0adc9815512193e8d6a9061bfa890f89f4882c62d",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C01/two-byte-letter",
+        "placement": "Inspect 4E and 51 as the highlighted fragment.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C02-envelope-cutaway",
+      "name": "envelope-cutaway",
+      "title": "Envelope cutaway",
+      "kind": "illustration",
+      "roomId": "spec002:C02",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C02",
+      "camera": "C02_camera",
+      "visualModels": [
+        "spec002:ASSET-PR013",
+        "spec002:ASSET-PR017",
+        "spec002:ASSET-PR018"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C02-envelope-cutaway-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C02/envelope-cutaway.request.json",
+        "bytes": 1724,
+        "sha256": "2d4c445522db6fb44a7ace5fbbf07521d604efcdb66eaa8d815dbcb4270a077b"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C02/envelope-cutaway.return.json",
+        "bytes": 940,
+        "sha256": "90533253769dbf40a335a87d8f62bcc72adbb00c529ce0660c95a9aef86ea873"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C02/envelope-cutaway.png",
+        "bytes": 2907982,
+        "sha256": "671b305d6d01655867cdc0ff1b2abe1733c6b3b599d984a48e08c86baf14992b",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C02/envelope-cutaway.webp",
+        "bytes": 66384,
+        "sha256": "c71c49159fa3ba5c0eda6cadcf37476765c50353c0be27b426358c6ec6ebfb36",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C02/envelope-cutaway",
+        "placement": "Locate the frame boundary and inner fields.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C02-broken-impression",
+      "name": "broken-impression",
+      "title": "Broken impression",
+      "kind": "illustration",
+      "roomId": "spec002:C02",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C02",
+      "camera": "C02_camera",
+      "visualModels": [
+        "spec002:ASSET-PR011",
+        "spec002:ASSET-PR024"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C02-broken-impression-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C02/broken-impression.request.json",
+        "bytes": 1710,
+        "sha256": "b26140ef0408211c46fc68eddc9dc191af7396bde420d5d5f93b430201f4ba9f"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C02/broken-impression.return.json",
+        "bytes": 941,
+        "sha256": "cc3a069724a056759cb8146e7432be4b402d14bf1abfa840615488e7593d889f"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C02/broken-impression.png",
+        "bytes": 2587354,
+        "sha256": "ae8488429066a768396030acabb6bbafdbc2ff71c0e23b70f083467e9e4e6a60",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C02/broken-impression.webp",
+        "bytes": 66260,
+        "sha256": "79982464be3e26a00a640224474570b7f7020fccfbabd35d8acc978581629b95",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C02/broken-impression",
+        "placement": "Compare received and calculated integrity bytes.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C03-first-octet-proof",
+      "name": "first-octet-proof",
+      "title": "First octet proof",
+      "kind": "illustration",
+      "roomId": "spec002:C03",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C03",
+      "camera": "C03_camera",
+      "visualModels": [
+        "spec002:ASSET-PR026",
+        "spec002:ASSET-PR036"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C03-first-octet-proof-v2",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C03/first-octet-proof.request.json",
+        "bytes": 1892,
+        "sha256": "fc360cd0d535ecdc72745959312f72931cfd2de7b8ba3e76de159ded9365f0d4"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C03/first-octet-proof.return.json",
+        "bytes": 941,
+        "sha256": "a844c57c74627cf16b6f9a174b4f347af6b5e347709dc5fc1c50046c523532a9"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C03/first-octet-proof.png",
+        "bytes": 2480135,
+        "sha256": "df65f526828776f9d1915e24b3f48718999a77a3e41072ed07ca6e72d14935ee",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C03/first-octet-proof.webp",
+        "bytes": 57996,
+        "sha256": "3e9ecbc0101eb2698be9376464f490b901ce5e3dbd18b478cc44c38f66568dd9",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C03/first-octet-proof",
+        "placement": "Read the individual and local bits on the stamp.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C03-station-move-slip",
+      "name": "station-move-slip",
+      "title": "Station move slip",
+      "kind": "illustration",
+      "roomId": "spec002:C03",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C03",
+      "camera": "C03_camera",
+      "visualModels": [
+        "spec002:ASSET-PR028",
+        "spec002:ASSET-PR033"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C03-station-move-slip-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C03/station-move-slip.request.json",
+        "bytes": 1649,
+        "sha256": "1d20af2dc32e8f7d2d6d8250e8346ac7dad42afea168b4c91c20ffb9d88bccda"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C03/station-move-slip.return.json",
+        "bytes": 941,
+        "sha256": "897ca2d410a632f575d06fbc5f215413b446693f421954d5af1113d67ae23371"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C03/station-move-slip.png",
+        "bytes": 2688592,
+        "sha256": "9ec5774cbed7dc6a3a66dbdc76c008bf21cb2be860a478619c0d035351cf8553",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C03/station-move-slip.webp",
+        "bytes": 66704,
+        "sha256": "1e052c835a6a60597e07cbc17fae8184ef295d30efb7e61f91824a084e7465df",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C03/station-move-slip",
+        "placement": "Compare two observations before and after the move.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C04-two-ledgers",
+      "name": "two-ledgers",
+      "title": "Two ledgers",
+      "kind": "illustration",
+      "roomId": "spec002:C04",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C04",
+      "camera": "C04_camera",
+      "visualModels": [
+        "spec002:ASSET-PR042",
+        "spec002:ASSET-PR054"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C04-two-ledgers-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C04/two-ledgers.request.json",
+        "bytes": 1661,
+        "sha256": "3af09ab004c014f08e39592643dfced2aae4020be30f0f54b559cc4b3b088792"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C04/two-ledgers.return.json",
+        "bytes": 935,
+        "sha256": "ea2116caf41685853157d65491aeb15a49b55fa8bf92f2c6908243d62d2475f6"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C04/two-ledgers.png",
+        "bytes": 2630492,
+        "sha256": "517c36fa43fc3b8d4077693225788adde129add9fc8d12f3a3aba15d7d8b8c27",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C04/two-ledgers.webp",
+        "bytes": 62060,
+        "sha256": "6fc979eab634227d8360ccc0f9b2f144963178ef034f3bb5e90066c6461e0cef",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C04/two-ledgers",
+        "placement": "Locate the owner and key of each table.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C04-gateway-dispatch",
+      "name": "gateway-dispatch",
+      "title": "Gateway dispatch",
+      "kind": "illustration",
+      "roomId": "spec002:C04",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C04",
+      "camera": "C04_camera",
+      "visualModels": [
+        "spec002:ASSET-PR044",
+        "spec002:ASSET-PR045"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C04-gateway-dispatch-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C04/gateway-dispatch.request.json",
+        "bytes": 1674,
+        "sha256": "01f6c4cfa909bf615cc8bb67712bb7a2b6680e53a0e7144c4656db3b35d782de"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C04/gateway-dispatch.return.json",
+        "bytes": 940,
+        "sha256": "66ee5981280ba63ff18a4c97964a8047be0cf486985325c34469ba7c07274e9e"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C04/gateway-dispatch.png",
+        "bytes": 2654804,
+        "sha256": "6e5c780c8df0254e5c35d81a2f15ed9efaa8f5bc6a109f1cc65890b98375606a",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C04/gateway-dispatch.webp",
+        "bytes": 62748,
+        "sha256": "215a70070da066dfaf006a828c9349ed44fda697ae9e3e8e0a7896fc30ca0197",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C04/gateway-dispatch",
+        "placement": "Compare the local recipient with the inner addressee.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C05-jack-assignment",
+      "name": "jack-assignment",
+      "title": "Jack assignment",
+      "kind": "illustration",
+      "roomId": "spec002:C05",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C05",
+      "camera": "C05_camera",
+      "visualModels": [
+        "spec002:ASSET-PR057",
+        "spec002:ASSET-PR058",
+        "spec002:ASSET-PR061"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C05-jack-assignment-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C05/jack-assignment.request.json",
+        "bytes": 1660,
+        "sha256": "5270a9e2e1fffe96da334fd3eb14104d11c82c3b8760e9787b85ac40b3ab4138"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C05/jack-assignment.return.json",
+        "bytes": 939,
+        "sha256": "ee2da468bca518b6cdb5b83bc1c391cdf1838910b63266ddd45b489aed067e8c"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C05/jack-assignment.png",
+        "bytes": 2771090,
+        "sha256": "3b49117217ef7ccecd78ed0378dc0b103261f6f335396b79c6f31fe09fa4bb03",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C05/jack-assignment.webp",
+        "bytes": 72620,
+        "sha256": "9f65e49f1a80f8dff6f2ecf809bb814ebfb45c7642d4fa9f584b0b72010e8989",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C05/jack-assignment",
+        "placement": "Match a station and an alternate access treatment.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C05-telephone-pass-through",
+      "name": "telephone-pass-through",
+      "title": "Telephone pass-through",
+      "kind": "illustration",
+      "roomId": "spec002:C05",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C05",
+      "camera": "C05_camera",
+      "visualModels": [
+        "spec002:ASSET-PR056",
+        "spec002:ASSET-PR062"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C05-telephone-pass-through-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C05/telephone-pass-through.request.json",
+        "bytes": 1696,
+        "sha256": "9411fa21cb0b9aa25db7e0cecd84681d9e11ec13c4c6a5ef2ce7555e0c2ae6ec"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C05/telephone-pass-through.return.json",
+        "bytes": 946,
+        "sha256": "13372ad81b9bd7cbec62fffb402abd4ce56ab49cac44161bc2bae325a56ec666"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C05/telephone-pass-through.png",
+        "bytes": 2568565,
+        "sha256": "f7c0c7cb36d806f5a7badea862919ac2583cadbe2725a32b7b6f11f5f7905b61",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C05/telephone-pass-through.webp",
+        "bytes": 65826,
+        "sha256": "29cd7d1281c0be825b6fe59d3d3cdcf92870b95b0f1ee04bc1d410363d066255",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C05/telephone-pass-through",
+        "placement": "Compare the tagged voice and untagged data paths.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C06-trunk-crossing",
+      "name": "trunk-crossing",
+      "title": "Trunk crossing",
+      "kind": "illustration",
+      "roomId": "spec002:C06",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C06",
+      "camera": "C06_camera",
+      "visualModels": [
+        "spec002:ASSET-PR067",
+        "spec002:ASSET-PR071",
+        "spec002:ASSET-PR077"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C06-trunk-crossing-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C06/trunk-crossing.request.json",
+        "bytes": 1666,
+        "sha256": "c24438f2dee5ac306572726b78ac3068e94f5585ee4316e0814bc7991061bb53"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C06/trunk-crossing.return.json",
+        "bytes": 938,
+        "sha256": "3afdc619ac97d2b76c205c91fab1ffaaaf1653718abc8d0d5b50eb042dce09ba"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C06/trunk-crossing.png",
+        "bytes": 2878815,
+        "sha256": "50d171094385685aabb0ea59f03ac93b20f7d61a6747a49383fe427bd70c30f0",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C06/trunk-crossing.webp",
+        "bytes": 67626,
+        "sha256": "4aef4d5e0aabe73592396e559273500e6e72420a492c429d396d60ec5df0a800",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C06/trunk-crossing",
+        "placement": "Turn the frame over to inspect the inserted tag.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C06-two-native-settings",
+      "name": "two-native-settings",
+      "title": "Two native settings",
+      "kind": "illustration",
+      "roomId": "spec002:C06",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C06",
+      "camera": "C06_camera",
+      "visualModels": [
+        "spec002:ASSET-PR068",
+        "spec002:ASSET-PR069"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C06-two-native-settings-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C06/two-native-settings.request.json",
+        "bytes": 1691,
+        "sha256": "bb3a75dcf7dd22612fee92dd80dc97f5028bae558836babc398a49ddaaa51410"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C06/two-native-settings.return.json",
+        "bytes": 943,
+        "sha256": "03d98f1fc7423f1df62cf8108b44c9744a2210b22fe4c894c500972ed36ce492"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C06/two-native-settings.png",
+        "bytes": 2693943,
+        "sha256": "d18824ed14a0ef375fa8bbc594037ce5868d87872ef2aca8ebce89da5217fd34",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C06/two-native-settings.webp",
+        "bytes": 70048,
+        "sha256": "8cdf1e35dfb38dff61e670d488d84fa749e9686178e9625cedf78a8005d75bfd",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C06/two-native-settings",
+        "placement": "Read the untagged settings side by side.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C07-complete-bridge-identifiers",
+      "name": "complete-bridge-identifiers",
+      "title": "Complete bridge identifiers",
+      "kind": "illustration",
+      "roomId": "spec002:C07",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C07",
+      "camera": "C07_camera",
+      "visualModels": [
+        "spec002:ASSET-PR081",
+        "spec002:ASSET-PR084",
+        "spec002:ASSET-PR085"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C07-complete-bridge-identifiers-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C07/complete-bridge-identifiers.request.json",
+        "bytes": 1634,
+        "sha256": "0fcba337b24eec11b85c353e4b19080565a48610b8d1d7d21280c0bf0112c58c"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C07/complete-bridge-identifiers.return.json",
+        "bytes": 951,
+        "sha256": "8175654478438b3fc4c45c8d6fbf65633bf237721cf8c3d46f3c68966fe2fe46"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C07/complete-bridge-identifiers.png",
+        "bytes": 2692559,
+        "sha256": "9d1e68c771e7ff671dad08ca549433d31789870a3db602ba490cc2bd2dc723c1",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C07/complete-bridge-identifiers.webp",
+        "bytes": 68708,
+        "sha256": "1e3a86184c48f102ff2fbef2575d9cf2a7e2c729ad78a1a5599ed8c1a2a9f572",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C07/complete-bridge-identifiers",
+        "placement": "Locate both fields before comparing a tie.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C07-work-order-diagram",
+      "name": "work-order-diagram",
+      "title": "Work order diagram",
+      "kind": "illustration",
+      "roomId": "spec002:C07",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C07",
+      "camera": "C07_camera",
+      "visualModels": [
+        "spec002:ASSET-PR089",
+        "spec002:ASSET-PR090"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C07-work-order-diagram-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C07/work-order-diagram.request.json",
+        "bytes": 1642,
+        "sha256": "3627b117e815cac6d0b2bc6678c3882aa087b6f084064fc6f0c5a0507fc8d74d"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C07/work-order-diagram.return.json",
+        "bytes": 942,
+        "sha256": "795ced6f510d98e598debedc7eed4d935dd188fccabe399aeff4d98784613765"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C07/work-order-diagram.png",
+        "bytes": 2713203,
+        "sha256": "2be6f6f4688e31f145c4c11c9797bb55f1946072a2d5a30ae38a2c4db858b1b8",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C07/work-order-diagram.webp",
+        "bytes": 62722,
+        "sha256": "8ed9cbf287cb4c61c1b3e11fa624f934825943d5e9ad1dd27602c41e74f10cc5",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C07/work-order-diagram",
+        "placement": "Trace the span covered by the signed assignment.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C08-radio-observation-ticket",
+      "name": "radio-observation-ticket",
+      "title": "Radio observation ticket",
+      "kind": "illustration",
+      "roomId": "spec002:C08",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C08",
+      "camera": "C08_camera",
+      "visualModels": [
+        "spec002:ASSET-PR093",
+        "spec002:ASSET-PR094",
+        "spec002:ASSET-PR099"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C08-radio-observation-ticket-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C08/radio-observation-ticket.request.json",
+        "bytes": 1634,
+        "sha256": "527ba5967f834cccd0ead20466a9f2b3eba07290e6d3512133c67ecfccd99deb"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C08/radio-observation-ticket.return.json",
+        "bytes": 948,
+        "sha256": "9dc56ac10d84e1ae7235882d30983384b3c8ef69d8764607d3c35bf4785f0874"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C08/radio-observation-ticket.png",
+        "bytes": 2973143,
+        "sha256": "c5f9b32bfe76cbfb665d210d4990a81fffb829815b6a37f649c4be0381c5be07",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C08/radio-observation-ticket.webp",
+        "bytes": 79054,
+        "sha256": "5825b918150c185303aecf90463a04afb8736c52f382c9277d7b4fc05b7ed262",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C08/radio-observation-ticket",
+        "placement": "Locate the access point and station fields.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C08-wired-handoff",
+      "name": "wired-handoff",
+      "title": "Wired handoff",
+      "kind": "illustration",
+      "roomId": "spec002:C08",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C08",
+      "camera": "C08_camera",
+      "visualModels": [
+        "spec002:ASSET-PR098",
+        "spec002:ASSET-PR101"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C08-wired-handoff-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C08/wired-handoff.request.json",
+        "bytes": 1687,
+        "sha256": "ea8e37806f786841581a3d756723aa56ddd55d4d4db8d72194e5640096a62522"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C08/wired-handoff.return.json",
+        "bytes": 937,
+        "sha256": "e9be1787fc8c3de6510a6b20fb20d732b798605c7727f5d8a4497cf37a906cef"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C08/wired-handoff.png",
+        "bytes": 2810311,
+        "sha256": "14831ac86e25112e0e1723dd3651ce03201a1232e2099560d8b738a6e61bee8e",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C08/wired-handoff.webp",
+        "bytes": 68110,
+        "sha256": "0793a734ad7e0cd89cf547cc8f84bdf59ada4fa35ee345c64ead9b7fd2195671",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C08/wired-handoff",
+        "placement": "Trace the wireless network to the configured district.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C09-lower-span-report",
+      "name": "lower-span-report",
+      "title": "Lower span report",
+      "kind": "illustration",
+      "roomId": "spec002:C09",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C09",
+      "camera": "C09_camera",
+      "visualModels": [
+        "spec002:ASSET-PR105",
+        "spec002:ASSET-PR110"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C09-lower-span-report-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C09/lower-span-report.request.json",
+        "bytes": 1648,
+        "sha256": "a6e60db6b808339458897424e10a940a4706697b08bd8af9385aabb2dcb40b9b"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C09/lower-span-report.return.json",
+        "bytes": 941,
+        "sha256": "e5754d857dd5dadd46e5e2687dff27ecb5208759d791b8c4df0769b952bd562d"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C09/lower-span-report.png",
+        "bytes": 2497450,
+        "sha256": "430f7d564b195adae5a45aeaccf41d2d71f8fdeca1e2d43faa12b9b3589e7ff1",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C09/lower-span-report.webp",
+        "bytes": 63130,
+        "sha256": "97cc2bcf461b4e42e7176d47ee3cb9f0c3b9f9d6942127cc11151ee10f193f96",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C09/lower-span-report",
+        "placement": "Distinguish the sending port from the receiving port.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C09-return-itinerary",
+      "name": "return-itinerary",
+      "title": "Return itinerary",
+      "kind": "illustration",
+      "roomId": "spec002:C09",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C09",
+      "camera": "C09_camera",
+      "visualModels": [
+        "spec002:ASSET-PR108",
+        "spec002:ASSET-PR118"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C09-return-itinerary-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C09/return-itinerary.request.json",
+        "bytes": 1656,
+        "sha256": "49ab8bb0d8adc747c61c01e6e094da3ab4d40f5714c2a4a27214ac31953c30ee"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C09/return-itinerary.return.json",
+        "bytes": 940,
+        "sha256": "1f6fa33a1474f2ecd7f7b6989a3a77eb5b6d489f41c6c63bcf13840f876db7ce"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C09/return-itinerary.png",
+        "bytes": 2704149,
+        "sha256": "8fcdf8eb17b8c22b986e32d87d2a6318cbed24be7a7fb0cd811591a3c446dfe4",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C09/return-itinerary.webp",
+        "bytes": 71298,
+        "sha256": "b35c6f19595ce6aafee849e0b32743e8e40f2f1176be5e18c97b40646582c207",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C09/return-itinerary",
+        "placement": "Trace the matching letter back to the observed endpoint.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C10-bundle-member-sheet",
+      "name": "bundle-member-sheet",
+      "title": "Bundle member sheet",
+      "kind": "illustration",
+      "roomId": "spec002:C10",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C10",
+      "camera": "C10_camera",
+      "visualModels": [
+        "spec002:ASSET-PR120",
+        "spec002:ASSET-PR121"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C10-bundle-member-sheet-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C10/bundle-member-sheet.request.json",
+        "bytes": 1638,
+        "sha256": "845d5c0f5a6f6ed10c7f0f9c07583a68533dcbd8734fce77c84ed483e5136676"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C10/bundle-member-sheet.return.json",
+        "bytes": 943,
+        "sha256": "a3ad688d533886ce3f9357303dfda6843dbc0aa1723111fddc9cecdead09f7d2"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C10/bundle-member-sheet.png",
+        "bytes": 2783851,
+        "sha256": "9a4856f04fd0fd1102fc907b8aa2b7fbd56ff555adf0e7656526c81e72f92981",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C10/bundle-member-sheet.webp",
+        "bytes": 71068,
+        "sha256": "41736059571bee98fb7913ee944e0c5cb3bf62bc46a79ea6b01cdac6addd9498",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C10/bundle-member-sheet",
+        "placement": "Compare each member with the logical link.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C10-prism-transfer",
+      "name": "prism-transfer",
+      "title": "Prism transfer",
+      "kind": "illustration",
+      "roomId": "spec002:C10",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C10",
+      "camera": "C10_camera",
+      "visualModels": [
+        "spec002:ASSET-PR122"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C10-prism-transfer-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C10/prism-transfer.request.json",
+        "bytes": 1647,
+        "sha256": "8227e26c819c183f658bd1274df7dad034c3aae80b2753bebaba9ac10f52445a"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C10/prism-transfer.return.json",
+        "bytes": 938,
+        "sha256": "dbc69a655d5a5847967ea438dc9fd0526f2ef70470f03066a700580a7a886574"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C10/prism-transfer.png",
+        "bytes": 2786605,
+        "sha256": "e8a71eda48b1075e6f15a99826ea4037768e496afacf666816b47b1ef7b849eb",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C10/prism-transfer.webp",
+        "bytes": 69608,
+        "sha256": "0d5f143f7cbe9d8fd5134fe4a45c95e5748159308061bbdd882b0f15b9294220",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C10/prism-transfer",
+        "placement": "Read the earlier optical record and the new ferry test.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C11-echo-ledger",
+      "name": "echo-ledger",
+      "title": "Echo ledger",
+      "kind": "illustration",
+      "roomId": "spec002:C11",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C11",
+      "camera": "C11_camera",
+      "visualModels": [
+        "spec002:ASSET-PR132",
+        "spec002:ASSET-PR141"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C11-echo-ledger-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C11/echo-ledger.request.json",
+        "bytes": 1663,
+        "sha256": "e4bbd91a7991bc7b3a86fdc2f3298f922012dfe4e956754a59db467f4934476f"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C11/echo-ledger.return.json",
+        "bytes": 935,
+        "sha256": "d5a11c4467b4002626d5c1c64387a709d5fe3fa367ad74b2b5785c3ef3b31e8d"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C11/echo-ledger.png",
+        "bytes": 2637683,
+        "sha256": "d912c7b4466f42aa19e7f6660ae2f81c66781a57a1f997c03caf8c370123535c",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C11/echo-ledger.webp",
+        "bytes": 59982,
+        "sha256": "1971e7e1a59367df2aec09c7527767b705a19633221917c67b14a7ec97a66635",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C11/echo-ledger",
+        "placement": "Trace a copy to the original ingress.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C11-hearing-papers",
+      "name": "hearing-papers",
+      "title": "Hearing papers",
+      "kind": "illustration",
+      "roomId": "spec002:C11",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C11",
+      "camera": "C11_camera",
+      "visualModels": [
+        "spec002:ASSET-PR133",
+        "spec002:ASSET-PR134",
+        "spec002:ASSET-PR136"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C11-hearing-papers-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C11/hearing-papers.request.json",
+        "bytes": 1651,
+        "sha256": "055b26c8474cd345b71a24cb16da8a3790a30ba3e5c15f021ed04fb487e649e2"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C11/hearing-papers.return.json",
+        "bytes": 938,
+        "sha256": "8142e11391c6163d5fca3e0a37082b089d0b8fb868379480d13f7dc5b1644e88"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C11/hearing-papers.png",
+        "bytes": 2572782,
+        "sha256": "bdc5ff16809a9d8bce2f9a70fe8213ddada11a05b6f2c301a8060fdb3a3e1b20",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C11/hearing-papers.webp",
+        "bytes": 61316,
+        "sha256": "a45481db84aae4e454c53c1f345cf4ad1a70f25109d0454247fd02d7a31ce723",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C11/hearing-papers",
+        "placement": "Distinguish the available service route from isolation.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C12-frontier-envelope",
+      "name": "frontier-envelope",
+      "title": "Frontier envelope",
+      "kind": "illustration",
+      "roomId": "spec002:C12",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C12",
+      "camera": "C12_camera",
+      "visualModels": [
+        "spec002:ASSET-PR143",
+        "spec002:ASSET-PR146"
+      ],
+      "open": "C · P · 1",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C12-frontier-envelope-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C12/frontier-envelope.request.json",
+        "bytes": 1668,
+        "sha256": "290ccc18bfa5d6c9cb7ac080bf47df16943ef95fc69ee0e93d559c0182a96203"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C12/frontier-envelope.return.json",
+        "bytes": 941,
+        "sha256": "6ec9a81a19da020c5550bdb08650597133abda4a2771cfe21d44d07f00a239dd"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C12/frontier-envelope.png",
+        "bytes": 2875269,
+        "sha256": "d8014f74d4824fd27679ed81030d5a8a5d5dfc173c2f3e688e3c9a7719d0270d",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C12/frontier-envelope.webp",
+        "bytes": 61216,
+        "sha256": "3fe8b5b65acfcee236e3fb9632e0e3cb7b9ddbc08222446cfe1813b2dabd4f68",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C12/frontier-envelope",
+        "placement": "Compare the two destination fields at handoff.",
+        "interactiveOrEvidence": false
+      }
+    },
+    {
+      "assetId": "spec002:ASSET-ILLUSTRATION-C12-maintenance-folio",
+      "name": "maintenance-folio",
+      "title": "Maintenance folio",
+      "kind": "illustration",
+      "roomId": "spec002:C12",
+      "author": "John Capobianco / Network Quest",
+      "rights": "openai",
+      "reviewOwner": "visual",
+      "license": "CC-BY-4.0",
+      "roomModel": "spec002:ASSET-ARCH-C12",
+      "camera": "C12_camera",
+      "visualModels": [
+        "spec002:ASSET-PR148",
+        "spec002:ASSET-PR149"
+      ],
+      "open": "C · P · 2",
+      "reading": "src/ui/city-plate-readings.ts",
+      "eventId": "T120-C12-maintenance-folio-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/illustrations/C12/maintenance-folio.request.json",
+        "bytes": 1650,
+        "sha256": "f3574d981dae329ca9e8702b5610209604b7655b7a78fbcd677b958f158dbefd"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/illustrations/C12/maintenance-folio.return.json",
+        "bytes": 941,
+        "sha256": "51c40fb5bf2754100d7274e48cbd8d5c2b47a20b93169dc9138bc6176b8a51c8"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/illustrations/C12/maintenance-folio.png",
+        "bytes": 2968717,
+        "sha256": "07af1f060fdc94523dab9d9245c5707b45dc5befe4f5e95e6f61905c55aa8efc",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "output": {
+        "path": "public/assets/spec002/images/illustrations/C12/maintenance-folio.webp",
+        "bytes": 74850,
+        "sha256": "fb7cf97a07e4dda0f88658b438c9a9830c706199eaa308d092799e0d23907af9",
+        "width": 576,
+        "height": 384,
+        "alpha": false
+      },
+      "runtime": {
+        "adapter": "src/ui/city-plates.ts",
+        "slot": "C12/maintenance-folio",
+        "placement": "Read the current verdict beside the earlier notes.",
+        "interactiveOrEvidence": false
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "eventId": "T120-C03-first-octet-proof-v1",
+      "date": "2026-12-13",
+      "request": {
+        "path": "assets-src/spec002/images/rejected/C03/first-octet-proof.request.json",
+        "bytes": 1687,
+        "sha256": "aa71c3f75e350792f9c93e38971193e48670d32da18fa73fa06922dfd2021bec"
+      },
+      "receipt": {
+        "path": "assets-src/spec002/images/rejected/C03/first-octet-proof.return.json",
+        "bytes": 941,
+        "sha256": "88124027d11ef1b6c4f0a3a9c38920ef7d12908bc270ec74c9a42177eeb15864"
+      },
+      "inputs": [],
+      "original": {
+        "path": "assets-src/spec002/images/rejected/C03/first-octet-proof.png",
+        "bytes": 2449806,
+        "sha256": "44a2a8d9e0e4eb5ba0fe98db72567758b58a5330a4978ee8836fa4b5d8e36faf",
+        "width": 1536,
+        "height": 1024,
+        "alpha": false
+      },
+      "reason": "Nine blocks for an eight-bit octet. Replaced by a blank enamel die and eight typeset cells. No runtime export.",
+      "replacement": "T120-C03-first-octet-proof-v2"
+    }
+  ]
+}

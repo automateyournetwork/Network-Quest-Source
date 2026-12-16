@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@title@@ · Network Quest</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:1.05rem/1.45 system-ui,sans-serif;background:#071b1d;color:#fff0cb}
+body{margin:auto;max-width:49rem;padding:1.2rem;background:linear-gradient(160deg,#15393a,#0d282b 29rem);overflow-wrap:anywhere}
+h1{font:normal clamp(1.7rem,5vw,3rem)/1.06 Georgia,serif;margin:.6rem 0}
+b,a,time,code{color:#ffc57d}
+b{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+header{margin:.3rem 0}
+svg{float:right;width:4.8rem;max-width:20%;margin-left:1rem}
+section{clear:both;position:sticky;top:0;z-index:1;padding:.8rem 1rem;background:#0b2427;border:solid #ba814a;border-width:2px 0;box-shadow:0 .5rem .5rem #05171966}
+audio{display:block;width:100%;margin-bottom:.6rem}
+h2{margin:0;color:#fbc886;font-size:1rem}
+#caption{display:block;margin-top:.3rem;font:1.25rem/1.3 Georgia,serif}
+nav{display:flex;gap:.4rem 1.25rem;flex-wrap:wrap;padding:.5rem 0}
+a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2rem}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid #5f776e}
+button{display:block;width:100%;background:transparent;border:0;border-inline-start:4px solid transparent;padding:.85rem .75rem;min-height:44px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+button:hover{background:#224241}
+button[aria-current=true]{border-inline-start-color:#ffbd60;background:#214747}
+span{display:block}
+time{font-variant-numeric:tabular-nums;float:right;margin-left:.75rem}
+:focus-visible{outline:3px solid #ffdf8e;outline-offset:1px}
+footer{font:.87rem/1.4 system-ui,sans-serif;color:#ccdcd0;margin:1.5rem 0}
+@media(max-width:38rem),(max-height:38rem){body{padding:.7rem}section{position:relative;padding:.6rem 0}time{display:block;float:none;margin:0}button{padding:.6rem}}
+</style>
+<header>
+<svg aria-hidden="true" viewBox="0 0 104 104" fill="#173d40" stroke="#eab36b" stroke-width="3">
+<circle cx="52" cy="52" r="49"/><circle cx="52" cy="52" r="42" stroke-dasharray="1 5" stroke-linecap="round"/>
+<path d="M29 72 52 32 75 72Z"/><circle cx="52" cy="30" r="11"/><circle cx="28" cy="71" r="11"/><circle cx="76" cy="71" r="11"/>
+<path d="M49 26h6v8h-6zm-24 41h6v8h-6zm48 0h6v8h-6z" stroke="none" fill="#ffda7f"/></svg>
+<b>Network Quest · Iron City</b>
+<h1>@@title@@</h1>
+<p>@@note@@</p>
+</header>
+<section aria-label="Listening desk">
+<audio aria-label="Play the whole reel" controls preload="metadata" src="reel.mp3">Use the download link below.</audio>
+<div aria-live="polite" aria-atomic="true"><h2 id="who">Listening desk</h2>
+<span id="caption">Press Play for the whole reel, or select a line to hear it once.</span></div>
+</section>
+<nav aria-label="Review files"><a download href="reel.mp3">Download MP3 · @@seconds@@</a>
+<a download href="captions.vtt">Captions</a><a download href="cues.json">Cue sheet</a></nav>
+<ol>
+@@items@@
+</ol>
+<footer>MP3 SHA-256 <code>@@digest@@</code><p>Copyright 2026 John Capobianco / Network Quest. Original dialogue and edits under CC BY 4.0 to the extent controlled by the project. Local Kokoro-82M synthesis. <a href="../NOTICE.md">Credits and production notes</a></p></footer>
+<script>
+const audio = document.querySelector('audio'), rows = [...document.querySelectorAll('li button')];
+const who = document.querySelector('#who'), caption = document.querySelector('#caption');
+let current, solo;
+function indicate(row) {
+  if (row === current) return;
+  current?.removeAttribute('aria-current');
+  current = row;
+  row.setAttribute('aria-current', 'true');
+  who.textContent = row.querySelector('strong').textContent;
+  caption.textContent = row.querySelector('span').textContent;
+}
+function follow() {
+  // Browsers may round a fractional seek backwards. The selected line
+  // owns the caption through the seek and until the solo stop.
+  if (audio.seeking) return;
+  if (solo && audio.currentTime >= +solo.dataset.end) {
+    audio.pause();
+    solo = null;
+    return;
+  }
+  indicate(solo || rows.findLast(row => audio.currentTime >= +row.dataset.start) || rows[0]);
+}
+for (const row of rows) row.addEventListener('click', async () => {
+  audio.pause();
+  solo = row;
+  audio.currentTime = +row.dataset.start;
+  indicate(row);
+  try { await audio.play(); } catch (err) {
+    if (solo === row && err.name !== 'AbortError') who.textContent += ' · Use the MP3 download to listen.';
+  }
+});
+audio.addEventListener('timeupdate', follow);
+audio.addEventListener('seeked', () => {
+  if (solo && (audio.currentTime < +solo.dataset.start-.01 || audio.currentTime > +solo.dataset.end)) solo = null;
+  follow();
+});
+audio.addEventListener('ended', () => { solo = null; });
+</script>
+</html>

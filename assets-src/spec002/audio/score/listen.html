@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- Copyright 2026 John Capobianco. Writing and project-controlled media CC BY 4.0. Code Apache-2.0. -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron City · Eight turns of the cylinder</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;font:1.08rem/1.4 Georgia,serif;background:#07181b;color:#fff0cb}
+body{padding:clamp(.65rem,3vw,1.35rem);max-width:43rem;margin:auto;overflow-wrap:anywhere}
+header,small{color:#a9d5d2}header,li b,time{font:700 .86em/1.35 system-ui,sans-serif;letter-spacing:.06em}
+h1,h2{line-height:1.12;margin:.32em 0}h1{font-size:clamp(1.7rem,6vw,2.5rem)}h2,li b,time span{color:#efb66e}
+section{position:relative;background:linear-gradient(120deg,#1a3f40,#0d282b 66%);border:5px ridge #b68654;
+box-shadow:0 8px 24px #020d10,inset 0 0 0 3px #071819;padding:clamp(.65em,3vw,1.2em);border-radius:.48em}
+section:before{content:"";float:right;width:4.45em;height:4.45em;border-radius:50%;margin-left:.5em;
+background:radial-gradient(circle,#20190e 3%,#efb66e 4%,#96723c 30%,transparent 31%),
+repeating-radial-gradient(circle,#091417 0 2px,#395250 2px 3px);box-shadow:0 0 0 2px #d29e64,2px 4px 5px #050d0e}
+select,audio{display:block;width:100%;margin:.6em 0}label{font-weight:bold;font-size:1.12em}
+button,select{border:1px solid #dda96a;background:#122326;color:inherit;font:inherit;padding:.4em .6em;border-radius:.3em;cursor:pointer;max-width:100%}
+button,a,summary,select,audio{min-height:46px}button:first-child{background:linear-gradient(#ffefc6,#dfa353);color:#162322;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}a{color:#ffdf9c;display:inline-flex;align-items:center;padding:0 .3em}
+:focus-visible{outline:3px solid #fff7a8;outline-offset:3px}summary{cursor:pointer;padding:.7em 0}
+section h2{font-size:1.37em}section p{margin:.42em 0}#caption{min-height:2.8em}
+ol{padding:0;margin-top:.3em}li{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em .84em;padding:.5em 0;border-top:1px solid #425b59}
+li>span{flex:1 1 11em}li small{display:block}time{margin-left:auto}li[aria-current]{background:#164244;box-shadow:inset 3px 0 #efb66e;padding-inline:.45em}
+</style></head>
+<body>
+<header>NETWORK QUEST · IRON CITY</header>
+<h1>Eight turns of the cylinder</h1>
+<p>Play the short reel or choose a whole piece. Listen for a click, gap or sudden change in level as the music circles back.</p>
+<section aria-label="Listening controls">
+<label for="tracks">Recording</label>
+<select id="tracks"><option value="0">00 · All eight turns</option>
+<option value="1">01 · Arrival in Iron</option>
+<option value="2">02 · Bell Street</option>
+<option value="3">03 · Tide of Addresses</option>
+<option value="4">04 · Warp and Weft</option>
+<option value="5">05 · Weights of Office</option>
+<option value="6">06 · The Quiet Bell</option>
+<option value="7">07 · Capstan Round</option>
+<option value="8">08 · Hearing in the Round</option></select>
+<audio id="player" controls preload="none" src="audition.mp3">Use the audio link below.</audio>
+<nav aria-label="Playback">
+<button type="button" id="play">Play from start</button>
+<button type="button" id="seam" hidden>Loop from last 3 s</button>
+<a href="audition.mp3" id="file">Open audio</a>
+</nav>
+<aside aria-live="polite">
+<h2 id="name">All eight turns</h2>
+<p id="caption"></p><small id="location"></small></aside>
+<details><summary>Recording SHA-256</summary><small id="hash"></small></details>
+</section>
+<h2>Reel times</h2>
+<p>Excerpt start → loop point</p>
+<ol><li><b>01</b><span>Arrival in Iron<small>Threshold Customs</small></span><time>0:00 <span>→</span> 0:03</time></li>
+<li><b>02</b><span>Bell Street<small>Brass Address Exchange</small></span><time>0:09 <span>→</span> 0:12</time></li>
+<li><b>03</b><span>Tide of Addresses<small>The Seal’s Quay</small></span><time>0:18 <span>→</span> 0:21</time></li>
+<li><b>04</b><span>Warp and Weft<small>District Dyers</small></span><time>0:27 <span>→</span> 0:30</time></li>
+<li><b>05</b><span>Weights of Office<small>The Root Court</small></span><time>0:36 <span>→</span> 0:39</time></li>
+<li><b>06</b><span>The Quiet Bell<small>Spanning Tree Canopy</small></span><time>0:45 <span>→</span> 0:48</time></li>
+<li><b>07</b><span>Capstan Round<small>Chain Ferry</small></span><time>0:54 <span>→</span> 0:57</time></li>
+<li><b>08</b><span>Hearing in the Round<small>Hall of Echoes</small></span><time>1:03 <span>→</span> 1:06</time></li>
+</ol>
+<footer><small>John Capobianco / Network Quest · 2026 · <a href="NOTICE.md">Credits and sources</a></small></footer>
+<script>
+const cues=[
+  {
+    "title": "All eight turns",
+    "room": "72 seconds",
+    "src": "audition.mp3",
+    "caption": "Each excerpt runs from three seconds before the turn through six seconds after it.",
+    "sha256": "92ed7d5d88fc13b53de973efd2f30e72eca17d0cb284e7486f4382d363a63139"
+  },
+  {
+    "title": "Arrival in Iron",
+    "room": "Threshold Customs",
+    "src": "../../../../public/assets/spec002/audio/score/C01/arrival-in-iron.mp3",
+    "caption": "A reed calls above the slow beat of a piston.",
+    "sha256": "f3eadc1356631a7e83c35c922c5f62e0b7a9f88fcf819069905c7af5c533dc24",
+    "timing": "60 s · 24 bars · 4/4",
+    "seconds": 60.0
+  },
+  {
+    "title": "Bell Street",
+    "room": "Brass Address Exchange",
+    "src": "../../../../public/assets/spec002/audio/score/C03/bell-street.mp3",
+    "caption": "Two handbells trade a tune above a plucked walking bass.",
+    "sha256": "057e0d0559d7d0b1df70762b265c20859bffd70e055b70a0165f39711a724732",
+    "timing": "46.08 s · 32 bars · 3/4",
+    "seconds": 46.08
+  },
+  {
+    "title": "Tide of Addresses",
+    "room": "The Seal’s Quay",
+    "src": "../../../../public/assets/spec002/audio/score/C04/tide-of-addresses.mp3",
+    "caption": "A muted horn answers a harp as the bass rocks in six-eight.",
+    "sha256": "ec84fe3f3b309955e1257dabaae842be9e86a49e545cd3fe59888cf52a095027",
+    "timing": "50.4 s · 28 bars · 6/8",
+    "seconds": 50.4
+  },
+  {
+    "title": "Warp and Weft",
+    "room": "District Dyers",
+    "src": "../../../../public/assets/spec002/audio/score/C05/warp-and-weft.mp3",
+    "caption": "Loom shuttles tap in groups of seven under a held glass chord.",
+    "sha256": "ee15dcc9298a2ecbdbff432478071adb0c678e3f85e0295c3b9dba3f8bc68afa",
+    "timing": "47.04 s · 28 bars · 7/8",
+    "seconds": 47.04
+  },
+  {
+    "title": "Weights of Office",
+    "room": "The Root Court",
+    "src": "../../../../public/assets/spec002/audio/score/C07/weights-of-office.mp3",
+    "caption": "A low horn and bassoon trade phrases above a bowed drone.",
+    "sha256": "383d4611b1fe447c3ff2de299a2196400fac8bcaff82159ca3c4f715df0ba146",
+    "timing": "60 s · 20 bars · 4/4",
+    "seconds": 60.0
+  },
+  {
+    "title": "The Quiet Bell",
+    "room": "Spanning Tree Canopy",
+    "src": "../../../../public/assets/spec002/audio/canopy/quiet-bell.mp3",
+    "caption": "Reed, glass bells and clockwork in six-eight.",
+    "sha256": "6d60f4e3221152e27178ca58930565034c2c237feeb2c97bb9895fe5939c6bab",
+    "timing": "48 s · 32 bars · 6/8",
+    "seconds": 48.0
+  },
+  {
+    "title": "Capstan Round",
+    "room": "Chain Ferry",
+    "src": "../../../../public/assets/spec002/audio/score/C10/capstan-round.mp3",
+    "caption": "Wood and metal interlock in five, over a moving bass.",
+    "sha256": "990858a5b77edc9cf97d2de760cf1750ae463c38ebe0e1562740e7c5cdb36381",
+    "timing": "54 s · 36 bars · 5/8",
+    "seconds": 54.0
+  },
+  {
+    "title": "Hearing in the Round",
+    "room": "Hall of Echoes",
+    "src": "../../../../public/assets/spec002/audio/score/C11/hearing-in-the-round.mp3",
+    "caption": "An organ phrase echoes across the hall and settles on one note.",
+    "sha256": "9b56846618004e5974a546973cf858514331e34f6091294b83203f20beb2e120",
+    "timing": "54 s · 12 bars · 3/2",
+    "seconds": 54.0
+  }
+]
+const byId=id=>document.getElementById(id)
+const tracks=byId('tracks'), player=byId('player'), rows=Array.from(document.querySelectorAll('li'))
+let active=-1
+function show(i){
+  if (i===active) return
+  active=i
+  const cue=cues[i]
+  byId('name').textContent=(i?String(i).padStart(2,'0')+' · ':'')+cue.title
+  byId('caption').textContent=cue.caption
+  byId('location').textContent=[cue.room,cue.timing].filter(Boolean).join(' · ')
+  rows.forEach((row,k)=>k+1===i ? row.setAttribute('aria-current','true') : row.removeAttribute('aria-current'))
+}
+function select(){
+  player.pause()
+  const i=Number(tracks.value)
+  player.loop=false
+  player.src=cues[i].src
+  byId('file').href=cues[i].src
+  byId('seam').hidden=i===0
+  byId('hash').textContent=cues[i].sha256
+  show(i)
+}
+function play(loop){
+  player.loop=loop
+  const cue=cues[Number(tracks.value)]
+  player.currentTime=loop?cue.seconds-3:0
+  player.play().catch(error=>{
+    if(error.name!=='AbortError') byId('location').textContent='Use the direct audio link to retry.'
+  })
+}
+tracks.addEventListener('change',select)
+byId('play').addEventListener('click',()=>play(false))
+byId('seam').addEventListener('click',()=>play(true))
+player.addEventListener('timeupdate',()=>{
+  if(tracks.value==='0' && !player.paused) show(Math.min(rows.length,1+Math.floor(player.currentTime/9)))
+})
+player.addEventListener('ended',()=>show(Number(tracks.value)))
+select()
+</script></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Copyright 2026 John Capobianco. CC BY 4.0 for writing and project-controlled media. Code Apache-2.0. -->
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quiet Bell · Canopy listening room</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#06161b;color:#fff0cb;font:1.1rem/1.5 Georgia,serif}
+body{margin:0 auto;max-width:42rem;padding:clamp(.6em,3vw,2em);overflow-wrap:anywhere}
+header{color:#efb66e;font:700 .86em/1.4 system-ui,sans-serif;letter-spacing:.1em}
+h1,h2{margin:.3em 0 .1em;line-height:1.13}h1{font-size:clamp(1.9rem,7vw,3em)}
+h2{font-size:1.22em;color:#ffda96}p{margin:.5em 0}
+section{background:linear-gradient(120deg,#123236,#0a2025);border:4px ridge #bb8a51;box-shadow:0 .5rem 2rem #030909;border-radius:.4em;padding:clamp(.6em,3vw,1.2em);margin:1.1em 0}
+section::before{content:"◆  ━━━━━━━━━  ◆";display:block;text-align:center;color:#efb66e;letter-spacing:.04em}
+select,audio{width:100%;min-height:48px;display:block;margin:.55em 0}label,summary{font-weight:bold}
+select,button{max-width:100%;min-height:46px;border:1px solid #efb66e;color:inherit;background:#102426;border-radius:.22em;padding:.5em;font:inherit}
+button{cursor:pointer;color:#13242c;background:linear-gradient(#ffedbc,#e8aa55);font-weight:bold}pre{white-space:pre-wrap}
+button:focus-visible,select:focus-visible,audio:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #fff4ae;outline-offset:3px}
+aside{padding:.5em 1em;border-left:3px solid #efb66e;margin:.75em 0 1em}
+#words{font-size:1.1em}small,footer{color:#a8d1cc;font-size:.88em}
+summary{cursor:pointer;padding:.65em 0;color:#ffda96;min-height:46px}
+a{color:#ffdf9a}li{margin-bottom:.42em}
+</style>
+<header>NETWORK QUEST · IRON CITY / C09</header>
+<h1>The Quiet Bell</h1>
+<p>Listen to a short rehearsal at the Canopy. Then choose any individual track to hear it alone. Nothing plays until you press Play.</p>
+<section aria-label="Listening controls">
+<label for="tracks">Track</label>
+<select id="tracks"><option value="0">00 · Mix · 36 seconds · Both voices and all six actions</option>
+<option value="1">01 · Music · The Quiet Bell</option>
+<option value="2">02 · Ambience · Wind over the viaduct</option>
+<option value="3">03 · Effect · Catwalk</option>
+<option value="4">04 · Effect · Prediction</option>
+<option value="5">05 · Effect · Carrier loss</option>
+<option value="6">06 · Effect · Settled</option>
+<option value="7">07 · Effect · Probe</option>
+<option value="8">08 · Effect · Return</option>
+<option value="9">09 · Voice · Tree · The quiet end</option>
+<option value="10">10 · Voice · Switchmaster · Bridge reports</option>
+<option value="11">11 · Voice · Tree · Town crier</option>
+<option value="12">12 · Voice · Tree · The prediction</option>
+<option value="13">13 · Voice · Tree · Hold the letter</option>
+<option value="14">14 · Voice · Tree · A path needs proof</option>
+<option value="15">15 · Voice · Tree · Two strands</option>
+<option value="16">16 · Voice · Tree · Separate elections</option>
+</select>
+<audio id="player" controls preload="none" src="audition.mp3">Choose the direct file below.</audio>
+<button id="repeat" type="button">Replay</button> <a id="file" href="audition.mp3">Open audio</a>
+<aside aria-live="polite"><h2 id="title">The full rehearsal</h2><p id="words"></p><small id="where"></small></aside>
+<details><summary>Track identity</summary><small id="hash"></small></details>
+</section>
+<h2>What to listen for</h2>
+<ul>
+<li>Can you distinguish the Tree from the Switchmaster and hear “C two,” “B P D U’s” and “Vee Lan” over the music?</li>
+<li>Can you hear the two music and wind loops turn over without a distracting break?</li>
+<li>Do loss, a settled path, the test letter and the confirmed return sound distinct? Only the return should suggest proof.</li>
+<li>Try the six remaining voice lines on their own. Note any clipped endings, misread terms or lines that would distract during play.</li>
+</ul>
+<details open><summary>Rehearsal transcript</summary><p><strong>0:00</strong> · The Quiet Bell, wind over the spans and a passing tram.</p><p><strong>0:02</strong> · The apprentice crosses the catwalk.</p><p><strong>0:03</strong> · The Tree at Cedar C2</p><aside>“If I were dead, who would be listening? Cedar still hears Birch at C2. The gate stops ordinary letters, but reports get through.”</aside><p><strong>0:12</strong> · The music loops. The Switchmaster explains BPDUs.</p><aside>“Bridges exchange reports called Bridge Protocol Data Units, or BPDUs. Each bridge compares the reports it receives and chooses its own port roles for this VLAN.”</aside><p><strong>0:23</strong> · The ambience loops.</p><p><strong>0:25</strong> · Prediction pinned.</p><p><strong>0:27</strong> · The wire goes slack.</p><p><strong>0:28</strong> · The relays settle.</p><p><strong>0:30</strong> · A test letter leaves.</p><p><strong>0:32</strong> · Cedar’s tray answers with two bells.</p></details>
+<footer>December 12, 2026 · 109 / T065 · Local candidate. The rehearsal is assembled from the game exports. In play, you control the timing. The next step, experiment and dialogue line never require sound.<p>John Capobianco · <a href="NOTICE.md">Credits</a> · <a href="manifest.json">Source record</a></p></footer>
+<script>
+const data = [{"label": "36 seconds · Both voices and all six actions", "text": "The Tree and the Switchmaster speak over the score and viaduct. Then the apprentice pins a prediction and steps through the loss and return.", "sha256": "935656f9823ddf3ad464e5daa49b511e5770dcf21e4a0794340e08389187461a"}, {"label": "The Quiet Bell", "text": "Reed, glass bells and clockwork in six-eight.", "sha256": "6d60f4e3221152e27178ca58930565034c2c237feeb2c97bb9895fe5939c6bab", "placement": "Enter the Canopy.", "loop": true, "export": "public/assets/spec002/audio/canopy/quiet-bell.mp3"}, {"label": "Wind over the viaduct", "text": "Wind in the spans. A tram rolls past.", "sha256": "67d5e646e678bf46cf5dae9f1e4ddb70e94a45e3f852ac61956b24b2fb90fb77", "placement": "Enter the Canopy.", "loop": true, "export": "public/assets/spec002/audio/canopy/viaduct.mp3"}, {"label": "Catwalk", "text": "Boots on iron", "sha256": "46e9b72f552ad8ffe04a3d5e3ee2e45c448ac76bdae23b55ccc666b2a00de281", "placement": "Walk to any endpoint.", "loop": false, "export": "public/assets/spec002/audio/canopy/catwalk.mp3"}, {"label": "Prediction", "text": "Token clicks", "sha256": "329b0de7a334925d7a64fb9a73b7a8304d201e2265591850b0d63e17b43ff1eb", "placement": "Pin an endpoint in the room or the table.", "loop": false, "export": "public/assets/spec002/audio/canopy/pin.mp3"}, {"label": "Carrier loss", "text": "Wire slackens", "sha256": "f2746261d6b4500abf35088c8f3d48c4aae87fa5092a14ae5d8cced11f3ab24f", "placement": "Step forward to Loss after A2–C1 or Alder goes down.", "loop": false, "export": "public/assets/spec002/audio/canopy/loss.mp3"}, {"label": "Settled", "text": "Relays catch", "sha256": "390adfa5b5e9a96175c0e4488728c9417d1e99c84a2d634383e477a5e20e0753", "placement": "Step forward after Loss. No reply has arrived.", "loop": false, "export": "public/assets/spec002/audio/canopy/settled.mp3"}, {"label": "Probe", "text": "Paper rushes", "sha256": "42e34a911e6d2ba812f354f15e380e64f2900c8b11d17ed833808693fa353a4f", "placement": "Step to the outbound letter. The tray stays empty.", "loop": false, "export": "public/assets/spec002/audio/canopy/probe.mp3"}, {"label": "Return", "text": "Two tray bells", "sha256": "18bb5ec4394d1d7986a6ce9e01b965a1c54e4550fcd085f7b2d1defc25ec7b52", "placement": "Step to the matching return at C3.", "loop": false, "export": "public/assets/spec002/audio/canopy/reply.mp3"}, {"label": "Tree · The quiet end", "text": "If I were dead, who would be listening? Cedar still hears Birch at C2. The gate stops ordinary letters, but reports get through.", "sha256": "2fca095c8487b30a0a1654abc255bd7111743b1822bff3c452288adf303b24d7", "placement": "Talk at intact C2, line 1.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-listening.mp3"}, {"label": "Switchmaster · Bridge reports", "text": "Bridges exchange reports called Bridge Protocol Data Units, or BPDUs. Each bridge compares the reports it receives and chooses its own port roles for this VLAN.", "sha256": "2b1989e806da936ecfaaa4b76c1e05f7721f245cd84886ac329fdb1d5e46df47", "placement": "Talk to any port, line 2.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-reports.mp3"}, {"label": "Tree · Town crier", "text": "I tell their story. I get no vote in the election. Two thousand leaves and I’m still the town crier.", "sha256": "cb77cb824eeab76f784f76d9825389aa52c0298dda0e69671a1c9f1b76b62102", "placement": "Talk to any port, line 3.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-witness.mp3"}, {"label": "Tree · The prediction", "text": "The way from Cedar to Alder is about to go dark. Which leaf at Cedar might carry letters next? Choose Use and pin your prediction to a leaf.", "sha256": "26a7561c30dc5e36559b96e78d305965d9f1f787d2993e792f782f0b03905d74", "placement": "Talk in the intact loss exercise, line 5.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-predict.mp3"}, {"label": "Tree · Hold the letter", "text": "I’ll keep the letter here. Choose Step when you’re ready to read the new reports.", "sha256": "f7fac9a9f08dcce54b9486f0957495ade37876e966bf54b5a22700deaaaa7fc8", "placement": "Talk during Loss, line 5.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-step.mp3"}, {"label": "Tree · A path needs proof", "text": "A forwarding path! The postmaster still wants proof. Step once to send a test letter. Then watch for its matching reply.", "sha256": "10906c3bdbe7b735e73018458c075f400b9949f1237f2dfcae60310e099acd94", "placement": "Talk at Settled, line 5.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-test.mp3"}, {"label": "Tree · Two strands", "text": "Two spans, one neighbor. Look up the sending port IDs in both of Cedar’s reports. Choose Step to compare them.", "sha256": "8ac81352b39e4e427a0cd77f5d8f5288a109ed49a5625c87bb5b6bbf96d2df76", "placement": "Talk before comparing crossed cables, line 5.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-crossed.mp3"}, {"label": "Tree · Separate elections", "text": "Same ironwork, separate elections. Compare the root and C2 in VLAN 10 and VLAN 20. Each gets a page of its own.", "sha256": "41eb695ebd1a764f54853229a1b73204b3ab0648970ec9577368fe1d3231615c", "placement": "Talk in Two VLANs, line 5.", "loop": false, "export": "public/assets/spec002/audio/canopy/voice-instance.mp3"}];
+const el=id=>document.getElementById(id);
+const player=el('player');
+function loadTrack(){
+  const row=data[Number(el('tracks').value)];
+  player.pause();
+  player.loop=!!row.loop;
+  player.src=row.export?'../../../../'+row.export:'audition.mp3';
+  el('file').href=player.src;
+  el('title').textContent=row.label;
+  el('words').textContent=row.text;
+  el('where').textContent=(row.placement||'The clip ends after 36 seconds.')+(row.loop?' Loops until paused.':'');
+  el('hash').textContent='SHA-256 '+row.sha256;
+}
+el('tracks').addEventListener('change',loadTrack);
+el('repeat').addEventListener('click',()=>{player.currentTime=0;player.play().catch(()=>{el('where').textContent='Playback unavailable. Try Open audio.'})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()});
+loadTrack();
+</script>
+</html>

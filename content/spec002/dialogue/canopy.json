@@ -1,0 +1,105 @@
+{
+  "id": "spec002:C09-speaking-bowl",
+  "roomId": "spec002:C09",
+  "ruleIds": ["spec002:DL06", "spec002:DL07"],
+  "credit": "John Capobianco, 2026 · CC BY 4.0",
+  "speakers": { "tree": "The Spanning Tree", "switchmaster": "The Switchmaster" },
+  "lines": {
+    "listening": {
+      "speaker": "tree",
+      "words": "If I were dead, who would be listening? Cedar still hears Birch at C2. The gate stops ordinary letters, but reports get through."
+    },
+    "sending": {
+      "speaker": "tree",
+      "words": "Put your ear to the bowl. Hear that? {station} sends a report from {from} to {to}. I keep a copy under this leaf."
+    },
+    "receiving": {
+      "speaker": "tree",
+      "words": "Mind the rim. It tickles. That’s a report from {from}, arriving at {to}. {station} has a little arithmetic to do."
+    },
+    "paused": {
+      "speaker": "tree",
+      "words": "The bells are all out of tune. The bridges are comparing notes. The report on {port} came before the break."
+    },
+    "silent": {
+      "speaker": "tree",
+      "words": "Alder’s bowl has gone silent. I saved its last report. You can read it in the notebook, marked as an earlier reading."
+    },
+    "unlit": {
+      "speaker": "tree",
+      "words": "No carrier at {port}. The report on this leaf predates the break. {station} is still awake, though. Listen to its bowl."
+    },
+    "reports": {
+      "speaker": "switchmaster",
+      "words": "Bridges exchange reports called Bridge Protocol Data Units, or BPDUs. Each bridge compares the reports it receives and chooses its own port roles for this VLAN."
+    },
+    "witness": {
+      "speaker": "tree",
+      "words": "I tell their story. I get no vote in the election. Two thousand leaves and I’m still the town crier."
+    },
+    "cheaper": {
+      "speaker": "switchmaster",
+      "words": "{station} reaches {root} through {rootPort} at cost {cost}. At {port} it hears a cost of {advertised} and adds {receiving}. That makes {total}. The cheaper path wins."
+    },
+    "root": {
+      "speaker": "switchmaster",
+      "words": "{station} has the lowest bridge ID in this VLAN. It’s the root, so its cost to reach the root is zero."
+    },
+    "direct": {
+      "speaker": "switchmaster",
+      "words": "{station} reaches {root} through {rootPort} at cost {cost}. On a live receiving port, add that port’s cost to the value the neighbor advertises."
+    },
+    "old": {
+      "speaker": "switchmaster",
+      "words": "Our earlier report ran from {from} to {to}. Wait for the new election to settle before trusting a path. Even a lit lantern can’t tell you which way a letter will go."
+    },
+    "absent": {
+      "speaker": "switchmaster",
+      "words": "Alder has no working port in this rehearsal now. Look at Birch and Cedar for fresh reports. The old one on this leaf goes from {from} to {to}."
+    },
+    "opposite": {
+      "speaker": "switchmaster",
+      "words": "{port} is forwarding here. Across the span, {peer} discards ordinary frames. A letter needs permission at both ends before it can cross."
+    },
+    "tie": {
+      "speaker": "switchmaster",
+      "words": "The root ID, path cost and sender’s bridge ID tie. Cedar hears the lower sending port ID, {sender}, at {winner}. It compares sending ports before its own port numbers."
+    },
+    "predict": {
+      "speaker": "tree",
+      "words": "The way from Cedar to Alder is about to go dark. Which leaf at Cedar might carry letters next? Choose Use and pin your prediction to a leaf."
+    },
+    "step": {
+      "speaker": "tree",
+      "words": "I’ll keep the letter here. Choose Step when you’re ready to read the new reports."
+    },
+    "test": {
+      "speaker": "tree",
+      "words": "A forwarding path! The postmaster still wants proof. Step once to send a test letter. Then watch for its matching reply."
+    },
+    "waiting": {
+      "speaker": "tree",
+      "words": "The test letter reached {destination}. I’ve kept a place for the reply. Choose Step to check what came back."
+    },
+    "unconfirmed": {
+      "speaker": "tree",
+      "words": "The postmaster needs both receipts for this attempt. We’re still missing a match."
+    },
+    "delivered": {
+      "speaker": "tree",
+      "words": "Here’s your return leaf! The reply came back by {path}. Its seal at {arrival} matches this attempt’s test letter."
+    },
+    "crossed": {
+      "speaker": "tree",
+      "words": "Two spans, one neighbor. Look up the sending port IDs in both of Cedar’s reports. Choose Step to compare them."
+    },
+    "compared": {
+      "speaker": "tree",
+      "words": "Trace the winning strand back to its sender. How far would you get by reading only the numbers stamped at Cedar?"
+    },
+    "instance": {
+      "speaker": "tree",
+      "words": "Same ironwork, separate elections. Compare the root and C2 in VLAN 10 and VLAN 20. Each gets a page of its own."
+    }
+  }
+}

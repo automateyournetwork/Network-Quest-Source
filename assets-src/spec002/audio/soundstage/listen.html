@@ -1,0 +1,632 @@
+<!doctype html>
+<!-- Copyright 2026 John Capobianco. Writing and project-controlled media CC BY 4.0. Code Apache-2.0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A working day in Iron City · Network Quest</title>
+<style>
+*{box-sizing:border-box}html{font:1.06rem/1.45 Georgia,serif;color-scheme:dark;background:#071416;color:#fff0cb}
+body{margin:auto;max-width:50rem;padding:clamp(.65rem,3vw,1.9rem);overflow-wrap:anywhere}
+header,small,footer{color:#adcfcd}header{letter-spacing:.12em;font:700 .84em/1.35 system-ui,sans-serif}
+h1,h2,p{margin:.36em 0}h1,h2{line-height:1.03}h1{font-size:clamp(1.85rem,6vw,3.1rem)}
+h2{color:#efb66e;font-size:1.58em}p{max-width:64ch}nav{display:flex;align-items:center;gap:.35em;flex-wrap:wrap}
+section{position:relative;padding:clamp(.76em,3vw,1.38em);margin:.8em 0 1.3em;border:5px ridge #cc914e;border-radius:.72em;
+background:radial-gradient(ellipse at 75% 0,#285357,#0d282b 76%);box-shadow:0 8px 24px #010809,inset 0 0 0 3px #08181b}
+section:before,section:after{content:"";position:absolute;top:7px;border-radius:50%;height:8px;width:8px;
+background:linear-gradient(47deg,#cc915c,#815525 42%,#38201c 43% 55%,#ffd099 56%,#95602d)}
+section:before{left:6px}section:after{right:6px}
+#dial{display:block;width:100%;background:#061417;border-radius:.24em;border:1px inset #996635;margin:.7em 0}
+audio,select{display:block;width:100%;min-width:0;margin:.7em 0}
+:focus-visible{outline:3px solid #fffabb;outline-offset:3px}
+button,select,summary,a{cursor:pointer;min-height:46px;max-width:100%;font:inherit}
+button,select{padding:.36em .64em;color:inherit;border:1px solid #d6a868;background:#0c2124;border-radius:.24em}
+button:hover,select:hover{background:#256365}
+button#play{background:linear-gradient(#fff0cb,#eda75e);color:#162322;font-weight:bold}
+button#play:hover{background:#ffe7a8}
+a,summary{color:#ffe3a1;padding:.55em .24em}a{display:inline-flex;align-items:center}
+#caption{min-height:2.9em}#readout{font-variant-numeric:tabular-nums}
+ol{padding:0;margin:.3em 0 1em;list-style:none}li{padding:.35em 0 .59em;border-top:1px solid #425b59}
+.jump{width:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:.26em .75em;text-align:left;
+background:transparent;border-color:transparent;font-size:1.09em}
+.jump span{flex:1 1 12em}.jump b,.jump time{color:#efb66e;font:700 .88em/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+li[aria-current] .jump{background:#193e42;border-left:4px solid #efb66e;text-decoration:underline}
+li small{display:block;padding-inline:.8em}footer{border-top:1px solid #40605a;padding:.65em 0}
+</style>
+</head>
+<body>
+<header>NETWORK QUEST &nbsp; · &nbsp; MUNICIPAL RECORD OFFICE &nbsp; / &nbsp; VOL. II</header>
+<h1>A working day in Iron City</h1>
+<p>From the first stamp at Customs to the last mailbag at the Postern. Hear the twelve rooms and forty actions in 104 seconds. The room sound loops two seconds into each stop. Listen for a gap or a click, then follow each action to the end of its sound.</p>
+<section aria-label="Listening controls">
+<label for="pick">Record</label>
+<select id="pick"><option value="all">All twelve rooms · 1:44</option></select>
+<svg id="dial" viewBox="0 0 680 104" aria-label="Peaks in the full listening reel" role="img">
+<path fill="none" stroke="#d2a76f" stroke-width="1.45" d="M1 34v36M3 33v38M5 34v36M7 34v36M9 31v42M11 31v42M13 30v44M15 3v98M17 19v66M19 30v44M21 30v44M23 30v44M25 30v44M27 7v90M29 5v94M31 4v96M33 4v96M35 29v46M37 32v40M39 33v38M41 7v90M43 6v92M45 34v36M47 32v40M49 33v38M51 34v36M53 35v34M55 35v34M57 34v36M59 33v38M61 34v36M63 32v40M65 31v42M67 27v50M69 3v98M71 20v64M73 31v42M75 33v38M77 29v46M79 32v40M81 6v92M83 7v90M85 29v46M87 30v44M89 32v40M91 34v36M93 5v94M95 4v96M97 8v88M99 32v40M101 31v42M103 31v42M105 33v38M107 34v36M109 33v38M111 33v38M113 32v40M115 30v44M117 29v46M119 5v94M121 6v92M123 25v54M125 29v46M127 29v46M129 30v44M131 30v44M133 8v88M135 3v98M137 6v92M139 30v44M141 29v46M143 30v44M145 10v84M147 9v86M149 10v84M151 31v42M153 32v40M155 33v38M157 33v38M159 32v40M161 36v32M163 34v36M165 33v38M167 33v38M169 31v42M171 3v98M173 4v96M175 26v52M177 30v44M179 31v42M181 31v42M183 30v44M185 4v96M187 10v84M189 30v44M191 32v40M193 32v40M195 33v38M197 6v92M199 8v88M201 6v92M203 6v92M205 30v44M207 30v44M209 30v44M211 36v32M213 36v32M215 37v30M217 35v34M219 34v36M221 32v40M223 8v88M225 3v98M227 31v42M229 30v44M231 33v38M233 32v40M235 32v40M237 6v92M239 6v92M241 11v82M243 33v38M245 34v36M247 33v38M249 36v32M251 6v92M253 29v46M255 33v38M257 33v38M259 34v36M261 34v36M263 30v44M265 29v46M267 30v44M269 33v38M271 33v38M273 31v42M275 30v44M277 5v94M279 29v46M281 31v42M283 30v44M285 30v44M287 30v44M289 13v78M291 3v98M293 4v96M295 29v46M297 29v46M299 30v44M301 33v38M303 4v96M305 6v92M307 35v34M309 33v38M311 32v40M313 31v42M315 32v40M317 34v36M319 32v40M321 32v40M323 32v40M325 30v44M327 31v42M329 20v64M331 22v60M333 5v94M335 29v46M337 29v46M339 30v44M341 7v90M343 8v88M345 5v94M347 30v44M349 30v44M351 30v44M353 31v42M355 13v78M357 5v94M359 15v74M361 32v40M363 33v38M365 34v36M367 34v36M369 35v34M371 36v32M373 36v32M375 32v40M377 32v40M379 30v44M381 5v94M383 8v88M385 10v84M387 30v44M389 30v44M391 30v44M393 30v44M395 4v96M397 4v96M399 4v96M401 30v44M403 31v42M405 33v38M407 6v92M409 8v88M411 34v36M413 32v40M415 30v44M417 30v44M419 34v36M421 31v42M423 33v38M425 32v40M427 32v40M429 31v42M431 30v44M433 4v96M435 4v96M437 23v58M439 29v46M441 30v44M443 30v44M445 30v44M447 2v100M449 29v46M451 30v44M453 31v42M455 30v44M457 30v44M459 12v80M461 5v94M463 13v78M465 32v40M467 34v36M469 34v36M471 34v36M473 5v94M475 5v94M477 29v46M479 30v44M481 30v44M483 29v46M485 6v92M487 10v84M489 8v88M491 31v42M493 30v44M495 29v46M497 29v46M499 3v98M501 7v90M503 20v64M505 29v46M507 30v44M509 30v44M511 32v40M513 30v44M515 32v40M517 34v36M519 32v40M521 31v42M523 30v44M525 6v92M527 5v94M529 2v100M531 27v50M533 29v46M535 29v46M537 18v68M539 4v96M541 4v96M543 10v84M545 4v96M547 31v42M549 31v42M551 6v92M553 6v92M555 6v92M557 30v44M559 30v44M561 30v44M563 34v36M565 31v42M567 33v38M569 31v42M571 30v44M573 30v44M575 30v44M577 4v96M579 8v88M581 4v96M583 29v46M585 30v44M587 30v44M589 30v44M591 5v94M593 10v84M595 28v48M597 29v46M599 30v44M601 29v46M603 6v92M605 5v94M607 12v80M609 29v46M611 30v44M613 30v44M615 30v44M617 17v70M619 4v96M621 7v90M623 29v46M625 32v40M627 31v42M629 33v38M631 32v40M633 34v36M635 35v34M637 33v38M639 31v42M641 30v44M643 12v80M645 4v96M647 29v46M649 30v44M651 31v42M653 30v44M655 6v92M657 5v94M659 7v90M661 7v90M663 34v36M665 34v36M667 34v36M669 16v72M671 13v78M673 3v98M675 4v96M677 30v44M679 30v44"/>
+<line id="needle" x1="0" x2="0" y1="0" y2="104" stroke="#a8fff0" stroke-width="4"/>
+</svg>
+<audio id="deck" controls preload="none" src="audition.mp3">Use the direct recording link.</audio>
+<nav aria-label="Playback"><button id="play" type="button">Play from start</button>
+<button id="turn" type="button" hidden>Loop from last 3 s</button><a id="file" href="audition.mp3">Open recording</a></nav>
+<aside aria-live="polite"><h2 id="room">Iron City</h2><p id="caption"></p><small id="readout"></small></aside>
+<details><summary>Recording SHA-256</summary><small id="hash"></small></details>
+</section>
+<h2>Stop list</h2>
+<p>Select a stop to start the reel there. Choose a single recording above for a whole loop or the sound of an action alone.</p>
+<ol><li><button class="jump" type="button" data-room="C01"><b>C01</b><span>Threshold Customs</span><time>0:00</time></button><small>Seal thump · Strip rolls out · Latch seats</small></li>
+<li><button class="jump" type="button" data-room="C02"><b>C02</b><span>Frame Foundry</span><time>0:08</time></button><small>Forme drops · Tailor snip · Basket clatter</small></li>
+<li><button class="jump" type="button" data-room="C03"><b>C03</b><span>Brass Address Exchange</span><time>0:16</time></button><small>Ingress peal · Drawer shift · Clock detent</small></li>
+<li><button class="jump" type="button" data-room="C04"><b>C04</b><span>The Seal’s Quay</span><time>0:24</time></button><small>Buoy strike · Wax impression · Glass runs dry</small></li>
+<li><button class="jump" type="button" data-room="C05"><b>C05</b><span>District Dyers</span><time>0:32</time></button><small>Socket clack · Dye splash · Phone hook</small></li>
+<li><button class="jump" type="button" data-room="C06"><b>C06</b><span>Tagbridge</span><time>0:40</time></button><small>Die punch · Foil peel · Gate knock</small></li>
+<li><button class="jump" type="button" data-room="C07"><b>C07</b><span>The Root Court</span><time>0:48</time></button><small>Scale tilt · Scroll unfurls · Sleeve turn</small></li>
+<li><button class="jump" type="button" data-room="C08"><b>C08</b><span>Rooftop Aviary</span><time>0:56</time></button><small>Perch flap · Vane spin · Patch click</small></li>
+<li><button class="jump" type="button" data-room="C09"><b>C09</b><span>Spanning Tree Canopy</span><time>1:04</time></button><small>Catwalk · Prediction · Carrier loss · Settled · Probe · Return</small></li>
+<li><button class="jump" type="button" data-room="C10"><b>C10</b><span>Chain Ferry</span><time>1:18</time></button><small>Chain ratchet · Capstan hum · Glass case lid</small></li>
+<li><button class="jump" type="button" data-room="C11"><b>C11</b><span>Hall of Echoes</span><time>1:26</time></button><small>Docket slide · Parcel twine · Retest hammer · Verdict file shuts</small></li>
+<li><button class="jump" type="button" data-room="C12"><b>C12</b><span>Wilderness Postern</span><time>1:36</time></button><small>Letter falls · Quill scratch · Turnboard creak</small></li></ol>
+<footer>John Capobianco / Network Quest · 2026 · <a href="NOTICE.md">Credits and editable sources</a></footer>
+<script>
+const data={
+  "rooms": [
+    {
+      "name": "Threshold Customs",
+      "code": "C01",
+      "start": 0,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "A gate exhales behind the murmuring queue.",
+          "use": "Room ambience on entry to Threshold Customs.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C01/customs-queue.mp3",
+          "seconds": 24.576,
+          "sha256": "3128a2180a27cd8e7f7d0e0c3d4f8dc3bc9f5919c752b344dc61e211de67fd6b"
+        },
+        {
+          "name": "Seal thump",
+          "text": "A stamp lands flat. Its handle springs back.",
+          "use": "The handoff stamp reaches the paper.",
+          "src": "../../../../public/assets/spec002/audio/effects/C01/seal-thump.mp3",
+          "seconds": 0.82,
+          "sha256": "024ad27265fe6f0bbf77744861df493ce58dc0bb2f652f08295773862ebeec40"
+        },
+        {
+          "name": "Strip rolls out",
+          "text": "Paper rattles through a pair of rollers.",
+          "use": "The receiving instrument advances the marked strip.",
+          "src": "../../../../public/assets/spec002/audio/effects/C01/strip-rolls-out.mp3",
+          "seconds": 1.04,
+          "sha256": "bdfb1f640ecf95e0942fd4fbae57abbe3fba5eb5bbfd675d9b1145a7df8a6f12"
+        },
+        {
+          "name": "Latch seats",
+          "text": "A lead slides in with a spring click.",
+          "use": "A replacement lead settles in the receiving socket.",
+          "src": "../../../../public/assets/spec002/audio/effects/C01/latch-seats.mp3",
+          "seconds": 0.61,
+          "sha256": "147b30b48816147a76c59b4c0f2affeb47dc206889187a797ea763c267a72824"
+        }
+      ]
+    },
+    {
+      "name": "Frame Foundry",
+      "code": "C02",
+      "start": 8,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Stack draught, then a trip hammer far below.",
+          "use": "Room ambience on entry to Frame Foundry.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C02/stacks.mp3",
+          "seconds": 27.648,
+          "sha256": "225b56d4fbb74bf2e6bab060b42f89e64552c673675a0d7c2bc6e686d2d802e8"
+        },
+        {
+          "name": "Forme drops",
+          "text": "The press comes down with a deep iron clang.",
+          "use": "The frame press closes on the arranged fields.",
+          "src": "../../../../public/assets/spec002/audio/effects/C02/forme-drops.mp3",
+          "seconds": 1.34,
+          "sha256": "d0c5c13156afb57bbd990ed8c4728ef9ccf7ac8cde0fea62d77120b311ef33c7"
+        },
+        {
+          "name": "Tailor snip",
+          "text": "Two quick cuts through the padding.",
+          "use": "The padding is trimmed to fit.",
+          "src": "../../../../public/assets/spec002/audio/effects/C02/tailor-snip.mp3",
+          "seconds": 0.73,
+          "sha256": "7dd7a8c043f954b1dfbab044f8d84b678088640991123c1c903a069c2de776a0"
+        },
+        {
+          "name": "Basket clatter",
+          "text": "An envelope rattles down the wire basket.",
+          "use": "The receiver rejects the damaged envelope.",
+          "src": "../../../../public/assets/spec002/audio/effects/C02/basket-clatter.mp3",
+          "seconds": 1.17,
+          "sha256": "aad3052350753739b2fd42b91fa5d5b3c7a3015790f5acfbbbb4f8c85661848c"
+        }
+      ]
+    },
+    {
+      "name": "Brass Address Exchange",
+      "code": "C03",
+      "start": 16,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Ropes chafe high in the gallery. A bell stirs.",
+          "use": "Room ambience on entry to Brass Address Exchange.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C03/bell-ropes.mp3",
+          "seconds": 26.112,
+          "sha256": "35cd1f13ee1497d96c89377c962d387c66a0dcf9958cef9e4ae838331b767372"
+        },
+        {
+          "name": "Ingress peal",
+          "text": "A bright handbell rings at the counter.",
+          "use": "The selected sender rings at the Exchange.",
+          "src": "../../../../public/assets/spec002/audio/effects/C03/ingress-peal.mp3",
+          "seconds": 1.69,
+          "sha256": "047595eeec9b51439875c181667000717d3c56485a09fe657ab18cefcafa4e05"
+        },
+        {
+          "name": "Drawer shift",
+          "text": "A brass drawer rolls across and bumps its stop.",
+          "use": "A new source observation moves a dynamic row.",
+          "src": "../../../../public/assets/spec002/audio/effects/C03/drawer-shift.mp3",
+          "seconds": 0.99,
+          "sha256": "1f2fb4ea4230e431af004d3dd98123e4ab02887fb8f981b7504aa5ebed634a6e"
+        },
+        {
+          "name": "Clock detent",
+          "text": "Three brass ticks wind down to a clunk.",
+          "use": "The apprentice advances the virtual timer.",
+          "src": "../../../../public/assets/spec002/audio/effects/C03/clock-detent.mp3",
+          "seconds": 0.81,
+          "sha256": "2d82f5749e4cc5918b9c130b0753b9968b9189c8bda36c3b3dc8304e377e392d"
+        }
+      ]
+    },
+    {
+      "name": "The Seal’s Quay",
+      "code": "C04",
+      "start": 24,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Water laps at the steps. A cable creaks.",
+          "use": "Room ambience on entry to The Seal’s Quay.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C04/tide.mp3",
+          "seconds": 30.72,
+          "sha256": "699826e6525e9b0edfdb4c9fd18239e9ddfdc6d8aac5f55e9daee9889e5b9b36"
+        },
+        {
+          "name": "Buoy strike",
+          "text": "A low bell rolls out across the water.",
+          "use": "A local address request leaves the quay.",
+          "src": "../../../../public/assets/spec002/audio/effects/C04/buoy-strike.mp3",
+          "seconds": 1.67,
+          "sha256": "44f8517de9628c00b9f3e24c15e26c895af912fdd0228448e58cd5e9531842de"
+        },
+        {
+          "name": "Wax impression",
+          "text": "Soft wax takes a stamp. The seal lifts with a pop.",
+          "use": "The Seal stamps an observed mapping.",
+          "src": "../../../../public/assets/spec002/audio/effects/C04/wax-impression.mp3",
+          "seconds": 0.83,
+          "sha256": "4e326c33deb5c9276e0c0fb9e71d6874a4e64ab9303b3a7c77142315455f2538"
+        },
+        {
+          "name": "Glass runs dry",
+          "text": "The last grains patter against the glass.",
+          "use": "The observed resolution attempt times out.",
+          "src": "../../../../public/assets/spec002/audio/effects/C04/glass-runs-dry.mp3",
+          "seconds": 1.27,
+          "sha256": "fe1b970e24601d1fe81c7b396998141893a8dd1bef3b4970f07e6e4e19742b94"
+        }
+      ]
+    },
+    {
+      "name": "District Dyers",
+      "code": "C05",
+      "start": 32,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Vats hiss. A wet bolt of cloth slaps the rim.",
+          "use": "Room ambience on entry to District Dyers.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C05/steam.mp3",
+          "seconds": 23.04,
+          "sha256": "0ba27ad2ead109febb9388d9b1b41cd482ef25a95651ae3473ec460dcc39885e"
+        },
+        {
+          "name": "Socket clack",
+          "text": "The spare socket clacks twice.",
+          "use": "The station is placed in the spare jack.",
+          "src": "../../../../public/assets/spec002/audio/effects/C05/socket-clack.mp3",
+          "seconds": 0.68,
+          "sha256": "3f827629549b6a266efc20097e514d46871a0a14b78026a648f7c94c0d60d88d"
+        },
+        {
+          "name": "Dye splash",
+          "text": "A splash in the vat trails off in little drops.",
+          "use": "A district assignment takes effect.",
+          "src": "../../../../public/assets/spec002/audio/effects/C05/dye-splash.mp3",
+          "seconds": 1.04,
+          "sha256": "6f1f11cbac845d08a220510a7e6ee31260bbbade0925fc4e0115ca760d8ad15e"
+        },
+        {
+          "name": "Phone hook",
+          "text": "A telephone cradle lifts with a short jingle.",
+          "use": "The voice and data exhibit opens.",
+          "src": "../../../../public/assets/spec002/audio/effects/C05/phone-hook.mp3",
+          "seconds": 0.851,
+          "sha256": "4c8627a489a4b9e574fe6f6387c315ba33c924327c0af2dffd280b981ced38f9"
+        }
+      ]
+    },
+    {
+      "name": "Tagbridge",
+      "code": "C06",
+      "start": 40,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "The wind sings in steel. Sleepers rattle in pairs.",
+          "use": "Room ambience on entry to Tagbridge.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C06/truss.mp3",
+          "seconds": 29.184,
+          "sha256": "869ec8dd2fba585e1e30fc656e18bf42449a47936de39818a12e37cd1d9a791d"
+        },
+        {
+          "name": "Die punch",
+          "text": "A die strikes the foil and snaps back.",
+          "use": "A tag is added for crossing.",
+          "src": "../../../../public/assets/spec002/audio/effects/C06/die-punch.mp3",
+          "seconds": 0.745,
+          "sha256": "a60d09f2a091fa4e1898d9866399535592a653396d78a8a59bc0a9632d5c6f43"
+        },
+        {
+          "name": "Foil peel",
+          "text": "Thin foil peels away with a crinkle.",
+          "use": "A tag is removed on egress.",
+          "src": "../../../../public/assets/spec002/audio/effects/C06/foil-peel.mp3",
+          "seconds": 0.977,
+          "sha256": "cf290654fd884aad5fe750240f82f0bc5524d1749873b1089ef1e6245f77d623"
+        },
+        {
+          "name": "Gate knock",
+          "text": "A wooden stop knocks against a closed gate.",
+          "use": "The admitted set excludes the selected VLAN.",
+          "src": "../../../../public/assets/spec002/audio/effects/C06/gate-knock.mp3",
+          "seconds": 1.02,
+          "sha256": "20ed1682bc97791991a4729fc6483be78a21dbf37be9bba7a314033b7198b0dd"
+        }
+      ]
+    },
+    {
+      "name": "The Root Court",
+      "code": "C07",
+      "start": 48,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Pages turn under the echoing dome.",
+          "use": "Room ambience on entry to The Root Court.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C07/court-dome.mp3",
+          "seconds": 24.576,
+          "sha256": "8ece791fe27665717ec312634818a6b196aa8781d403cb9aeb6da7bb051d56b9"
+        },
+        {
+          "name": "Scale tilt",
+          "text": "The pans swing. One touches the table.",
+          "use": "A full BID comparison separates the contenders.",
+          "src": "../../../../public/assets/spec002/audio/effects/C07/scale-tilt.mp3",
+          "seconds": 1.27,
+          "sha256": "38903b0c3d78ce8baa0b32e42029eb2e59302a19ac8e0519f6d49e048f0731c2"
+        },
+        {
+          "name": "Scroll unfurls",
+          "text": "A rolled report flutters open.",
+          "use": "A received report opens at the lectern.",
+          "src": "../../../../public/assets/spec002/audio/effects/C07/scroll-unfurls.mp3",
+          "seconds": 1.03,
+          "sha256": "ffb01c6d3ba143675b58636df5837b26af32bbc7b3d85b28f5bb6a44e7c46fc6"
+        },
+        {
+          "name": "Sleeve turn",
+          "text": "A threaded sleeve turns to a firm click.",
+          "use": "The crew matches the two replacement ends.",
+          "src": "../../../../public/assets/spec002/audio/effects/C07/sleeve-turn.mp3",
+          "seconds": 0.955,
+          "sha256": "1a61bbc5b51e48a4681451a2a1b8aa227ec3cae0c863a172f69c1516e25705d9"
+        }
+      ]
+    },
+    {
+      "name": "Rooftop Aviary",
+      "code": "C08",
+      "start": 56,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Swifts circle the squeaking weather vanes.",
+          "use": "Room ambience on entry to Rooftop Aviary.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C08/weathervanes.mp3",
+          "seconds": 27.648,
+          "sha256": "a525868a5122f8c157c01b43ab5e49cd0afa952d66c0f00c4c0e977487e95b8e"
+        },
+        {
+          "name": "Perch flap",
+          "text": "Wings stir the pages of the perch register.",
+          "use": "The station register opens.",
+          "src": "../../../../public/assets/spec002/audio/effects/C08/perch-flap.mp3",
+          "seconds": 1.03,
+          "sha256": "a3cdbe4189858593a5814f72e31ef8feffb445c72885fc4bef4ae21794465d10"
+        },
+        {
+          "name": "Vane spin",
+          "text": "A vane whirs, speeding up and slowing down.",
+          "use": "The apprentice reads the aerial conditions.",
+          "src": "../../../../public/assets/spec002/audio/effects/C08/vane-spin.mp3",
+          "seconds": 1.22,
+          "sha256": "90ae8524641390907843c0b91c85921544596321b07e1aa36a52d52753a29b8f"
+        },
+        {
+          "name": "Patch click",
+          "text": "A patch key rocks into place.",
+          "use": "A network mapping is selected for inspection.",
+          "src": "../../../../public/assets/spec002/audio/effects/C08/patch-click.mp3",
+          "seconds": 0.684,
+          "sha256": "27ef4e43f1f4bd754402a8cf0f623e490c842a5e48a2efb5cd07210a3916093d"
+        }
+      ]
+    },
+    {
+      "name": "Spanning Tree Canopy",
+      "code": "C09",
+      "start": 64,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Wind in the spans. A tram rolls past.",
+          "use": "Enter the Canopy.",
+          "src": "../../../../public/assets/spec002/audio/canopy/viaduct.mp3",
+          "seconds": 23.04,
+          "sha256": "67d5e646e678bf46cf5dae9f1e4ddb70e94a45e3f852ac61956b24b2fb90fb77"
+        },
+        {
+          "name": "Catwalk",
+          "text": "Boots on iron",
+          "use": "Walk to any endpoint.",
+          "src": "../../../../public/assets/spec002/audio/canopy/catwalk.mp3",
+          "seconds": 0.79,
+          "sha256": "46e9b72f552ad8ffe04a3d5e3ee2e45c448ac76bdae23b55ccc666b2a00de281"
+        },
+        {
+          "name": "Prediction",
+          "text": "Token clicks",
+          "use": "Pin an endpoint in the room or the table.",
+          "src": "../../../../public/assets/spec002/audio/canopy/pin.mp3",
+          "seconds": 0.59,
+          "sha256": "329b0de7a334925d7a64fb9a73b7a8304d201e2265591850b0d63e17b43ff1eb"
+        },
+        {
+          "name": "Carrier loss",
+          "text": "Wire slackens",
+          "use": "Step forward to Loss after A2–C1 or Alder goes down.",
+          "src": "../../../../public/assets/spec002/audio/canopy/loss.mp3",
+          "seconds": 0.93,
+          "sha256": "f2746261d6b4500abf35088c8f3d48c4aae87fa5092a14ae5d8cced11f3ab24f"
+        },
+        {
+          "name": "Settled",
+          "text": "Relays catch",
+          "use": "Step forward after Loss. No reply has arrived.",
+          "src": "../../../../public/assets/spec002/audio/canopy/settled.mp3",
+          "seconds": 0.866,
+          "sha256": "390adfa5b5e9a96175c0e4488728c9417d1e99c84a2d634383e477a5e20e0753"
+        },
+        {
+          "name": "Probe",
+          "text": "Paper rushes",
+          "use": "Step to the outbound letter. The tray stays empty.",
+          "src": "../../../../public/assets/spec002/audio/canopy/probe.mp3",
+          "seconds": 1.03,
+          "sha256": "42e34a911e6d2ba812f354f15e380e64f2900c8b11d17ed833808693fa353a4f"
+        },
+        {
+          "name": "Return",
+          "text": "Two tray bells",
+          "use": "Step to the matching return at C3.",
+          "src": "../../../../public/assets/spec002/audio/canopy/reply.mp3",
+          "seconds": 1.65,
+          "sha256": "18bb5ec4394d1d7986a6ce9e01b965a1c54e4550fcd085f7b2d1defc25ec7b52"
+        }
+      ]
+    },
+    {
+      "name": "Chain Ferry",
+      "code": "C10",
+      "start": 78,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "An engine idles against the pull of the moorings.",
+          "use": "Room ambience on entry to Chain Ferry.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C10/moorings.mp3",
+          "seconds": 26.112,
+          "sha256": "07b0dff0393b29946c80483800d8f2df33756aa01e9879787876c3af20a39b35"
+        },
+        {
+          "name": "Chain ratchet",
+          "text": "The gangway ratchet catches a falling chain.",
+          "use": "A gangway is taken out for a trial.",
+          "src": "../../../../public/assets/spec002/audio/effects/C10/chain-ratchet.mp3",
+          "seconds": 1.21,
+          "sha256": "f11ac710906fd04d9e9a3098ece085f8f9ded38c0928932695458be6271b2c27"
+        },
+        {
+          "name": "Capstan hum",
+          "text": "A capstan hums under load and winds down.",
+          "use": "The active bundle carries the observed test.",
+          "src": "../../../../public/assets/spec002/audio/effects/C10/capstan-hum.mp3",
+          "seconds": 1.44,
+          "sha256": "b5b6c1b016743444fba912491161a83612fe1fcc50c48095ed5da71c7e595949"
+        },
+        {
+          "name": "Glass case lid",
+          "text": "A catch releases. Glass rings in the lid.",
+          "use": "The optical ticket is examined.",
+          "src": "../../../../public/assets/spec002/audio/effects/C10/glass-case-lid.mp3",
+          "seconds": 1.233,
+          "sha256": "47a25a11420f9e7c3b18b3356ebdcc021469f4ee776900ab6b27b41805b631e9"
+        }
+      ]
+    },
+    {
+      "name": "Hall of Echoes",
+      "code": "C11",
+      "start": 86,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "Footsteps fade into the hush of the gallery.",
+          "use": "Room ambience on entry to Hall of Echoes.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C11/reflections.mp3",
+          "seconds": 29.184,
+          "sha256": "a1dd53c62156312fca14a2096cecd0337f829f088e3c790f537c79c1208b62b5"
+        },
+        {
+          "name": "Docket slide",
+          "text": "A docket slides across polished wood.",
+          "use": "The clerk reads current crew evidence.",
+          "src": "../../../../public/assets/spec002/audio/effects/C11/docket-slide.mp3",
+          "seconds": 1.092,
+          "sha256": "8cb0264736b0739130429ae0ef0f913f2f8f646d993ee24fee4d4fb895ec5042"
+        },
+        {
+          "name": "Parcel twine",
+          "text": "String rubs against paper, then twangs loose.",
+          "use": "The neighbor label is untied for inspection.",
+          "src": "../../../../public/assets/spec002/audio/effects/C11/parcel-twine.mp3",
+          "seconds": 0.951,
+          "sha256": "b37b85714b0222ea5a3c4a7345b9fc5e1ea415439449e92f35893c3b3ce3bd20"
+        },
+        {
+          "name": "Retest hammer",
+          "text": "A testing hammer taps two contacts.",
+          "use": "The repaired station starts its new test.",
+          "src": "../../../../public/assets/spec002/audio/effects/C11/retest-hammer.mp3",
+          "seconds": 1.203,
+          "sha256": "79d6184b282f38ef92f2b7e4223345a256a92b5de85dabbb88e0a0def4c32963"
+        },
+        {
+          "name": "Verdict file shuts",
+          "text": "The ledger shuts. A heavy clasp falls.",
+          "use": "A confirmed verdict is filed.",
+          "src": "../../../../public/assets/spec002/audio/effects/C11/verdict-file-shuts.mp3",
+          "seconds": 1.378,
+          "sha256": "edc373fc3c341c53ebe9712684fed07e8f96ca4d3084c99e836f7bc7905e8b44"
+        }
+      ]
+    },
+    {
+      "name": "Wilderness Postern",
+      "code": "C12",
+      "start": 96,
+      "clips": [
+        {
+          "name": "Room air",
+          "text": "A draught whistles past the swinging mailbags.",
+          "use": "Room ambience on entry to Wilderness Postern.",
+          "src": "../../../../public/assets/spec002/audio/ambience/C12/mail-slots.mp3",
+          "seconds": 23.04,
+          "sha256": "a41b66910b3b8627b61e0c5a6f8865f10805d101f70914673a1dc5d4a78c19f9"
+        },
+        {
+          "name": "Letter falls",
+          "text": "A letter flutters down into a wooden slot.",
+          "use": "The handover enters the local pigeonhole.",
+          "src": "../../../../public/assets/spec002/audio/effects/C12/letter-falls.mp3",
+          "seconds": 0.933,
+          "sha256": "a7810572013cdb1f770a56b044819b6012b10ef0cdbd110bc0d4ee4791afb664"
+        },
+        {
+          "name": "Quill scratch",
+          "text": "A quill makes three strokes and a dot.",
+          "use": "The apprentice reads the maintenance note.",
+          "src": "../../../../public/assets/spec002/audio/effects/C12/quill-scratch.mp3",
+          "seconds": 1.12,
+          "sha256": "e8830dde0389e0b9160659ea9d59eb3a1b0e0c25f7b8bcf1c56f7f31ac664963"
+        },
+        {
+          "name": "Turnboard creak",
+          "text": "A hinged sign creaks and settles.",
+          "use": "The player examines the path back.",
+          "src": "../../../../public/assets/spec002/audio/effects/C12/turnboard-creak.mp3",
+          "seconds": 1.376,
+          "sha256": "5080658de55b58c7fb9b3a1c104de58b89036258433cb009591d38766ca01f2e"
+        }
+      ]
+    }
+  ],
+  "hash": "f17702f7f39780609d6ae691d0995b45885c73453227be0d64ee9d48c8b55aca",
+  "length": 104
+}
+const get=id=>document.getElementById(id)
+const deck=get('deck'), pick=get('pick'), items=Array.from(document.querySelectorAll('li'))
+let selected=null, previous=null
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+function read(position){
+  const room=selected?.room || data.rooms.findLast(r=>r.start<=position)
+  const clip=selected?.clip || room.clips[Math.max(0,Math.floor((position-room.start-.225)/2))] || room.clips[0]
+  if(clip===previous)return
+  previous=clip
+  get('room').textContent=room.code+' · '+room.name
+  get('caption').textContent=clip.text
+  get('readout').textContent=clip.name+' · '+clip.seconds+' s · '+clip.use
+  items.forEach((li,i)=>room===data.rooms[i]?li.setAttribute('aria-current','true'):li.removeAttribute('aria-current'))
+}
+function select(){
+  deck.pause()
+  deck.loop=false
+  const [i,j]=pick.value.split('.').map(Number)
+  const room=data.rooms[i]
+  selected=room?{room,clip:room.clips[j]}:null
+  get('dial').style.display=selected?'none':'block'
+  get('turn').hidden=!selected || j!==0
+  deck.src=selected?.clip.src || 'audition.mp3'
+  get('file').href=deck.getAttribute('src')
+  get('hash').textContent=selected?.clip.sha256 || data.hash
+  read(0)
+}
+function play(start,loop=false){
+  deck.loop=loop
+  deck.currentTime=start
+  deck.play().catch(error=>{
+    if(error.name!=='AbortError')get('readout').textContent='Recording unavailable. Try the direct recording link.'
+  })
+}
+data.rooms.forEach((room,i)=>{
+  const group=document.createElement('optgroup')
+  group.label=room.name
+  room.clips.forEach((c,j)=>group.append(new Option(room.code+' · '+c.name,i+'.'+j)))
+  pick.append(group)
+  items[i].querySelector('button').onclick=()=>{
+    if(selected){pick.value='all';select()}
+    play(room.start)
+    deck.focus()
+  }
+})
+deck.ontimeupdate=()=>{
+  if(selected)return
+  const position=deck.currentTime
+  for(const key of ['x1','x2'])get('needle').setAttribute(key,680*position/data.length)
+  read(position)
+}
+pick.onchange=select
+get('play').onclick=()=>play(0)
+get('turn').onclick=()=>play(selected.clip.seconds-3,true)
+select()
+</script>
+</body></html>
