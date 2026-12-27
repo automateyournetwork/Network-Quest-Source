@@ -8,6 +8,7 @@ import { build } from 'vite';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const packages = new Set();
 const helpers = new Set();
+const episodes = new Set();
 const result = await build({ root, logLevel: 'silent', build: { write: false } });
 const chunks = (Array.isArray(result) ? result : [result]).flatMap(output => output.output);
 for (const chunk of chunks) {
@@ -21,10 +22,15 @@ for (const chunk of chunks) {
     const dep = id.match(/\/node_modules\/((?:@[^/]+\/)?[^/]+)/);
     if (dep) packages.add(dep[1]);
     else if (id === RUNTIME_MODULE_ID || id.startsWith('\0')) helpers.add(id);
-    else assert.ok(id.startsWith(root + 'src/') || id.startsWith(root + 'content/spec001/') || id.startsWith(root + 'content/spec002/') || id === root + 'index.html',
+    else if (id.startsWith(root + 'content/')) {
+      const record = /^content\/(spec001|spec002|spec007)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.json$/.exec(id.slice(root.length));
+      assert.ok(record, 'Unexpected content module: ' + id);
+      episodes.add(record[1]);
+    } else assert.ok(id.startsWith(root + 'src/') || id === root + 'index.html',
       'Unexpected file included in browser JavaScript: ' + id);
   }
 }
+assert.deepEqual([...episodes].sort(), ['spec001', 'spec002', 'spec007'], 'Missing episode content');
 const notices = await readFile(new URL('../public/credits/notices.txt', import.meta.url), 'utf8');
 const expectedPackages = [...notices.matchAll(/^([^\s]+) [^\s]+ · Browser dependency · /gm)].map(m => m[1]).sort();
 assert.ok(expectedPackages.length > 0, 'Missing browser license register');

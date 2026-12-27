@@ -4,7 +4,7 @@ One letter passes through three worlds. Repair a physical link in the Underworld
 
 ## Build and play from a public checkout
 
-Use Node 26.13.1 with npm 11.20.0, PHP 8.4 with SQLite and sodium, Composer 2.11.3, Python 3.14 and Git. A full checkout includes the source art, recordings, music projects, models and three field guides. Some verification commands use earlier revisions in this independent history.
+Use Node 26.13.1 with npm 11.20.0, PHP 8.4.28 with SQLite and sodium, Composer 2.11.3, Python 3.14 and Git. A full checkout includes the source art, recordings, music projects, models and three field guides. Some verification commands use earlier revisions in this independent history.
 
 ```sh
 npm ci --ignore-scripts --no-fund --no-audit
@@ -47,9 +47,10 @@ node tools/fetch-sources.mjs --verify
 node tools/fetch-sources.mjs --verify --index assets-src/iron-city-source-index.json
 node tools/fetch-sources.mjs --verify --index assets-src/wilderness-source-index.json
 python3 -IB tools/credit-register.py --committed
+node tools/verify-credit-bundle.mjs
 ```
 
-The test suite uses PHP CLI, Poppler utilities and the installed development dependencies. Browser journeys also use the Playwright browsers, OpenSSL and NSS certutil. The build runs in a nested game path by default. See [build and service integration](release/INTEGRATION.md) for the archive and [recovery procedures](docs/operations.md) for backup and rollback.
+The test suite uses PHP CLI, Poppler utilities and the installed development dependencies. Keep Composer 2.11.3 on your path, or set `NQ_TEST_COMPOSER_PHAR` and `NQ_COMPOSER_PHAR` to the absolute path of your verified Composer PHAR. Set `NQ_PHP_BIN` if your default PHP differs. For an offline run, use the Composer cache populated by the install step in `COMPOSER_CACHE_DIR`. Browser journeys also use the Playwright browsers, OpenSSL and NSS certutil. The build runs in a nested game path by default. See [build and service integration](release/INTEGRATION.md) for the archive and [recovery procedures](docs/operations.md) for backup and rollback.
 
 This repository has its own public history. It contains game source, build inputs and selected test records. The site, service configuration, operator records and player data are separate. The [earlier distribution register](docs/source-derivatives.json) and [Wilderness register](docs/wilderness-copies.json) record portable copies. The [earlier production notes](docs/production-notes.html) preserve their contemporary references, including references to internal review material. The [earlier service fixtures](tests/prior-services/manifest.json) support migration and recovery testing.
 

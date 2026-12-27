@@ -12,7 +12,9 @@ const env = { PATH: process.env.PATH ?? '', LANG: 'C', LC_ALL: 'C' };
 if (process.env.NQ_OPENSSL_BIN) env.NQ_OPENSSL_BIN = process.env.NQ_OPENSSL_BIN;
 if (process.env.NQ_TEST_COMPOSER_PHAR) env.NQ_TEST_COMPOSER_PHAR = process.env.NQ_TEST_COMPOSER_PHAR;
 if (process.env.COMPOSER_CACHE_DIR) env.COMPOSER_CACHE_DIR = process.env.COMPOSER_CACHE_DIR;
-if (process.env.NQ_TEST_NODE_BIN) env.NQ_TEST_NODE_BIN = process.env.NQ_TEST_NODE_BIN;
+// The runner just checked this Node version. Reuse it for isolated PHP fixtures
+// even when the runtime lives outside the game checkout.
+env.NQ_TEST_NODE_BIN = process.env.NQ_TEST_NODE_BIN ?? process.execPath;
 const version = spawnSync(php, ['-r', 'echo PHP_VERSION;'], { env, encoding: 'utf8' });
 if (version.status !== 0 || version.stdout !== '8.4.28') {
   console.error('NQ_PHP_BIN must select PHP 8.4.28 (README.md).');
