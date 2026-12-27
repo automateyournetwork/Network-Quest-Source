@@ -95,7 +95,8 @@ try {
         preferences:new Preferences($database, $sessions, $security, $access),
         account:new Account($database, $sessions, $security, $access, new AccountDeletion($database, $sessions, $security, $access, $ledger)),
         cityChoice:new CityChoice($database, $sessions, $security, $access, $validator, $repository),
-        wilderness:new Wilderness($database, $sessions, $security, $access));
+        wilderness:new Wilderness($database, $sessions, $security, $access,
+            $repository->episodePolicy, $repository->wildernessWrites));
     if (str_starts_with($path, Router::API_BASE.'/')) {
         $result = $router->handleServer($_SERVER, $fields, fopen('php://input', 'rb'));
     } else {
