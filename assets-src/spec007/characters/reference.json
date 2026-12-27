@@ -1,0 +1,227 @@
+{
+  "task": "EW-T090",
+  "scope": "G3 · local reference scenes",
+  "credit": "John Capobianco / Network Quest · 2026",
+  "license": "CC-BY-4.0",
+  "licenseFile": "LICENSE-ASSETS",
+  "programLicense": "Apache-2.0",
+  "native": "Blender 5.2.1 LTS",
+  "fps": 24,
+  "method": "Original hand-directed actions on the named joints in independent copies of both native camera scenes. No additional geometry or new character count.",
+  "edit": "Open the .blend and scrub the markers. Adjust object transform keys in the Dope Sheet. Reopen in Blender with bake.py to export. rig.py reconstructs the original performance and would replace manual edits.",
+  "tracks": "Local metres and XYZW quaternions in the registered GLB axes. Times in seconds. Linear interpolation for translations and spherical interpolation for turns. Each take starts at zero.",
+  "sources": [
+    {
+      "path": "assets-src/spec007/characters/rig.py",
+      "bytes": 7822,
+      "sha256": "228e85c2e1aab2e9aa0833f3bba0569143bc6c516543cd8af92ccaf3fa9ffdbf"
+    },
+    {
+      "path": "assets-src/spec007/characters/bake.py",
+      "bytes": 5652,
+      "sha256": "f8ec1edca47d0e895f8fce0a857882ce07b9dbf1ed4bfd847dca37c0163762ba"
+    }
+  ],
+  "returningCast": {
+    "modelId": "spec002:ASSET-CH02",
+    "source": {
+      "path": "assets-src/spec002/characters/arp-seal/rig.blend",
+      "bytes": 930406,
+      "sha256": "0e6410eaf4034e8653b17d888713a505ed80c5d0b5ef4fde4d991445ade99544"
+    },
+    "runtime": {
+      "path": "public/assets/spec002/characters/arp-seal/rig.glb",
+      "bytes": 325220,
+      "sha256": "a5770138563acbbaa86b625ecf69ce9f3bc2d3a1ac06e135e289b2186a256f94"
+    },
+    "provenance": "docs/evidence/spec007/T006/provenance.md",
+    "changes": "New Fold, Broadcast and Listen keys on the original GLB joints in the W21 scale guide copy. The runtime uses the issued Iron City GLB unchanged. The apprentice and Photon keep their original controls and clips. See T087 and T088 for scale-guide credits."
+  },
+  "adapter": "src/presentation/wilderness/focal-motion.ts",
+  "review": "docs/evidence/spec007/T090/verification.md",
+  "humanReview": "pending",
+  "rooms": [
+    {
+      "roomId": "spec007:W05",
+      "roomSurvey": {
+        "path": "assets-src/spec007/rooms/W05/survey.json",
+        "bytes": 7668,
+        "sha256": "c9638ecbbc8d86fbb75c3c2bd2163f9853b057e539ba2c658078396e0744fd8c"
+      },
+      "restSource": {
+        "path": "assets-src/spec007/rooms/W05/room.blend",
+        "bytes": 2223464,
+        "sha256": "830a386f4b4cdd377b589a6f806fb7c12c80c2f0ba0984e4bd8d1fdc80963ad5"
+      },
+      "restModel": {
+        "path": "public/assets/spec007/rooms/W05/room.glb",
+        "bytes": 3732968,
+        "sha256": "0a8fc10323f4d13ad625c2a57fa743efa859112d02f60748f1a2a32fb1866b43"
+      },
+      "source": {
+        "path": "assets-src/spec007/characters/W05.blend",
+        "bytes": 2228014,
+        "sha256": "df41e83b9c6642de9767c06fc1cb881f4078986db57a5d9f6467501ef1703d44"
+      },
+      "web": {
+        "path": "src/presentation/wilderness/W05-motion.json",
+        "bytes": 22244,
+        "sha256": "2d0a02be38d3569670b9a346633e1a085704ffe3215df56888587b13f0e4f5cd"
+      },
+      "gzipBytes": 6663,
+      "preview": "tests/e2e/support/wilderness/W05-motion-preview.ts",
+      "decorator": "hallMotion",
+      "camera": "W05_camera",
+      "clips": [
+        {
+          "name": "Maps",
+          "subject": "spec007:PROP-tribunal-map-crown",
+          "cue": "Room entry or Walk. Seven staggered sheets settle on their rollers.",
+          "firstFrame": 1,
+          "lastFrame": 57,
+          "reducedFrame": 57,
+          "joints": [
+            "W05_leaf_0",
+            "W05_leaf_1",
+            "W05_leaf_2",
+            "W05_leaf_3",
+            "W05_leaf_4",
+            "W05_leaf_5",
+            "W05_leaf_6"
+          ]
+        },
+        {
+          "name": "Dispatch",
+          "subject": "spec007:MODEL-fibber",
+          "cue": "A new W05 local send record only. A stride does not imply arrival.",
+          "firstFrame": 61,
+          "lastFrame": 95,
+          "reducedFrame": 73,
+          "joints": [
+            "W05_fibber",
+            "W05_runner_head",
+            "W05_heel_L",
+            "W05_heel_R"
+          ]
+        }
+      ]
+    },
+    {
+      "roomId": "spec007:W21",
+      "roomSurvey": {
+        "path": "assets-src/spec007/rooms/W21/survey.json",
+        "bytes": 8083,
+        "sha256": "b5ee7641099a77c7654958c679bf31fbde3502e319347ae7159c5e2545839621"
+      },
+      "restSource": {
+        "path": "assets-src/spec007/rooms/W21/room.blend",
+        "bytes": 3202711,
+        "sha256": "c6cbfbe889d8208d2705ef4cd41181223ba9fb16652f6727584196b7b5a509ac"
+      },
+      "restModel": {
+        "path": "public/assets/spec007/rooms/W21/room.glb",
+        "bytes": 4796940,
+        "sha256": "404bf9f90f90dc8a8d56a38777107298e3dbb3c9e6b24a05220d55f5dedde1fd"
+      },
+      "source": {
+        "path": "assets-src/spec007/characters/W21.blend",
+        "bytes": 3209087,
+        "sha256": "40f658ab124dffc9991f2fff4bf0acc11a2d262004bc6e9cd78a68a4082c14c6"
+      },
+      "web": {
+        "path": "src/presentation/wilderness/W21-motion.json",
+        "bytes": 27841,
+        "sha256": "cf73cba6d318038f4e3aac30c9cfc65c55d999141907fad91262e777fbe3bcd9"
+      },
+      "gzipBytes": 7647,
+      "preview": "tests/e2e/support/wilderness/W21-motion-preview.ts",
+      "decorator": "lanternMotion",
+      "camera": "W21_camera",
+      "clips": [
+        {
+          "name": "Fold",
+          "subject": "spec007:PROP-seals-beach-chair",
+          "cue": "Room entry. The Seal takes the right spar, folds the chair and returns to the dock.",
+          "firstFrame": 1,
+          "lastFrame": 45,
+          "reducedFrame": 45,
+          "joints": [
+            "Chair_fold",
+            "CH02_body",
+            "CH02_call",
+            "CH02_listen",
+            "CH02_stamp"
+          ]
+        },
+        {
+          "name": "Broadcast",
+          "subject": "spec002:ASSET-CH02",
+          "cue": "frame.observed arp.ask. A broadcast for IPv4.",
+          "firstFrame": 55,
+          "lastFrame": 80,
+          "reducedFrame": 80,
+          "joints": [
+            "CH02_call",
+            "CH02_listen"
+          ]
+        },
+        {
+          "name": "Listen",
+          "subject": "spec002:ASSET-CH02",
+          "cue": "frame.observed arp.answer. The Seal listens to N.",
+          "firstFrame": 91,
+          "lastFrame": 116,
+          "reducedFrame": 116,
+          "joints": [
+            "CH02_call",
+            "CH02_listen",
+            "CH02_stamp"
+          ]
+        },
+        {
+          "name": "Shoal",
+          "subject": "spec007:PROP-listening-shoal",
+          "cue": "group.derived. Raise the listening mobile. Hold it for ns.lookup and ns.ignored.",
+          "firstFrame": 128,
+          "lastFrame": 150,
+          "reducedFrame": 150,
+          "joints": [
+            "W21_listening_shoal",
+            "Shoal_fish_0",
+            "Shoal_fish_1",
+            "Shoal_fish_2",
+            "Shoal_fish_3",
+            "Shoal_fish_4"
+          ]
+        },
+        {
+          "name": "Solicit",
+          "subject": "spec007:MODEL-nadia-the-narwhal",
+          "cue": "frame.observed ns.lookup. One lift of the horn. Hold for ns.ignored.",
+          "firstFrame": 160,
+          "lastFrame": 189,
+          "reducedFrame": 189,
+          "joints": [
+            "W21_nadia",
+            "Nadia_tusk",
+            "Nadia_fan_left",
+            "Nadia_fan_right",
+            "Nadia_flukes"
+          ]
+        },
+        {
+          "name": "Reply",
+          "subject": "spec007:PROP-answer-shell",
+          "cue": "Only frame.observed na.answer. Clear on the next observation, replay, stepping backward or visiting another station.",
+          "firstFrame": 199,
+          "lastFrame": 225,
+          "reducedFrame": 225,
+          "joints": [
+            "Shell_hinge",
+            "Shell_tongue"
+          ]
+        }
+      ]
+    }
+  ]
+}

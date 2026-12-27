@@ -1,0 +1,457 @@
+{
+ "copyright": "2026 John Capobianco · CC BY 4.0",
+ "axes": "pull is a unit direction in the parent node of the field, web axes. bitOffset counts from the start of its own header or label entry.",
+ "models": {
+  "W24_ipv4_header_drum": {
+   "source": "IPv4 · RFC 791 section 3.1 · src/domain/network/ipv4-header.ts",
+   "rotates": "W24_ipv4_barrel",
+   "fields": [
+    {
+     "node": "W24_ipv4_options",
+     "field": "Options",
+     "bits": 0,
+     "bitOffset": 160,
+     "maximumBits": 320,
+     "note": "Absent when IHL is 5. Ten blank staves for words 6 to 15.",
+     "pull": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "node": "W24_ipv4_version",
+     "field": "Version",
+     "bits": 4,
+     "bitOffset": 0,
+     "word": 0,
+     "pull": [
+      0.0,
+      0.4,
+      0.91652
+     ]
+    },
+    {
+     "node": "W24_ipv4_ihl",
+     "field": "IHL",
+     "bits": 4,
+     "bitOffset": 4,
+     "word": 0,
+     "pull": [
+      0.0,
+      0.4,
+      0.91652
+     ]
+    },
+    {
+     "node": "W24_ipv4_dscp",
+     "field": "DSCP",
+     "bits": 6,
+     "bitOffset": 8,
+     "word": 0,
+     "pull": [
+      0.0,
+      0.4,
+      0.91652
+     ]
+    },
+    {
+     "node": "W24_ipv4_ecn",
+     "field": "ECN",
+     "bits": 2,
+     "bitOffset": 14,
+     "word": 0,
+     "pull": [
+      0.0,
+      0.4,
+      0.91652
+     ]
+    },
+    {
+     "node": "W24_ipv4_total_length",
+     "field": "Total Length",
+     "bits": 16,
+     "bitOffset": 16,
+     "word": 0,
+     "pull": [
+      0.0,
+      0.4,
+      0.91652
+     ]
+    },
+    {
+     "node": "W24_ipv4_identification",
+     "field": "Identification",
+     "bits": 16,
+     "bitOffset": 32,
+     "word": 1,
+     "pull": [
+      0.0,
+      -0.74805,
+      0.66364
+     ]
+    },
+    {
+     "node": "W24_ipv4_flags",
+     "field": "Flags",
+     "bits": 3,
+     "bitOffset": 48,
+     "word": 1,
+     "pull": [
+      0.0,
+      -0.74805,
+      0.66364
+     ]
+    },
+    {
+     "node": "W24_ipv4_fragment_offset",
+     "field": "Fragment Offset",
+     "bits": 13,
+     "bitOffset": 51,
+     "word": 1,
+     "pull": [
+      0.0,
+      -0.74805,
+      0.66364
+     ]
+    },
+    {
+     "node": "W24_ipv4_ttl",
+     "field": "TTL",
+     "bits": 8,
+     "bitOffset": 64,
+     "word": 2,
+     "pull": [
+      0.0,
+      -0.86232,
+      -0.50636
+     ]
+    },
+    {
+     "node": "W24_ipv4_protocol",
+     "field": "Protocol",
+     "bits": 8,
+     "bitOffset": 72,
+     "word": 2,
+     "pull": [
+      0.0,
+      -0.86232,
+      -0.50636
+     ]
+    },
+    {
+     "node": "W24_ipv4_checksum",
+     "field": "Header Checksum",
+     "bits": 16,
+     "bitOffset": 80,
+     "word": 2,
+     "pull": [
+      0.0,
+      -0.86232,
+      -0.50636
+     ]
+    },
+    {
+     "node": "W24_ipv4_source",
+     "field": "Source Address",
+     "bits": 32,
+     "bitOffset": 96,
+     "word": 3,
+     "pull": [
+      0.0,
+      0.21511,
+      -0.97659
+     ]
+    },
+    {
+     "node": "W24_ipv4_destination",
+     "field": "Destination Address",
+     "bits": 32,
+     "bitOffset": 128,
+     "word": 4,
+     "pull": [
+      0.0,
+      0.99526,
+      -0.0972
+     ]
+    }
+   ]
+  },
+  "W24_ipv6_extension_chain": {
+   "source": "IPv6 · RFC 8200 sections 3 and 4 · src/domain/network/ipv6-header.ts",
+   "rotates": null,
+   "fields": [
+    {
+     "node": "W24_ipv6_version",
+     "field": "Version",
+     "bits": 4,
+     "bitOffset": 0,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_traffic_class",
+     "field": "Traffic Class",
+     "bits": 8,
+     "bitOffset": 4,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_flow_label",
+     "field": "Flow Label",
+     "bits": 20,
+     "bitOffset": 12,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_payload_length",
+     "field": "Payload Length",
+     "bits": 16,
+     "bitOffset": 32,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_next_header",
+     "field": "Next Header",
+     "bits": 8,
+     "bitOffset": 48,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_hop_limit",
+     "field": "Hop Limit",
+     "bits": 8,
+     "bitOffset": 56,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_source",
+     "field": "Source Address",
+     "bits": 128,
+     "bitOffset": 64,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_destination",
+     "field": "Destination Address",
+     "bits": 128,
+     "bitOffset": 192,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_hop_by_hop_next_header",
+     "field": "Next Header",
+     "bits": 8,
+     "bitOffset": 0,
+     "header": "Hop-by-Hop Options",
+     "headerCode": 0,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_hop_by_hop_length",
+     "field": "Hdr Ext Len",
+     "bits": 8,
+     "bitOffset": 8,
+     "header": "Hop-by-Hop Options",
+     "headerCode": 0,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_hop_by_hop_options",
+     "field": "Options",
+     "bits": 48,
+     "bitOffset": 16,
+     "header": "Hop-by-Hop Options",
+     "headerCode": 0,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_destination_options_next_header",
+     "field": "Next Header",
+     "bits": 8,
+     "bitOffset": 0,
+     "header": "Destination Options",
+     "headerCode": 60,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_destination_options_length",
+     "field": "Hdr Ext Len",
+     "bits": 8,
+     "bitOffset": 8,
+     "header": "Destination Options",
+     "headerCode": 60,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_ipv6_destination_options_options",
+     "field": "Options",
+     "bits": 48,
+     "bitOffset": 16,
+     "header": "Destination Options",
+     "headerCode": 60,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  "W24_mpls_spindle": {
+   "source": "MPLS · RFC 3032 section 2.1 · src/domain/network/mpls-labels.ts",
+   "rotates": "W24_mpls_stack",
+   "fields": [
+    {
+     "node": "W24_mpls_entry_1_label",
+     "field": "Label",
+     "bits": 20,
+     "bitOffset": 0,
+     "entry": 1,
+     "pull": [
+      -0.4714,
+      0.0,
+      -0.88192
+     ]
+    },
+    {
+     "node": "W24_mpls_entry_1_tc",
+     "field": "TC",
+     "bits": 3,
+     "bitOffset": 20,
+     "entry": 1,
+     "pull": [
+      -0.38268,
+      0.0,
+      0.92388
+     ]
+    },
+    {
+     "node": "W24_mpls_entry_1_s",
+     "field": "S",
+     "bits": 1,
+     "bitOffset": 23,
+     "entry": 1,
+     "value": 0,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_mpls_entry_1_ttl",
+     "field": "TTL",
+     "bits": 8,
+     "bitOffset": 24,
+     "entry": 1,
+     "pull": [
+      0.77301,
+      0.0,
+      0.63439
+     ]
+    },
+    {
+     "node": "W24_mpls_entry_2_label",
+     "field": "Label",
+     "bits": 20,
+     "bitOffset": 0,
+     "entry": 2,
+     "pull": [
+      -0.4714,
+      0.0,
+      -0.88192
+     ]
+    },
+    {
+     "node": "W24_mpls_entry_2_tc",
+     "field": "TC",
+     "bits": 3,
+     "bitOffset": 20,
+     "entry": 2,
+     "pull": [
+      -0.38268,
+      0.0,
+      0.92388
+     ]
+    },
+    {
+     "node": "W24_mpls_entry_2_s",
+     "field": "S",
+     "bits": 1,
+     "bitOffset": 23,
+     "entry": 2,
+     "value": 1,
+     "pull": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "node": "W24_mpls_entry_2_ttl",
+     "field": "TTL",
+     "bits": 8,
+     "bitOffset": 24,
+     "entry": 2,
+     "pull": [
+      0.77301,
+      0.0,
+      0.63439
+     ]
+    }
+   ]
+  }
+ }
+}

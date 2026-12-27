@@ -1,0 +1,2577 @@
+{
+  "task": "T187",
+  "part": 2,
+  "inventorySha256": "b1e7fcb528f5168052ad5f3ef348438e67487ecdce1ba08dfd4878e7c30ae9a1",
+  "date": "2026-12-23",
+  "assignment": 254,
+  "credit": "John Capobianco / Network Quest. Prompts, selection and code: Claude. Pictures: OpenAI gpt-image-2.6-sunburst.",
+  "rights": "CC BY 4.0 to the extent controlled. No exclusive rights claimed. See portraits.part-2.NOTICE.md.",
+  "scope": "Local technical candidate. No review by a person is recorded or inferred.",
+  "wired": true,
+  "rejected": [
+    {
+      "image": {
+        "path": "assets-src/spec007/images/rejected/dijkstra-the-spider.png",
+        "bytes": 2806450,
+        "sha256": "5beec2e489fad11d97ebe66e6fbe91596d2988935006a06c68b05535b7a4d4b3"
+      },
+      "request": {
+        "path": "assets-src/spec007/images/rejected/dijkstra-the-spider.request.json",
+        "bytes": 1660,
+        "sha256": "cfca1b9742e96486eba95bce295fa41a452bbd9a6006182df2341c57d798af12"
+      },
+      "result": {
+        "path": "assets-src/spec007/images/rejected/dijkstra-the-spider.return.json",
+        "bytes": 1062,
+        "sha256": "ffee05e2adbe59cd43cf5f43d0bdec31e68a2c03aef3d4618e16ddda95248448"
+      },
+      "reason": "Two feelers read as a ninth and tenth leg, and one thread instead of two."
+    },
+    {
+      "image": {
+        "path": "assets-src/spec007/images/rejected/dijkstra-the-spider-ten-legs.png",
+        "bytes": 2995169,
+        "sha256": "c177ae54ede0d117ecd75dc1b7f7c4a71616ac49c9813dffc313abacbdbf40bf"
+      },
+      "request": {
+        "path": "assets-src/spec007/images/rejected/dijkstra-the-spider-ten-legs.request.json",
+        "bytes": 1992,
+        "sha256": "aa3fa07cca669d5f0be67b5009e8b28821c9ce576f2577fe85145d0bbddd5699"
+      },
+      "result": {
+        "path": "assets-src/spec007/images/rejected/dijkstra-the-spider-ten-legs.return.json",
+        "bytes": 1063,
+        "sha256": "a899b77393dcf8c86820594d4bfcc2e00cecedf7ecf91fdaff7c031bccb46b66"
+      },
+      "reason": "The second try. Two threads, but ten legs."
+    },
+    {
+      "image": {
+        "path": "assets-src/spec007/images/rejected/ripley.png",
+        "bytes": 2664556,
+        "sha256": "6da78efb75af375b5b577d6a0270e325a1e7a3dac9444ada9b12d80722e4afad"
+      },
+      "request": {
+        "path": "assets-src/spec007/images/rejected/ripley.request.json",
+        "bytes": 1494,
+        "sha256": "72881f88a9b6085e998198f5e340857c853d0e5696712b37de23fcb16bbfe1fc"
+      },
+      "result": {
+        "path": "assets-src/spec007/images/rejected/ripley.return.json",
+        "bytes": 1050,
+        "sha256": "1591477b7debaf7977a68d3648ef0009f3ac6c747d55082eaf1da1a244afe61f"
+      },
+      "reason": "Rows of human teeth and solid orange eyes. The figure in the room has a closed smile and dark eyes."
+    }
+  ],
+  "notice": {
+    "path": "assets-src/spec007/images/portraits.part-2.NOTICE.md",
+    "bytes": 1507,
+    "sha256": "d337f19def983ee0afff4c481c38aec272686b6da99444d3dbe5bedaf29ac05f"
+  },
+  "edition": [
+    {
+      "path": "src/presentation/wilderness/portraits.ts",
+      "bytes": 7664,
+      "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+    },
+    {
+      "path": "src/presentation/wilderness/portraits.css",
+      "bytes": 2266,
+      "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+    },
+    {
+      "path": "src/presentation/wilderness/portraits-2.json",
+      "bytes": 9388,
+      "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+    },
+    {
+      "path": "assets-src/spec007/images/export-portraits.mjs",
+      "bytes": 2593,
+      "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/record.py",
+      "bytes": 6470,
+      "sha256": "53c28cad789e06c6adf162c2334e472b728196b0fd07a66b7b74e338ae2cedae"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/data.py",
+      "bytes": 3928,
+      "sha256": "8d674246316e453e98a5412832324a602fbd5ba042db508c8c87d8bf553f2712"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/hook.mjs",
+      "bytes": 2050,
+      "sha256": "59db2e68a9a650d894e3f83afc4541ac85460954dceed0af5355321ab632c2a8"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/lines.mjs",
+      "bytes": 3899,
+      "sha256": "3add4b3e26878fc7ca64d3a9270677c6954b70e8a4062d5fa58fdf9a87499279"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/captions.mjs",
+      "bytes": 3918,
+      "sha256": "1ec515ff58368bfbd0c7112064950cbbe3301f00d40cc949964b51fc89293562"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/play.mjs",
+      "bytes": 7359,
+      "sha256": "fec1cad62fbb95a3178c4a4d9f8d81f95d0dd1a99bf23bc8fe49052e8c4c187a"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/faults.mjs",
+      "bytes": 11866,
+      "sha256": "0ae359a30f12ad0db56b103588b3b910b7d94fd036a6772a1a9c4ce81b84ae42"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/controls.mjs",
+      "bytes": 3619,
+      "sha256": "e245739b1557858b30f35545e746b33e0969e0aa51fd398ebca50c123c25de82"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/scene.mjs",
+      "bytes": 2395,
+      "sha256": "c1deee8a6f501033410f8da9d531549600b857c1daebd89758202863a0040cbf"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/touch.mjs",
+      "bytes": 3804,
+      "sha256": "a4f222db364aa1ea1505a856e7e80c54b00de8899858b140fe4d3df151572843"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/sheet.mjs",
+      "bytes": 2901,
+      "sha256": "57a02310380d7ddd6a7fcf0433401f2e7305dc886b889af299936d170ed10713"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/with-portraits.mjs",
+      "bytes": 906,
+      "sha256": "82ce562143ec4a65ccdb9e8f8982e15035331a2a82805b7b79126d5dff533f50"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/older.mjs",
+      "bytes": 4310,
+      "sha256": "fbe0169038b58a6cfc76832a92d5f2ea3869d78186bb9987e644973ccf298f22"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/older.sh",
+      "bytes": 1030,
+      "sha256": "b543adab16df17a96ad5af953f8b04eb31a1776114090521e867a7f5200ddc86"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/reprint.sh",
+      "bytes": 1035,
+      "sha256": "2560e69f80a67a1300714936ee3084c26d4aafbe9606343ed64e66ded7005c8f"
+    },
+    {
+      "path": "tests/presentation/wilderness/portraits.test.ts",
+      "bytes": 6490,
+      "sha256": "444ad97fb119d02c0eb55e1714294191914bd1b93f815cb74b95a93dd8f2d80b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/evidence/spec007/T187/part-2/export.txt",
+      "bytes": 2419,
+      "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+      "bytes": 413,
+      "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+      "bytes": 7852,
+      "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+      "bytes": 2870,
+      "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/play.txt",
+      "bytes": 8094,
+      "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+      "bytes": 6542,
+      "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+      "bytes": 860,
+      "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+      "bytes": 5580,
+      "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+      "bytes": 2415,
+      "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+      "bytes": 6386,
+      "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/older.txt",
+      "bytes": 11905,
+      "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+      "bytes": 545,
+      "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+      "bytes": 1221,
+      "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/views/both-parts.png",
+      "bytes": 1743842,
+      "sha256": "fb987e4ddc96ef4f611d57d0ce48017dd2cc6013854399a8dcf8d056d7299c60"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/views/pairs.png",
+      "bytes": 137931,
+      "sha256": "7d899b13e5a02a99865b90194ef0f0416b06bde4658c270efd4026b4c61317b3"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/views/sheet.png",
+      "bytes": 2743091,
+      "sha256": "fafb30324b520cc11722aff89be5c1a8f87c3f5a9f34439118c82d5188405df3"
+    },
+    {
+      "path": "docs/evidence/spec007/T187/part-2/views/thumbnails.png",
+      "bytes": 873166,
+      "sha256": "e94a1907bc7509dbc5ce956066e2ae8f104ec087e493ff35b6e48b33014821d2"
+    }
+  ],
+  "assets": [
+    {
+      "id": "spec007:PORTRAIT-harriet",
+      "title": "Harriet",
+      "characterId": "spec007:CHAR-harriet",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W03. Compendium in W03. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/harriet.png",
+        "bytes": 2804932,
+        "sha256": "5ff024c299cba26eae6c37ff59cbc589b2949c1e599957464c4a24cad466d782"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/harriet.webp",
+        "bytes": 31792,
+        "sha256": "206b310fa9f16a1942f309f821f91bda025ee35730c0985868846fd4ee1bb954"
+      },
+      "runtime": "assets/spec007/images/portraits/harriet.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/harriet.png",
+          "bytes": 2804932,
+          "sha256": "5ff024c299cba26eae6c37ff59cbc589b2949c1e599957464c4a24cad466d782"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/harriet.request.json",
+          "bytes": 1598,
+          "sha256": "504ef13e28ad8c3412ad5e396254d7c42123d4c98a543181627c02b10c76d4f0"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/harriet.return.json",
+          "bytes": 1051,
+          "sha256": "8c55d5934c132243bd60ca993c164f6ec10f0e0d2e2cd270c83fbea5a32b558a"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-victor-the-vrrp-vulture",
+      "title": "Victor the VRRP vulture",
+      "characterId": "spec007:CHAR-victor-the-vrrp-vulture",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W03. Compendium in W03. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/victor-the-vrrp-vulture.png",
+        "bytes": 2784035,
+        "sha256": "2449b6aa0896437ca14fdd8335c0e8ccf307a4b1b13b20758b4c00b3ac40ce55"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/victor-the-vrrp-vulture.webp",
+        "bytes": 36252,
+        "sha256": "ba5dc0cb81b0ac74af0133ab48d7cd0aa6cc2f36cec6f77e2b028eab6c75f634"
+      },
+      "runtime": "assets/spec007/images/portraits/victor-the-vrrp-vulture.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/victor-the-vrrp-vulture.png",
+          "bytes": 2784035,
+          "sha256": "2449b6aa0896437ca14fdd8335c0e8ccf307a4b1b13b20758b4c00b3ac40ce55"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/victor-the-vrrp-vulture.request.json",
+          "bytes": 1577,
+          "sha256": "1dd00083e877d2ba611c18486161ac733959e430f968d8ac1ab36840a567a397"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/victor-the-vrrp-vulture.return.json",
+          "bytes": 1066,
+          "sha256": "ae1b82f264e11d9c6a42550b8507f4cb6c714e0c15c4d2d4e2baf5e3ca51f989"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-barry-the-backhoe-beaver",
+      "title": "Barry the Backhoe Beaver",
+      "characterId": "spec007:CHAR-barry-the-backhoe-beaver",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W04. Compendium in W04. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/barry-the-backhoe-beaver.png",
+        "bytes": 2972563,
+        "sha256": "f641054c0252151f49b92215915773cca6bf1756a3549de719fe620c466765ae"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/barry-the-backhoe-beaver.webp",
+        "bytes": 43580,
+        "sha256": "8022ba7b231005da12eeb410d15c852289eb7fd983408b3231d721985fb2d554"
+      },
+      "runtime": "assets/spec007/images/portraits/barry-the-backhoe-beaver.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/barry-the-backhoe-beaver.png",
+          "bytes": 2972563,
+          "sha256": "f641054c0252151f49b92215915773cca6bf1756a3549de719fe620c466765ae"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/barry-the-backhoe-beaver.request.json",
+          "bytes": 1523,
+          "sha256": "955b3b5c8a0aa1aaf717d206c9be6181a839b257ead75534d55c3c088f644ad9"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/barry-the-backhoe-beaver.return.json",
+          "bytes": 1067,
+          "sha256": "236295972a3e59b0a1ea8761f7a20f8e57b3336a22b24a84d292b17ee8aef573"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-deputy-dai-the-bloodhound",
+      "title": "Deputy DAI the Bloodhound",
+      "characterId": "spec007:CHAR-deputy-dai-the-bloodhound",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W04. Compendium in W04. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/deputy-dai-the-bloodhound.png",
+        "bytes": 3021016,
+        "sha256": "78e08952b6a0c34f4c122031cbbe4e97b92daea46fa0ef26a7583a9937e51bc0"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/deputy-dai-the-bloodhound.webp",
+        "bytes": 33750,
+        "sha256": "5e3e7bb9aa2591e44966982a9a4a0ea7095142031bfcdcdf1408858b6346c7e2"
+      },
+      "runtime": "assets/spec007/images/portraits/deputy-dai-the-bloodhound.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/deputy-dai-the-bloodhound.png",
+          "bytes": 3021016,
+          "sha256": "78e08952b6a0c34f4c122031cbbe4e97b92daea46fa0ef26a7583a9937e51bc0"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/deputy-dai-the-bloodhound.request.json",
+          "bytes": 1526,
+          "sha256": "e1eea31a1f05461f617786cb0dfd93ed6f676e84d490adabaa67804c4133c121"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/deputy-dai-the-bloodhound.return.json",
+          "bytes": 1068,
+          "sha256": "7aeaf1a4bea18b3281d0e9731a495a37addeeadfc909b980e89a995bc2d9f431"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-hector-the-helpful-heron",
+      "title": "Hector the Helpful Heron",
+      "characterId": "spec007:CHAR-hector-the-helpful-heron",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in none. Compendium in W04. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/hector-the-helpful-heron.png",
+        "bytes": 2789854,
+        "sha256": "560d11d5fbbedaa5560230031830ac36f7d4ef7192ee8bdb1c1de0147ef81403"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/hector-the-helpful-heron.webp",
+        "bytes": 34852,
+        "sha256": "63acb93895de04eda92ba0f716408434ee0c04349e35893791919bacff49a9e1"
+      },
+      "runtime": "assets/spec007/images/portraits/hector-the-helpful-heron.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/hector-the-helpful-heron.png",
+          "bytes": 2789854,
+          "sha256": "560d11d5fbbedaa5560230031830ac36f7d4ef7192ee8bdb1c1de0147ef81403"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/hector-the-helpful-heron.request.json",
+          "bytes": 1542,
+          "sha256": "59cfe08d12ce83fcfd506fc2e65ae47d186972c48d9170f01d2ad5e7c8543141"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/hector-the-helpful-heron.return.json",
+          "bytes": 1068,
+          "sha256": "58fcc06e89499fc6101721fbe4be1f972a65f4cfc935c35743e776f0e839462f"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-sir-static",
+      "title": "Sir Static",
+      "characterId": "spec007:CHAR-sir-static",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W06. Compendium in W06, W22, W24. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/sir-static.png",
+        "bytes": 2888820,
+        "sha256": "1e20b49688a07f31137fbeb5a33fcca1f1364d4526c8046195681cd1d3c6dee9"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/sir-static.webp",
+        "bytes": 39906,
+        "sha256": "9d8762e2650187b910e6eb99a6bc25eaf53234c8c92545669e2e7867013b3077"
+      },
+      "runtime": "assets/spec007/images/portraits/sir-static.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/sir-static.png",
+          "bytes": 2888820,
+          "sha256": "1e20b49688a07f31137fbeb5a33fcca1f1364d4526c8046195681cd1d3c6dee9"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/sir-static.request.json",
+          "bytes": 1541,
+          "sha256": "acd6d43ebc3fe201d6b64dce48f6e114bbc8247b039b99c772c2f0f1485f1316"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/sir-static.return.json",
+          "bytes": 1053,
+          "sha256": "10502ff4a460d3d26f1769afdbefbf6afb205d1e993d5678dc2a7aaa6e10df5b"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-biff-the-hummingbird",
+      "title": "Biff the hummingbird",
+      "characterId": "spec007:CHAR-biff-the-hummingbird",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W06. Compendium in W06, W24. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/biff-the-hummingbird.png",
+        "bytes": 2822281,
+        "sha256": "a19c856a07ad752c8e6a15550ca3670d519e13816dcf7c602afef0c3e183f80c"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/biff-the-hummingbird.webp",
+        "bytes": 33112,
+        "sha256": "4f2f77a244313589e9395266389eb43ef744a0d5826d52ba4147861e0f82be9c"
+      },
+      "runtime": "assets/spec007/images/portraits/biff-the-hummingbird.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/biff-the-hummingbird.png",
+          "bytes": 2822281,
+          "sha256": "a19c856a07ad752c8e6a15550ca3670d519e13816dcf7c602afef0c3e183f80c"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/biff-the-hummingbird.request.json",
+          "bytes": 1572,
+          "sha256": "68eb0fac6f769aa1df6156860ed6da180ddc942ecb4ef4c9b9f06705dad814a1"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/biff-the-hummingbird.return.json",
+          "bytes": 1064,
+          "sha256": "7314bfae387dfe239abbafda85c536c99b8aa6c657baa8826b4d15dfd39faf9e"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-ripley",
+      "title": "Ripley",
+      "characterId": "spec007:CHAR-ripley",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W07. Compendium in W07. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/ripley.png",
+        "bytes": 2673640,
+        "sha256": "90d22dffd03895d081554dba77a36e4cbccfe8464091f494bcc48a951ef077a2"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/ripley.webp",
+        "bytes": 34654,
+        "sha256": "8de6c6e0231fd80a12e502660eb0dc6bc2e1b44ff850cf32e7e8461fd685fcad"
+      },
+      "runtime": "assets/spec007/images/portraits/ripley.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/ripley.png",
+          "bytes": 2673640,
+          "sha256": "90d22dffd03895d081554dba77a36e4cbccfe8464091f494bcc48a951ef077a2"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/ripley.request.json",
+          "bytes": 1688,
+          "sha256": "0675d44aba517f834e6cd85c21ab2dbb49ea937366c692baf3b6778dd24aba15"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/ripley.return.json",
+          "bytes": 1050,
+          "sha256": "b2ed25eafdeac3d47bbcadf7cbbc908a541b38ae449bc1dc96c82e2a49163dd0"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-prince-ripley-ii",
+      "title": "Prince Ripley II",
+      "characterId": "spec007:CHAR-prince-ripley-ii",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W08. Compendium in W08. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/prince-ripley-ii.png",
+        "bytes": 2763988,
+        "sha256": "b16978454d55ac6b5e5d1cb1b83cb3f4f0c998d8594af41721e3e03b95452e76"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/prince-ripley-ii.webp",
+        "bytes": 35428,
+        "sha256": "820b66711cc637d515f4dfc4caa82d7b3ca44e6f9b68ae0a768f953d828b9caa"
+      },
+      "runtime": "assets/spec007/images/portraits/prince-ripley-ii.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/prince-ripley-ii.png",
+          "bytes": 2763988,
+          "sha256": "b16978454d55ac6b5e5d1cb1b83cb3f4f0c998d8594af41721e3e03b95452e76"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/prince-ripley-ii.request.json",
+          "bytes": 1604,
+          "sha256": "006fb85310187da9f697cc1b5203d8f8eb015bc5bc0e7cc034d9a888a949ed2f"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/prince-ripley-ii.return.json",
+          "bytes": 1059,
+          "sha256": "7dc8fe626bec6b062c90d43728be2c49796cbf39b911b3becbc34fdbf08f9eb8"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-professor-osprey",
+      "title": "Professor Osprey",
+      "characterId": "spec007:CHAR-professor-osprey",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W09, W22. Compendium in W09, W22. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/professor-osprey.png",
+        "bytes": 3257683,
+        "sha256": "44bac0221a99f524251c10033c276f4b55a16ea6bdfde6b48e8106864af4064d"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/professor-osprey.webp",
+        "bytes": 42918,
+        "sha256": "8b0007e69f16cc775b26b32abc723e4a9068c6ccfc060c5ea21ea787fea644c9"
+      },
+      "runtime": "assets/spec007/images/portraits/professor-osprey.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/professor-osprey.png",
+          "bytes": 3257683,
+          "sha256": "44bac0221a99f524251c10033c276f4b55a16ea6bdfde6b48e8106864af4064d"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/professor-osprey.request.json",
+          "bytes": 1544,
+          "sha256": "e1827f30e0b60aa4d6c1b10d805d920c25f80da8cb67984458d94d6bfa08e198"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/professor-osprey.return.json",
+          "bytes": 1060,
+          "sha256": "d2911b42e82959bdb83111213709f4b7769d98186b40f6ef85290eb4c0b9a65e"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-dijkstra-the-spider",
+      "title": "Dijkstra the spider",
+      "characterId": "spec007:CHAR-dijkstra-the-spider",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W09, W22. Compendium in W09, W22, W24. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/dijkstra-the-spider.png",
+        "bytes": 2870065,
+        "sha256": "41c249bcac57337dc35392e0ae70750794e53fc17f8cfe9549f37674fb9ca313"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/dijkstra-the-spider.webp",
+        "bytes": 37812,
+        "sha256": "0a452eec9c95aeda246729bb9e8ad807e57562f70f37d5f8f8b1d8cd30863cc8"
+      },
+      "runtime": "assets/spec007/images/portraits/dijkstra-the-spider.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/dijkstra-the-spider.png",
+          "bytes": 2870065,
+          "sha256": "41c249bcac57337dc35392e0ae70750794e53fc17f8cfe9549f37674fb9ca313"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/dijkstra-the-spider.request.json",
+          "bytes": 2058,
+          "sha256": "86569bd22cb59cd99d70172ce349c29c01983273b23c5888d4b125af86fcee40"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/dijkstra-the-spider.return.json",
+          "bytes": 1062,
+          "sha256": "0ea487160fad48066965954794544be25db3e2eab3cf4ed8ce84f2551fd8a9fc"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-dora-the-dr-dragon",
+      "title": "Dora the DR dragon",
+      "characterId": "spec007:CHAR-dora-the-dr-dragon",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W10. Compendium in W10. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/dora-the-dr-dragon.png",
+        "bytes": 2715009,
+        "sha256": "72b075835d7f89c00ce3dcc1dc19b8a4911e0fd2a6b9755f43e40ed01aaf707c"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/dora-the-dr-dragon.webp",
+        "bytes": 28978,
+        "sha256": "7783a118e65e293bf25db756c3f29d7679c8e1a6865780818a703b0d22398caf"
+      },
+      "runtime": "assets/spec007/images/portraits/dora-the-dr-dragon.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/dora-the-dr-dragon.png",
+          "bytes": 2715009,
+          "sha256": "72b075835d7f89c00ce3dcc1dc19b8a4911e0fd2a6b9755f43e40ed01aaf707c"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/dora-the-dr-dragon.request.json",
+          "bytes": 1512,
+          "sha256": "a27053cc0c39352ae1499ebd545495346a661bb96196bff5cd80d14815e9a1f0"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/dora-the-dr-dragon.return.json",
+          "bytes": 1061,
+          "sha256": "759133d5abae05e54ff38373b33336f240e5567e64ceb1302f52bdea2443083f"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-abraham-the-abr-ram",
+      "title": "Abraham the ABR ram",
+      "characterId": "spec007:CHAR-abraham-the-abr-ram",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W10. Compendium in W10. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/abraham-the-abr-ram.png",
+        "bytes": 3149343,
+        "sha256": "19442842d99e2178cb5aae514950ae5cadf18ff96bb7a3d8b1a3385e9ce03d34"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/abraham-the-abr-ram.webp",
+        "bytes": 41816,
+        "sha256": "869aef6521672b00d39368b82c649b3695e8522886bac871a6bc29296f53df73"
+      },
+      "runtime": "assets/spec007/images/portraits/abraham-the-abr-ram.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/abraham-the-abr-ram.png",
+          "bytes": 3149343,
+          "sha256": "19442842d99e2178cb5aae514950ae5cadf18ff96bb7a3d8b1a3385e9ce03d34"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/abraham-the-abr-ram.request.json",
+          "bytes": 1528,
+          "sha256": "87bd476b3119f45720ba72a45477e73418ba5204516f1699071c5cdcac3f6557"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/abraham-the-abr-ram.return.json",
+          "bytes": 1063,
+          "sha256": "a512176b28ef18403597fe9c4ce0caf8a3262ab462479f4e2887d0481071d7bd"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-zero-the-white-stag",
+      "title": "Zero the White Stag",
+      "characterId": "spec007:CHAR-zero-the-white-stag",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W10. Compendium in W10. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/zero-the-white-stag.png",
+        "bytes": 2586383,
+        "sha256": "bcc0b328f6f356b3a2f986c7b9f100206f8e2f360c4c387e71d007d3e079cd18"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/zero-the-white-stag.webp",
+        "bytes": 28064,
+        "sha256": "c3edb9d8a8a57316182badce1407bc6834917cdbdf4d987715ee2fed8e250a88"
+      },
+      "runtime": "assets/spec007/images/portraits/zero-the-white-stag.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/zero-the-white-stag.png",
+          "bytes": 2586383,
+          "sha256": "bcc0b328f6f356b3a2f986c7b9f100206f8e2f360c4c387e71d007d3e079cd18"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/zero-the-white-stag.request.json",
+          "bytes": 1544,
+          "sha256": "29e374ddcd82e22d2f0827c9a3ed5c4f7b8ccd6005973ed2bb9a68bf3f688dbb"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/zero-the-white-stag.return.json",
+          "bytes": 1063,
+          "sha256": "ff91b7886c332118c22d653b691422e2d7c2c362b4f343e4c11eafcd619f9f98"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:PORTRAIT-eddie-the-eigrp-kangaroo",
+      "title": "Eddie the EIGRP kangaroo",
+      "characterId": "spec007:CHAR-eddie-the-eigrp-kangaroo",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "Generated from a written description. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W11. Compendium in W11, W22, W24. Party and Voices wherever the lists name the character.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/eddie-the-eigrp-kangaroo.png",
+        "bytes": 2723971,
+        "sha256": "c6452ce8c056ea387aacbd8267bb67d7414b5479e8b0f06941b5b68d7c66efc2"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/portraits/eddie-the-eigrp-kangaroo.webp",
+        "bytes": 36262,
+        "sha256": "fdfb9f05d0290b1737e5491da3b089cc2659ed7cc01cd9e0611d482594a3fa55"
+      },
+      "runtime": "assets/spec007/images/portraits/eddie-the-eigrp-kangaroo.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/portraits/eddie-the-eigrp-kangaroo.png",
+          "bytes": 2723971,
+          "sha256": "c6452ce8c056ea387aacbd8267bb67d7414b5479e8b0f06941b5b68d7c66efc2"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/eddie-the-eigrp-kangaroo.request.json",
+          "bytes": 1530,
+          "sha256": "72987e8c63db391f0e01970e2ecc44a0866af9e3e540573f15bbeb6840251a71"
+        },
+        {
+          "path": "assets-src/spec007/images/portraits/eddie-the-eigrp-kangaroo.return.json",
+          "bytes": 1068,
+          "sha256": "a21545220146571d11179868420838932d2a50c7de0f7393ef4656884df93197"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    }
+  ],
+  "additional": [
+    {
+      "id": "spec007:VARIANT-sir-static-ipv6",
+      "title": "Citadel mason",
+      "characterId": "spec007:CHAR-sir-static",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "New painting from a written description. Not an edit of the ordinary portrait. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in none. Compendium in W22. Only in those rooms.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/sir-static.png",
+        "bytes": 2888820,
+        "sha256": "1e20b49688a07f31137fbeb5a33fcca1f1364d4526c8046195681cd1d3c6dee9"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/variants/sir-static-ipv6.webp",
+        "bytes": 44238,
+        "sha256": "72c00f1b73461ba41af86493e06c7ec44e308a9a4081c7ff8e0d009fd58ff6b7"
+      },
+      "runtime": "assets/spec007/images/variants/sir-static-ipv6.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/variants/sir-static-ipv6.png",
+          "bytes": 3094215,
+          "sha256": "ad4086edc7244cdffba0a405695587f9d24d0cabb7a35cdeb4bf00f864bc2fe2"
+        },
+        {
+          "path": "assets-src/spec007/images/variants/sir-static-ipv6.request.json",
+          "bytes": 1721,
+          "sha256": "1c657cd943b602b0c467d497127b5822307003aeaa12a12298efdf89f9a15cd1"
+        },
+        {
+          "path": "assets-src/spec007/images/variants/sir-static-ipv6.return.json",
+          "bytes": 1059,
+          "sha256": "b44af4441d6b4ef60c272a3dd4c60d592454984e15da6bbba03b4e587713f07d"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    },
+    {
+      "id": "spec007:VARIANT-eddie-the-eigrp-kangaroo-ipv6",
+      "title": "Highland crystal guide",
+      "characterId": "spec007:CHAR-eddie-the-eigrp-kangaroo",
+      "rights": "image",
+      "author": "John Capobianco / Network Quest",
+      "method": "New painting from a written description. Not an edit of the ordinary portrait. No image was sent. Prompt and selection by Claude.",
+      "placement": "Beside the character's lines in W22. Compendium in W22. Only in those rooms.",
+      "source": {
+        "path": "assets-src/spec007/images/portraits/eddie-the-eigrp-kangaroo.png",
+        "bytes": 2723971,
+        "sha256": "c6452ce8c056ea387aacbd8267bb67d7414b5479e8b0f06941b5b68d7c66efc2"
+      },
+      "export": {
+        "path": "public/assets/spec007/images/variants/eddie-the-eigrp-kangaroo-ipv6.webp",
+        "bytes": 40320,
+        "sha256": "fa04257f31c8a620695c88bb19fa1fcbdc0f2d2a3eb6000a2e8af7b7a0ccd3e3"
+      },
+      "runtime": "assets/spec007/images/variants/eddie-the-eigrp-kangaroo-ipv6.webp",
+      "pixels": {
+        "original": [
+          1248,
+          1248
+        ],
+        "export": [
+          384,
+          384
+        ]
+      },
+      "alpha": false,
+      "inputs": [
+        {
+          "path": "assets-src/spec007/images/variants/eddie-the-eigrp-kangaroo-ipv6.png",
+          "bytes": 2804063,
+          "sha256": "28d5a4a8d41238fa400e77b263c582a61ebb7d497e1eef8ee8c8c9ab4b5125ac"
+        },
+        {
+          "path": "assets-src/spec007/images/variants/eddie-the-eigrp-kangaroo-ipv6.request.json",
+          "bytes": 1596,
+          "sha256": "d306b8a03ff9279ac73a168a0f2bc3658af93eb9850ec1258add92dc4f0552ba"
+        },
+        {
+          "path": "assets-src/spec007/images/variants/eddie-the-eigrp-kangaroo-ipv6.return.json",
+          "bytes": 1073,
+          "sha256": "7774009f2d1d531a9cca22fc301519c6f14dca92c9fd73eddfbb29b092bad984"
+        },
+        {
+          "path": "assets-src/spec007/images/export-portraits.mjs",
+          "bytes": 2593,
+          "sha256": "23637f70ef2b6efb0fd941c10a530c124a8e2ac9d1fb8be36b96541ebb1234b8"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.ts",
+          "bytes": 7664,
+          "sha256": "c8ff564a0264f106eeed767a0f883586fd1c5668e080f525698a677c88215a8a"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits.css",
+          "bytes": 2266,
+          "sha256": "7832ed0370f8d7d05b7c883258eefc58f56537ad805489345cd659ff2331e680"
+        },
+        {
+          "path": "src/presentation/wilderness/portraits-2.json",
+          "bytes": 9388,
+          "sha256": "24cfe9305c117374ef4798cdfba17f79dab9d9fcf00ec14e345db62c9a1d4f28"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/evidence/spec007/T187/part-2/export.txt",
+          "bytes": 2419,
+          "sha256": "4dfb19071463eac552f1859d4b1e17f0433ceda1d6f7297261c81e4c7afca7b4"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/likeness.txt",
+          "bytes": 413,
+          "sha256": "c76e0cbf09dccaf5945ed40ef20e9d825209f73fe144801bb17f2ba4da49c02f"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/lines.txt",
+          "bytes": 7852,
+          "sha256": "e52bf9a63443af46254b63644a4eca49702529abb69b95a0284a6bdd3f957f78"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/captions.txt",
+          "bytes": 2870,
+          "sha256": "b04e3004a37578993c8cf37d3effa11cad7b2960d9412a3e4b1a6665c0d64324"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/play.txt",
+          "bytes": 8094,
+          "sha256": "f72304fd63e08548fdfcd7e185dccf357021e159f2f3a2748ed6e82207802c91"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/faults.txt",
+          "bytes": 6542,
+          "sha256": "96049a08b754bec94f5a5570d848d2952eb0067d1f520b1a1ec869dde21809d7"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/controls.txt",
+          "bytes": 860,
+          "sha256": "d4fe85c7abf13a4c2884312e8dd1cffc7404c7e41931d6bde36e6d5092b9bbfe"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/scene.txt",
+          "bytes": 5580,
+          "sha256": "519e2bc513a3c45cc010e6c3b256a98446075b73671641eafa9f5dd5e8b4e703"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/touch.txt",
+          "bytes": 2415,
+          "sha256": "f2e1ba9ed3966969edb5b78a3a4af90d9dd4aba2d9bf223ebb4764ab43f4b16a"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/voice-rows.txt",
+          "bytes": 6386,
+          "sha256": "44babf4d9603785a3a1dcfe4b52b60672c0e16c9ace18e135c71b6ea9fa417fc"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/older.txt",
+          "bytes": 11905,
+          "sha256": "06262e7412f0ff554effadeb795f511724578018b58532d1e997f0889bf09dfb"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/tests.txt",
+          "bytes": 545,
+          "sha256": "8f6a3e9a4ca1315da11c838e39bcb6ecc4ecc1b27578279d3c23887098b6b773"
+        },
+        {
+          "path": "docs/evidence/spec007/T187/part-2/attempts.txt",
+          "bytes": 1221,
+          "sha256": "db2532b916a0e9fb00838764c12076b008896d8b4118890ff46ff76bdc0bcb09"
+        }
+      ],
+      "review": "Pending. The project owner decides."
+    }
+  ]
+}
