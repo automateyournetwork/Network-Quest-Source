@@ -216,3 +216,11 @@
   .post-header .city-dial { flex-direction:column; padding:.2em 0 0; gap:.15em; }
   .post-room .post-header .city-view { margin:0; max-width:100%; }
 }
+/* Keep the shortcut beside its reading. A line for the key alone can push
+   the bottom of the focused plaque behind the caption at double text. */
+@container canopy (width <= 16em) {
+  .post-room .post-object .post-noun { display:block; }
+  .post-object .canopy-key { margin:0 .4em 0 0; }
+  .post-object .post-mark { display:inline; }
+  .post-room .post-object:focus-visible .post-plaque { outline-offset:1px; }
+}

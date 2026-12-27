@@ -181,6 +181,22 @@ test.describe('Ordinary build and the in-memory edition', () => {
     }
     await page.getByRole('slider', { name: 'Text size', exact: true }).fill('2');
     await escape(page);
+    if (level === 2) {
+      await page.setViewportSize({ width: 320, height: 568 });
+      const bench = page.locator('.city-scroll .post-object[aria-keyshortcuts="3"]');
+      await tabTo(page, bench);
+      await expect(bench).toBeFocused();
+      // Check the first landing, while the transient caption still takes space.
+      const clearance = await bench.locator('.post-plaque').evaluate(plaque => {
+        const pane = plaque.closest('.city-scroll')!.getBoundingClientRect();
+        const box = plaque.getBoundingClientRect();
+        const style = getComputedStyle(plaque);
+        const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        return Math.min(box.top - pane.top, pane.bottom - box.bottom) - ring;
+      });
+      expect(clearance).toBeGreaterThanOrEqual(0);
+      await expect(bench.locator('.post-mark')).toBeInViewport({ ratio: 1 });
+    }
     const read = button(page, 'Read full caption');
     const full = page.getByRole('dialog', { name: 'Full caption', exact: true });
     for (const [width, height] of [[320, 640], [390, 844], [640, 360]] as const) {
