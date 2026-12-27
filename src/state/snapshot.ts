@@ -43,6 +43,7 @@ export function advanceDirtyGeneration(current: DirtyGeneration): DirtyGeneratio
 export function captureSafeSnapshot(state: ReducerState, validator: SaveValidator): SnapshotCaptureResult {
   if (state.control.pending) return { ok: false, code: 'transition-pending', path: '/control/pending' };
   const { runtime } = state;
+  if (runtime.wilderness) return { ok: false, code: 'content-version', path: '/wilderness' };
   if (hasVisitedIronCity(runtime.game)) return { ok: false, code: 'content-version', path: '/game/ironCity' };
   const capturedGeneration = runtime.persistence.dirtyGeneration, clientGeneration = runtime.auth.clientGeneration;
   if (!validGeneration(capturedGeneration) || !validGeneration(clientGeneration)) return { ok: false, code: 'generation', path: '/persistence/dirtyGeneration' };
@@ -56,6 +57,7 @@ export type SlotCapture = Omit<SnapshotCapture, 'snapshot'> & { readonly snapsho
 
 export function captureSlotSnapshot(state: ReducerState, validator: SaveValidator, campaignWrites = false): Exclude<SnapshotCaptureResult, { ok: true }>
   | { readonly ok: true; readonly capture: SlotCapture } {
+  if (state.runtime.wilderness) return { ok: false, code: 'content-version', path: '/wilderness' };
   const { game, activity, persistence, auth, cityCampaign, cityDecisionPending } = state.runtime;
   if (state.control.pending || state.runtime.cityArrivalPending || cityDecisionPending) return { ok: false, code: 'transition-pending', path: '/activity' };
   if (!game || !activity) return { ok: false, code: 'safe-state', path: '/activity' };

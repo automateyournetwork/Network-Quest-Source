@@ -5,6 +5,10 @@ import { chapters } from './reference';
 import { createRoomIndex } from './room-index';
 import { networkMap } from './network-map';
 import { cityBench } from './bench';
+import { manualEdition } from '../edition';
+
+// Match Volume I: the desktop guide has no web game to open.
+if (manualEdition() === 'desktop') document.getElementById('open-game')?.remove();
 
 bindReader('iron-city', door.to, createRoomIndex, [
   ...chapters.slice(0, 3),

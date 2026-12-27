@@ -1,0 +1,95 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-harbor { background:#24384c; }
+.nq-harbor header {
+  border-color:#f6c78a;
+  background:linear-gradient(#25465a,#0c2535);
+  box-shadow:inset 0 0 0 2px #162332,0 3px 10px #101525ad;
+}
+.nq-game .nq-harbor .nq-runes-actions button {
+  width:max-content;
+  max-width:22%;
+  background:linear-gradient(#214d58,#102237);
+  border-color:#f6c78a;
+  justify-content:center;
+}
+.nq-game .nq-harbor .nq-runes-actions :is(button:hover,button:focus-visible,[data-place=router]) {
+  color:#241629;
+  background:linear-gradient(#fff2bf,#f4b166);
+  border-color:#ffe8b3;
+}
+.nq-harbor :is([data-place=docket],[data-place=router],[data-place=quarter],[data-place=pair]) { top:91%; }
+.nq-harbor [data-place=docket] { left:14%; }
+.nq-harbor [data-place=router] { left:38%; grid-column:1/-1; }
+.nq-harbor [data-place=quarter] { left:62%; }
+.nq-harbor [data-place=pair] { left:86%; }
+.nq-harbor [data-place=count] { left:13%; top:39%; }
+.nq-harbor [data-place=ship] { left:86%; top:13%; }
+.nq-harbor[data-stop=docket] .travellers { transform:translateX(-390px); }
+.nq-harbor[data-stop=router] .travellers { transform:translateX(-150px); }
+.nq-harbor[data-stop=quarter] .travellers { transform:translateX(136px); }
+.nq-harbor[data-stop=pair] .travellers { transform:translateX(416px); }
+.nq-harbor[data-stop=count] .travellers { transform:translateX(-520px); }
+.nq-harbor[data-stop=ship] .travellers { transform:translateX(315px); }
+.nq-harbor:not([data-out=true]) .out-light,
+.nq-harbor:not([data-reply=true]) .reply-light,
+.nq-harbor:not([data-filed=true]) .filed,
+.nq-harbor:not([data-globe=true]) .globe { display:none; }
+.nq-game .nq-harbor header button { margin-top:.4em; min-height:44px; background:#153647; color:#fff2ca; }
+.nq-harbor-reader .nq-harbor-fields {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13em,100%),1fr)); gap:.75em;
+  padding:.7em 0;
+}
+.nq-harbor-fields label { display:flex; flex-direction:column; justify-content:end; gap:.25em; color:#ffdfaa; min-width:0; }
+.nq-game .nq-harbor-fields select {
+  width:100%; min-height:44px; padding:.25em; font:inherit;
+  color:#fff3cf; background:#0d252c; border:1px solid #99c9ca; border-radius:.25em;
+}
+.nq-harbor-reader details {
+  padding-inline:.5em; border-left:3px solid #87bec3; background:#0b242b;
+}
+.nq-harbor-reader summary { font-weight:bold; }
+.nq-game .nq-harbor-reader > button[aria-haspopup=dialog] {
+  background:#ffda96; color:#1d2130;
+}
+.nq-game .nq-harbor-reader :is(select,button,summary):focus-visible {
+  outline:3px solid #ffe29e; outline-offset:2px;
+}
+.nq-harbor-reader :is(button,select) { overflow-wrap:anywhere; }
+.nq-cargo {
+  display:flex; flex-wrap:wrap; padding:0; margin:.7em 0; gap:.4em; list-style:none;
+}
+.nq-cargo li {
+  background:linear-gradient(#ffe5a9,#e6ad69); color:#19162a; border:2px solid #f5ca84;
+  border-radius:.5em .5em .25em .25em; box-shadow:inset 0 0 0 2px #803e2c; font:bold 1.25em Georgia,serif;
+  text-align:center; padding:.5em .8em;
+}
+.nq-game .nq-harbor-warning {
+  padding:1em; margin:auto; width:min(42em,95%); max-width:calc(100% - .5em);
+  max-height:calc(100dvh - 1em); overflow:auto; overscroll-behavior:contain;
+  color:#fff0d0; background:linear-gradient(145deg,#24384c,#0a222c);
+  border:2px solid #edb16d; border-radius:.5em; box-shadow:0 1em 3em #081423b0,inset 0 0 0 3px #142338;
+  font:inherit; line-height:1.45;
+}
+.nq-harbor-warning::backdrop { background:#061321dc; }
+.nq-harbor-warning header {
+  display:flex; flex-wrap:wrap; gap:.6em; justify-content:space-between; align-items:center;
+  padding-bottom:.65em; border-bottom:1px solid #cd9456;
+}
+.nq-harbor-warning h2 { margin:0; color:#ffdd9d; font:bold 1.25em Georgia,serif; }
+.nq-game .nq-harbor-warning button {
+  background:#183042; color:#fff1ce; font-weight:bold; border:1px solid #ffd692; min-height:46px;
+}
+.nq-game .nq-harbor-warning header button { background:#ffdc98; color:#231635; }
+.nq-game .nq-harbor-warning button:focus { outline:3px solid #fff8d5; outline-offset:3px; }
+/* The illustrated labels return with the text view and the 3D fallback. */
+.nq-harbor.nq-scenery .nq-scenery-row { --label-width: min(16%, 36cqh); }
+@container frame (width < 56em) {
+  .nq-harbor .nq-runes-actions { grid-template-columns:repeat(auto-fit,minmax(min(9em,100%),1fr)); }
+  .nq-game .nq-harbor .nq-runes-actions button { width:100%; max-width:100%; }
+}
+@container frame (width < 25em) {
+  .nq-harbor header { padding-inline:.4em; }
+  .nq-harbor .nq-runes-actions { gap:.25em; }
+  .nq-game .nq-harbor-warning { padding:.65em; }
+  .nq-game .nq-harbor-fields select { font-size:.88em; }
+}

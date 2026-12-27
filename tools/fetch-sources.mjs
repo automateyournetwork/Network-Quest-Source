@@ -31,12 +31,14 @@ const sourceDocuments = new Set(["NOTICE", "LICENSE", "LICENSE-ASSETS", "assets-
 const privateName = /^(?:private(?:-data)?|secrets?|credentials?|operator(?:-records)?|sessions?|player-data|backups?)(?:\.|$)/i;
 const reservedDevice = /^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i;
 
-function publicSourcePath(path) {
+function publicSourcePath(path, wilderness) {
   if (typeof path !== "string" || !/^[a-zA-Z0-9_./-]+$/.test(path)) return false;
   const parts = path.split("/");
   const named = cityNamedExceptions.has(path);
   if (parts.some((part, i) => !part || part.startsWith(".") || part.endsWith(".") ||
       (privateName.test(part) && !(named && i === parts.length - 1)) || reservedDevice.test(part))) return false;
+  // Only the complete, pinned Wilderness index can name cover art or public exports.
+  if (wilderness) return /^(?:assets-src\/(?:arcade|spec007)|public\/assets\/spec007)\//.test(path);
   if (sourceDocuments.has(path)) return true;
   if (parts[0] === "assets-src" && parts[1] === "spec002" &&
       (parts.length === 3 || citySourceDirectories.has(parts[2]) && parts.length >= 4)) {
@@ -49,14 +51,14 @@ function publicSourcePath(path) {
     /^content\/spec001\/presentation\/R\d{2}\.json$/.test(path);
 }
 
-function validateIndex(index) {
+function validateIndex(index, wilderness) {
   if (index.schemaVersion !== 1 || index.repository !== repository || typeof index.revision !== "string" ||
       !/^[0-9a-f]{40}$/.test(index.revision) || !Array.isArray(index.files) || !index.files.length) {
     throw Error("Invalid source index or repository revision");
   }
   const names = new Map();
   for (const { path, sha256, bytes } of index.files) {
-    if (!publicSourcePath(path) || typeof sha256 !== "string" || !/^[0-9a-f]{64}$/.test(sha256) ||
+    if (!publicSourcePath(path, wilderness) || typeof sha256 !== "string" || !/^[0-9a-f]{64}$/.test(sha256) ||
         !Number.isSafeInteger(bytes) || bytes < 0) throw Error(`Invalid source index entry: ${path}`);
     let current = "";
     const parts = path.split("/");
@@ -180,8 +182,10 @@ async function main() {
   const modes = ["list", "audit", "verify"].filter(key => values[key]);
   if (modes.length > 1) throw Error("Choose one action");
   const mode = modes[0] ?? "fetch";
-  const index = JSON.parse(await readFile(values.index ? resolve(values.index) : indexFile, "utf8"));
-  validateIndex(index);
+  const raw = await readFile(values.index ? resolve(values.index) : indexFile);
+  const index = JSON.parse(raw.toString('utf8'));
+  const wilderness = createHash('sha256').update(raw).digest('hex') === '069937f63e419e9993fe55ad028d68bbb834e356ecf3cc6fdfcc821883f3b1ac';
+  validateIndex(index, wilderness);
   const wanted = new Set(values.path);
   const files = wanted.size ? index.files.filter(file => wanted.has(file.path)) : index.files;
   if (wanted.size && files.length !== wanted.size) {

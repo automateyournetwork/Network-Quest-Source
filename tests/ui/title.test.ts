@@ -4,6 +4,8 @@ import { createIntroductionRuntime, startIntroduction } from '../../src/app/adve
 import { createTitleController } from '../../src/ui/title';
 import { createReducerState } from '../../src/state/reducer';
 import type { RuntimeState, SaveSummary } from '../../src/state/types';
+import { admitWildernessCampaign } from '../../src/state/wilderness/postern';
+import postern from '../../specs/007-network-endless-wilderness/contracts/examples/campaign-postern.json' with { type: 'json' };
 import { registry, q } from './inventory-fixture';
 
 function fixture(runtime = createIntroductionRuntime()) {
@@ -67,5 +69,98 @@ describe('T029 title lifecycle and honest persistence boundary', () => {
     expect(f.title.project().panel).toBe('none'); f.state = { ...f.state, runtime: { ...f.state.runtime, ui: { ...f.state.runtime.ui!, panel: 'none' } } };
     expect(f.title.project().panel).toBe('invitation'); f.title.act('settings'); expect(f.title.project().panel).toBe('settings');
     f.title.act('cancel'); expect(f.title.project().panel).toBe('invitation');
+  });
+});
+
+describe('Level 3 save from the title (three-realm slot)', () => {
+  const wilderness = admitWildernessCampaign(postern as unknown as NonNullable<RuntimeState['wilderness']>)!;
+  const signedIn = (): RuntimeState => ({ ...createIntroductionRuntime(), wilderness, auth: { status: 'authenticated', provider: 'github',
+    displayName: 'Synthetic traveler', csrfToken: 'c'.repeat(43) as never, clientGeneration: 0 as never, expiresAt: '2026-12-24T12:00:00Z' as never } });
+  function level3(runtime: RuntimeState, services?: Parameters<typeof createTitleController>[0]['services']) {
+    const state = createReducerState(runtime), changed = vi.fn();
+    return { changed, title: createTitleController({ getState: () => state, start: () => true, changed, ...(services && { services }) }) };
+  }
+  const services = (extra: object = {}) => ({ available: true, save: vi.fn(), continue: vi.fn(), signIn: vi.fn(), ...extra });
+
+  it('opens the Expedition register for a signed-in player and does not touch the earlier-level save', () => {
+    const expedition = vi.fn(), base = services({ expedition });
+    const f = level3(signedIn(), base);
+    expect(f.title.project()).toMatchObject({ hasAdventure: false, expeditionInTab: true });
+    f.title.act('save');
+    expect(expedition).toHaveBeenCalledOnce();
+    expect(base.save).not.toHaveBeenCalled();
+    expect(f.title.project().message).toBe('');
+    f.title.act('review-slot');
+    expect(expedition).toHaveBeenCalledTimes(2);
+  });
+
+  it('invites a guest to sign in instead of refusing, and never claims a save was made', () => {
+    const guest: RuntimeState = { ...createIntroductionRuntime(), wilderness };
+    const expedition = vi.fn();
+    const f = level3(guest, services({ expedition }));
+    f.title.act('save');
+    expect(f.title.project().panel).toBe('invitation');
+    expect(expedition).not.toHaveBeenCalled();
+    expect(f.title.project().message).not.toContain('stays in this tab');
+  });
+
+  it('says plainly when this connection cannot save at all', () => {
+    const f = level3(signedIn());
+    f.title.act('save');
+    expect(f.title.project().message).toBe('Account saving is unavailable on this connection. This adventure remains in memory.');
+    const noExpedition = level3(signedIn(), services());
+    noExpedition.title.act('save');
+    expect(noExpedition.title.project().message).toContain('stays in this tab on this connection');
+  });
+
+  it('leaves the Level 1 and 2 save path untouched when Level 3 was never opened', () => {
+    const base = services({ expedition: vi.fn() });
+    const runtime = startIntroduction({ ...createIntroductionRuntime(), auth: signedIn().auth }, registry);
+    const f = level3(runtime, base);
+    f.title.act('save');
+    expect(base.save).toHaveBeenCalledOnce();
+    expect((base as unknown as { expedition: ReturnType<typeof vi.fn> }).expedition).not.toHaveBeenCalled();
+  });
+});
+
+describe('preparing the city without surrendering the current adventure', () => {
+  function setup() {
+    let state = createReducerState(startIntroduction(createIntroductionRuntime(), registry));
+    const startLevelTwo = vi.fn(() => true);
+    let resolve!: () => void, reject!: () => void;
+    const download = new Promise<void>((yes, no) => { resolve = yes; reject = no; });
+    const title = createTitleController({ getState: () => state, start: () => false,
+      prepareLevelTwo: () => download, startLevelTwo, changed: vi.fn() });
+    const begin = () => { title.act('level-two'); title.act('confirm-level-two'); };
+    return { title, begin, startLevelTwo, resolve, reject, replace: () => { state = createReducerState(createIntroductionRuntime()); } };
+  }
+  it('a cancelled request cannot take over a new recap for the same adventure', async () => {
+    const f = setup();
+    f.begin();
+    expect(f.title.project().preparingCity).toBe(true);
+    f.title.act('cancel');
+    f.title.act('level-two');
+    f.resolve(); await Promise.resolve();
+    expect(f.startLevelTwo).not.toHaveBeenCalled();
+    expect(f.title.project()).toMatchObject({ preparingCity: false, panel: 'level-two', message: '' });
+  });
+  it('a double confirmation of one request starts exactly one new visit', async () => {
+    const f = setup();
+    f.begin(); f.title.act('confirm-level-two');
+    f.resolve(); await Promise.resolve();
+    expect(f.startLevelTwo).toHaveBeenCalledOnce();
+    expect(f.title.project()).toMatchObject({ preparingCity: false, panel: 'none' });
+  });
+  it('a changed session retires the old confirmation even after successful loading', async () => {
+    const f = setup();
+    f.begin(); f.replace(); f.resolve(); await Promise.resolve();
+    expect(f.startLevelTwo).not.toHaveBeenCalled();
+    expect(f.title.project().message).toContain('adventure changed');
+  });
+  it('an invalidated title ignores even a late download failure', async () => {
+    const f = setup();
+    f.begin(); f.title.invalidate(); f.reject(); await Promise.resolve();
+    expect(f.startLevelTwo).not.toHaveBeenCalled();
+    expect(f.title.project()).toMatchObject({ preparingCity: false, panel: 'none', message: '' });
   });
 });

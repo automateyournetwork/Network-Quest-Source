@@ -6,7 +6,10 @@ import type { ActionId, ObjectiveId, QualifiedId, RoomId } from '../domain/types
 import type { ToySymbolProfile } from '../domain/packet-journey';
 import { createNavigation } from '../state/navigation';
 import { createReducer, createReducerState } from '../state/reducer';
-import type { CampaignState } from '../state/types';
+import type { CampaignState, RuntimeState, SaveSummary } from '../state/types';
+import { createExpeditionLauncher, type WildernessEdition } from './wilderness/launcher';
+import type { WildernessAccountHost } from './wilderness/account';
+import type { WildernessSnapshot } from '../state/wilderness/campaign-types';
 import type { ReducerState } from '../state/reducer';
 import type { PresentationSettings } from '../state/types';
 import { createTutorialReducer } from '../state/tutorial';
@@ -14,6 +17,8 @@ import { createPacketActivityController } from '../state/packet-activity';
 import { contextFromRuntime, createActionBus } from '../ui/action-bus';
 import { createAppShell } from '../ui/app-shell';
 import { createAdventureFrame } from '../ui/adventure-frame';
+import { commandEmblem } from '../ui/game-frame';
+import { announceArrivals } from '../ui/campaign-controls';
 import { createPresentationControls } from '../ui/settings';
 import { createDialogueController, createDialoguePanel, introductionDialogueBindings } from '../ui/dialogue';
 import { illustrationFor } from '../content/illustrations';
@@ -82,6 +87,7 @@ import { introductionBindings } from './introduction';
 import { introductionSavePolicy } from './save-policy';
 import { createSteamSaves } from '../ui/steam-saves';
 import { mountSteamLevelTwoOffer } from '../ui/steam-level-two-offer';
+import { createLevelAccess } from '../ui/level-access';
 import { createScenicView, isFreeRoom, type EpisodePreviewOptions } from './episode-preview';
 import { cityRoomAccess, directJumpCampaign, isDirectStart, playLevelOneFromDirect } from './level-two-access';
 
@@ -92,7 +98,7 @@ const optionalNames: Readonly<Record<string, string>> = {
   'spec001:MG02': 'Prism Budget Bench', 'spec001:MG03': 'Channel Scout',
 };
 /** Actual browser composition. No public state hook, browser storage or provider simulation. */
-export function createIntroductionApplication(host: HTMLElement, preview?: EpisodePreviewOptions) {
+export function createIntroductionApplication(host: HTMLElement, preview?: EpisodePreviewOptions, wilderness?: WildernessEdition) {
   const { registry, world } = loadIntroductionContent(), bindings = introductionBindings(registry), media = resolveRoomMedia(registry);
   const equipmentBindings = equipmentInteractionBindings(registry), copperEffects = copperEffectBindings(registry);
   const fiberEffects = fiberEffectBindings(registry), radioEffects = radioEffectBindings(registry);
@@ -144,7 +150,7 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
       else if (webPreview?.mountOffer && offerArguments) webPreview.mountOffer(offerHost, ...offerArguments);
     } } : undefined;
   let visit: { readonly roomId: RoomId; readonly anchorRoomId: RoomId; readonly adventureId: string } | null = null;
-  let state = createReducerState(createIntroductionRuntime());
+  let state = createReducerState({ ...createIntroductionRuntime(), wilderness: wilderness?.adventure });
   const store = { getState: () => state,
     reduce: createTutorialReducer({ registry, reduce: createReducer({ registry, bindings: effectBindings, objectiveScenario, repairScenario, canReachRoom: navigation.canReachRoom,
       allowDuringEncounter: allowRiftEncounterInput }), nextActionId: () => crypto.randomUUID() as ActionId }),
@@ -228,12 +234,16 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
   const door = world.futureDoors.find(entry => entry.id === 'spec001:FD-IRON-CITY');
   type Opening = typeof import('./iron-city-exchange');
   let opening: Opening | undefined, loadingOpening = false, openingFailed = false;
+  async function prepareCity() {
+    opening ??= await import('./iron-city-exchange');
+    openingFailed = false;
+  }
   const visitingFieldStation = (roomId?: string) => (roomId === 'spec001:R06' || roomId === 'spec001:R07' || roomId === 'spec001:R08') &&
     state.runtime.game?.ironCity?.activeRun.journal.evidence.some(e => !e.stale && e.fields['access'] === 'guest-loan');
   function loadOpening() {
     if (opening || loadingOpening || disposed) return;
     loadingOpening = true; openingFailed = false;
-    void import('./iron-city-exchange').then(module => { opening = module; }, () => { openingFailed = true; })
+    void prepareCity().catch(() => { openingFailed = true; })
       .finally(() => { loadingOpening = false; render(); });
   }
   let city: ReturnType<Opening['mountIronCityOpening']> | undefined;
@@ -241,6 +251,21 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
   const cityHost = host.ownerDocument.createElement('div');
   cityHost.className = 'nq-city-visit';
   cityHost.hidden = true;
+  function leaveCity() {
+    city?.dispose(); city = undefined; cityRoomId = null; cityHost.hidden = true;
+  }
+  // A city save can arrive before the city module. The Level 1 half of the
+  // slot is a return point, never a playable fallback while the city opens.
+  const arrival = host.ownerDocument.createElement('section');
+  const arrivalHeading = host.ownerDocument.createElement('h1');
+  const arrivalStatus = host.ownerDocument.createElement('p');
+  const retryArrival = host.ownerDocument.createElement('button');
+  arrival.className = 'nq-city-arrival';
+  arrivalHeading.textContent = 'Iron City'; arrivalHeading.tabIndex = -1;
+  arrivalStatus.setAttribute('role', 'status');
+  retryArrival.type = 'button'; retryArrival.textContent = 'Retry loading Iron City';
+  retryArrival.addEventListener('click', () => { openingFailed = false; focusRoom = true; render(); });
+  arrival.append(arrivalHeading, arrivalStatus, retryArrival);
   function captureCityChanges() {
     if (!city || state.runtime.cityArrivalPending || state.runtime.activity?.kind !== 'city-exploration') return;
     const campaign = city.capture(), previous = state.runtime.cityCampaign;
@@ -270,7 +295,13 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
       const visit = opening.createGuestCityVisit(arrived, {
         auth: () => state.runtime.auth,
         accountBacked: () => state.runtime.auth.status === 'authenticated' && state.runtime.persistence.accountBacked === true,
-        ...(api && { choice: api.cityChoice.bind(api), canRecord: () => api.supportsCampaignWrites }),
+        ...(api && {
+          choice: (action, operationId, campaign) => {
+            const saved = state.runtime.persistence.knownSlot;
+            return api.cityChoice(action, operationId, campaign, saved?.saveSchemaVersion === 3 ? saved.revision : undefined);
+          },
+          canRecord: () => api.supportsCampaignWrites && (!state.runtime.wilderness || api.supportsWildernessSlot),
+        }),
         current: () => !disposed && !state.runtime.cityArrivalPending && city?.ledger === visit.ledger && !accountSettings?.busy,
         pending(value) {
           if (disposed || city?.ledger !== visit.ledger) return;
@@ -313,7 +344,11 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
         if (!city || city.ledger !== visit.ledger) return;
         state = { ...state, runtime: { ...state.runtime, cityArrivalPending: true } };
         autosave?.observe();
-      }, cityAccess);
+      }, cityAccess, direct ? () => {
+        const done = playLevelOne(state);
+        if (done) render();
+        return done;
+      } : undefined, registry, opener => expedition.open(opener));
     } catch {
       cityRoomId = null; cityHost.hidden = true; cityHost.replaceChildren();
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
@@ -343,6 +378,7 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
   adventureHost.className = 'nq-adventure-host';
   adventureHost.append(cityHost);
   const frame = createAdventureFrame(host, { menu: menuHost, saves: saveHost, settings: settingsHost, sound: mediaHost, adventure: adventureHost });
+  const stopArrivals = announceArrivals(host);
   const scenic = preview ? createScenicView(host, registry, world, publicPaths.gameBase, preview.edition, roomId => {
     if (!visit || !registry.has('room', roomId)) return;
     const from = registry.record(visit.roomId);
@@ -351,6 +387,9 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     render();
   }) : null;
   const dismissedCompletions = new Set<string>();
+  // Rebuilding presentation panels or restoring the same adventure in this tab
+  // must not restart its greetings. No narration state belongs in the save.
+  const greetedRooms = new Set<string>();
   let recovery: ReturnType<typeof createRecoveryController> | null = null;
   let narrativeProjection: EpilogueProjection<() => void> | null = null, narrativeState: ReducerState | null = null;
   const createPanels = (retainedEpilogue?: ReturnType<typeof createEpiloguePanel<() => void>>) => {
@@ -373,7 +412,7 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
       sprite ??= createSpriteRoom(shell.presentationHost, registry, publicPaths.gameBase);
       return sprite.prepare(request);
     } };
-    const sound = createRoomAudioPanel(mediaHost, media, publicPaths.gameBase, presentation, registry, cityHost);
+    const sound = createRoomAudioPanel(mediaHost, media, publicPaths.gameBase, presentation, registry, cityHost, greetedRooms);
     let mode: RoomSettings['mode'] = 'three', detail: RoomSettings['detail'] = 'default';
     const motionPreference = host.ownerDocument.defaultView!.matchMedia('(prefers-reduced-motion: reduce)');
     const reducedMotion = () => {
@@ -390,7 +429,11 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
         const { kind } = activeAdapter().status();
         if (kind !== 'loading') finishReturn(kind === 'ready' || kind === 'text');
       }
-      if (view && !city) { shell.render(view, originalCapture); frame.sync(state.runtime.game?.world.roomId ?? null); }
+      if (view && !city) {
+        shell.render(view, originalCapture);
+        // A synchronous loading view may precede the room heading in this render.
+        frame.sync(state.runtime.game?.world.roomId ?? null, null, focusRoom);
+      }
     };
     const grayAdapter = createRoomAdapter({ pool, dispatcher: bus, renderers: { three: graybox }, onView });
     const threeRenderer: RoomRenderer<RoomResource> = { reuseView: true,
@@ -415,6 +458,10 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     frame.attach(shell, visualControls);
     const diagnosticButton = host.ownerDocument.createElement('button'), repairButton = host.ownerDocument.createElement('button');
     diagnosticButton.type = repairButton.type = 'button'; diagnosticButton.textContent = 'Diagnostics';
+    const repairLabel = host.ownerDocument.createTextNode('Repair plan');
+    repairButton.append(repairLabel);
+    commandEmblem(diagnosticButton, 'diagnostics');
+    commandEmblem(repairButton, 'repair');
     diagnosticButton.hidden = repairButton.hidden = true;
     const contextControls = shell.element.querySelector('.nq-frame-tools')!;
     const retryOpening = host.ownerDocument.createElement('button');
@@ -456,17 +503,16 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     return { shell, sound, syncScenePause,
       visitorSettings: () => ({ detail, reducedMotion: reducedMotion(), textOnly: mode === 'text' }),
       playResidentAbility: (assetId: string) => { if (roomId && layered.supports(roomId)) layered.playAbility(assetId); }, react(kind: 'walk' | 'reaction', target?: string) {
-      if (roomId === 'spec001:R01') finished.react(kind);
+      if (roomId === 'spec001:R01') finished.react(kind, target);
       else if (roomId && layered.supports(roomId)) layered.react(kind, target);
       else if (visualMode() === 'sprite') sprite?.react(kind, target);
     }, show: (view: IntroductionGrayboxView) => {
       thresholdView = view.roomId === q('R12') ? view : null;
       if (roomId !== view.roomId) { activeAdapter().hide(); roomId = view.roomId; }
       // A city Continue needs the balcony's return view. Keep its text while
-      // loading Customs and fetch the models only on a real walk back or if
-      // the city module fails. Leave the player's chosen detail and mode intact.
+      // loading Customs and fetch the models only on a real walk back.
       const resumingCity = thresholdView && state.runtime.activity?.kind === 'city-exploration'
-        && state.runtime.cityCampaign && !openingFailed;
+        && state.runtime.cityCampaign;
       activeAdapter().show(view, { mode: resumingCity ? 'text' : selectedMode(), detail, reducedMotion: reducedMotion() });
     },
       // Prepare the suspended balcony behind Customs. The normal renderer's
@@ -490,7 +536,7 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
         retryOpening.textContent = visitingFieldStation(currentRoom) ? 'Retry loading field meter' : 'Retry loading Threshold Customs';
         diagnosticButton.hidden = !routeObjective(currentRoom);
         repairButton.hidden = currentRoom !== q('R11') && currentRoom !== q('R12');
-        repairButton.textContent = currentRoom === q('R12') ? 'Validate repair' : 'Repair plan';
+        repairLabel.data = currentRoom === q('R12') ? 'Validate repair' : 'Repair plan';
         const projected = optional.project();
         optionalOpenerEvents.abort(); optionalOpenerEvents = new AbortController();
         const buttons = projected.entries.map(entry => {
@@ -569,6 +615,7 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     accountScope = {};
   };
   const invalidateGameplay = () => {
+    frame.showCover(false);
     retirePreferenceOperation();
     if (!settingsInstallation) accountSettings?.invalidateView();
     autosave?.invalidateView(); dismissedCompletions.clear();
@@ -581,6 +628,8 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     disposePanels(true); panels = createPanels(retainedEpilogue); projectedGame = null; capture = bus.captureScope(contextFromRuntime(state.runtime));
   };
   const saves = createSaveDialogsController({ api, account, coordinator, store,
+    // Only a Level 3 visit sets runtime.wilderness. These two hooks are read nowhere else.
+    expedition: { status: () => wildernessAccount?.status().short ?? 'Unsaved changes', review: () => openExpeditionRegister() },
     currentCity: () => state.runtime.cityArrivalPending ? state.runtime.cityCampaign?.episodes.spec002 : city?.ledger ?? state.runtime.game?.ironCity,
     changed: () => render(), invalidateGameplay,
     restore: (review, view) => {
@@ -588,7 +637,7 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
       const restored = restoreIntroduction(state.runtime, review.read);
       const next = createReducerState({ ...restored, cityArrivalPending: !!restored.cityCampaign });
       installing = true;
-      city?.dispose(); city = undefined; cityRoomId = null; cityHost.hidden = true;
+      leaveCity();
       saves.invalidateView(); invalidateGameplay(); state = next; installPresentation(presentation); title.invalidate(); focusRoom = true;
       saves.bindCurrentSession({ knownSlot: review.summary });
       installing = false; return true;
@@ -598,18 +647,82 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
   const steamSaves = steam ? createSteamSaves(saveHost, steam, store.getState, validator, createSpec001SaveReader(), reader, read => {
     // A schema-1 slot restores as before. A schema-2 slot restores a direct Level 2 start or a city run.
     const restored = restoreIntroduction(state.runtime, 'underworld' in read ? read : read.snapshot);
-    installing = true; city?.dispose(); city = undefined; cityRoomId = null; cityHost.hidden = true; invalidateGameplay();
+    installing = true; leaveCity(); invalidateGameplay();
     state = createReducerState({ ...restored, cityArrivalPending: !!restored.cityCampaign });
     installPresentation(presentation); title.invalidate(); visit = null; focusRoom = true; installing = false;
   }, () => render()) : null;
-  const restoreSlot = () => steamSaves ? steamSaves.review('restore') : saves.continue();
+  // Level 3 saving. Every piece below loads on first use and is reached only from a Level 3 action, the title's
+  // Save or Restore Save with a three-realm slot, or a Save after a Level 3 visit. Levels 1 and 2 never touch it.
+  let wildernessAccount: WildernessAccountHost | null = null;
+  const accountHost = api ? async () => {
+    if (wildernessAccount) return wildernessAccount;
+    const [{ createWildernessAccountHost }, { earlierRuntime }] = await Promise.all([import('./wilderness/account'), import('./wilderness/bridge')]);
+    return wildernessAccount ??= createWildernessAccountHost({ api, runtime: () => state.runtime, city: () => city?.capture(),
+      rights: expeditionRights,
+      signIn: provider => { void saves.signIn(provider); }, cancelSignIn: () => saves.cancel(),
+      changed: () => render(),
+      mirror(summary: SaveSummary) {
+        const before = state;
+        state = { ...before, runtime: { ...before.runtime, persistence: { ...before.runtime.persistence, knownSlot: summary,
+          accountBacked: true, status: 'saved', pendingRequest: null } } };
+        render();
+      },
+      install(image: WildernessSnapshot, summary: SaveSummary) {
+        if (disposed || installing) return false;
+        const { auth, persistence } = state.runtime;
+        let runtime: RuntimeState | null;
+        if (image.episodeId === 'spec007') {
+          const base = createIntroductionRuntime();
+          runtime = { ...base, auth, wilderness: image, persistence: { ...base.persistence, knownSlot: summary, accountBacked: true } };
+        } else {
+          runtime = earlierRuntime({ ...state.runtime, persistence: { ...persistence, knownSlot: summary, accountBacked: true } }, image);
+        }
+        if (!runtime) return false;
+        if (expedition.active) expedition.stop();
+        if (!frame.element.isConnected) host.prepend(frame.element);
+        frame.element.hidden = false;
+        changeRealm(runtime);
+        render();
+        if (image.episodeId === 'spec007') {
+          const opener = menuHost.querySelector<HTMLElement>('button');
+          if (opener) expedition.open(opener, { resume: true });
+        }
+        return true;
+      } });
+  } : undefined;
+  // The isolated review host supplies its own rights. A web game always uses
+  // the same verified account for all three levels, even after a world switch.
+  const expeditionRights = () => ({ episode1: owned(), episode2: ownsLevelTwo(),
+    episode3: preview ? webPreview?.ownsLevelThree?.() === true : wilderness?.ownsLevelThree?.() === true });
+  // The register for a parked expedition: from the earlier levels, with the expedition kept beside them.
+  const openExpeditionRegister = () => {
+    const opener = menuHost.querySelector<HTMLElement>('button') ?? menuHost;
+    void accountHost?.().then(async account => {
+      const { openAccountRegister } = await import('./wilderness/account');
+      openAccountRegister(host.ownerDocument, host, opener, presentation.textScale, account, { rights: expeditionRights,
+        current: () => account.currentImage() ?? { snapshot: null, activity: null, runtime: state.runtime } });
+    });
+  };
+  const restoreSlot = (): Promise<void> | void => {
+    if (steamSaves) return steamSaves.review('restore');
+    // The session already names the slot's version. Only a three-realm slot leaves the ordinary Level 1 and 2 path.
+    const summary = api?.session?.state === 'authenticated' ? api.session.saveSummary : null;
+    if (accountHost && summary?.saveSchemaVersion === 3) {
+      const opener = menuHost.querySelector<HTMLElement>('button') ?? menuHost;
+      return accountHost().then(async account => {
+        const { openAccountRestore } = await import('./wilderness/account');
+        openAccountRestore(host.ownerDocument, host, opener, presentation.textScale, account, !!state.runtime.game || !!state.runtime.wilderness);
+      });
+    }
+    return saves.continue();
+  };
   // Direct start at Threshold Customs (spec 005 T513): a real, saveable campaign with an untouched Level 1 half and entry 'direct'.
   const startLevelTwo = (before: ReducerState) => {
-    if (state !== before || accountSettings?.busy) return false;
+    if (disposed || !opening || state !== before || accountSettings?.busy) return false;
     const fresh = startIntroduction(before.runtime, registry);
     const direct = directJumpCampaign(fresh.game!);
     const next = createReducerState({ ...fresh, cityCampaign: direct, cityArrivalPending: true, activity: { kind: 'city-exploration' } });
-    installing = true; steamSaves?.invalidate(); saves.invalidateView(); invalidateGameplay(); state = next; installPresentation(presentation); focusRoom = true;
+    installing = true; steamSaves?.invalidate(); saves.invalidateView(); leaveCity(); invalidateGameplay(); state = next; installPresentation(presentation); focusRoom = true;
     saves.bindCurrentSession({ knownSlot: before.runtime.persistence.knownSlot, autosaveOff: true });
     installing = false;
     return true;
@@ -623,20 +736,24 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     if (!next) return false;
     const source = { status: 'ready', snapshot: next, underworld: physicalProjection(next), originalBytes: Object.freeze([]), migrated: false,
       explanations: Object.freeze([]) } as unknown as Parameters<typeof restoreIntroduction>[1];
-    const runtime = restoreIntroduction(before.runtime, source);
+    const restored = restoreIntroduction(before.runtime, source);
+    const runtime = before.runtime.wilderness ? { ...restored, wilderness: before.runtime.wilderness,
+      persistence: { ...restored.persistence, accountBacked: before.runtime.persistence.accountBacked === true } } : restored;
     installing = true; steamSaves?.invalidate(); saves.invalidateView(); invalidateGameplay(); state = createReducerState(runtime); installPresentation(presentation); focusRoom = true;
     saves.bindCurrentSession({ knownSlot: before.runtime.persistence.knownSlot, autosaveOff: true });
     installing = false;
     return true;
   };
-  const title = createTitleController({ getState: store.getState, changed: () => render(), startLevelTwo, playLevelOne, start: before => {
+  const title = createTitleController({ getState: store.getState, changed: () => render(), startLevelTwo, playLevelOne,
+    prepareLevelTwo: () => opening ? undefined : prepareCity(), start: before => {
     if (state !== before || accountSettings?.busy) return false;
     const next = createReducerState(startIntroduction(before.runtime, registry));
     installing = true; steamSaves?.invalidate(); saves.invalidateView(); invalidateGameplay(); state = next; installPresentation(presentation); focusRoom = true;
     saves.bindCurrentSession({ knownSlot: before.runtime.persistence.knownSlot, autosaveOff: true });
     installing = false;
     return true;
-  }, steamConnected: () => !!steam?.status().scope, services: { available: !!api || !!steam, save: () => { if (steamSaves) void steamSaves.review('save'); else void saves.save(); }, review: () => { void saves.act('review'); }, continue: () => { void restoreSlot(); }, signIn: provider => { void saves.signIn(provider); } } });
+  }, steamConnected: () => !!steam?.status().scope, services: { available: !!api || !!steam, save: () => { if (steamSaves) void steamSaves.review('save'); else void saves.save(); }, review: () => { void saves.act('review'); }, continue: () => { void restoreSlot(); }, signIn: provider => { void saves.signIn(provider); },
+    ...(accountHost && { expedition: () => openExpeditionRegister() }) } });
   recovery = createRecoveryController({ registry, store, outcomes, hazards,
     restore: { authenticated: () => !!steam?.status().scope || state.runtime.auth.status === 'authenticated', available: () => !!steam?.status().scope || (!!api && !!coordinator && !accountSettings?.busy),
       continue: restoreSlot, signIn: () => { void restoreSlot(); } },
@@ -686,6 +803,54 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
   }) : null;
   const settingsPanel = accountSettings ? createAccountSettingsPanel(settingsHost, action => { void accountSettings?.act(action); }) : null;
   const autosavePanel = settingsPanel && autosave ? createAutosaveSettingsPanel(settingsPanel.element, autosave) : null;
+  function changeRealm(runtime: RuntimeState) {
+    installing = true;
+    frame.element.querySelector<HTMLButtonElement>('.nq-frame-window.nq-window-active:not(.nq-title-window) .nq-window-close')?.click();
+    steamSaves?.invalidate(); saves.invalidateView();
+    leaveCity();
+    invalidateGameplay(); state = createReducerState(runtime);
+    installPresentation(presentation); title.invalidate(); visit = null; focusRoom = !!runtime.game;
+    saves.bindCurrentSession({ knownSlot: runtime.persistence.knownSlot, autosaveOff: true });
+    installing = false;
+  }
+  const accessAllowed = (background: boolean) => !accountSettings?.busy && !(background && !!accountSettings?.unresolvedDeletionForCurrentSession);
+  const prices = webPreview?.mountOffer && createLevelAccess(host, webPreview.mountOffer, api, saves, accessAllowed, () => presentation.textScale);
+  const expedition = createExpeditionLauncher({
+    host, registry, render,
+    ...(prices && { openPrices: prices.open }),
+    runtime: () => state.runtime,
+    scale: () => presentation.textScale,
+    rights: expeditionRights,
+    city: () => city?.capture(),
+    ...(accountHost && { accountHost }),
+    busy() {
+      const { auth, persistence, cityArrivalPending, cityDecisionPending } = state.runtime;
+      return disposed || installing || !!state.control.pending || !!visit || !!cityArrivalPending || !!cityDecisionPending
+        || !!accountSettings?.busy || !!preferenceOperation || autosave?.state.kind === 'updating' || saves.project().busy
+        || !!persistence.pendingRequest || persistence.status === 'saving' || !['guest', 'authenticated'].includes(auth.status);
+    },
+    prepareCity,
+    enter(image, fresh) {
+      const base = createIntroductionRuntime();
+      const { auth, persistence } = state.runtime;
+      changeRealm({ ...base, auth, wilderness: image, persistence: { ...base.persistence,
+        knownSlot: persistence.knownSlot, accountBacked: !fresh && persistence.accountBacked === true } });
+      frame.element.hidden = true;
+      frame.element.remove();
+    },
+    update(image) {
+      state = { ...state, runtime: { ...state.runtime, wilderness: image } };
+      // A recorded decision may refresh the register without writing the slot.
+      wildernessAccount?.imageChanged();
+    },
+    leave(earlier) {
+      if (!frame.element.isConnected) host.prepend(frame.element);
+      frame.element.hidden = false;
+      changeRealm(earlier ?? state.runtime);
+      render();
+      if (!earlier) menu.levelThree.focus();
+    },
+  });
   const menu = createTitlePanel(menuHost, action => {
     if (action === 'settings' && accountSettings) { title.act('cancel'); void accountSettings.act('open'); return; }
     if (accountSettings?.busy) return;
@@ -693,10 +858,16 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     title.act(action);
   }, steam ? 'The first three areas are fully playable. Walk through the other nine to see the characters and puzzle equipment.'
     : webPreview?.commercialLaunch ? {
-      offer: 'Play the first three rooms of each level free. Walk through all 24. Start either level here.',
-      reset: 'One save holds both levels. Sign in with the same account to continue.',
+      offer: 'Play the first three rooms of each level free. Start at any level.',
+      reset: 'One account save holds your progress. Sign in with the same account to continue. For Level 3, use the Expedition register where available. Guest progress stays in this tab.',
     }
-    : webPreview ? 'The first three areas are fully playable. Walk through all twelve areas of the Underworld. Episode 1 unlocks the remaining investigations.' : undefined, !!steam);
+    : webPreview ? 'The first three areas are fully playable. Walk through all twelve areas of the Underworld. Episode 1 unlocks the remaining investigations.' : 'New Adventure starts in the Underworld. Carry one letter from the Arrival Lift through Iron City and into the Wilderness.', !!steam, expedition, frame.controlsButton, show => {
+      if (disposed || installing || !state.runtime.game || accountSettings?.busy) return;
+      frame.showCover(show);
+      render();
+      if (show) menu.resume.focus();
+      else frame.focusMenuButton();
+    }, prices?.open);
   const saveDialogs = steam ? null : createSaveDialogsPanel(saveHost, action => { if (!accountSettings?.busy) void saves.act(action); });
   const matchingPreferenceSession = () => {
     const session = api?.session, auth = state.runtime.auth;
@@ -724,18 +895,24 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     installPresentation(values); preferenceRevision = result.data.preferences.etag; loadedAuthGeneration = authGeneration;
     preferenceReviewRequired = false; preferenceMessage = 'Current account preferences loaded for review. Choose a setting to change it.'; render();
   }
+  // The first HTTPS response can still replace the tab defaults. Don't accept
+  // a change for an unknown owner, or discard it when their settings arrive.
+  const checkingPreferences = () => !!api && !api.session && saves.project().busy;
   const controls = createPresentationControls(host.ownerDocument, {
     preview(patch) {
-      if (disposed || accountSettings?.busy || preferenceOperation || preferenceReviewRequired) return;
+      if (disposed || checkingPreferences() || accountSettings?.busy || preferenceOperation || preferenceReviewRequired) return;
       presentation = { ...presentation, ...patch };
       panels.sound.applySettings(presentation);
+      expedition.applySettings(presentation);
       frame.element.style.fontSize = `${presentation.textScale}rem`;
+      const field = expedition.root.querySelector<HTMLElement>('.nq-game');
+      if (field) field.style.fontSize = frame.element.style.fontSize;
     },
     change: patch => { void changePresentation(patch); },
     reload: () => { void refreshPresentation(); },
   });
   async function changePresentation(patch: Partial<PresentationSettings>) {
-    if (disposed || accountSettings?.busy || preferenceOperation || preferenceReviewRequired) return;
+    if (disposed || checkingPreferences() || accountSettings?.busy || preferenceOperation || preferenceReviewRequired) return;
     const session = api?.session;
     if ((session?.state === 'authenticated' || state.runtime.auth.status === 'authenticated') && !matchingPreferenceSession()) { preferenceReviewRequired = true; preferenceMessage = 'Sign in again before updating account preferences.'; render(); return; }
     installPresentation({ ...presentation, ...patch });
@@ -770,15 +947,16 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     render();
   }
   let lastAccessGeneration: number | null | undefined, lastAccessSession: GameApi['session'] | null | undefined;
-  offerArguments = [api, (provider: 'google' | 'github') => { void saves.signIn(provider); },
-    (background: boolean) => !accountSettings?.busy && !(background && !!accountSettings?.unresolvedDeletionForCurrentSession)];
+  offerArguments = [api, (provider: 'google' | 'github') => { void saves.signIn(provider); }, accessAllowed];
   webPreview?.mountOffer?.(scenic!.offerHost, ...offerArguments);
-  let lastSteamScope: string | null = null;
+  let lastSteamScope: string | null = null, lastAccountSession: string | null = null;
   function render() {
     if (disposed || installing) return;
     const activeScope = steam?.status().scope;
     if (activeScope && lastSteamScope && activeScope !== lastSteamScope) {
-      installing = true; steamSaves?.invalidate(); invalidateGameplay(); state = createReducerState(createIntroductionRuntime());
+      installing = true;
+      if (expedition.active) { expedition.stop(); host.prepend(frame.element); frame.element.hidden = false; }
+      steamSaves?.invalidate(); invalidateGameplay(); state = createReducerState(createIntroductionRuntime());
       title.invalidate(); visit = null; focusRoom = false; installing = false;
     }
     if (activeScope) lastSteamScope = activeScope;
@@ -786,8 +964,12 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
       lastAccessGeneration = api?.capture() ?? null; lastAccessSession = api?.session ?? null;
       webPreview.sessionChanged?.(api);
     }
+    prices?.update();
     const renderFocus = host.ownerDocument.activeElement;
     const session = api?.session;
+    // A different account or a sign-out leaves nothing of the previous owner's Level 3 slot behind.
+    const csrf = session?.state === 'authenticated' ? session.csrfToken : null;
+    if (csrf !== lastAccountSession) { lastAccountSession = csrf; wildernessAccount?.sessionChanged(); }
     // New adventure/restore retires API callbacks without adopting a new account.
     // An interrupted write still needs a fresh read; a cached session cannot confirm it.
     const identityChanged = loadedAuthGeneration !== state.runtime.auth.clientGeneration;
@@ -800,6 +982,23 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
       const { autosaveEnabled: _autosave, ...values } = session.preferences.values;
       installPresentation(values); preferenceRevision = session.preferences.etag; loadedAuthGeneration = state.runtime.auth.clientGeneration;
       preferenceReviewRequired = false; preferenceMessage = 'Account presentation preferences loaded.';
+    }
+    const checking = checkingPreferences();
+    const settingsMessage = checking ? 'Checking for saved sound and reading settings…' : preferenceMessage;
+    const settingsState = {
+      authenticated: matchingPreferenceSession(), reviewRequired: preferenceReviewRequired,
+      busy: checking || !!preferenceOperation || accountSettings?.busy === true || autosave?.state.kind === 'updating',
+    };
+    if (expedition.active) {
+      const field = expedition.root.querySelector<HTMLElement>('.nq-game');
+      const settings = field?.querySelector<HTMLElement>('.nq-expedition-settings');
+      if (field && settings) {
+        expedition.applySettings(presentation);
+        field.style.fontSize = `${presentation.textScale}rem`;
+        field.dataset['motion'] = presentation.reducedMotion;
+        controls.render(settings, presentation, settingsMessage, settingsState);
+      }
+      return;
     }
     const current = state.runtime.game;
     if (visit && (visit.adventureId !== current?.adventureId || visit.anchorRoomId !== current.world.roomId)) visit = null;
@@ -815,23 +1014,23 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     if (scenic && viewing) scenic.show(viewing.roomId, owned(), presentation.textScale, presentation.effectsVolume, panels.visitorSettings());
     else scenic?.hide();
     const game = state.runtime.game;
-    if (city && state.runtime.activity?.kind !== 'city-exploration') {
-      city.dispose(); city = undefined; cityRoomId = null; cityHost.hidden = true;
-    }
-    const needsCity = (door && game?.world.roomId === door.roomId) || visitingFieldStation(game?.world.roomId) || (state.runtime.activity?.kind === 'city-exploration' && isDirectStart(state.runtime.cityCampaign));
+    const cityRun = state.runtime.activity?.kind === 'city-exploration' ? state.runtime.cityCampaign : undefined;
+    if (!cityRun && !cityHost.hidden) leaveCity();
+    const needsCity = (door && game?.world.roomId === door.roomId) || visitingFieldStation(game?.world.roomId) || cityRun;
     if (needsCity && !openingFailed) loadOpening();
     else if (!needsCity) openingFailed = false;
-    panels.shell.element.hidden = !!city;
+    panels.shell.element.hidden = !!cityRun;
     const narrative = projectAcceptedNarrative(endings, state, { outcomes, hazards });
     if (narrative) activityPanel = null;
     if ((game?.world.roomId ?? null) !== activityRoom) { activityRoom = game?.world.roomId ?? null; activityPanel = null; }
     panels.contextual(game?.world.roomId);
     frame.element.style.fontSize = `${presentation.textScale}rem`;
+    frame.element.dataset['motion'] = presentation.reducedMotion;
     cityHost.dataset['motion'] = presentation.reducedMotion;
     adventureHost.hidden = game === null;
     if (game !== projectedGame) { projectedGame = game; capture = bus.captureScope(contextFromRuntime(state.runtime)); }
     const notebookView = notebook.project();
-    if (game && !city) {
+    if (game && !city && !isDirectStart(cityRun)) {
       const room = registry.record(game.world.roomId), name = world.rooms.find(room => room.id === game.world.roomId)?.name;
       if (room?.kind !== 'room' || !name) throw new Error('The current room is unavailable.');
       const completions = game.world.completedObjectiveIds.filter(id => !dismissedCompletions.has(id)).flatMap(id => { const objective = registry.record(id); return objective?.kind === 'objective'
@@ -857,9 +1056,14 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
         evidence: notebookView.view.evidence.map(entry => ({ id: entry.id, label: entry.heading, text: entry.text, source: `${entry.sourceRoom} · ${entry.kind}`, freshness: entry.freshness })),
         captions: [{ id: `ambience:${room.id}`, text: room.ambience.text }, ...sampling, ...completions, ...decorations] });
     }
-    if (!city && opening && state.runtime.activity?.kind === 'city-exploration' && state.runtime.cityCampaign) {
-      enterCity(state.runtime.cityCampaign, state, true);
-      panels.shell.element.hidden = !!city;
+    if (!city && cityRun) {
+      if (!opening || !enterCity(cityRun, state, true)) {
+        if (!cityHost.contains(arrival)) cityHost.replaceChildren(arrival);
+        cityHost.hidden = false;
+        retryArrival.hidden = loadingOpening;
+        const status = loadingOpening ? 'Opening your city room…' : 'Iron City could not open. Retry here or open Game to choose another adventure.';
+        if (arrivalStatus.textContent !== status) arrivalStatus.textContent = status;
+      }
     } else city?.refreshAccess();
     // While a restored city is loading, its Underworld room is dormant.
     // A null cityRoomId waits for the mounted room before starting audio.
@@ -901,7 +1105,8 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     panels.recovery.render(recovery?.project() ?? null);
     // Focus the invitation only after the panel that just closed restores focus.
     const titleView = title.project();
-    menu.render(titleView, !!api && !api.session && !titleView.hasAdventure && saveView.busy, accountSettings?.busy);
+    menu.render(titleView, !!api && !api.session && !titleView.hasAdventure && saveView.busy, accountSettings?.busy,
+      frame.atCover ? cityRun ? 'Iron City' : 'Underworld' : undefined);
     let controlsHost = titleView.panel === 'settings' ? menu.presentationHost : panels.sound.settingsHost;
     // Coordinator events and ordinary reducer edits both update save status.
     saveDialogs?.render(saveView);
@@ -914,13 +1119,11 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
       saveHost.inert = settings.busy;
     }
     if (viewing && scenic) controlsHost = scenic.settingsHost;
-    controls.render(controlsHost, presentation, preferenceMessage, { authenticated: matchingPreferenceSession(),
-      busy: !!preferenceOperation || accountSettings?.busy === true || autosave?.state.kind === 'updating', reviewRequired: preferenceReviewRequired });
-    frame.sync(cityRoomId ?? game?.world.roomId ?? null, renderFocus);
-    if (city && focusRoom) { cityHost.querySelector('h1')?.focus(); focusRoom = false; }
+    controls.render(controlsHost, presentation, settingsMessage, settingsState);
+    frame.sync(cityRoomId ?? cityRun?.episodes.spec002.activeRun.roomId ?? game?.world.roomId ?? null, renderFocus, focusRoom);
     // A migration notice owns focus until the player resumes the installed room.
     if (focusRoom) {
-      const heading = panels.shell.element.querySelector('h1');
+      const heading = (cityRun ? cityHost : panels.shell.element).querySelector('h1');
       if (heading && !heading.closest('[inert], [hidden]')) { heading.focus(); focusRoom = false; }
     }
     autosave?.observe();
@@ -952,8 +1155,10 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     if (input.kind === 'skip-dialogue' || input.kind === 'close-dialogue') panels.sound.stopVoice();
     if (input.kind === 'replay-dialogue' && input.dialogueId === q('DIALOGUE-photon-intro')) panels.sound.trigger('photon');
   }), unsubscribeAutosave = autosave?.subscribe(() => render()); render(); void saves.bootstrap();
-  return { refreshAccess: render, dispose() {
-    if (disposed) return; disposed = true; scenic?.dispose(); unsubscribe(); unsubscribeHazard(); diagnostics.dispose(); repair.dispose(); packet.dispose(); dialogue.dispose(); notebook.dispose(); compendium.dispose(); party.dispose(); optional.dispose(); inventory.dispose(); verbs.dispose();
+  return { refreshAccess() { wildernessAccount?.accessChanged(); render(); }, dispose() {
+    stopArrivals();
+    prices?.dispose();
+    if (disposed) return; disposed = true; expedition.stop(); scenic?.dispose(); unsubscribe(); unsubscribeHazard(); diagnostics.dispose(); repair.dispose(); packet.dispose(); dialogue.dispose(); notebook.dispose(); compendium.dispose(); party.dispose(); optional.dispose(); inventory.dispose(); verbs.dispose();
     steamSaves?.dispose(); city?.dispose(); unsubscribeAutosave?.(); controls.dispose(); recovery?.dispose(); accountSettings?.dispose(); autosavePanel?.dispose(); settingsPanel?.dispose(); autosave?.dispose(); saves.dispose(); saveDialogs?.dispose(); menu.dispose(); disposePanels(); frame.dispose(); bus.dispose();
   } };
 }

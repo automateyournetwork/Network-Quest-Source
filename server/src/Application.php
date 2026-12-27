@@ -64,7 +64,10 @@ final class Application
         $start = hrtime(true);
         try {
             // Early TLS/token/known-path/method admission can answer without opening storage.
-            $preflight=(new Router($this->routing))->handleServer($server);
+            $config = $this->configuration;
+            $reader = $config->wildernessRollout !== 'off'
+                || ($config->wildernessSlot && $this->routing['environment'] !== 'production');
+            $preflight = (new Router($this->routing, wildernessReader:$reader))->handleServer($server);
             if ($preflight['status'] !== 503) {
                 $response = $preflight;
             } else {
@@ -107,10 +110,22 @@ final class Application
         foreach (Database::MIGRATIONS as $version=>$file) $expected[]=['version'=>$version,'checksum'=>hash_file('sha256',__DIR__.'/../migrations/'.$file)];
         if ($config->stripeMode !== null || $config->episodeOneLaunchGeneration === 1) $database->verifyWebSchema();
         $installed = $database->readMigrationChecksums();
+        // The old local database has a different 003. Never admit that history
+        // in a release. The issued rollout keeps 001–005 and adds migration 006.
+        $fixture = $config->wildernessSlot;
+        $issued = $config->wildernessRollout !== 'off';
+        $wilderness = $fixture || $issued;
+        $writes = $fixture || $config->wildernessRollout === 'write';
+        if ($fixture) {
+            if ($this->routing['environment'] === 'production') throw new RequestRejected('unavailable');
+            require_once __DIR__.'/WildernessLocalSchema.php';
+        }
+        if ($issued && $config->episodeOneLaunchGeneration !== 1) throw new RequestRejected('unavailable');
         // The released two-migration database still serves inline slots. Operators install the parts migration explicitly.
         // (Game ledger schema_migrations 1-5 belong to Iron City; the commerce ledger web_commerce_migrations is separate.)
         if (count($installed) >= 3) {
-            $expected[] = ['version'=>3,'checksum'=>hash_file('sha256', __DIR__.'/../migrations/003_campaign_parts.sql')];
+            $expected[] = ['version'=>3,'checksum'=>$fixture ? WildernessLocalSchema::checksum(3)
+                : hash_file('sha256', __DIR__.'/../migrations/003_campaign_parts.sql')];
         }
         if (count($installed) >= 4) {
             $expected[] = ['version'=>4,'checksum'=>hash_file('sha256', __DIR__.'/../migrations/004_city_choices.sql')];
@@ -118,10 +133,14 @@ final class Application
             require_once __DIR__.'/CampaignSaveParts.php';
             require_once __DIR__.'/Routes/CityChoice.php';
         }
-        $campaignWrites = count($installed) === 5;
+        $campaignWrites = count($installed) === ($wilderness ? 6 : 5);
         if ($campaignWrites) {
             $expected[] = ['version'=>5,'checksum'=>hash_file('sha256', __DIR__.'/../migrations/005_city_observation_freshness.sql')];
+            if ($wilderness) $expected[] = ['version'=>6,'checksum'=>$fixture ? WildernessLocalSchema::checksum(6)
+                : hash_file('sha256', __DIR__.'/../migrations/wilderness/006_issued.sql')];
         }
+        if ($wilderness && !$campaignWrites) throw new RequestRejected('unavailable');
+        if ($wilderness) require_once __DIR__.'/Routes/Wilderness.php';
         if ($installed!==$expected) throw new RequestRejected('unavailable');
         $ledger=DeletionLedger::open($config->ledgerFile,$this->documentRoots,$config->rollbackRoots,
             new DeletionRetentionPolicy($config->backupSeconds,$config->restorationSeconds,$config->retentionEvidence));
@@ -147,12 +166,14 @@ final class Application
         if ($campaignWrites) $replaceable[] = ['saveSchemaVersion'=>2,'contentVersion'=>'2.0.0'];
         $validator = new SaveValidator($policy->policies);
         $repository=new SaveRepository($database,$sessions,$security,$validator,
-            $replaceable,$access,route:$config->apiPath.'/save',campaignWrites:$campaignWrites,episodePolicy:$episodePolicy);
+            $replaceable,$access,route:$config->apiPath.'/save',campaignWrites:$campaignWrites,episodePolicy:$episodePolicy,
+            wildernessWrites:$writes);
         return $this->router=new Router($this->routing,$auth,new Save($database,$sessions,$security,$repository,$access),
             new Preferences($database,$sessions,$security,$access),
             new Account($database,$sessions,$security,$access,new AccountDeletion($database,$sessions,$security,$access,$ledger)),
             new DeletionStatus(new DeletionReceipts($ledger,$security)),
             Commerce::configured($database,$sessions,$security,$access,$config,$this->routing['environment']),
-            $campaignWrites ? new Routes\CityChoice($database,$sessions,$security,$access,$validator,$repository) : null);
+            $campaignWrites ? new Routes\CityChoice($database,$sessions,$security,$access,$validator,$repository) : null,
+            $wilderness ? new Routes\Wilderness($database,$sessions,$security,$access,$episodePolicy,$writes) : null);
     }
 }

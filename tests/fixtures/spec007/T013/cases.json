@@ -1,0 +1,3437 @@
+{
+  "schemaVersion": 1,
+  "task": "T013",
+  "sources": [
+    {
+      "id": "scope",
+      "edition": "Spec007 NW06 v1, 2026-12-19",
+      "section": "The Road That Never Changes, O06, The Spare Road and X8",
+      "reference": "specs/007-network-endless-wilderness/spec.md"
+    },
+    {
+      "id": "static",
+      "edition": "Cisco IOS XE 26, Basic IP Routing",
+      "section": "Static Routes, Table 1 and Default Routes",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-iprouting.html"
+    },
+    {
+      "id": "syntax",
+      "edition": "Cisco IOS XE 17, Protocol-Independent Command Reference",
+      "section": "ip route, Usage Guidelines and Recursive Static Routing",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-cr-a1.html"
+    },
+    {
+      "id": "select",
+      "edition": "Cisco 8651, 2024-01-17",
+      "section": "Build the Routing Table, How Metrics Determine the Route Selection Process, Prefix Lengths and Make Forwarding Decisions",
+      "reference": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html"
+    },
+    {
+      "id": "pairs",
+      "edition": "Cisco IOS XE Everest 16.6, CEF",
+      "section": "Per-Destination Load Balancing",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipswitch_cef/configuration/xe-16-6/isw-cef-xe-16-6-book/isw-cef-load-balancing.html"
+    },
+    {
+      "id": "monitor",
+      "edition": "Cisco IOS 15.0S, Reliable Static Routing Backup Using Object Tracking, 2009-11-20",
+      "section": "pp. 3 and 20–21, Cisco IOS IP SLAs and static routing with a multipoint primary gateway",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/ios/dial/configuration/guide/15_0s/dia_15_0s_book/dia_rel_stc_rtg_bckup.pdf#page=3"
+    },
+    {
+      "id": "sla",
+      "edition": "Cisco IOS XE 16, IP SLAs, 2016-02-14",
+      "section": "Configuring an ICMP Echo Operation",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/xe-16/sla-xe-16-book/sla-icmp-echo.html"
+    },
+    {
+      "id": "echo",
+      "edition": "RFC 792",
+      "section": "Echo or Echo Reply and Time Exceeded",
+      "reference": "https://datatracker.ietf.org/doc/html/rfc792"
+    },
+    {
+      "id": "lookup",
+      "edition": "RFC 1812",
+      "section": "5.2.4.3–5 and 5.3.1",
+      "reference": "https://datatracker.ietf.org/doc/html/rfc1812"
+    },
+    {"id": "summary", "edition": "RFC 4632", "section": "5.1–5.2", "reference": "https://datatracker.ietf.org/doc/html/rfc4632"},
+    {
+      "id": "bfd",
+      "edition": "RFC 5880",
+      "section": "6.8.2, 6.8.4 and 6.8.7",
+      "reference": "https://datatracker.ietf.org/doc/html/rfc5880"
+    },
+    {"id": "hop", "edition": "RFC 5881", "section": "2, 4–5", "reference": "https://datatracker.ietf.org/doc/html/rfc5881"},
+    {"id": "ppp", "edition": "RFC 1661", "section": "3.4–3.6, 5.1–5.3", "reference": "https://datatracker.ietf.org/doc/html/rfc1661"},
+    {"id": "ipcp", "edition": "RFC 1332", "section": "2 and 3.3", "reference": "https://datatracker.ietf.org/doc/html/rfc1332"},
+    {"id": "pppoe", "edition": "RFC 2516", "section": "5–7", "reference": "https://datatracker.ietf.org/doc/html/rfc2516"},
+    {"id": "iid", "edition": "RFC 5072", "section": "4.1", "reference": "https://datatracker.ietf.org/doc/html/rfc5072"}
+  ],
+  "profiles": {
+    "road": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "observer": "Gary",
+      "room": "spec007:W06",
+      "clock": {"unit": "ms", "bounds": [0, 3999], "source": "fictional", "ties": "array order", "duration": "untimed player actions"},
+      "topology": {
+        "interfaces": {
+          "Gi0/0": ["192.0.2.1/24", "192.0.2.31", "192.0.2.32"],
+          "Gi0/1": ["203.0.113.1/30", "203.0.113.2"],
+          "Gi0/2": ["203.0.113.17/30", "203.0.113.18"],
+          "Gi0/3": ["203.0.113.5/30", "203.0.113.6"],
+          "Gi0/4": ["203.0.113.9/30", "203.0.113.10"]
+        },
+        "routeOrder": "Filtered card lists installed service rows in primary then backup order, then H, C, N, D when installed.",
+        "interfaceColumns": "Gary CIDR followed by adjacent addresses. All Gary links and local adjacencies remain up.",
+        "senderDefault": "192.0.2.1",
+        "farBridge": "Transparent span between Primary and the harbor LAN. A cut silently loses frames there. The link to the adjacent peer and the detour remain up.",
+        "harborLan": {
+          "prefix": "198.51.100.0/24",
+          "Primary": "198.51.100.252",
+          "Spare": "198.51.100.253",
+          "hosts": ["198.51.100.7", "198.51.100.254", "198.51.100.8"],
+          "hostDefault": "198.51.100.253"
+        },
+        "peers": {
+          "203.0.113.2": {"name": "Primary", "direct": "198.51.100.0/24", "over": "farBridge"},
+          "203.0.113.18": {"name": "Spare", "direct": "198.51.100.0/24", "over": "detour", "routes": {"192.0.2.0/24": "203.0.113.17"}},
+          "203.0.113.6": {
+            "name": "Grove",
+            "direct": "10.20.0.0/24",
+            "host": "10.20.0.254",
+            "hostDefault": "10.20.0.1",
+            "lan": "10.20.0.1/24",
+            "routes": {"192.0.2.0/24": "203.0.113.5"}
+          },
+          "203.0.113.10": {"name": "Upland", "interface": "to-Gary", "routes": {"10.20.0.0/16": "203.0.113.9"}}
+        },
+        "reverse": "Harbor hosts reply through Spare. A reply confirms the observed outward path and the supplied return only.",
+        "linkScope": "IPv4 route observations. Valid unicast Ethernet, warm cache, valid headers, 1500-byte MTU, no translation, ACL, uRPF, redirects or competing routes. Null0 has unreachables disabled."
+      },
+      "tables": {
+        "statics": {
+          "U": {"prefix": "198.51.100.0/24", "via": "203.0.113.2", "ad": 1, "metric": 0, "interface": null, "track": null},
+          "T": {"prefix": "198.51.100.0/24", "via": "203.0.113.2", "ad": 1, "metric": 0, "interface": null, "track": 1},
+          "B10": {"prefix": "198.51.100.0/24", "via": "203.0.113.18", "ad": 10, "metric": 0, "interface": null, "track": null},
+          "B2": {"prefix": "198.51.100.0/24", "via": "203.0.113.18", "ad": 2, "metric": 0, "interface": null, "track": null},
+          "B1": {"prefix": "198.51.100.0/24", "via": "203.0.113.18", "ad": 1, "metric": 0, "interface": null, "track": null},
+          "H": {"prefix": "198.51.100.254/32", "via": "203.0.113.2", "ad": 1, "metric": 0, "interface": "Gi0/1", "track": null},
+          "C": {"prefix": "10.20.0.0/24", "via": "203.0.113.6", "ad": 1, "metric": 0, "interface": "Gi0/3", "track": null},
+          "N": {"prefix": "10.20.0.0/16", "via": null, "ad": 1, "metric": 0, "interface": "Null0", "track": null},
+          "D": {"prefix": "0.0.0.0/0", "via": "203.0.113.10", "ad": 1, "metric": 0, "interface": null, "track": null}
+        },
+        "selection": "Exactly one primary and one backup are configured alongside C, D, optional N and H only for host pinning. Resolve next hops through connected interfaces. Install eligible equal minima by prefix, then use longest match.",
+        "multipath": {
+          "enabled": true,
+          "maxPaths": 2,
+          "mode": "per-destination",
+          "pairMapping": "fictional",
+          "memberOrder": ["T", "B1"],
+          "members": {"letter": "T", "second": "B1"}
+        },
+        "localPolicy": {
+          "id": "policy",
+          "origin": "local",
+          "source": "192.0.2.1",
+          "destination": "198.51.100.254",
+          "protocol": "icmp",
+          "type": 8,
+          "code": 0,
+          "nextHop": "203.0.113.2",
+          "ifUnavailable": "Null0"
+        },
+        "pins": {
+          "host": "H is independent of Track 1 and takes all traffic to the dedicated responder.",
+          "policy": "Local policy selects the next hop before lookup. No H row.",
+          "shared": "Deliberately wrong learner choice. Use the installed service /24 for the probe too."
+        },
+        "card": "Show the filtered static rows in order. The fixture IDs are separate from IOS route codes. Dereference statics for values. A configured interface of null means resolve the next hop. Connected and local rows are outside the filter."
+      },
+      "packets": {
+        "probe": {"source": "192.0.2.1", "destination": "198.51.100.254", "ttl": 64},
+        "letter": {"source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64},
+        "second": {"source": "192.0.2.32", "destination": "198.51.100.7", "ttl": 64},
+        "covered": {"source": "192.0.2.31", "destination": "10.20.0.254", "ttl": 64},
+        "hole": {"source": "192.0.2.31", "destination": "10.20.1.1", "ttl": 3}
+      },
+      "packetScope": {
+        "description": "The letter flow is a W06 ICMP reachability test using the courier pair. The shipped UDP letter is outside this rehearsal.",
+        "protocol": "ICMP",
+        "request": [8, 0],
+        "reply": [0, 0],
+        "identifier": 6,
+        "sequence": "send time in ms",
+        "lengthBytes": 28,
+        "replyTtl": 64,
+        "forwarding": "Each transit router decrements TTL by one and updates checksum before forwarding. Stop at expiry before an onward adjacency. Trace records the IP endpoints, routers and drop site, omitting frame bytes.",
+        "successRttMs": 20,
+        "loss": "The bridge records loss immediately in event order. The SLA observer waits its timeout."
+      },
+      "monitor": {
+        "operation": 1,
+        "track": 1,
+        "mode": "ICMP echo reachability",
+        "scheduledMs": [0, 1000, 2000, 3000],
+        "timeoutMs": 200,
+        "update": "On reply or timeout, no delay. Only T consumes Track 1. No BFD client. The BFD session is supplied continuously up here. All intervals and test timing are fictional."
+      },
+      "allowedActions": ["rehearse", "observe", "submit", "validate"],
+      "steps": ["send", "break", "choose", "attach", "repair", "predict", "read", "remove", "restore", "switchPin", "report", "advance"],
+      "proof": "Only complete core rehearsals with fresh failure, detour, recovery and summary evidence earn spec007:O06. Spare Road also requires choosing the distant observation. No station or command recall required."
+    },
+    "biff": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "observer": "Gary",
+      "room": "spec007:W06",
+      "clock": {"unit": "ms", "bounds": [0, 500], "ties": "array order", "source": "fictional"},
+      "topology": {
+        "local": "203.0.113.1/30",
+        "peer": "203.0.113.2",
+        "link": "Gi0/1",
+        "farBridge": "beyond peer",
+        "carrier": "up",
+        "adjacentLoss": "Peer stops responding. Carrier persists."
+      },
+      "tables": {
+        "mode": "asynchronous",
+        "echo": false,
+        "demand": false,
+        "routerClient": null,
+        "control": {"sourcePort": 49152, "destinationPort": 3784, "ttl": 255, "valid": true},
+        "intervalUnit": "ms",
+        "scope": "Received controls only. Local carrier remains up and timers may extend beyond the last simulated instant.",
+        "schedule": "Supplied receive times already include jitter. Detection uses the negotiated interval. No reset from failed deliveries.",
+        "bindings": "One established single-hop session. No changes to the route table are inferred."
+      },
+      "allowedActions": ["predict", "validate"]
+    },
+    "crossing": {
+      "version": 1,
+      "family": "ppp",
+      "vrf": "default",
+      "observer": "Apprentice",
+      "room": "spec007:W06",
+      "ticket": "X8",
+      "required": false,
+      "topology": {
+        "ends": ["client", "concentrator"],
+        "media": ["native", "pppoe"],
+        "lower": "ready",
+        "authentication": false,
+        "location": "W06 loan station",
+        "handoff": "T026 owns earlier-realm comparison and invalidation."
+      },
+      "tables": {
+        "ethernetPayloadBytes": 1500,
+        "pppoeHeaderBytes": 6,
+        "protocolBytes": 2,
+        "largerPayloadNegotiated": false,
+        "nativeMtuBytes": 1500,
+        "sessionId": 6,
+        "serviceName": "Road",
+        "acName": "Stone",
+        "clientAddress": "203.0.113.30",
+        "peerAddress": "203.0.113.29",
+        "ipv6cpSignpost": {
+          "client": "0000:0000:0000:0030",
+          "peer": "0000:0000:0000:0029",
+          "scope": "Supplied interface identifiers only. No address, prefix or scored IPv6 question."
+        }
+      },
+      "clock": {"unit": "step", "bounds": [0, 24], "source": "fictional", "ties": "array order"},
+      "allowedActions": ["negotiate", "validate"],
+      "scope": "Ordered milestones for one supplied exchange. Peer request and ACK and both LCP ACKs are stipulated where open. No optional crossover credit, IPv6 exercise or actual carrier test."
+    }
+  },
+  "cases": [
+    {
+      "id": "NW06.rehearsal.host",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "spare-road",
+      "kind": "positive",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop", "summary"],
+      "initial": {
+        "at": 0,
+        "origin": "IC-E1",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "U",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "pending",
+        "lastSla": null,
+        "installed24": ["U"],
+        "summary": true
+      },
+      "action": {
+        "type": "rehearse",
+        "steps": [
+          {"at": 40, "type": "send", "packet": "letter"},
+          {"at": 100, "type": "break"},
+          {"at": 120, "type": "send", "packet": "letter"},
+          {"at": 1210, "type": "read"},
+          {"at": 1215, "type": "choose", "observation": "primary-echo"},
+          {"at": 1220, "type": "attach", "track": 1},
+          {"at": 1250, "type": "send", "packet": "letter"},
+          {"at": 2210, "type": "read"},
+          {"at": 2220, "type": "send", "packet": "letter"},
+          {"at": 2300, "type": "repair"},
+          {"at": 2400, "type": "send", "packet": "letter"},
+          {"at": 3100, "type": "send", "packet": "letter"},
+          {"at": 3150, "type": "read"},
+          {"at": 3200, "type": "send", "packet": "covered"},
+          {"at": 3300, "type": "send", "packet": "hole"},
+          {
+            "at": 3400,
+            "type": "report",
+            "before": "Primary",
+            "detour": "Spare",
+            "restored": "Primary",
+            "unused": "discard",
+            "child": "deliver"
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 0,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "198.51.100.254"],
+            "ttl": 63
+          },
+          {"at": 20, "type": "reply", "packet": "probe", "sequence": 0, "path": ["198.51.100.254", "Spare", "Gary"], "ttl": 63},
+          {"at": 20, "type": "sla.reply", "operation": 1, "sequence": 0},
+          {"at": 20, "type": "track.changed", "id": 1, "state": "up"},
+          {
+            "at": 40,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "U",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 60,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 40,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 100, "type": "bridge.cut", "localLink": "up", "singleHopBfd": "up"},
+          {
+            "at": 120,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "U",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "farBridge"],
+            "ttl": 62
+          },
+          {"at": 120, "type": "drop", "packet": "letter", "site": "farBridge", "reason": "span-cut"},
+          {
+            "at": 1000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 1000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 1200, "type": "sla.timeout", "operation": 1, "sequence": 1000},
+          {"at": 1200, "type": "track.changed", "id": 1, "state": "down"},
+          {"at": 1200, "type": "retained", "row": "U", "reason": "untracked-next-hop-still-up"},
+          {
+            "at": 1210,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["U", "H", "C", "N", "D"]
+          },
+          {"at": 1215, "type": "observation.chosen", "evidenceAt": 1200, "observation": "primary-echo"},
+          {"at": 1220, "type": "attached", "track": 1, "primary": "T", "eligible": false},
+          {"at": 1220, "type": "withdraw", "row": "U"},
+          {"at": 1220, "type": "install", "row": "B10"},
+          {
+            "at": 1250,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 1270,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 1250,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 2000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 2000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 2200, "type": "sla.timeout", "operation": 1, "sequence": 2000},
+          {"at": 2200, "type": "retained", "row": "B10", "reason": "primary-still-down"},
+          {
+            "at": 2210,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B10", "H", "C", "N", "D"]
+          },
+          {
+            "at": 2220,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 2240,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 2220,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 2300, "type": "bridge.repaired", "track1": "down", "installed24": ["B10"]},
+          {
+            "at": 2400,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 2420,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 2400,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 3000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "198.51.100.254"],
+            "ttl": 63
+          },
+          {"at": 3020, "type": "reply", "packet": "probe", "sequence": 3000, "path": ["198.51.100.254", "Spare", "Gary"], "ttl": 63},
+          {"at": 3020, "type": "sla.reply", "operation": 1, "sequence": 3000},
+          {"at": 3020, "type": "track.changed", "id": 1, "state": "up"},
+          {"at": 3020, "type": "withdraw", "row": "B10"},
+          {"at": 3020, "type": "install", "row": "T"},
+          {
+            "at": 3100,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 3120,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 3100,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 3150,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {
+            "at": 3200,
+            "type": "outbound",
+            "packet": "covered",
+            "row": "C",
+            "via": "203.0.113.6",
+            "interface": "Gi0/3",
+            "path": ["192.0.2.31", "Gary", "Grove", "10.20.0.254"],
+            "ttl": 62
+          },
+          {
+            "at": 3220,
+            "type": "reply",
+            "packet": "covered",
+            "sequence": 3200,
+            "path": ["10.20.0.254", "Grove", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 3300,
+            "type": "discard",
+            "packet": "hole",
+            "row": "N",
+            "reason": "unused-aggregate",
+            "interface": "Null0",
+            "egress": null,
+            "adjacency": false
+          },
+          {"at": 3400, "type": "submission.accepted", "objective": "spec007:O06"}
+        ],
+        "residual": {
+          "at": 3400,
+          "origin": "IC-E1",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 3020,
+          "installed24": ["T"],
+          "summary": true,
+          "staleSamples": [20, 60, 120, 1200, 1270, 2200, 2240, 2420],
+          "observations": {"primaryReply": 3120, "coveredReply": 3220, "discard": 3300},
+          "spareRoad": {
+            "recipient": "Root Bailiff",
+            "detector": "primary-echo",
+            "localSpan": "up",
+            "before": 60,
+            "untrackedLoss": 120,
+            "backupReply": 2240,
+            "failedPrimaryProbe": 2200,
+            "primaryProbeRestored": 3020,
+            "after": 3120,
+            "detour": "observed",
+            "report": "W06-only",
+            "w24Certified": false,
+            "cityWrite": false
+          },
+          "proof": "spec007:O06",
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.rehearsal.policy"}]
+      }
+    },
+    {
+      "id": "NW06.rehearsal.policy",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "spare-road",
+      "kind": "equivalent",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop", "summary"],
+      "initial": {
+        "at": 0,
+        "origin": "IC-E1",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "U",
+        "backup": "B10",
+        "pin": "policy",
+        "track1": "pending",
+        "lastSla": null,
+        "installed24": ["U"],
+        "summary": true
+      },
+      "action": {
+        "type": "rehearse",
+        "steps": [
+          {"at": 40, "type": "send", "packet": "letter"},
+          {"at": 100, "type": "break"},
+          {"at": 120, "type": "send", "packet": "letter"},
+          {"at": 1210, "type": "read"},
+          {"at": 1215, "type": "choose", "observation": "primary-echo"},
+          {"at": 1220, "type": "attach", "track": 1},
+          {"at": 1250, "type": "send", "packet": "letter"},
+          {"at": 2210, "type": "read"},
+          {"at": 2220, "type": "send", "packet": "letter"},
+          {"at": 2300, "type": "repair"},
+          {"at": 2400, "type": "send", "packet": "letter"},
+          {"at": 3100, "type": "send", "packet": "letter"},
+          {"at": 3150, "type": "read"},
+          {"at": 3200, "type": "send", "packet": "covered"},
+          {"at": 3300, "type": "send", "packet": "hole"},
+          {
+            "at": 3400,
+            "type": "report",
+            "before": "Primary",
+            "detour": "Spare",
+            "restored": "Primary",
+            "unused": "discard",
+            "child": "deliver"
+          }
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 0,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "policy",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "198.51.100.254"],
+            "ttl": 63
+          },
+          {"at": 20, "type": "reply", "packet": "probe", "sequence": 0, "path": ["198.51.100.254", "Spare", "Gary"], "ttl": 63},
+          {"at": 20, "type": "sla.reply", "operation": 1, "sequence": 0},
+          {"at": 20, "type": "track.changed", "id": 1, "state": "up"},
+          {
+            "at": 40,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "U",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 60,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 40,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 100, "type": "bridge.cut", "localLink": "up", "singleHopBfd": "up"},
+          {
+            "at": 120,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "U",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "farBridge"],
+            "ttl": 62
+          },
+          {"at": 120, "type": "drop", "packet": "letter", "site": "farBridge", "reason": "span-cut"},
+          {
+            "at": 1000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "policy",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 1000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 1200, "type": "sla.timeout", "operation": 1, "sequence": 1000},
+          {"at": 1200, "type": "track.changed", "id": 1, "state": "down"},
+          {"at": 1200, "type": "retained", "row": "U", "reason": "untracked-next-hop-still-up"},
+          {
+            "at": 1210,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["U", "C", "N", "D"]
+          },
+          {"at": 1215, "type": "observation.chosen", "evidenceAt": 1200, "observation": "primary-echo"},
+          {"at": 1220, "type": "attached", "track": 1, "primary": "T", "eligible": false},
+          {"at": 1220, "type": "withdraw", "row": "U"},
+          {"at": 1220, "type": "install", "row": "B10"},
+          {
+            "at": 1250,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 1270,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 1250,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 2000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "policy",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 2000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 2200, "type": "sla.timeout", "operation": 1, "sequence": 2000},
+          {"at": 2200, "type": "retained", "row": "B10", "reason": "primary-still-down"},
+          {
+            "at": 2210,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B10", "C", "N", "D"]
+          },
+          {
+            "at": 2220,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 2240,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 2220,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 2300, "type": "bridge.repaired", "track1": "down", "installed24": ["B10"]},
+          {
+            "at": 2400,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 2420,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 2400,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 3000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "policy",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "198.51.100.254"],
+            "ttl": 63
+          },
+          {"at": 3020, "type": "reply", "packet": "probe", "sequence": 3000, "path": ["198.51.100.254", "Spare", "Gary"], "ttl": 63},
+          {"at": 3020, "type": "sla.reply", "operation": 1, "sequence": 3000},
+          {"at": 3020, "type": "track.changed", "id": 1, "state": "up"},
+          {"at": 3020, "type": "withdraw", "row": "B10"},
+          {"at": 3020, "type": "install", "row": "T"},
+          {
+            "at": 3100,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 3120,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 3100,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 3150,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "C", "N", "D"]
+          },
+          {
+            "at": 3200,
+            "type": "outbound",
+            "packet": "covered",
+            "row": "C",
+            "via": "203.0.113.6",
+            "interface": "Gi0/3",
+            "path": ["192.0.2.31", "Gary", "Grove", "10.20.0.254"],
+            "ttl": 62
+          },
+          {
+            "at": 3220,
+            "type": "reply",
+            "packet": "covered",
+            "sequence": 3200,
+            "path": ["10.20.0.254", "Grove", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 3300,
+            "type": "discard",
+            "packet": "hole",
+            "row": "N",
+            "reason": "unused-aggregate",
+            "interface": "Null0",
+            "egress": null,
+            "adjacency": false
+          },
+          {"at": 3400, "type": "submission.accepted", "objective": "spec007:O06"}
+        ],
+        "residual": {
+          "at": 3400,
+          "origin": "IC-E1",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "policy",
+          "track1": "up",
+          "lastSla": 3020,
+          "installed24": ["T"],
+          "summary": true,
+          "staleSamples": [20, 60, 120, 1200, 1270, 2200, 2240, 2420],
+          "observations": {"primaryReply": 3120, "coveredReply": 3220, "discard": 3300},
+          "spareRoad": {
+            "recipient": "Root Bailiff",
+            "detector": "primary-echo",
+            "localSpan": "up",
+            "before": 60,
+            "untrackedLoss": 120,
+            "backupReply": 2240,
+            "failedPrimaryProbe": 2200,
+            "primaryProbeRestored": 3020,
+            "after": 3120,
+            "detour": "observed",
+            "report": "W06-only",
+            "w24Certified": false,
+            "cityWrite": false
+          },
+          "proof": "spec007:O06",
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.rehearsal.host"}]
+      }
+    },
+    {
+      "id": "NW06.failure.bound",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "already-tracked",
+      "kind": "positive",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 100, "type": "break"},
+          {"at": 150, "type": "send", "packet": "letter"},
+          {"at": 1199, "type": "read"},
+          {"at": 1201, "type": "read"},
+          {"at": 1230, "type": "send", "packet": "letter"},
+          {"at": 1290, "type": "predict", "nextHop": "203.0.113.18"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 100, "type": "bridge.cut", "localLink": "up", "singleHopBfd": "up"},
+          {
+            "at": 150,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "farBridge"],
+            "ttl": 62
+          },
+          {"at": 150, "type": "drop", "packet": "letter", "site": "farBridge", "reason": "span-cut"},
+          {
+            "at": 1000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 1000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {
+            "at": 1199,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {"at": 1200, "type": "sla.timeout", "operation": 1, "sequence": 1000},
+          {"at": 1200, "type": "track.changed", "id": 1, "state": "down"},
+          {"at": 1200, "type": "withdraw", "row": "T"},
+          {"at": 1200, "type": "install", "row": "B10"},
+          {
+            "at": 1201,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B10", "H", "C", "N", "D"]
+          },
+          {
+            "at": 1230,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 1250,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 1230,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 1290, "type": "submission.accepted", "nextHop": "203.0.113.18"}
+        ],
+        "residual": {
+          "at": 1290,
+          "origin": "direct",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 1200,
+          "installed24": ["B10"],
+          "summary": true,
+          "staleSamples": [20, 150],
+          "remaining": ["persistent-probe", "recovery", "summary"],
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"nextHop": "Spare"}]
+      }
+    },
+    {
+      "id": "NW06.observer.local",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "spare-road",
+      "kind": "negative",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 900,
+        "origin": "IC-E1",
+        "bridge": "down",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "U",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["U"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 910, "type": "send", "packet": "letter"},
+          {"at": 1205, "type": "read"},
+          {"at": 1215, "type": "choose", "observation": "single-hop-bfd"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "at": 910,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "U",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "farBridge"],
+            "ttl": 62
+          },
+          {"at": 910, "type": "drop", "packet": "letter", "site": "farBridge", "reason": "span-cut"},
+          {
+            "at": 1000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 1000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 1200, "type": "sla.timeout", "operation": 1, "sequence": 1000},
+          {"at": 1200, "type": "track.changed", "id": 1, "state": "down"},
+          {"at": 1200, "type": "retained", "row": "U", "reason": "untracked-next-hop-still-up"},
+          {
+            "at": 1205,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["U", "H", "C", "N", "D"]
+          },
+          {"at": 1215, "type": "compare", "singleHopBfd": "up", "farProbe": "timeout", "localSpan": "up"},
+          {"at": 1215, "type": "submission.rejected", "reason": "adjacent-peer-does-not-test-far-span", "retry": true}
+        ],
+        "residual": {
+          "at": 1215,
+          "origin": "IC-E1",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "U",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 1200,
+          "installed24": ["U"],
+          "summary": true,
+          "staleSamples": [20],
+          "spareRoad": {"detour": "gap", "untrackedLoss": 910, "farProbe": 1200, "cityWrite": false, "w24Certified": false},
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "adjacent-peer-does-not-test-far-span"
+      }
+    },
+    {
+      "id": "NW06.recovery.detour",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "primary-proof",
+      "kind": "negative",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 1300,
+        "origin": "IC-E1",
+        "bridge": "down",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "down",
+        "lastSla": 1200,
+        "installed24": ["B10"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 2210, "type": "send", "packet": "letter"},
+          {"at": 2240, "type": "predict", "primary": "recovered", "because": "letter-replied"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "at": 2000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 2000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 2200, "type": "sla.timeout", "operation": 1, "sequence": 2000},
+          {"at": 2200, "type": "retained", "row": "B10", "reason": "primary-still-down"},
+          {
+            "at": 2210,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 2230,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 2210,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 2240, "type": "submission.rejected", "reason": "backup-success-is-not-primary-recovery", "retry": true}
+        ],
+        "residual": {
+          "at": 2240,
+          "origin": "IC-E1",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 2200,
+          "installed24": ["B10"],
+          "summary": true,
+          "detourReply": 2230,
+          "staleSamples": [1200],
+          "remaining": ["repair", "primary-reply", "reinstall"],
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "backup-success-is-not-primary-recovery"
+      }
+    },
+    {
+      "id": "NW06.recovery.before-reply",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "primary-proof",
+      "kind": "boundary",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 2250,
+        "origin": "IC-E1",
+        "bridge": "down",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "down",
+        "lastSla": 2200,
+        "installed24": ["B10"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 2300, "type": "repair"},
+          {"at": 2400, "type": "send", "packet": "letter"},
+          {"at": 3019, "type": "read"},
+          {"at": 3019, "type": "predict", "installed24": ["T"]}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"at": 2300, "type": "bridge.repaired", "track1": "down", "installed24": ["B10"]},
+          {
+            "at": 2400,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 2420,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 2400,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 3000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "198.51.100.254"],
+            "ttl": 63
+          },
+          {
+            "at": 3019,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B10", "H", "C", "N", "D"]
+          },
+          {"at": 3019, "type": "submission.rejected", "reason": "primary-reply-pending", "retry": true}
+        ],
+        "residual": {
+          "at": 3019,
+          "origin": "IC-E1",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 2200,
+          "installed24": ["B10"],
+          "summary": true,
+          "pending": {"sequence": 3000, "timeoutAt": 3200, "replyDue": 3020},
+          "staleSamples": [2200],
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "primary-reply-pending"
+      }
+    },
+    {
+      "id": "NW06.recovery.shared-probe",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "primary-proof",
+      "kind": "negative",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 1300,
+        "origin": "IC-E1",
+        "bridge": "down",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "down",
+        "lastSla": 1200,
+        "installed24": ["B10"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 1350, "type": "switchPin", "to": "shared"},
+          {"at": 2100, "type": "send", "packet": "letter"},
+          {"at": 2120, "type": "predict", "primary": "healthy"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"at": 1350, "type": "withdraw", "row": "H"},
+          {
+            "at": 2000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["Gary", "Spare", "198.51.100.254"],
+            "ttl": 63
+          },
+          {"at": 2020, "type": "reply", "packet": "probe", "sequence": 2000, "path": ["198.51.100.254", "Spare", "Gary"], "ttl": 63},
+          {"at": 2020, "type": "sla.reply", "operation": 1, "sequence": 2000},
+          {"at": 2020, "type": "track.changed", "id": 1, "state": "up"},
+          {"at": 2020, "type": "withdraw", "row": "B10"},
+          {"at": 2020, "type": "install", "row": "T"},
+          {
+            "at": 2100,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "farBridge"],
+            "ttl": 62
+          },
+          {"at": 2100, "type": "drop", "packet": "letter", "site": "farBridge", "reason": "span-cut"},
+          {"at": 2120, "type": "compare", "sla": "reply-on-Spare", "bridge": "down"},
+          {"at": 2120, "type": "submission.rejected", "reason": "shared-probe-created-false-recovery", "retry": true}
+        ],
+        "residual": {
+          "at": 2120,
+          "origin": "IC-E1",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "shared",
+          "track1": "up",
+          "lastSla": 2020,
+          "installed24": ["T"],
+          "summary": true,
+          "primaryVerified": false,
+          "staleSamples": [1200],
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "shared-probe-created-false-recovery"
+      }
+    },
+    {
+      "id": "NW06.inspection.detour",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "route-card",
+      "kind": "boundary",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 2210,
+        "origin": "IC-E1",
+        "bridge": "down",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "down",
+        "lastSla": 2200,
+        "installed24": ["B10"],
+        "summary": true
+      },
+      "action": {"type": "observe", "steps": [{"at": 2210, "type": "read"}]},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "at": 2210,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B10", "H", "C", "N", "D"]
+          }
+        ],
+        "residual": {
+          "at": 2210,
+          "origin": "IC-E1",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 2200,
+          "installed24": ["B10"],
+          "summary": true,
+          "worldChange": false,
+          "notebookWrite": false,
+          "completion": false,
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW06.distance.tie",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "floating-distance",
+      "kind": "negative",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop", "pairs"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B1",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T", "B1"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 50, "type": "read"},
+          {"at": 60, "type": "send", "packet": "letter"},
+          {"at": 100, "type": "send", "packet": "second"},
+          {"at": 140, "type": "send", "packet": "second"},
+          {"at": 180, "type": "predict", "standby": "B1"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "at": 50,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "B1", "H", "C", "N", "D"]
+          },
+          {
+            "at": 60,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 80,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 60,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 100,
+            "type": "outbound",
+            "packet": "second",
+            "row": "B1",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.32", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 120,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 100,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {
+            "at": 140,
+            "type": "outbound",
+            "packet": "second",
+            "row": "B1",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.32", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 160,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 140,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {"at": 180, "type": "submission.rejected", "reason": "equal-ad-and-metric-with-multipath-carries-both", "retry": true}
+        ],
+        "residual": {
+          "at": 180,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B1",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T", "B1"],
+          "summary": true,
+          "standby": [],
+          "flows": {"letter": "T", "second": "B1"},
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "equal-ad-and-metric-with-multipath-carries-both"
+      }
+    },
+    {
+      "id": "NW06.distance.tie-withdraw",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "floating-distance",
+      "kind": "boundary",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop", "pairs"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B1",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T", "B1"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 60, "type": "send", "packet": "second"},
+          {"at": 100, "type": "break"},
+          {"at": 180, "type": "send", "packet": "letter"},
+          {"at": 220, "type": "send", "packet": "second"},
+          {"at": 1205, "type": "read"},
+          {"at": 1220, "type": "send", "packet": "letter"},
+          {"at": 1250, "type": "predict", "healthy": ["B1", "T"], "failed": ["B1"]}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 60,
+            "type": "outbound",
+            "packet": "second",
+            "row": "B1",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.32", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 80,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 60,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {"at": 100, "type": "bridge.cut", "localLink": "up", "singleHopBfd": "up"},
+          {
+            "at": 180,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.31", "Gary", "Primary", "farBridge"],
+            "ttl": 62
+          },
+          {"at": 180, "type": "drop", "packet": "letter", "site": "farBridge", "reason": "span-cut"},
+          {
+            "at": 220,
+            "type": "outbound",
+            "packet": "second",
+            "row": "B1",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.32", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 240,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 220,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {
+            "at": 1000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 1000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 1200, "type": "sla.timeout", "operation": 1, "sequence": 1000},
+          {"at": 1200, "type": "track.changed", "id": 1, "state": "down"},
+          {"at": 1200, "type": "withdraw", "row": "T"},
+          {
+            "at": 1205,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B1", "H", "C", "N", "D"]
+          },
+          {
+            "at": 1220,
+            "type": "outbound",
+            "packet": "letter",
+            "row": "B1",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.31", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 1240,
+            "type": "reply",
+            "packet": "letter",
+            "sequence": 1220,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 1250, "type": "submission.accepted", "healthy": ["T", "B1"], "failed": ["B1"]}
+        ],
+        "residual": {
+          "at": 1250,
+          "origin": "direct",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B1",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 1200,
+          "installed24": ["B1"],
+          "summary": true,
+          "staleSamples": [20, 80, 180, 240],
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"healthy": ["T", "B1"], "failed": ["B1"], "comparison": "set"}]
+      }
+    },
+    {
+      "id": "NW06.distance.float10",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "floating-distance",
+      "kind": "positive",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop", "pairs"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 50, "type": "read"},
+          {"at": 60, "type": "send", "packet": "second"},
+          {"at": 100, "type": "break"},
+          {"at": 1205, "type": "read"},
+          {"at": 1220, "type": "send", "packet": "second"},
+          {"at": 1250, "type": "predict", "healthy": ["T"], "failed": ["B10"]}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 50,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {
+            "at": 60,
+            "type": "outbound",
+            "packet": "second",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.32", "Gary", "Primary", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 80,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 60,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {"at": 100, "type": "bridge.cut", "localLink": "up", "singleHopBfd": "up"},
+          {
+            "at": 1000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 1000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 1200, "type": "sla.timeout", "operation": 1, "sequence": 1000},
+          {"at": 1200, "type": "track.changed", "id": 1, "state": "down"},
+          {"at": 1200, "type": "withdraw", "row": "T"},
+          {"at": 1200, "type": "install", "row": "B10"},
+          {
+            "at": 1205,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B10", "H", "C", "N", "D"]
+          },
+          {
+            "at": 1220,
+            "type": "outbound",
+            "packet": "second",
+            "row": "B10",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.32", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 1240,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 1220,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {"at": 1250, "type": "submission.accepted", "healthy": ["T"], "failed": ["B10"]}
+        ],
+        "residual": {
+          "at": 1250,
+          "origin": "direct",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 1200,
+          "installed24": ["B10"],
+          "summary": true,
+          "staleSamples": [20, 80],
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.distance.float2"}]
+      }
+    },
+    {
+      "id": "NW06.distance.float2",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "floating-distance",
+      "kind": "equivalent",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop", "pairs"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B2",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 50, "type": "read"},
+          {"at": 60, "type": "send", "packet": "second"},
+          {"at": 100, "type": "break"},
+          {"at": 1205, "type": "read"},
+          {"at": 1220, "type": "send", "packet": "second"},
+          {"at": 1250, "type": "predict", "healthy": ["T"], "failed": ["B2"]}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 50,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {
+            "at": 60,
+            "type": "outbound",
+            "packet": "second",
+            "row": "T",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["192.0.2.32", "Gary", "Primary", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 80,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 60,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {"at": 100, "type": "bridge.cut", "localLink": "up", "singleHopBfd": "up"},
+          {
+            "at": 1000,
+            "type": "outbound",
+            "packet": "probe",
+            "row": "H",
+            "via": "203.0.113.2",
+            "interface": "Gi0/1",
+            "path": ["Gary", "Primary", "farBridge"],
+            "ttl": 63
+          },
+          {"at": 1000, "type": "drop", "packet": "probe", "site": "farBridge", "reason": "span-cut"},
+          {"at": 1200, "type": "sla.timeout", "operation": 1, "sequence": 1000},
+          {"at": 1200, "type": "track.changed", "id": 1, "state": "down"},
+          {"at": 1200, "type": "withdraw", "row": "T"},
+          {"at": 1200, "type": "install", "row": "B2"},
+          {
+            "at": 1205,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["B2", "H", "C", "N", "D"]
+          },
+          {
+            "at": 1220,
+            "type": "outbound",
+            "packet": "second",
+            "row": "B2",
+            "via": "203.0.113.18",
+            "interface": "Gi0/2",
+            "path": ["192.0.2.32", "Gary", "Spare", "198.51.100.7"],
+            "ttl": 62
+          },
+          {
+            "at": 1240,
+            "type": "reply",
+            "packet": "second",
+            "sequence": 1220,
+            "path": ["198.51.100.7", "Spare", "Gary", "192.0.2.32"],
+            "ttl": 62
+          },
+          {"at": 1250, "type": "submission.accepted", "healthy": ["T"], "failed": ["B2"]}
+        ],
+        "residual": {
+          "at": 1250,
+          "origin": "direct",
+          "bridge": "down",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B2",
+          "pin": "host",
+          "track1": "down",
+          "lastSla": 1200,
+          "installed24": ["B2"],
+          "summary": true,
+          "staleSamples": [20, 80],
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.distance.float10"}]
+      }
+    },
+    {
+      "id": "NW06.forms.both",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "route-forms",
+      "kind": "positive",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 50, "type": "read"},
+          {"at": 55, "type": "predict", "default": "D", "serviceNetwork": "T", "host": "H", "fullySpecified": ["H", "C"]}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 50,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {"at": 55, "type": "classify", "default": "D", "serviceNetwork": "T", "host": "H", "fullySpecified": ["H", "C"]},
+          {"at": 55, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 55,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T"],
+          "summary": true,
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"fullySpecified": ["C", "H"], "comparison": "set", "otherFields": "unchanged"}]
+      }
+    },
+    {
+      "id": "NW06.forms.next-hop-only",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "route-forms",
+      "kind": "negative",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 50, "type": "read"},
+          {"at": 55, "type": "predict", "default": "D", "serviceNetwork": "T", "host": "H", "fullySpecified": ["T"]}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "at": 50,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {"at": 55, "type": "classify", "default": "D", "serviceNetwork": "T", "host": "H", "fullySpecified": ["H", "C"]},
+          {"at": 55, "type": "submission.rejected", "reason": "resolved-interface-was-not-configured", "retry": true}
+        ],
+        "residual": {
+          "at": 55,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T"],
+          "summary": true,
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "resolved-interface-was-not-configured"
+      }
+    },
+    {
+      "id": "NW06.summary.child",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "aggregate",
+      "kind": "positive",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "summary"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 50, "type": "read"},
+          {"at": 70, "type": "send", "packet": "covered"},
+          {"at": 120, "type": "send", "packet": "hole"},
+          {"at": 160, "type": "predict", "covered": "C", "hole": "N"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 50,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {
+            "at": 70,
+            "type": "outbound",
+            "packet": "covered",
+            "row": "C",
+            "via": "203.0.113.6",
+            "interface": "Gi0/3",
+            "path": ["192.0.2.31", "Gary", "Grove", "10.20.0.254"],
+            "ttl": 62
+          },
+          {
+            "at": 90,
+            "type": "reply",
+            "packet": "covered",
+            "sequence": 70,
+            "path": ["10.20.0.254", "Grove", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 120,
+            "type": "discard",
+            "packet": "hole",
+            "row": "N",
+            "reason": "unused-aggregate",
+            "interface": "Null0",
+            "egress": null,
+            "adjacency": false
+          },
+          {"at": 160, "type": "submission.accepted", "covered": "C", "hole": "N"}
+        ],
+        "residual": {
+          "at": 160,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T"],
+          "summary": true,
+          "remaining": ["failure", "detour", "recovery"],
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.summary.hole"}]
+      }
+    },
+    {
+      "id": "NW06.summary.hole",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "aggregate",
+      "kind": "equivalent",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "summary"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 50, "type": "read"},
+          {"at": 70, "type": "send", "packet": "hole"},
+          {"at": 120, "type": "send", "packet": "covered"},
+          {"at": 160, "type": "predict", "covered": "C", "hole": "N"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "at": 50,
+            "type": "card",
+            "command": "show ip route",
+            "filter": "static",
+            "observer": "Gary",
+            "vrf": "default",
+            "family": "ipv4",
+            "rows": ["T", "H", "C", "N", "D"]
+          },
+          {
+            "at": 70,
+            "type": "discard",
+            "packet": "hole",
+            "row": "N",
+            "reason": "unused-aggregate",
+            "interface": "Null0",
+            "egress": null,
+            "adjacency": false
+          },
+          {
+            "at": 120,
+            "type": "outbound",
+            "packet": "covered",
+            "row": "C",
+            "via": "203.0.113.6",
+            "interface": "Gi0/3",
+            "path": ["192.0.2.31", "Gary", "Grove", "10.20.0.254"],
+            "ttl": 62
+          },
+          {
+            "at": 140,
+            "type": "reply",
+            "packet": "covered",
+            "sequence": 120,
+            "path": ["10.20.0.254", "Grove", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 160, "type": "submission.accepted", "covered": "C", "hole": "N"}
+        ],
+        "residual": {
+          "at": 160,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T"],
+          "summary": true,
+          "remaining": ["failure", "detour", "recovery"],
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.summary.child"}]
+      }
+    },
+    {
+      "id": "NW06.summary.all",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "aggregate",
+      "kind": "negative",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "summary"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 70, "type": "send", "packet": "covered"},
+          {"at": 120, "type": "send", "packet": "hole"},
+          {"at": 160, "type": "predict", "covered": "N", "hole": "N"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "at": 70,
+            "type": "outbound",
+            "packet": "covered",
+            "row": "C",
+            "via": "203.0.113.6",
+            "interface": "Gi0/3",
+            "path": ["192.0.2.31", "Gary", "Grove", "10.20.0.254"],
+            "ttl": 62
+          },
+          {
+            "at": 90,
+            "type": "reply",
+            "packet": "covered",
+            "sequence": 70,
+            "path": ["10.20.0.254", "Grove", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {
+            "at": 120,
+            "type": "discard",
+            "packet": "hole",
+            "row": "N",
+            "reason": "unused-aggregate",
+            "interface": "Null0",
+            "egress": null,
+            "adjacency": false
+          },
+          {"at": 160, "type": "submission.rejected", "reason": "child-is-more-specific", "retry": true}
+        ],
+        "residual": {
+          "at": 160,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T"],
+          "summary": true,
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "child-is-more-specific"
+      }
+    },
+    {
+      "id": "NW06.summary.loop",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "aggregate",
+      "kind": "boundary",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "summary"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 60, "type": "remove", "row": "N"},
+          {"at": 70, "type": "send", "packet": "hole"},
+          {"at": 90, "type": "send", "packet": "covered"},
+          {"at": 120, "type": "restore", "row": "N"},
+          {"at": 130, "type": "send", "packet": "hole"},
+          {"at": 140, "type": "predict", "before": "ttl-expired", "after": "unused-aggregate"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 60, "type": "withdraw", "row": "N"},
+          {
+            "at": 70,
+            "type": "forward",
+            "packet": "hole",
+            "router": "Gary",
+            "row": "D",
+            "via": "203.0.113.10",
+            "interface": "Gi0/4",
+            "ttlIn": 3,
+            "ttlOut": 2
+          },
+          {
+            "at": 71,
+            "type": "forward",
+            "packet": "hole",
+            "router": "Upland",
+            "row": "10.20.0.0/16",
+            "via": "203.0.113.9",
+            "interface": "to-Gary",
+            "ttlIn": 2,
+            "ttlOut": 1
+          },
+          {
+            "at": 72,
+            "type": "expire",
+            "packet": "hole",
+            "router": "Gary",
+            "row": "D",
+            "ttlIn": 1,
+            "ttlOut": 0,
+            "reason": "ttl-expired",
+            "onwardAdjacency": false
+          },
+          {
+            "at": 72,
+            "type": "icmp.error",
+            "router": "Gary",
+            "source": "192.0.2.1",
+            "destination": "192.0.2.31",
+            "icmp": [11, 0],
+            "sequence": 70,
+            "path": ["Gary", "192.0.2.31"],
+            "ttl": 64
+          },
+          {
+            "at": 90,
+            "type": "outbound",
+            "packet": "covered",
+            "row": "C",
+            "via": "203.0.113.6",
+            "interface": "Gi0/3",
+            "path": ["192.0.2.31", "Gary", "Grove", "10.20.0.254"],
+            "ttl": 62
+          },
+          {
+            "at": 110,
+            "type": "reply",
+            "packet": "covered",
+            "sequence": 90,
+            "path": ["10.20.0.254", "Grove", "Gary", "192.0.2.31"],
+            "ttl": 62
+          },
+          {"at": 120, "type": "install", "row": "N"},
+          {
+            "at": 130,
+            "type": "discard",
+            "packet": "hole",
+            "row": "N",
+            "reason": "unused-aggregate",
+            "interface": "Null0",
+            "egress": null,
+            "adjacency": false
+          },
+          {"at": 140, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 140,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T"],
+          "summary": true,
+          "staleSamples": [72, 110],
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW06.summary.default",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "aggregate",
+      "kind": "negative",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "summary"],
+      "initial": {
+        "at": 50,
+        "origin": "direct",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T"],
+        "summary": true
+      },
+      "action": {
+        "type": "submit",
+        "steps": [
+          {"at": 60, "type": "remove", "row": "N"},
+          {"at": 70, "type": "send", "packet": "hole"},
+          {"at": 80, "type": "predict", "outcome": "default-delivers"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"at": 60, "type": "withdraw", "row": "N"},
+          {
+            "at": 70,
+            "type": "forward",
+            "packet": "hole",
+            "router": "Gary",
+            "row": "D",
+            "via": "203.0.113.10",
+            "interface": "Gi0/4",
+            "ttlIn": 3,
+            "ttlOut": 2
+          },
+          {
+            "at": 71,
+            "type": "forward",
+            "packet": "hole",
+            "router": "Upland",
+            "row": "10.20.0.0/16",
+            "via": "203.0.113.9",
+            "interface": "to-Gary",
+            "ttlIn": 2,
+            "ttlOut": 1
+          },
+          {
+            "at": 72,
+            "type": "expire",
+            "packet": "hole",
+            "router": "Gary",
+            "row": "D",
+            "ttlIn": 1,
+            "ttlOut": 0,
+            "reason": "ttl-expired",
+            "onwardAdjacency": false
+          },
+          {
+            "at": 72,
+            "type": "icmp.error",
+            "router": "Gary",
+            "source": "192.0.2.1",
+            "destination": "192.0.2.31",
+            "icmp": [11, 0],
+            "sequence": 70,
+            "path": ["Gary", "192.0.2.31"],
+            "ttl": 64
+          },
+          {"at": 80, "type": "submission.rejected", "reason": "default-feeds-upstream-summary", "retry": true}
+        ],
+        "residual": {
+          "at": 80,
+          "origin": "direct",
+          "bridge": "up",
+          "localPeer": "up",
+          "singleHopBfd": "up",
+          "primary": "T",
+          "backup": "B10",
+          "pin": "host",
+          "track1": "up",
+          "lastSla": 20,
+          "installed24": ["T"],
+          "summary": false,
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "default-feeds-upstream-summary"
+      }
+    },
+    {
+      "id": "NW06.bfd.far",
+      "model": "NW06",
+      "version": 1,
+      "profile": "biff",
+      "scope": "station",
+      "variant": "detection",
+      "kind": "positive",
+      "sources": ["scope", "bfd", "hop"],
+      "initial": {
+        "at": 0,
+        "session": "up",
+        "fault": "far",
+        "faultAt": 1,
+        "localRequiredMinRx": 100,
+        "peerDesiredMinTx": 80,
+        "peerDetectMult": 3,
+        "localDetectMult": 4,
+        "validControls": [0, 81, 174, 254]
+      },
+      "action": {"type": "predict", "readAt": [299, 300], "claim": {"session": "up", "scope": "adjacent"}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 0, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 300},
+          {"at": 1, "type": "bridge.cut", "adjacency": "up"},
+          {"at": 81, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 381},
+          {"at": 174, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 474},
+          {"at": 254, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 554},
+          {"at": 299, "type": "bfd.sample", "session": "up"},
+          {"at": 300, "type": "bfd.sample", "session": "up"},
+          {"at": 300, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 300,
+          "peer": "up",
+          "session": "up",
+          "lastValid": 254,
+          "deadline": 554,
+          "carrier": "up",
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"scope": "Gary-to-203.0.113.2", "session": "up"}]
+      }
+    },
+    {
+      "id": "NW06.bfd.overreach",
+      "model": "NW06",
+      "version": 1,
+      "profile": "biff",
+      "scope": "station",
+      "variant": "detection",
+      "kind": "negative",
+      "sources": ["scope", "bfd", "hop"],
+      "initial": {
+        "at": 0,
+        "session": "up",
+        "fault": "far",
+        "faultAt": 1,
+        "localRequiredMinRx": 100,
+        "peerDesiredMinTx": 80,
+        "peerDetectMult": 3,
+        "localDetectMult": 4,
+        "validControls": [0, 81, 174, 254]
+      },
+      "action": {"type": "predict", "readAt": [299, 300], "claim": {"session": "down", "scope": "far"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"at": 0, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 300},
+          {"at": 1, "type": "bridge.cut", "adjacency": "up"},
+          {"at": 81, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 381},
+          {"at": 174, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 474},
+          {"at": 254, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 554},
+          {"at": 299, "type": "bfd.sample", "session": "up"},
+          {"at": 300, "type": "bfd.sample", "session": "up"},
+          {"at": 300, "type": "submission.rejected", "reason": "far-break-does-not-silence-peer", "retry": true}
+        ],
+        "residual": {
+          "at": 300,
+          "peer": "up",
+          "session": "up",
+          "lastValid": 254,
+          "deadline": 554,
+          "carrier": "up",
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "far-break-does-not-silence-peer"
+      }
+    },
+    {
+      "id": "NW06.bfd.expiry",
+      "model": "NW06",
+      "version": 1,
+      "profile": "biff",
+      "scope": "station",
+      "variant": "detection",
+      "kind": "boundary",
+      "sources": ["scope", "bfd", "hop"],
+      "initial": {
+        "at": 0,
+        "session": "up",
+        "fault": "adjacent",
+        "faultAt": 1,
+        "localRequiredMinRx": 100,
+        "peerDesiredMinTx": 80,
+        "peerDetectMult": 3,
+        "localDetectMult": 4,
+        "validControls": [0]
+      },
+      "action": {"type": "predict", "readAt": [299, 300], "claim": {"downAt": 300}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 0, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 300},
+          {"at": 1, "type": "peer.silent", "carrier": "up"},
+          {"at": 299, "type": "bfd.sample", "session": "up"},
+          {"at": 300, "type": "bfd.down", "diag": 1, "reason": "control-detection-time-expired"},
+          {"at": 300, "type": "bfd.sample", "session": "down"},
+          {"at": 300, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 300,
+          "peer": "silent",
+          "session": "down",
+          "lastValid": 0,
+          "deadline": null,
+          "carrier": "up",
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"downAtSeconds": "0.300"}]
+      }
+    },
+    {
+      "id": "NW06.bfd.last-control",
+      "model": "NW06",
+      "version": 1,
+      "profile": "biff",
+      "scope": "station",
+      "variant": "detection",
+      "kind": "equivalent",
+      "sources": ["scope", "bfd", "hop"],
+      "initial": {
+        "at": 0,
+        "session": "up",
+        "fault": "adjacent",
+        "faultAt": 95,
+        "localRequiredMinRx": 80,
+        "peerDesiredMinTx": 100,
+        "peerDetectMult": 3,
+        "localDetectMult": 4,
+        "validControls": [0, 90]
+      },
+      "action": {"type": "predict", "readAt": [389, 390], "claim": {"downAtSeconds": "0.390"}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 0, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 300},
+          {"at": 90, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 390},
+          {"at": 95, "type": "peer.silent", "carrier": "up"},
+          {"at": 389, "type": "bfd.sample", "session": "up"},
+          {"at": 390, "type": "bfd.down", "diag": 1, "reason": "control-detection-time-expired"},
+          {"at": 390, "type": "bfd.sample", "session": "down"},
+          {"at": 390, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 390,
+          "peer": "silent",
+          "session": "down",
+          "lastValid": 90,
+          "deadline": null,
+          "carrier": "up",
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"downAt": 390}]
+      }
+    },
+    {
+      "id": "NW06.bfd.from-cut",
+      "model": "NW06",
+      "version": 1,
+      "profile": "biff",
+      "scope": "station",
+      "variant": "detection",
+      "kind": "negative",
+      "sources": ["scope", "bfd", "hop"],
+      "initial": {
+        "at": 0,
+        "session": "up",
+        "fault": "adjacent",
+        "faultAt": 95,
+        "localRequiredMinRx": 80,
+        "peerDesiredMinTx": 100,
+        "peerDetectMult": 3,
+        "localDetectMult": 4,
+        "validControls": [0, 90]
+      },
+      "action": {"type": "predict", "readAt": [389, 390], "claim": {"downAt": 395}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"at": 0, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 300},
+          {"at": 90, "type": "bfd.received", "peer": "203.0.113.2", "deadline": 390},
+          {"at": 95, "type": "peer.silent", "carrier": "up"},
+          {"at": 389, "type": "bfd.sample", "session": "up"},
+          {"at": 390, "type": "bfd.down", "diag": 1, "reason": "control-detection-time-expired"},
+          {"at": 390, "type": "bfd.sample", "session": "down"},
+          {"at": 390, "type": "submission.rejected", "reason": "deadline-starts-at-last-valid-control", "retry": true}
+        ],
+        "residual": {
+          "at": 390,
+          "peer": "silent",
+          "session": "down",
+          "lastValid": 90,
+          "deadline": null,
+          "carrier": "up",
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "deadline-starts-at-last-valid-control"
+      }
+    },
+    {
+      "id": "NW06.x8.native",
+      "model": "NW06",
+      "version": 1,
+      "profile": "crossing",
+      "scope": "station",
+      "variant": "link-before-ip",
+      "kind": "positive",
+      "sources": ["scope", "ppp", "ipcp", "iid"],
+      "initial": {
+        "at": 0,
+        "media": "native",
+        "session": null,
+        "lower": "ready",
+        "lcp": "closed",
+        "ipcp": "closed",
+        "ipv6cp": "closed",
+        "clientAddress": null,
+        "lcpExchange": "ack",
+        "ipcpRequest": "0.0.0.0",
+        "peerRequests": "accepted",
+        "peerMruBytes": 1500
+      },
+      "action": {"type": "negotiate", "claim": {"first": "lcp", "address": "203.0.113.30"}, "checkBytes": null},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 1, "type": "lcp.open", "bothAck": true},
+          {"at": 2, "type": "ipcp.request", "address": "0.0.0.0", "id": 1},
+          {"at": 3, "type": "ipcp.nak", "offer": "203.0.113.30", "id": 1},
+          {"at": 4, "type": "ipcp.request", "address": "203.0.113.30", "id": 2},
+          {"at": 5, "type": "ipcp.ack", "address": "203.0.113.30", "id": 2},
+          {"at": 6, "type": "ipcp.open", "client": "203.0.113.30", "peer": "203.0.113.29"},
+          {"at": 7, "type": "ipv6cp.signpost", "supplied": "ipv6cpSignpost", "score": false},
+          {"at": 8, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 8,
+          "session": null,
+          "lcp": "open",
+          "ipcp": "open",
+          "ipv6cp": "iid-only",
+          "clientAddress": "203.0.113.30",
+          "mtuBytes": 1500,
+          "ipv6Score": false,
+          "ticketCredit": false,
+          "canExit": true,
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"first": "lcp", "addressSource": "ipcp", "address": "203.0.113.30"}]
+      }
+    },
+    {
+      "id": "NW06.x8.no-link",
+      "model": "NW06",
+      "version": 1,
+      "profile": "crossing",
+      "scope": "station",
+      "variant": "link-before-ip",
+      "kind": "negative",
+      "sources": ["scope", "ppp", "ipcp", "iid"],
+      "initial": {
+        "at": 0,
+        "media": "native",
+        "session": null,
+        "lower": "ready",
+        "lcp": "closed",
+        "ipcp": "closed",
+        "ipv6cp": "closed",
+        "clientAddress": null,
+        "lcpExchange": "failed",
+        "ipcpRequest": "0.0.0.0",
+        "peerRequests": "one premature IPCP request during LCP at step 2",
+        "peerMruBytes": 1500
+      },
+      "action": {"type": "negotiate", "claim": {"address": "203.0.113.30"}, "checkBytes": null},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"at": 1, "type": "lcp.pending"},
+          {"at": 2, "type": "ipcp.discarded", "reason": "link-establishment", "addressAssigned": false},
+          {"at": 3, "type": "lcp.failed", "reason": "exchange-incomplete", "ipcp": "closed", "ipv6cp": "closed"},
+          {"at": 4, "type": "submission.rejected", "reason": "no-ipcp-before-lcp", "retry": true}
+        ],
+        "residual": {
+          "at": 4,
+          "session": null,
+          "lcp": "failed",
+          "ipcp": "closed",
+          "ipv6cp": "closed",
+          "clientAddress": null,
+          "mtuBytes": null,
+          "ipv6Score": false,
+          "ticketCredit": false,
+          "canExit": true,
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "no-ipcp-before-lcp"
+      }
+    },
+    {
+      "id": "NW06.x8.offer",
+      "model": "NW06",
+      "version": 1,
+      "profile": "crossing",
+      "scope": "station",
+      "variant": "pppoe",
+      "kind": "positive",
+      "sources": ["scope", "ppp", "ipcp", "iid", "pppoe"],
+      "initial": {
+        "at": 0,
+        "media": "pppoe",
+        "session": null,
+        "lower": "ready",
+        "lcp": "closed",
+        "ipcp": "closed",
+        "ipv6cp": "closed",
+        "clientAddress": null,
+        "lcpExchange": "ack",
+        "ipcpRequest": "0.0.0.0",
+        "peerRequests": "accepted",
+        "peerMruBytes": 1492
+      },
+      "action": {"type": "negotiate", "claim": {"mtuBytes": 1492, "address": "203.0.113.30"}, "checkBytes": 1492},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 1, "type": "PADI", "sender": "client", "session": 0},
+          {"at": 2, "type": "PADO", "sender": "concentrator", "session": 0},
+          {"at": 3, "type": "PADR", "sender": "client", "session": 0},
+          {"at": 4, "type": "PADS", "sender": "concentrator", "session": 6},
+          {"at": 5, "type": "lcp.open", "bothAck": true},
+          {"at": 6, "type": "ipcp.request", "address": "0.0.0.0", "id": 1},
+          {"at": 7, "type": "ipcp.nak", "offer": "203.0.113.30", "id": 1},
+          {"at": 8, "type": "ipcp.request", "address": "203.0.113.30", "id": 2},
+          {"at": 9, "type": "ipcp.ack", "address": "203.0.113.30", "id": 2},
+          {"at": 10, "type": "ipcp.open", "client": "203.0.113.30", "peer": "203.0.113.29"},
+          {"at": 11, "type": "ipv6cp.signpost", "supplied": "ipv6cpSignpost", "score": false},
+          {"at": 12, "type": "mtu.fit", "ipBytes": 1492, "payloadBytes": 1500},
+          {"at": 13, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 13,
+          "session": 6,
+          "lcp": "open",
+          "ipcp": "open",
+          "ipv6cp": "iid-only",
+          "clientAddress": "203.0.113.30",
+          "mtuBytes": 1492,
+          "ipv6Score": false,
+          "ticketCredit": false,
+          "canExit": true,
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.x8.request"}]
+      }
+    },
+    {
+      "id": "NW06.x8.request",
+      "model": "NW06",
+      "version": 1,
+      "profile": "crossing",
+      "scope": "station",
+      "variant": "pppoe",
+      "kind": "equivalent",
+      "sources": ["scope", "ppp", "ipcp", "iid", "pppoe"],
+      "initial": {
+        "at": 0,
+        "media": "pppoe",
+        "session": null,
+        "lower": "ready",
+        "lcp": "closed",
+        "ipcp": "closed",
+        "ipv6cp": "closed",
+        "clientAddress": null,
+        "lcpExchange": "ack",
+        "ipcpRequest": "203.0.113.30",
+        "peerRequests": "accepted",
+        "peerMruBytes": 1492
+      },
+      "action": {"type": "negotiate", "claim": {"mtuBytes": 1492, "address": "203.0.113.30"}, "checkBytes": 1492},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 1, "type": "PADI", "sender": "client", "session": 0},
+          {"at": 2, "type": "PADO", "sender": "concentrator", "session": 0},
+          {"at": 3, "type": "PADR", "sender": "client", "session": 0},
+          {"at": 4, "type": "PADS", "sender": "concentrator", "session": 6},
+          {"at": 5, "type": "lcp.open", "bothAck": true},
+          {"at": 6, "type": "ipcp.request", "address": "203.0.113.30", "id": 1},
+          {"at": 7, "type": "ipcp.ack", "address": "203.0.113.30", "id": 1},
+          {"at": 8, "type": "ipcp.open", "client": "203.0.113.30", "peer": "203.0.113.29"},
+          {"at": 9, "type": "ipv6cp.signpost", "supplied": "ipv6cpSignpost", "score": false},
+          {"at": 10, "type": "mtu.fit", "ipBytes": 1492, "payloadBytes": 1500},
+          {"at": 11, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 11,
+          "session": 6,
+          "lcp": "open",
+          "ipcp": "open",
+          "ipv6cp": "iid-only",
+          "clientAddress": "203.0.113.30",
+          "mtuBytes": 1492,
+          "ipv6Score": false,
+          "ticketCredit": false,
+          "canExit": true,
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"case": "NW06.x8.offer"}]
+      }
+    },
+    {
+      "id": "NW06.x8.over",
+      "model": "NW06",
+      "version": 1,
+      "profile": "crossing",
+      "scope": "station",
+      "variant": "pppoe",
+      "kind": "boundary",
+      "sources": ["scope", "ppp", "ipcp", "iid", "pppoe"],
+      "initial": {
+        "at": 0,
+        "media": "pppoe",
+        "session": null,
+        "lower": "ready",
+        "lcp": "closed",
+        "ipcp": "closed",
+        "ipv6cp": "closed",
+        "clientAddress": null,
+        "lcpExchange": "ack",
+        "ipcpRequest": "0.0.0.0",
+        "peerRequests": "accepted",
+        "peerMruBytes": 1492
+      },
+      "action": {"type": "negotiate", "claim": {"fits": false}, "checkBytes": 1493},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"at": 1, "type": "PADI", "sender": "client", "session": 0},
+          {"at": 2, "type": "PADO", "sender": "concentrator", "session": 0},
+          {"at": 3, "type": "PADR", "sender": "client", "session": 0},
+          {"at": 4, "type": "PADS", "sender": "concentrator", "session": 6},
+          {"at": 5, "type": "lcp.open", "bothAck": true},
+          {"at": 6, "type": "ipcp.request", "address": "0.0.0.0", "id": 1},
+          {"at": 7, "type": "ipcp.nak", "offer": "203.0.113.30", "id": 1},
+          {"at": 8, "type": "ipcp.request", "address": "203.0.113.30", "id": 2},
+          {"at": 9, "type": "ipcp.ack", "address": "203.0.113.30", "id": 2},
+          {"at": 10, "type": "ipcp.open", "client": "203.0.113.30", "peer": "203.0.113.29"},
+          {"at": 11, "type": "ipv6cp.signpost", "supplied": "ipv6cpSignpost", "score": false},
+          {"at": 12, "type": "mtu.exceeded", "ipBytes": 1493, "payloadBytes": 1501, "mtuBytes": 1492},
+          {"at": 13, "type": "submission.accepted"}
+        ],
+        "residual": {
+          "at": 13,
+          "session": 6,
+          "lcp": "open",
+          "ipcp": "open",
+          "ipv6cp": "iid-only",
+          "clientAddress": "203.0.113.30",
+          "mtuBytes": 1492,
+          "ipv6Score": false,
+          "ticketCredit": false,
+          "canExit": true,
+          "proof": null,
+          "retry": false,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [{"overByBytes": 1}]
+      }
+    },
+    {
+      "id": "NW06.x8.overhead",
+      "model": "NW06",
+      "version": 1,
+      "profile": "crossing",
+      "scope": "station",
+      "variant": "pppoe",
+      "kind": "negative",
+      "sources": ["scope", "ppp", "ipcp", "iid", "pppoe"],
+      "initial": {
+        "at": 0,
+        "media": "pppoe",
+        "session": null,
+        "lower": "ready",
+        "lcp": "closed",
+        "ipcp": "closed",
+        "ipv6cp": "closed",
+        "clientAddress": null,
+        "lcpExchange": "ack",
+        "ipcpRequest": "0.0.0.0",
+        "peerRequests": "accepted",
+        "peerMruBytes": 1492
+      },
+      "action": {"type": "negotiate", "claim": {"mtuBytes": 1494}, "checkBytes": 1494},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"at": 1, "type": "PADI", "sender": "client", "session": 0},
+          {"at": 2, "type": "PADO", "sender": "concentrator", "session": 0},
+          {"at": 3, "type": "PADR", "sender": "client", "session": 0},
+          {"at": 4, "type": "PADS", "sender": "concentrator", "session": 6},
+          {"at": 5, "type": "lcp.open", "bothAck": true},
+          {"at": 6, "type": "ipcp.request", "address": "0.0.0.0", "id": 1},
+          {"at": 7, "type": "ipcp.nak", "offer": "203.0.113.30", "id": 1},
+          {"at": 8, "type": "ipcp.request", "address": "203.0.113.30", "id": 2},
+          {"at": 9, "type": "ipcp.ack", "address": "203.0.113.30", "id": 2},
+          {"at": 10, "type": "ipcp.open", "client": "203.0.113.30", "peer": "203.0.113.29"},
+          {"at": 11, "type": "ipv6cp.signpost", "supplied": "ipv6cpSignpost", "score": false},
+          {"at": 12, "type": "mtu.exceeded", "ipBytes": 1494, "payloadBytes": 1502, "mtuBytes": 1492},
+          {"at": 13, "type": "submission.rejected", "reason": "include-two-byte-ppp-protocol", "retry": true}
+        ],
+        "residual": {
+          "at": 13,
+          "session": 6,
+          "lcp": "open",
+          "ipcp": "open",
+          "ipv6cp": "iid-only",
+          "clientAddress": "203.0.113.30",
+          "mtuBytes": 1492,
+          "ipv6Score": false,
+          "ticketCredit": false,
+          "canExit": true,
+          "proof": null,
+          "retry": true,
+          "canInspect": true,
+          "saveWrite": false
+        },
+        "alternatives": [],
+        "reason": "include-two-byte-ppp-protocol"
+      }
+    },
+    {
+      "id": "NW06.invalid.no-pin",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "content-check",
+      "kind": "authoring-error",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 1300,
+        "origin": "IC-E1",
+        "bridge": "down",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "track1": "down",
+        "lastSla": 1200,
+        "installed24": ["B10"],
+        "summary": true
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"at": 1300, "type": "authoring.refused", "reason": "missing-independent-probe-path", "recoverable": true}],
+        "residual": {
+          "at": 1300,
+          "started": false,
+          "learnerFailure": false,
+          "proof": null,
+          "saveWrite": false,
+          "retain": "prior-state",
+          "canExit": true
+        },
+        "alternatives": [],
+        "reason": "missing-independent-probe-path"
+      }
+    },
+    {
+      "id": "NW06.invalid.no-retest",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "core",
+      "variant": "content-check",
+      "kind": "authoring-error",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop"],
+      "initial": {
+        "at": 2250,
+        "origin": "IC-E1",
+        "bridge": "down",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B10",
+        "pin": "host",
+        "track1": "down",
+        "lastSla": 2200,
+        "installed24": ["B10"],
+        "summary": true,
+        "required": "prove-recovery",
+        "authoredSteps": [{"at": 2300, "type": "repair"}, {"at": 2999, "type": "report", "primary": "recovered"}],
+        "endAt": 2999
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"at": 2250, "type": "authoring.refused", "reason": "recovery-proof-has-no-post-repair-probe", "recoverable": true}],
+        "residual": {
+          "at": 2250,
+          "started": false,
+          "learnerFailure": false,
+          "proof": null,
+          "saveWrite": false,
+          "retain": "prior-state",
+          "canExit": true
+        },
+        "alternatives": [],
+        "reason": "recovery-proof-has-no-post-repair-probe"
+      }
+    },
+    {
+      "id": "NW06.invalid.no-member",
+      "model": "NW06",
+      "version": 1,
+      "profile": "road",
+      "scope": "station",
+      "variant": "content-check",
+      "kind": "authoring-error",
+      "sources": ["scope", "static", "syntax", "select", "lookup", "echo", "monitor", "sla", "bfd", "hop", "pairs"],
+      "initial": {
+        "at": 50,
+        "origin": "IC-E1",
+        "bridge": "up",
+        "localPeer": "up",
+        "singleHopBfd": "up",
+        "primary": "T",
+        "backup": "B1",
+        "pin": "host",
+        "track1": "up",
+        "lastSla": 20,
+        "installed24": ["T", "B1"],
+        "summary": true,
+        "authoredSteps": [{"at": 60, "type": "send", "packet": "third"}],
+        "additionalPackets": {"third": {"source": "192.0.2.32", "destination": "198.51.100.8", "ttl": 64}}
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"at": 50, "type": "authoring.refused", "reason": "unmapped-ecmp-pair", "recoverable": true}],
+        "residual": {
+          "at": 50,
+          "started": false,
+          "learnerFailure": false,
+          "proof": null,
+          "saveWrite": false,
+          "retain": "prior-state",
+          "canExit": true
+        },
+        "alternatives": [],
+        "reason": "unmapped-ecmp-pair"
+      }
+    },
+    {
+      "id": "NW06.invalid.no-multiplier",
+      "model": "NW06",
+      "version": 1,
+      "profile": "biff",
+      "scope": "station",
+      "variant": "content-check",
+      "kind": "authoring-error",
+      "sources": ["scope", "bfd", "hop"],
+      "initial": {
+        "at": 0,
+        "session": "up",
+        "fault": "adjacent",
+        "faultAt": 1,
+        "localRequiredMinRx": 100,
+        "peerDesiredMinTx": 80,
+        "localDetectMult": 4,
+        "validControls": [0]
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"at": 0, "type": "authoring.refused", "reason": "missing-remote-detect-mult", "recoverable": true}],
+        "residual": {
+          "at": 0,
+          "started": false,
+          "learnerFailure": false,
+          "proof": null,
+          "saveWrite": false,
+          "retain": "prior-state",
+          "canExit": true
+        },
+        "alternatives": [],
+        "reason": "missing-remote-detect-mult"
+      }
+    },
+    {
+      "id": "NW06.invalid.large-mru",
+      "model": "NW06",
+      "version": 1,
+      "profile": "crossing",
+      "scope": "station",
+      "variant": "content-check",
+      "kind": "authoring-error",
+      "sources": ["scope", "ppp", "ipcp", "iid", "pppoe"],
+      "initial": {
+        "at": 0,
+        "media": "pppoe",
+        "session": null,
+        "lower": "ready",
+        "lcp": "closed",
+        "ipcp": "closed",
+        "ipv6cp": "closed",
+        "clientAddress": null,
+        "lcpExchange": "ack",
+        "ipcpRequest": "0.0.0.0",
+        "peerRequests": "accepted",
+        "peerMruBytes": 1500
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"at": 0, "type": "authoring.refused", "reason": "larger-pppoe-payload-unsupported", "recoverable": true}],
+        "residual": {
+          "at": 0,
+          "started": false,
+          "learnerFailure": false,
+          "proof": null,
+          "saveWrite": false,
+          "retain": "prior-state",
+          "canExit": true
+        },
+        "alternatives": [],
+        "reason": "larger-pppoe-payload-unsupported"
+      }
+    }
+  ],
+  "evidence": {
+    "edition": 1,
+    "owner": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+    "review": "docs/evidence/spec007/T013/verification.md",
+    "context": "Fictional isolated W06 observations. Cases are independent. Only steps between initial and end times run. Ordered events include scheduled probes. Inputs persist unless changed in the residual.",
+    "status": "All exercises are untimed and can be inspected. Attempts never write a save, change earlier rights, prove an application service, authorize a signature or earn a city achievement.",
+    "definitions": "A claim is a submission. accepted verifies the listed answer, observed has no verdict. Historical readings remain inspectable. staleSamples lists superseded measurements for current use. Absent proof and retry fields at entry mean no prior proof or outstanding retry."
+  }
+}

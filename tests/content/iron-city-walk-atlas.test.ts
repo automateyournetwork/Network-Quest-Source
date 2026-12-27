@@ -3,8 +3,9 @@ import { expect, it } from 'vitest';
 import survey from '../../assets-src/spec002/guides/room-plates.json';
 import { plates } from '../../src/manual/iron-city/plate-index.json';
 import { initialCityRun } from '../../src/state/navigation';
-import { walkSurvey } from '../../src/ui/city-walk-map';
-import { active, move, walk } from '../state/hall-walk';
+import { posternDirections } from '../../src/ui/city-map-page';
+import { posternNotice, walkSurvey } from '../../src/ui/city-walk-map';
+import { active, boundHall, move, reader, walk } from '../state/hall-walk';
 
 it('publishes every street in the walking contract and no cables, one-way exits or future roads', () => {
   const map = walkSurvey();
@@ -16,7 +17,8 @@ it('publishes every street in the walking contract and no cables, one-way exits 
   expect(map.streets.filter(e => e.needs).map(e => [e.from, e.needs])).toEqual([
     ['spec002:C02', 'spec002:O01'], ['spec002:C03', 'spec002:O02'], ['spec002:C03', 'spec002:O02'],
   ]);
-  expect(map).toMatchObject({ threshold:true, postern:true, here:undefined });
+  expect(map).toMatchObject({ threshold:true, postern:true, crossing:'conditional', here:undefined });
+  expect(posternNotice(map)).toMatch(/W01 needs a signed service ruling and a filed handover.*IC-E3 seals it in both directions/);
   expect(map.jobs.map(job => [job.name, job.roomId, job.status])).toEqual([
     ['Span Works', 'spec002:C07', 'Charter'], ['Courier Escort', 'spec002:C04', 'Charter'],
   ]);
@@ -53,7 +55,7 @@ it('keys the lens to the 50 landmarks, cast, enamel, modeled doors and all other
 
 it('a dormant C01 anchor reveals no room, and an early walk to the Hall never fills in skipped streets', () => {
   expect(walkSurvey(initialCityRun('12213456-4444-4444-8000-000000001132'))).toEqual({
-    stops:[], streets:[], jobs:[], here:undefined, threshold:false, postern:false,
+    stops:[], streets:[], jobs:[], here:undefined, threshold:false, postern:false, crossing:'future',
   });
   const visit = walk('span-works', true);
   const map = walkSurvey(active(visit));
@@ -62,7 +64,39 @@ it('a dormant C01 anchor reveals no room, and an early walk to the Hall never fi
   expect(map.streets.every(street => street.needs === null)).toBe(true);
   expect(map).toMatchObject({here:'spec002:C11', threshold:true, postern:false, jobs:[]});
   move(visit, 'C12');
-  expect(walkSurvey(active(visit))).toMatchObject({postern:true, jobs:[]});
+  expect(walkSurvey(active(visit))).toMatchObject({postern:true, crossing:'future', jobs:[]});
+  expect(posternNotice(walkSurvey(active(visit)))).toContain('No passage beyond the Postern');
+  expect(posternNotice(walkSurvey(active(visit), true))).toContain('needs a signed service ruling');
+  expect(posternDirections(active(visit))).toContain('Visit C11');
+});
+
+it('marks the W01 crossing sealed only for a discovered Postern with this run’s signed shutdown', () => {
+  const visit = boundHall('courier-escort');
+  const review = visit.reviewSignature('IC-E3', null)!;
+  expect(review.beginWarning() && review.confirm() && visit.continueVerdict()).toBe(true);
+  expect(walkSurvey(active(visit), true)).toMatchObject({ postern:false, crossing:'conditional' });
+  move(visit, 'C12');
+  const before = structuredClone(visit.capture());
+  const map = walkSurvey(active(visit), true);
+  expect(map).toMatchObject({ postern:true, crossing:'sealed' });
+  expect(posternNotice(map)).toMatch(/IC-E3 seals the road to W01 in both directions.*Replay Iron City/);
+  expect(posternDirections(active(visit))).toContain('W01 · Sealed');
+  expect(visit.capture()).toEqual(before);
+});
+
+it('gives the next step for W01 only after the corresponding signed service, local receipt and filing', () => {
+  const visit = boundHall('courier-escort');
+  const { incident } = reader(visit);
+  expect(incident.change('port-reassignment') && incident.send()).toBe(true);
+  const review = visit.reviewSignature('IC-E2', 'port-reassignment')!;
+  expect(review.beginWarning() && review.confirm() && visit.continueVerdict()).toBe(true);
+  move(visit, 'C12');
+  const desk = visit.postern();
+  expect(posternDirections(active(visit))).toContain('Send to the gateway');
+  expect(desk.send()).toBe(true);
+  expect(posternDirections(active(visit))).toContain('File the handover');
+  expect(desk.file()).toBe(true);
+  expect(posternDirections(active(visit))).toContain('Check Wilderness routes');
 });
 
 for (const charter of ['span-works','courier-escort'] as const) {

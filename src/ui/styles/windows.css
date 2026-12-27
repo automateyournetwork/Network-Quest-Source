@@ -13,7 +13,9 @@
   float: none;
   display: block;
 }
-.nq-game .nq-window-active[role=dialog]:where(.nq-game-windows *, .nq-frame-window, .nq-compendium, [aria-label=Notebook], [aria-label=Inventory]) {
+.nq-expedition-start, dialog.nq-chapter-intro,
+.nq-game dialog:is(.city-window, .nq-expedition-tool)[open],
+.nq-game .nq-window-active[role=dialog]:where(.nq-game-windows *, .nq-frame-window, .nq-compendium, [aria-label=Notebook], [aria-label=Inventory], [aria-label=Party]) {
   --gilt: linear-gradient(120deg, #85532c, #ffda8f 18%, #946031 37%, #ebbd7b 62%, #754828 82%, #eec288);
   --enamel: #102e30;
   --trim: #ba925c;
@@ -50,7 +52,7 @@
     font-weight: 600;
   }
   & summary:hover { text-decoration: underline; text-underline-offset: .18em; }
-  & .nq-window-bar {
+  & :is(.nq-window-bar, .nq-guest-reader-bar) {
     top: -14px;
     align-items: center;
     gap: .4em;
@@ -58,7 +60,7 @@
     border-color: var(--trim);
     background: var(--enamel);
   }
-  & > h2, & :is(.nq-reader-head, .nq-window-bar) h2 {
+  & > h2, & :is(.nq-reader-head, .nq-window-bar, .nq-guest-reader-bar) h2 {
     display: flex;
     align-items: center;
     gap: .55em;
@@ -68,7 +70,7 @@
     padding-inline-start: 7px;
     text-wrap: balance;
   }
-  & > h2::after, & :is(.nq-reader-head, .nq-window-bar) h2::after {
+  & > h2::after, & :is(.nq-reader-head, .nq-window-bar, .nq-guest-reader-bar) h2::after {
     content: '';
     flex: 1;
     height: 15px;
@@ -76,7 +78,7 @@
       linear-gradient(45deg, transparent 24%, var(--trim) 25% 75%, transparent 76%) left center / 8px 8px no-repeat,
       linear-gradient(90deg, var(--trim), transparent) left center / 100% 1px no-repeat;
   }
-  & > .nq-shell-status, & > p[aria-live] {
+  & > .nq-shell-status, & .nq-shell-scene li > .nq-shell-status, & > p[aria-live] {
     padding: .4em .75em;
     border: 0;
     border-inline-start: 4px solid var(--trim);
@@ -134,9 +136,9 @@
   border-bottom: 1px solid var(--trim);
   background: #f9edcc;
   & h2 { flex: 1 1 max-content; min-width: 0; }
-  & :is(.nq-sticky-close, .nq-panel-game) { position: static; float: none; margin-block: 2px; }
+  & :is(.nq-sticky-close, .nq-panel-game, .nq-panel-guides) { position: static; float: none; margin-block: 2px; }
 }
-.nq-game .nq-window-active:is(.nq-compendium, [aria-label=Settings]) {
+.nq-game .nq-window-active:is(.nq-compendium, [aria-label=Party], [aria-label=Settings]) {
   display: flex;
   flex-wrap: wrap;
   align-content: start;
@@ -148,7 +150,7 @@
 
 /* The binding is one continuous strip. Metal loops bridge the leather spine
    and the eyelets in the paper, independently of page length and text size. */
-.nq-game .nq-window-active[aria-label=Notebook] {
+.nq-game :is(.nq-window-active, dialog.nq-expedition-tool)[aria-label=Notebook] {
   --trim: #985531;
   --accent: #135854;
   --subhead: #60301b;
@@ -168,6 +170,7 @@
   box-shadow: inset 0 0 0 3px #593321, inset 0 -6px #cc9d60, inset -6px 0 #b9925b, inset 0 0 30px #71380f44, var(--shade);
   scrollbar-color: #774526 #ead2a5;
 
+  & > .nq-guest-reader-bar { background: #f9edcc; }
   & > section { margin-block: .55em; }
   & > section > h3 {
     font-variant: small-caps;
@@ -176,6 +179,11 @@
     margin: 0;
     padding-bottom: .18em;
     border-bottom: 3px double var(--trim);
+    @container frame (max-width: 12em) {
+      font-size: 1.06em;
+      letter-spacing: normal;
+      text-wrap: balance;
+    }
   }
   & li { padding-block: .62em; border-color: #85543377; }
   & li:first-child { border-top: 0; }
@@ -248,7 +256,7 @@
 }
 
 /* A stitched leather edge and two clasp plates surround the tool tray. */
-.nq-game .nq-window-active[aria-label=Inventory] {
+.nq-game :is(.nq-window-active, dialog.city-window, dialog.nq-expedition-tool)[aria-label=Inventory] {
   --bolt: radial-gradient(circle, #543621 1px, #ffde90 2px, #a06334 3px, #30170c 4px, transparent 4.5px);
   --clasp: linear-gradient(90deg, #603218, #d99e51 12%, #ffd880 28%, #a86429 82%, #ffcf7c 94%, #603218);
   --seam: repeating-linear-gradient(90deg, #ebb872 0 4px, transparent 4px 9px);
@@ -266,7 +274,7 @@
     var(--gilt) border-box;
   box-shadow: inset 0 0 0 2px #24150e, inset 0 0 0 4px #8e5635, inset 0 0 22px #1c100d, var(--shade);
   padding-block-start: 18px;
-  & .nq-reader-head { top: -18px; background: #58311f; }
+  & :is(.nq-reader-head, .nq-window-bar, .nq-guest-reader-bar) { top: -18px; background: #58311f; }
   & > p.nq-shell-status { background: #24120e; }
   & li {
     padding: .9em;
@@ -309,6 +317,11 @@
     color: var(--subhead);
     background: var(--enamel);
     padding-inline: .4em;
+    @container frame (max-width: 12em) {
+      font-size: 1em;
+      padding-inline: .12em;
+      text-wrap: balance;
+    }
   }
   & label { min-height: 45px; }
   & label:has(input[type=range]) {
@@ -363,23 +376,253 @@
   .nq-game .nq-window-active:is([aria-label=Notebook], [aria-label=Inventory], .nq-compendium) {
     scroll-padding-block-start: max(118px, 6em);
     & > h2, & .nq-reader-head h2 { flex-basis: 100%; }
-    & :is(.nq-sticky-close, .nq-panel-game) { padding-inline: .3em; font-size: .92em; }
+    & :is(.nq-sticky-close, .nq-panel-game, .nq-panel-guides) { padding-inline: .3em; font-size: .92em; }
     & .nq-sticky-close { flex: 1 1 5em; }
   }
 }
 @container frame (max-width: 22em) {
+  .nq-game dialog:is(.city-window, .nq-expedition-tool)[open],
   .nq-game .nq-window-active[role=dialog]:is(.nq-frame-window, .nq-compendium, [aria-label=Notebook], [aria-label=Inventory], [aria-label=Settings]) {
-    & > h2, & :is(.nq-reader-head, .nq-window-bar) h2 { font-size: 1.22em; }
+    & > h2, & :is(.nq-reader-head, .nq-window-bar, .nq-guest-reader-bar) h2 { font-size: 1.22em; }
     & button { padding-inline: .32em; }
     & .nq-window-bar h2::after { display: none; }
     & .nq-signal-comparison > div { grid-template-columns: minmax(0, 1fr); }
   }
 }
 @media (forced-colors: active) {
-  .nq-game .nq-window-active[role=dialog]:where(.nq-game-windows *, .nq-frame-window, .nq-compendium, [aria-label=Notebook], [aria-label=Inventory]) {
+  .nq-game dialog:is(.city-window, .nq-expedition-tool)[open],
+  .nq-game .nq-window-active[role=dialog]:where(.nq-game-windows *, .nq-frame-window, .nq-compendium, [aria-label=Notebook], [aria-label=Inventory], [aria-label=Party]) {
     border-color: CanvasText;
     & button { border-color: ButtonText; }
     & button[aria-pressed=true] { border: 3px double Highlight; }
     & :focus-visible, & h2:focus-visible { outline: 3px solid Highlight; }
+  }
+}
+
+/* A native modal already has its own backdrop. */
+dialog.nq-expedition-start.nq-chapter-intro[open],
+.nq-game dialog:is(.city-window, .nq-expedition-tool)[open] {
+  --shade: 0 0 0 2px #190f09, 0 12px 36px #000c;
+}
+.nq-game dialog:is(.city-window, .nq-expedition-tool)[open]::backdrop { background: #020e1580; }
+
+/* The campaign card uses the same engraved verbs as the action bar. */
+.nq-game .nq-frame-window.nq-window-active[role=dialog] {
+  /* The title has no room container. Size its heading and Close together
+     by the space inside the sheet at the player's chosen text size. */
+  &:not([aria-label="Player guides"]) {
+    container: frame-sheet / inline-size;
+    & > .nq-window-bar {
+      @container frame-sheet (max-width: 13em) {
+        & h2 {
+          flex-basis: min-content;
+          max-width: 100%;
+          overflow-wrap: break-word;
+          font-size: 1.22em;
+        }
+        & h2::after { display: none; }
+        & .nq-window-close { margin-inline: auto 0; }
+      }
+      @container frame-sheet (max-width: 9em) {
+        column-gap: .18em;
+        & .nq-window-close { padding-inline: .18em; }
+      }
+    }
+  }
+  & .nq-game-chapter {
+    font: bold 1.08em/1.35 var(--serif);
+    color: var(--subhead);
+    margin-block: .45em .65em;
+    & span:last-child {
+      display: block;
+      margin-top: .3em;
+      font: normal .92em/1.4 system-ui, sans-serif;
+      color: #ffefcf;
+    }
+  }
+  & .nq-expedition-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35em;
+    align-items: stretch;
+  }
+  & .nq-register-help { flex: 1 1 100%; margin: .3em 0; }
+  & :is(.nq-expedition-menu, .nq-menu[data-adventure=true] .nq-shell-controls) button {
+    margin: 0;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  & :is(.nq-expedition-menu, .nq-menu[data-adventure=true] .nq-shell-controls) {
+    container-type: inline-size;
+    align-items: stretch;
+    & button[data-chapter] {
+      display: flex;
+      flex: 1 1 calc(33.333% - .35em);
+      flex-direction: column;
+      align-items: center;
+      padding: .22em .22em .5em;
+      gap: .45em;
+      line-height: 1.3;
+      text-align: center;
+      text-wrap: balance;
+    }
+    & button[data-chapter]::before {
+      content: "";
+      flex: none;
+      width: 100%;
+      height: clamp(3.5em, 10cqi, 5.25em);
+      background: var(--room-picture) center / cover, #18393b;
+      box-shadow: inset 0 0 0 1px #c89758, inset 0 0 10px #101315;
+    }
+    @container (width < 34em) {
+      & button[data-chapter] {
+        flex-basis: 100%;
+        flex-direction: row;
+        padding: .3em;
+        text-align: left;
+      }
+      & button[data-chapter]::before { width: 25%; height: 2.75em; }
+    }
+    @container (width < 12em) {
+      & button[data-chapter] { padding: .5em; }
+      & button[data-chapter]::before { display: none; }
+    }
+  }
+  & .nq-controls-card {
+    container-type: inline-size;
+    & dl {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: .45em .9em;
+      align-items: center;
+      padding-block: .7em;
+      border-block: 1px solid var(--trim);
+    }
+    & dt {
+      display: flex;
+      align-items: center;
+      gap: .55em;
+      color: var(--subhead);
+      font: bold 1.08em/1.25 var(--serif);
+    }
+    & svg { width: 1.9em; height: 1.8em; }
+    & kbd {
+      color: #ffdfa3;
+      border: 1px solid var(--trim);
+      border-radius: .2em;
+      background: #081e22;
+      padding: .05em .35em;
+      font: .86em/1.25 monospace;
+      margin-inline-start: auto;
+    }
+    & dd { margin: 0; }
+    @container (max-width: 24em) {
+      & dl { grid-template-columns: minmax(0, 1fr); }
+      & dt { flex-wrap: wrap; }
+      & dd { margin-block-end: .45em; }
+    }
+  }
+}
+
+/* Each crossing borrows the same three views and gold edge as the Atlas. */
+.nq-game .nq-chapter-intro.nq-window-active[role=dialog],
+dialog.nq-expedition-start.nq-chapter-intro[open] {
+  /* Keep Cancel still as the register loads. Measure from the viewport
+     so the border around a running game doesn't move the next chapter. */
+  --chapter-edge: 14px;
+  --chapter-top: max(var(--chapter-edge), 50dvh - 18em);
+  --chapter-space: calc(100dvh - var(--chapter-top) - var(--chapter-edge));
+  @media (max-width: 800px) {
+    --chapter-edge: 6px;
+    --chapter-top: max(var(--chapter-edge), 50dvh - 25em);
+  }
+  position: fixed;
+  inset: 0;
+  margin: var(--chapter-top) auto auto;
+  width: min(52em, 100% - 2 * var(--chapter-edge));
+  max-height: var(--chapter-space);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: start;
+  column-gap: .6em;
+  & p { text-wrap: pretty; }
+  @media (orientation: landscape) and (max-height: 26rem) {
+    & .nq-journey-strip span { min-height: min(4em, 27dvh); }
+  }
+  & > :not(h2, button) { grid-column: 1 / -1; min-inline-size: 0; }
+  & > button { margin: 0; max-inline-size: 100%; }
+  & > button:last-child, & > div:last-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: .3em;
+  }
+  & > p:empty { display: none; }
+  & > .nq-sticky-close, & > h2 + button {
+    position: static;
+    white-space: nowrap;
+    min-inline-size: max-content;
+  }
+  & > button:last-child, & > div:last-child > button:first-child {
+    background: linear-gradient(#ffdc96, #dca861);
+    color: #182729;
+    font-weight: bold;
+  }
+  & > button:last-child:hover, & > div:last-child > button:first-child:hover {
+    background: #fff3ca;
+    color: #101c1f;
+  }
+  @media (max-width: 36rem) {
+    grid-template-columns: minmax(0, 1fr);
+    & > h2 { font-size: 1.25em; }
+    & > button { justify-self: start; }
+  }
+}
+/* The expedition opens outside .nq-game. Keep its border and picture
+   measurements identical, even when the choices need a scrollbar. */
+dialog.nq-expedition-start.nq-chapter-intro[open] {
+  max-width: none;
+  min-height: min(var(--chapter-space), 26em);
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  & * { box-sizing: border-box; }
+  &::backdrop { background: #020e15ad; backdrop-filter: blur(2px); }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    &::backdrop { background: #06181f; backdrop-filter: none; }
+  }
+}
+.nq-journey-strip:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-block: .7em;
+  font: bold 1em/1.2 Georgia, 'Times New Roman', serif;
+  container-type: inline-size;
+  & span {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    min-height: clamp(4em, 13cqi, 6em);
+    padding: .35em .12em;
+    color: #fff1d5;
+    border: 1px solid #b9915d;
+    background: linear-gradient(#06182342, #06182354 36%, #071c22 94%), var(--room-picture) center / cover, #132e31;
+    text-shadow: 0 2px 3px #060d0e;
+    text-align: center;
+  }
+  & .nq-destination {
+    color: #ffdf9d;
+    border-color: #ffcd73;
+    box-shadow: inset 0 0 0 2px #f9c97b, inset 0 0 16px #b6722d;
+    background: linear-gradient(transparent 30%, #101619d9 78%, #151410), var(--room-picture) center / cover, #132e31;
+  }
+  @container (width < 22em) {
+    & span { padding-block: .45em; font-size: .9em; }
+  }
+  @container (width < 14em) {
+    & span { display: none; }
+    & .nq-destination { display: flex; grid-column: 1 / -1; }
   }
 }

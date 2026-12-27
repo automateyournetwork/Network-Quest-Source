@@ -131,7 +131,7 @@ for (const [room, completed, mutate] of rooms) {
       // The four verbs and the two instruments keep their familiar keys.
       const keys = Object.fromEntries(m.controls.filter(c => c.shortcut).map(c => [c.name, c.shortcut]));
       for (const [verb, key] of [['Walk', 'W'], ['Look', 'L'], ['Talk', 'T'], ['Use', 'U']] as const) expect(keys[verb], label + ' ' + verb + ' shortcut').toBe(key);
-      expect(keys['Field notebook'] ?? keys['Notebook'], label + ' notebook shortcut').toBe('N');
+      expect(keys['Notebook'], label + ' notebook shortcut').toBe('N');
       expect(keys['Compendium'], label + ' compendium shortcut').toBe('C');
       // The shortcut works at this size: N opens the Notebook, Escape returns.
       await fromPage(page);

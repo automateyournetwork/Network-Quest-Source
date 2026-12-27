@@ -394,9 +394,16 @@ export function validateAssetObservations(manifest: unknown, evidence: AssetEvid
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  // Finish evaluating the pure module before the adapter imports its exports.
-  void import('./asset-files.ts').then(async ({ runAssetCli }) => { process.exitCode = await runAssetCli(process.argv.slice(2)); }).catch(() => {
-    process.stdout.write(`${JSON.stringify({ valid: false, issues: [{ code: 'CLI_FAILED' }], counts: emptyCounts() })}\n`);
-    process.exitCode = 1;
-  });
+  if (process.argv.length === 3 && process.argv[2] === '--wilderness') {
+    // T193 reads the T166 allocation and receipts. Do not mix episode quotas.
+    const { spawnSync } = await import('node:child_process');
+    const result = spawnSync('python3', ['-IB', 'tools/audit-wilderness.py', process.execPath], { stdio: 'inherit' });
+    process.exitCode = result.status ?? 1;
+  } else {
+    // Finish evaluating the pure module before the adapter imports its exports.
+    void import('./asset-files.ts').then(async ({ runAssetCli }) => { process.exitCode = await runAssetCli(process.argv.slice(2)); }).catch(() => {
+      process.stdout.write(`${JSON.stringify({ valid: false, issues: [{ code: 'CLI_FAILED' }], counts: emptyCounts() })}\n`);
+      process.exitCode = 1;
+    });
+  }
 }

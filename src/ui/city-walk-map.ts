@@ -11,7 +11,7 @@ export const place = (id: string) => code(id) + ' · ' + name(id);
 
 // The reader gets the whole survey. Only the active notebook can supply
 // discoveries. Neither the retired journals nor objective stamps imply a visit.
-export function walkSurvey(run?: CityRun) {
+export function walkSurvey(run?: CityRun, wildernessConnected = !run) {
   const known = new Set(run ? run.journal.mapRoomIds : rooms.map(room => room.id));
   const stops = rooms.filter(room => known.has(room.id));
   const streets = walkEdges.filter(edge => known.has(edge.from) && known.has(edge.to))
@@ -24,9 +24,24 @@ export function walkSurvey(run?: CityRun) {
       ? 'Chosen job · recorded' : run.choices['IC-B2'] ? 'Chosen job · hearing closed' : 'Chosen job';
     return [{ ...job, key, status, known: known.has(job.roomId) }];
   });
-  return { stops, streets, jobs, here: run && known.has(run.roomId) ? run.roomId : undefined, threshold: known.has(door.to), postern: known.has(boundary.roomId) };
+  const postern = known.has(boundary.roomId);
+  const crossing = !wildernessConnected ? 'future'
+    : postern && run?.choices['IC-B2']?.option === 'IC-E3' ? 'sealed' : 'conditional';
+  return {
+    stops, streets, jobs, here: run && known.has(run.roomId) ? run.roomId : undefined,
+    threshold: known.has(door.to), postern, crossing,
+  };
 }
 type Survey = ReturnType<typeof walkSurvey>;
+
+// The standalone city keeps its old boundary. The combined map explains
+// the condition without treating discovery as permission to cross.
+export function posternNotice(survey: Survey) {
+  if (survey.crossing === 'future') return boundary.notice + '.';
+  return survey.crossing === 'sealed'
+    ? 'IC-E3 seals the road to W01 in both directions. Replay Iron City for a different ruling.'
+    : 'The road to W01 needs a signed service ruling and a filed handover. IC-E3 seals it in both directions.';
+}
 
 // Grid positions are geography only. Connection and gate data always come
 // from the same world as the player's walking controls.
@@ -101,8 +116,8 @@ export function walkChart(doc: Document, survey: Survey, choose: (id: string) =>
     const job = survey.jobs.find(job => job.roomId === id);
     if (job) stop.dataset['job'] = job.key;
     if (id === boundary.roomId) {
-      stop.classList.add('future-stop');
-      stop.title = place(id) + ' · ' + boundary.notice;
+      if (survey.crossing !== 'conditional') stop.classList.add('future-stop');
+      stop.title = place(id) + ' · ' + posternNotice(survey);
     }
     stop.setAttribute('aria-description', id === boundary.roomId ? stop.title :
       name(id) + (job ? ' · ' + job.status + ' · ' + job.name : ''));
@@ -128,7 +143,7 @@ export function walkKey(doc: Document, survey: Survey) {
   if (survey.streets.some(edge => !edge.needs)) line('Solid line', 'Walk either way.', 'street');
   if (survey.streets.some(edge => edge.needs)) line('Dashes', 'Stamp needed going out. You can always walk back.', 'stamp');
   if (survey.threshold) line('R12', 'Iron Threshold ↔ C01 · Two-way door.', 'threshold');
-  if (survey.postern) line('C12 · ' + boundary.name, boundary.notice + '.', 'future');
+  if (survey.postern) line('C12 · ' + boundary.name, posternNotice(survey), survey.crossing === 'conditional' ? 'threshold' : 'future');
   return key;
 }
 

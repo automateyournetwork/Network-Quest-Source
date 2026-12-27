@@ -119,6 +119,13 @@ function duplicateObjectKey(json: string): boolean {
   return false;
 }
 
+/** Decode a complete image before selecting a schema. Keep the legacy v1
+ * last-member behavior confined to its historical validation path. */
+export function decodeUniqueSave(bytes: Uint8Array): SaveValidationResult<unknown> {
+  const decoded = decodeSave(bytes);
+  return decoded.ok && duplicateObjectKey(decoded.json) ? fail('json') : decoded;
+}
+
 /**
  * New writes only. No HTTP, storage, receipt, authorization, migration or reset.
  * T043 must check authorized receipts BEFORE calling this and again inside its
@@ -154,9 +161,8 @@ export class SaveValidator {
 
   /** Whole logical image after bounded transfer admission. */
   validateAssembledCampaign(bytes: Uint8Array, authority: CityChoiceAuthority | null): SaveValidationResult<unknown> {
-    const decoded = decodeSave(bytes);
+    const decoded = decodeUniqueSave(bytes);
     if (!decoded.ok) return decoded;
-    if (duplicateObjectKey(decoded.json)) return fail('json');
     const issue = campaignChoiceIssue(decoded.candidate, authority);
     if (issue) return fail(issue.code, issue.path);
     return { ...decoded, candidate: freeze(decoded.candidate) };

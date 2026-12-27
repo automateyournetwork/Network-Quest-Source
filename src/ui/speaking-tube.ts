@@ -1,7 +1,7 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { residents } from '../state/city-companions';
 import type { Reading } from '../presentation/station-voices';
-import { preventHeldActivation } from './accessibility';
+import { preventHeldActivation, readingSpace } from './accessibility';
 import { addCameo } from './resident-portraits';
 import type { StationLine } from './station-dialogue';
 import './speaking-tube.css';
@@ -24,7 +24,10 @@ export function speakingTube(panel: HTMLDialogElement, choices: StationLine[], m
   const shelf = doc.createElement('aside');
   shelf.className = 'speaking-tube';
   shelf.setAttribute('aria-label', 'Speaking tube');
-  panel.querySelector('.canopy-binding')!.after(shelf);
+  // Orca trims whitespace inside the named aside when reading a whole
+  // dialog. Separate the playback status from the page heading outside it.
+  const separator = readingSpace(doc);
+  panel.querySelector('.canopy-binding')!.after(shelf, separator);
   function add<K extends keyof HTMLElementTagNameMap>(host: HTMLElement, tag: K, text = '') {
     const el = doc.createElement(tag);
     el.textContent = text;
@@ -50,6 +53,8 @@ export function speakingTube(panel: HTMLDialogElement, choices: StationLine[], m
   const subject = add(picker,'span');
   subject.className = 'tube-subject';
   subject.setAttribute('aria-hidden','true');
+  // Keep the topic label apart from the speaker in that same reading.
+  plate.append(readingSpace(doc));
   const live = add(plate,'div');
   live.setAttribute('aria-live','polite');
   live.setAttribute('aria-atomic','true');
@@ -133,6 +138,7 @@ export function speakingTube(panel: HTMLDialogElement, choices: StationLine[], m
     if (original) original.hidden = false;
     if (face && home && cameo.contains(face)) home.append(face);
     shelf.remove();
+    separator.remove();
   });
   select.onchange = show;
   show();

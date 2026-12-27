@@ -12,6 +12,18 @@ export function fitVerbLabels(layer: HTMLElement) {
   // Protect the original click sites, including those outside the selected verb.
   const pins = [...layer.querySelectorAll<HTMLElement>('.nq-graybox-pin')];
   const obstacles = pins.map(pin => pin.getBoundingClientRect());
+  // Keep signs off the apprentice's path. Reserve the body above the two
+  // projected foot marks once per layout so signs stay still through a walk.
+  const entry = obstacles[pins.findIndex(pin => pin.dataset['verbTarget'] === 'current')];
+  const floor = obstacles[pins.findIndex(pin => pin.dataset['verbTarget'] === 'available'
+    && pin.dataset['grayboxObject']?.startsWith('spec001:WALK-'))];
+  if (entry && floor) {
+    const scale = Math.min(bounds.width / 13, bounds.height / 9);
+    const left = Math.min(entry.left, floor.left) - scale / 2;
+    const top = Math.min(entry.top, floor.top) - scale * 1.5;
+    obstacles.push(new DOMRect(left, top, Math.max(entry.right, floor.right) + scale / 2 - left,
+      Math.max(entry.bottom, floor.bottom) - top));
+  }
   const stage = layer.closest('.nq-game-stage');
   // Feedback can arrive after the verb changes. Reserve both side margins
   // even while one of the two strips is empty or in another window.
@@ -90,11 +102,10 @@ export function updateVerbMarkers(pins: ReadonlyMap<string, HTMLElement>, object
     if (pin.dataset['verbTarget'] !== (regionAlias ? undefined : target)) changed = true;
     if (!target || regionAlias) delete pin.dataset['verbTarget'];
     else pin.dataset['verbTarget'] = target;
-    // Beyond the lift the apprentice can walk the aisle while the logical
+    // The apprentice can walk the aisle while the logical
     // save position remains the same. Name the place, not the moving actor.
     if (target === 'current' && !regionAlias) {
-      pin.dataset['positionLabel'] = object.id === 'spec001:R01.entry' ? 'Here'
-        : object.id.endsWith('.preparation') ? 'Prep' : 'Entry';
+      pin.dataset['positionLabel'] = object.id.endsWith('.preparation') ? 'Prep' : 'Entry';
     } else delete pin.dataset['positionLabel'];
     if (target === 'current') {
       pin.title = `${object.label} · Safe ground`;
@@ -113,7 +124,7 @@ export function updateVerbMarkers(pins: ReadonlyMap<string, HTMLElement>, object
     const label = exit ? object.label.replace(/^(?:Walk (?:to|toward)|Return toward) (?:the )?/i, '') : object.label;
     const command = (exit && object.label.match(/^(?:Walk|Return) toward/i)?.[0])
       || (action?.kind === 'interact' ? commands[action.verb] : '');
-    const hint = !exit && !fewTargets;
+    const hint = !exit && !fewTargets && !object.id.startsWith('spec001:WALK-');
     if (!caption) { caption = pin.ownerDocument.createElement('span'); caption.className = 'nq-verb-label'; pin.append(caption); }
     if (caption.dataset['command'] !== command || caption.textContent !== label || caption.hasAttribute('data-hint') !== hint) {
       caption.dataset['command'] = command;

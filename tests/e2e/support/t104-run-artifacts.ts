@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, readdir } from 'node:fs/promises';
 import { resolve, relative, join } from 'node:path';
+import { staticBuild } from './candidate-root';
 
 /** Reports always get a fresh ignored directory, including ordinary test runs. */
 export async function createT104RunDirectory(journey: 'companions' | 'optional-activities'): Promise<string> {
@@ -24,9 +25,9 @@ export async function captureT104SourceHashes(spec: 'companions' | 'optional-act
   }
   for (const directory of ['src', 'content', 'public/assets', 'server/src', 'server/public', 'server/content', 'server/migrations', 'server/tests/Support', 'tests/e2e/support', 'tools']) await scan(resolve(directory));
   if (includeBuiltOutput) {
-    try { await readFile(resolve('dist/index.html')); }
+    try { await readFile(join(staticBuild, 'index.html')); }
     catch { throw new Error('Build the current application with npm run build before the companion static journey.'); }
-    await scan(resolve('dist'));
+    await scan(staticBuild);
   }
   files.push(resolve('package-lock.json'), resolve('server/composer.lock'), resolve('vite.config.ts'), resolve('playwright.config.ts'),
     resolve('specs/001-physical-layer-underworld/contracts/save.schema.json'), resolve(`tests/e2e/${spec}.spec.ts`));

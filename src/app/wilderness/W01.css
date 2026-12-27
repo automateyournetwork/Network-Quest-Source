@@ -1,0 +1,193 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-postern {
+  position: relative;
+  width: min(100%, 177.78cqh);
+  margin-inline: auto;
+  height: 100%;
+  min-height: 24em;
+  font: 1em/1.3 Georgia, 'Times New Roman', serif;
+  color: #fff2cf;
+  text-align: center;
+  background: #301e1e;
+  isolation: isolate;
+}
+.nq-postern-landscape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 60% 32%, #fff2b3, transparent 25%),
+    linear-gradient(#5f5881, #eda36d 30%, #ffd475 53%, #7d4034);
+  box-shadow: 0 0 0 2px #997545, 0 0 0 4px #102727, 0 0 25px 5px #000d;
+}
+.nq-postern-art { display: block; width: 100%; height: 100%; }
+.nq-postern:not([data-chair=true]) .nq-postern-chair,
+.nq-postern[data-opened=false] .nq-postern-opened-letter,
+.nq-postern[data-opened=true] .nq-postern-closed-letter,
+.nq-postern[data-sent=true] .nq-postern-opened-letter { display: none; }
+.nq-postern[data-sent=true] .nq-postern-closed-letter {
+  display: block;
+  transform: translate(553px, 163px) scale(.39) rotate(-16deg);
+}
+.nq-postern-title {
+  position: absolute;
+  inset: .55em auto auto 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: .36em 1.7em .45em;
+  border: 1px solid #f8ca7e;
+  border-radius: 2px 8px;
+  box-shadow: 0 2px 4px #0009, inset 0 0 0 2px #061b1d;
+  background: linear-gradient(#174347, #0b262a);
+}
+.nq-game .nq-postern-title h2 {
+  margin: 0;
+  font: bold .9em/1.4 Georgia, 'Times New Roman', serif;
+  letter-spacing: .06em;
+  color: #ffd58c;
+}
+.nq-game .nq-postern-title p {
+  margin: .12em 0 0;
+  text-wrap: balance;
+  font-weight: bold;
+  font-size: 1.18em;
+}
+.nq-postern-setting {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  justify-items: center;
+  position: absolute;
+  inset: 78% 6% auto;
+}
+.nq-game .nq-postern button {
+  position: relative;
+  max-width: 100%;
+  padding: .36em .9em;
+  font: bold 1em/1.18 Georgia, 'Times New Roman', serif;
+  color: #fff1cc;
+  border: 1px solid #edbc77;
+  border-radius: 2px 6px;
+  background: linear-gradient(#1e5552, #0a292b);
+  box-shadow: 0 0 0 2px #321f1d, inset 0 2px #65a99970, 0 4px 6px #22151596;
+  text-align: center;
+}
+.nq-game .nq-postern button:is(:hover,:focus-visible) {
+  color: #221d15;
+  background: linear-gradient(#ffe8a9, #edb562);
+  outline: 3px solid #10282d;
+  outline-offset: -5px;
+}
+.nq-postern-setting button::before {
+  content: '';
+  position: absolute;
+  inset: -14px 0 auto;
+  margin-inline: auto;
+  width: 19px;
+  height: 12px;
+  background: #ffe6a2;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%, 50% 80%);
+}
+.nq-postern-setting button::after {
+  content: '';
+  position: absolute;
+  inset: -32cqh 0 100%;
+}
+.nq-postern[data-at=gary] .nq-postern-setting button:first-child,
+.nq-postern[data-at=letter] .nq-postern-setting button:nth-child(2),
+.nq-postern[data-at=seal] .nq-postern-setting button:last-child {
+  box-shadow: 0 0 0 2px #ffeaaf, 0 0 0 4px #143b36, 0 0 18px 6px #fff1b2;
+  text-decoration: underline;
+}
+.nq-postern-belt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45em;
+  justify-content: center;
+  position: absolute;
+  inset: auto 0 1.5%;
+}
+.nq-game .nq-postern-belt button { background: linear-gradient(#774432, #432421); font-size: .96em; }
+.nq-postern-log { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5em; }
+.nq-postern-log > button { justify-self: start; }
+.nq-postern-draft {
+  display: block;
+  margin-block: .5em;
+  padding: .45em .65em;
+  border-inline-start: .22em solid #b17339;
+  background: #ffe8bd;
+  color: #342616;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  word-spacing: .08em;
+}
+.nq-packet-console .nq-postern-draft + button { margin: 0 min(.7em, 5%) .5em 0; vertical-align: top; }
+.nq-packet-console .nq-postern-draft + button:disabled { opacity: .75; cursor: default; }
+@container packet-console (max-width: 32em) {
+  .nq-packet-console .nq-postern-draft ~ button { width: 100%; margin-inline: 0; }
+}
+@container stage (width < 48em) or (height < 36em) {
+  .nq-postern { height: auto; min-height: 100%; background: none; display: flex; flex-direction: column; justify-content: safe center; gap: .6em; }
+  .nq-postern-landscape { position: static; z-index: 0; width: 100%; aspect-ratio: 2; }
+  .nq-postern-title { order: -1; padding: .4em; position: static; transform: none; margin: .25em auto 0; max-width: calc(100% - 14px); }
+  .nq-game .nq-postern-title h2 { font-size: .84em; }
+  .nq-game .nq-postern-title p { font-size: 1em; }
+  .nq-postern-setting, .nq-postern-belt { position: static; padding: 0 .4em .35em; gap: .45em; }
+  .nq-game .nq-postern button { width: 100%; padding-inline: .3em; }
+  .nq-postern-setting button::after { top: -18cqw; }
+  .nq-postern-belt button { flex: 1 1 8em; }
+}
+@container stage (width < 19em) {
+  .nq-postern-setting { grid-template-columns: 1fr; }
+  .nq-postern-setting button::before, .nq-postern-setting button::after { display: none; }
+}
+@container stage (width < 29em) {
+  .nq-game .nq-postern-setting button[data-compact] {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 1px;
+  }
+  .nq-postern-setting button[data-compact] span { display: none; }
+  .nq-postern-setting button[data-compact]::before {
+    content: attr(data-compact);
+    position: static;
+    display: block;
+    height: auto;
+    width: auto;
+    background: none;
+    clip-path: none;
+    font-size: .92em;
+  }
+  .nq-postern-setting button[data-compact]::after { inset-block-start: -19cqw; }
+  .nq-postern-landscape { max-height: 38cqh; }
+  .nq-postern { gap: .35em; }
+}
+@container stage (19em <= width < 24em) and (height < 25em) {
+  .nq-postern { gap: 4px; }
+  .nq-postern-landscape { max-height: 32cqh; overflow: hidden; }
+  .nq-postern[data-sent=true] .nq-postern-landscape { max-height: 29cqh; }
+  .nq-postern-art { position: relative; top: 50%; height: auto; transform: translateY(-50%); }
+  .nq-postern-title { margin-top: 2px; padding-block: 2px; }
+  .nq-game .nq-postern-title p { font-size: .95em; }
+  .nq-postern-setting, .nq-postern-belt { padding-block-end: 2px; }
+  .nq-game .nq-postern-belt button { font-size: .875em; }
+}
+.nq-postern > header { display: contents; }
+.nq-postern > header .nq-postern-belt { z-index: 1; }
+.nq-game .nq-postern:has(> header) button { min-height: 44px; }
+.nq-room-text .nq-postern-title,
+.nq-room-text .nq-postern-belt {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: none;
+  border: none;
+  box-shadow: none;
+  background: none;
+  padding: .2em 0;
+  justify-content: start;
+}
+.nq-game .nq-room-text .nq-postern-belt button[hidden] { display: none; }
+@container stage (width < 48em) or (height < 36em) {
+  .nq-postern > header .nq-postern-belt { order: 1; }
+}

@@ -1,5 +1,15 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 
+// When Orca reads a whole dialog or status, adjacent grid and flex fields
+// can run together. A collapsed whitespace node and a CSS gap are both
+// silent. Preserve one character without adding a column or a keyboard stop.
+export function readingSpace(doc: Document) {
+  const space = doc.createElement('span');
+  space.className = 'nq-reading-space';
+  space.textContent = ' ';
+  return space;
+}
+
 export function isEditingControl(target: Element): boolean {
   return !!target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"], [role="searchbox"], [role="spinbutton"], [role="slider"]');
 }

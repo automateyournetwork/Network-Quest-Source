@@ -47,7 +47,7 @@ export async function pressButton(page: Page, name: string, key = 'Enter') { awa
 export async function tabTo(page: Page, control: Locator) {
   await expect(control).toBeVisible();
   const stops: string[] = [];
-  const limit = await page.locator('button:visible, input:visible, select:visible, textarea:visible, summary:visible, [tabindex="0"]:visible').count() + 8;
+  const limit = await page.locator('button:visible, a[href]:visible, input:visible, select:visible, textarea:visible, summary:visible, [tabindex="0"]:visible').count() + 8;
   for (let step = 0; step < limit; step++) {
     if (await control.evaluate(el => el === document.activeElement)) return;
     stops.push(await page.evaluate(() => (document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent || document.activeElement?.tagName || 'none').slice(0, 45)));

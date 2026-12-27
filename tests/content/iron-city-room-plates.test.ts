@@ -7,6 +7,8 @@ import { expect, it } from 'vitest';
 import rooms from '../../content/spec002/world.json';
 import inventory from '../../assets-src/spec002/asset-manifest.json';
 import atlas from '../../assets-src/spec002/guides/room-plates.json';
+import combined from '../../assets-src/spec007/guides/city-postern.json';
+import signs from '../../src/manual/iron-city/postern-signs.json';
 import witness from '../../assets-src/spec002/characters/recursive/hearing.json';
 import { readCanopy } from '../../src/state/canopy-reading';
 
@@ -17,6 +19,37 @@ function verify(file: FileRecord) {
   expect(createHash('sha256').update(bytes).digest('hex'),file.path).toBe(distributionHash(file.path, file.sha256));
   return bytes;
 }
+
+it('binds the three combined Postern derivatives independently of the approved Volume II artwork', () => {
+  expect(combined.roomId).toBe(rooms.boundary.roomId);
+  expect(combined.license).toBe('CC-BY-4.0');
+  expect(combined.crossing).toMatchObject({to:'spec007:W01',sign:'Level 3 routes'});
+  expect(combined.crossing.context).toMatch(/signed service ruling and a filed handover.*IC-E3 seals/);
+  expect(combined.labels.map(row=>row.text)).toEqual(['Endless\nWilderness','Level 3 routes']);
+  expect(signs).toEqual(combined.labels.map(({text,rect:[x,y,w,h]}) => ({
+    name:text.replaceAll('\n',' '),x:x!+w!/2,y:y!+h!/2,
+  })));
+  expect(combined.reference.path).toBe('assets-src/spec002/guides/room-plates.json');
+  for (const row of [combined.reference,combined.index,...combined.inputs,...combined.exports]) verify(row);
+  expect(combined.exports.map(row=>row.path)).toEqual([
+    'public/guides/combined/iron-city/C12-plate.webp',
+    'public/guides/combined/iron-city/C12-thumbnail.webp',
+    'public/guides/combined/iron-city-field-sheet.pdf',
+  ]);
+  for (const row of combined.exports) {
+    const original = inventory.additionalRenditions.find(item=>item.assetId===row.derivedFrom)!;
+    expect(row.path.replace('/combined/', '/')).toBe(original.export);
+    const bytes=verify(row);
+    expect(bytes.equals(readFileSync(original.export))).toBe(false);
+    if (row.path.endsWith('.pdf')) {
+      expect(bytes.toString('latin1').match(/\/Type \/Page\b/g)).toHaveLength(2);
+      expect(row.sha256).toBe('646297a5590b24477574ad4c359f7b470ef60ecf6f4efc39002655619cb6c7c8');
+    } else {
+      expect(bytes.toString('ascii',8,16)).toBe('WEBPVP8 ');
+      expect([bytes.readUInt16LE(26),bytes.readUInt16LE(28)]).toEqual([row.width,row.height]);
+    }
+  }
+});
 
 interface Node {
   name:string;

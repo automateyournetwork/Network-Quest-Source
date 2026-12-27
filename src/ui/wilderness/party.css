@@ -1,0 +1,64 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* A short reading can leave Travel solo behind the shared sticky title.
+   Keep both in flow in this reader, with a second exit beside the lesson. */
+.nq-game .nq-guest-reader:has(> .nq-trail-party) .nq-guest-reader-bar { position: static; }
+.nq-game .nq-guest-reader:has(> .nq-trail-party) { scroll-padding-block: 1em; }
+.nq-trail-end { display: flex; gap: .5em; flex-wrap: wrap; align-items: start; }
+.nq-trail-end details { flex: 1 1 22em; }
+.nq-trail-end button { margin-top: .35em; }
+.nq-game .nq-trail-party {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.nq-trail-party :is(p,h3,h4) { margin: 0; }
+.nq-trail-party :is(h3,h4) { font: bold 1.25em/1.25 Georgia, serif; color: #ffe0a4; }
+.nq-trail-party summary {
+  min-height: 44px;
+  padding-block: .6em;
+  cursor: pointer;
+  color: #ffdb93;
+}
+.nq-trail-party :is(section,label) { display: grid; gap: .6em; justify-items: start; min-width: 0; }
+.nq-trail-summary, .nq-trail-ability {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  flex-wrap: wrap;
+}
+.nq-trail-summary {
+  justify-content: space-between;
+  border-inline-start: 4px solid #f9d187;
+  padding: .55em .8em;
+  background: #091e24;
+  color: #ffdf9a;
+}
+.nq-trail-ability > :is(span,p) { color: #c2ede2; }
+.nq-game .nq-trail-party :is(button,select) {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .4em .7em;
+  white-space: normal;
+  font: inherit;
+  line-height: 1.25;
+  color: #fff5d7;
+  border: 2px solid #ceae71;
+  border-radius: 5px;
+  background: #174240;
+}
+.nq-game .nq-trail-party select { width: min(27em,100%); }
+.nq-game .nq-trail-party button:hover { background: #24635f; }
+.nq-game .nq-trail-party :is(button,select,h4,p):focus-visible { outline: 3px solid #fff0a6; outline-offset: 2px; }
+.nq-trail-reading {
+  margin-top: .7em;
+  border-block: 1px solid #bf9e63;
+  padding: .75em;
+  background: #091e24;
+}
+.nq-trail-reading ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .55em; width: 100%; }
+.nq-trail-reading li { padding: .35em .6em; border-left: 3px solid #82d8c9; background: #123739; }
+.nq-trail-reading .nq-trail-pair { grid-template-columns: repeat(auto-fit,minmax(min(16em,100%),1fr)); }

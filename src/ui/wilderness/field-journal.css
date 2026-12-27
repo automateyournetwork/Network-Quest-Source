@@ -1,0 +1,109 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-game .nq-journal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21em), 1fr));
+  gap: .8em;
+  font: inherit;
+  line-height: 1.48;
+  user-select: text;
+  overflow-wrap: anywhere;
+  & *, & *::before { min-width: 0; box-sizing: border-box; }
+  & > section {
+    padding: .85em 1em;
+    border: 1px solid #b58d53;
+    border-radius: 5px;
+    background: #102b2d;
+    color: #ffefcc;
+  }
+  & > section:first-child, & > .nq-journal-history { grid-column: 1 / -1; }
+  & .nq-journal-top {
+    display: flex;
+    gap: .45em;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: .35em;
+  }
+  & > section:nth-child(2) {
+    color: #362311;
+    background: linear-gradient(120deg, #faedcb, #efdaaf);
+    border-left: .32em solid #b68748;
+    box-shadow: inset 0 0 0 2px #e5c586, inset 0 0 0 3px #b68a51;
+  }
+  & :is(h3, h4, label) { display: block; margin: 0; font: bold 1.18em/1.28 Georgia, serif; }
+  & h3[tabindex] {
+    margin-bottom: .7em;
+    padding-block: .12em;
+    scroll-margin-block: .6em;
+  }
+  & h3, & strong { color: #ffdf96; }
+  & p { margin: .5em 0; white-space: pre-wrap; }
+  & p:empty { display: none; }
+  & :is(button, input, textarea, select, summary) {
+    font: inherit;
+    min-height: 44px;
+    max-width: 100%;
+    padding: .45em .55em;
+  }
+  & :is(input, textarea, select) {
+    display: block;
+    width: 100%;
+    margin: .45em 0;
+    border: 2px solid #917040;
+    border-radius: 4px;
+    font: 400 1rem/1.4 system-ui, sans-serif;
+    font-size: .88em;
+    color: #1b2428;
+    background: #fff9e9;
+    user-select: text;
+  }
+  & textarea { min-height: 6em; resize: vertical; }
+  & button {
+    color: #ffefcc;
+    background: #164345;
+    border: 2px solid #d0a063;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: normal;
+    margin: .2em .35em .2em 0;
+  }
+  & button:hover { background: #245b58; }
+  & :is(details, article) { border-top: 1px solid #93805b; margin-top: .6em; }
+  & :is(article, dl) { padding-top: .5em; }
+  & article > p { border-inline-start: 3px solid #b68a51; padding-inline-start: .55em; }
+  & summary { cursor: pointer; text-decoration: underline; font-weight: 650; }
+  & summary:hover { text-decoration-thickness: .15em; }
+  & details details { padding-inline-start: .45em; border-inline-start: 3px solid #b68a51; }
+  & dl, & dd { margin: 0; }
+  & dt { color: #ffdf96; font-weight: 700; }
+  & dd { margin-bottom: .5em; }
+  & :focus-visible { outline: 3px solid #ffe4a5; outline-offset: 2px; }
+  & > section:nth-child(2) :focus-visible { outline-color: #284d53; }
+}
+@container frame (width < 30em) {
+  .nq-game .nq-journal {
+    & > section { padding: .6em; }
+    & summary { padding-inline: 0; }
+    & button { margin-inline: 0; }
+    & details details { padding-inline-start: .2em; }
+  }
+}
+@media (forced-colors: active) {
+  .nq-game .nq-journal :focus-visible { outline-color: Highlight; }
+}
+
+/* The campaign journal opens on the same paper as the Underworld notebook. */
+.nq-game .nq-expedition-tool[aria-label=Notebook] .nq-journal {
+  & > section {
+    background: #fff6db8c;
+    color: #352311;
+    border-color: #a88254;
+  }
+  & > section:nth-child(2) { background: linear-gradient(120deg, #faedcb, #efdaaf); }
+  & :is(h3, h4, strong, dt) { color: #60301b; }
+  & :is(button, select, input, textarea) { min-width: 0; max-width: 100%; }
+  & select { color: #1b2428; background: #fff9e9; }
+  & :focus-visible { outline-color: #135854; }
+}

@@ -1,0 +1,2081 @@
+{
+  "schemaVersion": 1,
+  "task": "T016",
+  "sources": [
+    {
+      "id": "design",
+      "edition": "Spec007, design reviewed 2026-12-19",
+      "section": "NW11, O11, engineer view and EW-B1",
+      "reference": "specs/007-network-endless-wilderness/spec.md#scored-learning-rules-and-paper-cases"
+    },
+    {
+      "id": "contract",
+      "edition": "Spec007 case register edition 1",
+      "section": "NW11 v1",
+      "reference": "specs/007-network-endless-wilderness/contracts/models.json",
+      "sha256": "98e6736062a64dc037c84fc356b42ab0323904edde20be1a64e97c919b99ebb7"
+    },
+    {
+      "id": "dual",
+      "edition": "RFC 7868, May 2016, Informational",
+      "section": "§§2, 3.2–3.5. FD, RD, feasibility test and DUAL state changes",
+      "reference": "https://www.rfc-editor.org/rfc/rfc7868.html#section-3.3"
+    },
+    {
+      "id": "active",
+      "edition": "RFC 7868, May 2016, Informational",
+      "section": "§§3.5, 4.4.1. Outstanding replies, timers and SIA messages",
+      "reference": "https://www.rfc-editor.org/rfc/rfc7868.html#section-4.4.1"
+    },
+    {
+      "id": "variance",
+      "edition": "Cisco support document 13677, June 3, 2009",
+      "section": "Variance and load sharing examples. Use only off-ceiling comparisons",
+      "reference": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/13677-19.html"
+    },
+    {
+      "id": "card",
+      "edition": "Cisco IOS XE 17.13.x, Catalyst 9200 Command Reference",
+      "section": "IP Routing Commands, show ip eigrp topology, syntax and usage guidelines",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-13/command_reference/b_1713_9200_cr/ip_routing_commands.html"
+    },
+    {
+      "id": "stub",
+      "edition": "Cisco IOS XE 26, IP Routing Configuration Guide, September 28, 2026",
+      "section": "EIGRP Stub Routing, hub-and-spoke query example and peer notification",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-eigrp-stub-rtg.html"
+    },
+    {
+      "id": "cidr",
+      "edition": "RFC 4632, August 2006, BCP 122",
+      "section": "§5.1 rule 2. Discard the unused portion of an aggregate",
+      "reference": "https://www.rfc-editor.org/rfc/rfc4632.html#section-5.1"
+    },
+    {
+      "id": "lpm",
+      "edition": "RFC 1812, June 1995",
+      "section": "§5.2.4.3. Basic and longest match",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3"
+    },
+    {
+      "id": "classic",
+      "edition": "RFC 7868, May 2016, Informational",
+      "section": "§§5.5, 5.6.1–5.6.2. Default coefficients, classic metric and wide comparison",
+      "reference": "https://www.rfc-editor.org/rfc/rfc7868.html#section-5.6.1"
+    },
+    {
+      "id": "wide",
+      "edition": "Cisco IOS XE 26, IP Routing Configuration Guide, September 28, 2026",
+      "section": "EIGRP Wide Metrics, calculation width and named mode restriction",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_ire-wid-met.html"
+    }
+  ],
+  "profiles": {
+    "pass": {
+      "version": 1,
+      "observer": "R11",
+      "vrf": "default",
+      "family": "ipv4",
+      "as": 11,
+      "destination": {"name":"N","prefix":"198.51.100.0/24","probe":"198.51.100.7"},
+      "interfaces": {
+        "X": {"out":"Gi0/0","local":"192.0.2.1/30","peer":"192.0.2.2"},
+        "Y": {"out":"Gi0/1","local":"192.0.2.5/30","peer":"192.0.2.6"},
+        "Z": {"out":"Gi0/2","local":"192.0.2.9/30","peer":"192.0.2.10"}
+      },
+      "topologies": {
+        "N": {
+          "priorFD": 30,
+          "unit": "illustrative",
+          "rows": {"X":{"rd":20,"link":10},"Y":{"rd":25,"link":15},"Z":{"rd":35,"link":10}}
+        },
+        "equalRD": {
+          "priorFD": 30,
+          "unit": "illustrative",
+          "rows": {"X":{"rd":20,"link":10},"Y":{"rd":25,"link":15},"Z":{"rd":30,"link":11}}
+        },
+        "outside": {
+          "priorFD": 30,
+          "unit": "illustrative",
+          "rows": {"X":{"rd":20,"link":10},"Y":{"rd":25,"link":15},"Z":{"rd":20,"link":41}}
+        },
+        "missingFD": {
+          "unit": "illustrative",
+          "rows": {"X":{"rd":20,"link":10},"Y":{"rd":25,"link":15},"Z":{"rd":35,"link":10}}
+        },
+        "mixed": {
+          "priorFD": 30,
+          "unit": "illustrative",
+          "rows": {
+            "X": {"rd":20,"link":10},
+            "Y": {"rd":25,"link":{"value":15,"unit":"microseconds"}},
+            "Z": {"rd":35,"link":10}
+          }
+        },
+        "ceiling": {
+          "priorFD": 30,
+          "unit": "illustrative",
+          "rows": {"X":{"rd":20,"link":10},"Y":{"rd":25,"link":15},"Z":{"rd":20,"link":40}}
+        }
+      },
+      "state": {
+        "route": "passive",
+        "successor": "X",
+        "installed": ["X"],
+        "variance": 1,
+        "maxPaths": 3,
+        "previousQueries": [],
+        "up": ["X","Y","Z"]
+      },
+      "distance": "Each link and report uses fictional additive points. The minimum since last entry to passive is supplied per topology. All links are point to point. There are no competing routes.",
+      "trials": [
+        "Inspect the passive topology and submit the detour, roles and eligible set before stepping the trials.",
+        "Test variance 2 while X is healthy in an isolated copy. Discard that copy.",
+        "Lose X on the original variance 1 table. Trace a lookup for the party."
+      ],
+      "limits": "Only strict off-ceiling comparisons for additional paths. No traffic ratio or load hashing. A lookup indicates a selected next hop only.",
+      "allowedActions": ["read-topology","predict-detour","step-query","validate-pass"],
+      "clock": "Virtual seconds starting at 0. Events at the same second use array order. No real timer.",
+      "query": {
+        "removeY": 0,
+        "loseX": 1,
+        "originalAck": 2,
+        "activeLimitSeconds": 180,
+        "siaProbeAfterSeconds": 90,
+        "siaAckAfterSeconds": 91,
+        "observeUntil": 182,
+        "scope": "Only Z remains. Control acknowledgements succeed, adjacency stays up and no SIA-REPLY extends the timer. The trace stops at reply, a chosen pending snapshot or SIA diagnosis before any recovery policy. SIA is a diagnosis of the still-active route. A missing reply is an explicit empty schedule. A missing schedule is invalid.",
+        "steps": "Array order controls the trace. At the active deadline record the outstanding reply, then inspect SIA one virtual second later. No adjacency reset or inferred reply."
+      },
+      "card": "IOS XE 17.13.x style teaching rows only. The route header carries our historical FD annotation. No claim that a live CLI labels the historical minimum separately."
+    },
+    "hub": {
+      "version": 1,
+      "observer": "H",
+      "family": "ipv4",
+      "vrf": "default",
+      "as": 11,
+      "topology": {"H":{"core":"C","spokes":["East","West"]},"East":{"peer":"H"},"West":{"peer":"H"}},
+      "initial": {
+        "connectedSpokes": ["East","West"],
+        "stubPeers": [],
+        "outboundSummary": null,
+        "localDiscard": null,
+        "routes": [
+          {"prefix":"10.20.1.0/24","via":"C"},
+          {"prefix":"10.20.2.0/24","via":"C"},
+          {"prefix":"0.0.0.0/0","via":"C"}
+        ]
+      },
+      "target": {
+        "spokeRole": "stub-connected",
+        "advertiseToward": ["East","West"],
+        "aggregate": "10.20.0.0/16",
+        "discard": "Null0"
+      },
+      "fault": {
+        "from": "C",
+        "to": "H",
+        "type": "query",
+        "prefix": "10.20.1.0/24",
+        "rd": "unreachable",
+        "alternate": null
+      },
+      "probes": ["10.20.2.7","10.20.1.7","10.20.255.254","10.21.0.1"],
+      "schedule": "One atomic proposal, then the triggering query. H sends downstream queries to eligible peers in East then West order. Each queried leaf immediately replies unreachable in that order. H replies to C after all requested replies. No timed race.",
+      "scope": "Each spoke is on its own link and has no independent path. Advertisements list only covered routes. Summary action pairs the outbound aggregate with its local discard. The remaining /24 keeps it present. Lookups stop at H. No adjacency or wire simulation. Peer notifications precede the query. There is no leakage of specifics through the aggregate. Only the listed target summary or its absence is offered.",
+      "allowedActions": ["test-boundary","inspect-assignment"]
+    },
+    "metric": {
+      "version": 1,
+      "observer": "R11",
+      "family": "ipv4",
+      "vrf": "default",
+      "as": 11,
+      "path": [
+        {"out":"R11","kbps":1000000,"delayUs":10},
+        {"out":"M","kbps":1000000,"delayUs":10},
+        {"out":"P","kbps":1000000,"delayUs":10}
+      ],
+      "mode": "classic",
+      "k1ToK5": [1,0,1,0,0],
+      "scale": 256,
+      "units": "Decimal kilobits per second and microseconds on each outgoing interface. Use a ten-microsecond tick in the classic sum.",
+      "scope": "Only the classic integer is scored here. A separate named-mode label compares width and RIB scaling. Wide arithmetic, default delay inference and interaction with the fictional table are outside the exercise.",
+      "allowedActions": ["calculate-classic","read-widths","validate-metric"]
+    }
+  },
+  "cases": [
+    {
+      "id": "NW11.pass.look",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "topology-card",
+      "kind": "boundary",
+      "sources": ["design","contract","dual","card"],
+      "initial": {"topology":"N","accord":"Link-State","proof":[]},
+      "action": {
+        "type": "read-topology",
+        "commands": ["show ip eigrp topology","show ip eigrp topology all-links"]
+      },
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "type": "card.read",
+            "t": 0,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "X",
+            "fd": 30,
+            "rows": [{"via":"X","cd":30,"rd":20},{"via":"Y","cd":40,"rd":25}]
+          },
+          {
+            "type": "card.read",
+            "t": 0,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "X",
+            "fd": 30,
+            "rows": [{"via":"X","cd":30,"rd":20},{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":45,"rd":35}]
+          },
+          {
+            "type": "report.compared",
+            "t": 0,
+            "visibleOnlyWithAllLinks": ["Z"],
+            "meaning": "A known report can fail the feasibility test."
+          }
+        ],
+        "residual": {
+          "t": 0,
+          "route": "passive",
+          "fd": 30,
+          "installed": ["X"],
+          "queries": [],
+          "variance": 1,
+          "proof": [],
+          "save": "unchanged",
+          "scored": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.pass.cross",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "positive",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"N","accord":"Link-State","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"X":"successor","Y":"feasible-backup","Z":"fails-feasibility"},
+        "variance2": ["X","Y"],
+        "afterXLoss": "Y",
+        "query": false
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":35,"link":10,"cd":45,"passes":false,"role":"fails-feasibility"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"rd-not-below-fd"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": []
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":45,"rd":35}]
+          },
+          {"type":"prediction.checked","t":1,"errors":[]}
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": ["detour","O11"],
+          "save": "unchanged",
+          "retry": "none"
+        },
+        "alternatives": [{"sameRolesByNeighbor":true,"eligibleSet":["X","Y"],"order":"any"}]
+      }
+    },
+    {
+      "id": "NW11.pass.reverse",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "equivalent",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"N","accord":"DUAL","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"Z":"fails-feasibility","Y":"feasible-backup","X":"successor"},
+        "variance2": ["Y","X"],
+        "afterXLoss": "Y",
+        "query": false
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":35,"link":10,"cd":45,"passes":false,"role":"fails-feasibility"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"rd-not-below-fd"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": []
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":45,"rd":35}]
+          },
+          {"type":"prediction.checked","t":1,"errors":[]}
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": ["detour"],
+          "save": "unchanged",
+          "retry": "none"
+        },
+        "alternatives": [{"sameRolesByNeighbor":true,"eligibleSet":["X","Y"],"order":"any"}]
+      }
+    },
+    {
+      "id": "NW11.pass.close-total",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "negative",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"N","accord":"Link-State","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"X":"successor","Y":"feasible-backup","Z":"feasible-backup"},
+        "variance2": ["X","Y"],
+        "afterXLoss": "Z",
+        "query": false,
+        "because": "near-best-total"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":35,"link":10,"cd":45,"passes":false,"role":"fails-feasibility"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"rd-not-below-fd"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": []
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":45,"rd":35}]
+          },
+          {
+            "type": "prediction.checked",
+            "t": 1,
+            "errors": ["rd-not-below-fd","unsafe-immediate-detour","total-alone-insufficient"]
+          }
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": [],
+          "save": "unchanged",
+          "retry": "initial"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.pass.waive",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "negative",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"N","accord":"DUAL","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"X":"successor","Y":"feasible-backup","Z":"fails-feasibility"},
+        "variance2": ["X","Y","Z"],
+        "afterXLoss": "Y",
+        "query": false,
+        "because": "variance-waives-feasibility"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":35,"link":10,"cd":45,"passes":false,"role":"fails-feasibility"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"rd-not-below-fd"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": []
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":45,"rd":35}]
+          },
+          {
+            "type": "prediction.checked",
+            "t": 1,
+            "errors": ["ineligible-sharing-member","feasibility-still-required"]
+          }
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": [],
+          "save": "unchanged",
+          "retry": "initial"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.pass.mix-trials",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "negative",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"N","accord":"DUAL","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"X":"successor","Y":"feasible-backup","Z":"fails-feasibility"},
+        "variance2": ["Y"],
+        "afterXLoss": "Y",
+        "query": true
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":35,"link":10,"cd":45,"passes":false,"role":"fails-feasibility"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"rd-not-below-fd"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": []
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":45,"rd":35}]
+          },
+          {
+            "type": "prediction.checked",
+            "t": 1,
+            "errors": ["healthy-successor-omitted","feasible-backup-avoids-query"]
+          }
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": [],
+          "save": "unchanged",
+          "retry": "initial"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.pass.claim-loop",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "negative",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"N","accord":"Link-State","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"X":"successor","Y":"feasible-backup","Z":"fails-feasibility"},
+        "variance2": ["X","Y"],
+        "afterXLoss": "Y",
+        "query": false,
+        "because": "failed-test-proves-loop"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":35,"link":10,"cd":45,"passes":false,"role":"fails-feasibility"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"rd-not-below-fd"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": []
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":45,"rd":35}]
+          },
+          {"type":"prediction.checked","t":1,"errors":["loop-freedom-unproven-not-a-proven-loop"]}
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": [],
+          "save": "unchanged",
+          "retry": "initial"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.pass.strict",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "boundary",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"equalRD","accord":"Link-State","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"X":"successor","Y":"feasible-backup","Z":"fails-feasibility"},
+        "variance2": ["X","Y"],
+        "afterXLoss": "Y",
+        "query": false
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":30,"link":11,"cd":41,"passes":false,"role":"fails-feasibility"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"rd-not-below-fd"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": []
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":41,"rd":30}]
+          },
+          {"type":"prediction.checked","t":1,"errors":[]}
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": [],
+          "save": "unchanged",
+          "retry": "none"
+        },
+        "alternatives": [{"sameRolesByNeighbor":true,"eligibleSet":["X","Y"],"order":"any"}]
+      }
+    },
+    {
+      "id": "NW11.pass.beyond",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "boundary",
+      "sources": ["design","contract","dual","variance","card"],
+      "initial": {"topology":"outside","accord":"DUAL","proof":[]},
+      "action": {
+        "type": "predict-detour",
+        "roles": {"X":"successor","Y":"feasible-backup","Z":"feasible-backup"},
+        "variance2": ["X","Y"],
+        "afterXLoss": "Y",
+        "query": false
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "topology.compared",
+            "t": 0,
+            "route": "passive",
+            "fd": 30,
+            "rows": [
+              {"via":"X","rd":20,"link":10,"cd":30,"passes":true,"role":"successor"},
+              {"via":"Y","rd":25,"link":15,"cd":40,"passes":true,"role":"feasible-backup"},
+              {"via":"Z","rd":20,"link":41,"cd":61,"passes":true,"role":"feasible-backup"}
+            ]
+          },
+          {
+            "type": "sharing.trial",
+            "t": 0,
+            "variance": 2,
+            "healthy": ["X","Y","Z"],
+            "best": 30,
+            "window": 60,
+            "installed": ["X","Y"],
+            "excluded": [{"via":"Z","reason":"outside-window"}]
+          },
+          {"type":"trial.closed","t":0,"variance":1,"installed":["X"]},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "successor.changed",
+            "t": 1,
+            "via": "Y",
+            "route": "passive",
+            "cd": 40,
+            "fd": 30,
+            "queries": [],
+            "remainingBackup": ["Z"]
+          },
+          {
+            "type": "party.lookup",
+            "t": 1,
+            "to": "198.51.100.7",
+            "match": "198.51.100.0/24",
+            "via": "Y",
+            "nextHop": "192.0.2.6",
+            "out": "Gi0/1"
+          },
+          {
+            "type": "card.read",
+            "t": 1,
+            "router": "R11",
+            "vrf": "default",
+            "family": "ipv4",
+            "command": "show ip eigrp topology all-links",
+            "prefix": "198.51.100.0/24",
+            "as": 11,
+            "route": "passive",
+            "successor": "Y",
+            "fd": 30,
+            "rows": [{"via":"Y","cd":40,"rd":25},{"via":"Z","cd":61,"rd":20}]
+          },
+          {"type":"prediction.checked","t":1,"errors":[]}
+        ],
+        "residual": {
+          "t": 1,
+          "route": "passive",
+          "fd": 30,
+          "cd": 40,
+          "installed": ["Y"],
+          "variance": 1,
+          "queries": [],
+          "down": ["X"],
+          "priorCard": "stale",
+          "proof": [],
+          "save": "unchanged",
+          "retry": "none"
+        },
+        "alternatives": [{"sameRolesByNeighbor":true,"eligibleSet":["X","Y"],"order":"any"}]
+      }
+    },
+    {
+      "id": "NW11.invalid.missingFD",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "authoring-error",
+      "sources": ["design","contract","dual","variance"],
+      "initial": {"topology":"missingFD","accord":"DUAL","proof":[]},
+      "action": {"type":"validate-pass","variance":2},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"exercise.blocked","reason":"prior-fd-required"}],
+        "residual": {"scored":false,"proof":"unchanged","save":"unchanged","retry":"correct-content"},
+        "alternatives": [],
+        "reason": "prior-fd-required"
+      }
+    },
+    {
+      "id": "NW11.invalid.mixed",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "authoring-error",
+      "sources": ["design","contract","dual","variance"],
+      "initial": {"topology":"mixed","accord":"DUAL","proof":[]},
+      "action": {"type":"validate-pass","variance":2},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"exercise.blocked","reason":"incompatible-distance-units"}],
+        "residual": {"scored":false,"proof":"unchanged","save":"unchanged","retry":"correct-content"},
+        "alternatives": [],
+        "reason": "incompatible-distance-units"
+      }
+    },
+    {
+      "id": "NW11.invalid.ceiling",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "core",
+      "variant": "detour",
+      "kind": "authoring-error",
+      "sources": ["design","contract","dual","variance"],
+      "initial": {"topology":"ceiling","accord":"DUAL","proof":[]},
+      "action": {"type":"validate-pass","variance":2},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"exercise.blocked","reason":"variance-ceiling-out-of-profile"}],
+        "residual": {"scored":false,"proof":"unchanged","save":"unchanged","retry":"correct-content"},
+        "alternatives": [],
+        "reason": "variance-ceiling-out-of-profile"
+      }
+    },
+    {
+      "id": "NW11.query.answered",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "positive",
+      "sources": ["design","contract","dual","active"],
+      "initial": {"topology":"N","replies":[{"from":"Z","t":4,"rd":35}],"siaReplies":[],"stopAt":4,"proof":[]},
+      "action": {
+        "type": "step-query",
+        "remove": "Y",
+        "thenLose": "X",
+        "prediction": {"state":"passive-after-reply","via":"Z"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"link.removed","t":0,"via":"Y","route":"passive","installed":["X"],"fd":30},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "candidate.blocked",
+            "t": 1,
+            "via": "Z",
+            "rd": 35,
+            "cd": 45,
+            "fd": 30,
+            "reason": "rd-not-below-fd"
+          },
+          {"type":"route.active","t":1,"name":"N","installed":[],"priorFD":30},
+          {"type":"query.sent","t":1,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"query.acknowledged","t":2,"from":"Z","pending":["Z"]},
+          {"type":"reply.received","t":4,"from":"Z","rd":35,"pending":[]},
+          {"type":"route.passive","t":4,"via":"Z","fd":45,"cd":45,"queriesComplete":true},
+          {"type":"prediction.checked","t":4,"errors":[]}
+        ],
+        "residual": {
+          "t": 4,
+          "via": "Z",
+          "fd": 45,
+          "route": "passive",
+          "pending": [],
+          "installed": ["Z"],
+          "proof": [],
+          "retry": "none",
+          "save": "unchanged"
+        },
+        "alternatives": [{"state":"passive-after-reply","via":"192.0.2.10"}]
+      }
+    },
+    {
+      "id": "NW11.query.early",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "negative",
+      "sources": ["design","contract","dual","active"],
+      "initial": {"topology":"N","replies":[{"from":"Z","t":4,"rd":35}],"siaReplies":[],"stopAt":4,"proof":[]},
+      "action": {
+        "type": "step-query",
+        "remove": "Y",
+        "thenLose": "X",
+        "prediction": {"state":"passive-without-query","via":"Z"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"link.removed","t":0,"via":"Y","route":"passive","installed":["X"],"fd":30},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "candidate.blocked",
+            "t": 1,
+            "via": "Z",
+            "rd": 35,
+            "cd": 45,
+            "fd": 30,
+            "reason": "rd-not-below-fd"
+          },
+          {"type":"route.active","t":1,"name":"N","installed":[],"priorFD":30},
+          {"type":"query.sent","t":1,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"query.acknowledged","t":2,"from":"Z","pending":["Z"]},
+          {"type":"reply.received","t":4,"from":"Z","rd":35,"pending":[]},
+          {"type":"route.passive","t":4,"via":"Z","fd":45,"cd":45,"queriesComplete":true},
+          {"type":"prediction.checked","t":4,"errors":["query-required-before-using-Z"]}
+        ],
+        "residual": {
+          "t": 4,
+          "via": "Z",
+          "fd": 45,
+          "route": "passive",
+          "pending": [],
+          "installed": ["Z"],
+          "proof": [],
+          "retry": "initial",
+          "save": "unchanged"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.query.late",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "equivalent",
+      "sources": ["design","contract","dual","active"],
+      "initial": {
+        "topology": "N",
+        "replies": [{"from":"Z","t":150,"rd":35}],
+        "siaReplies": [],
+        "stopAt": 150,
+        "proof": []
+      },
+      "action": {
+        "type": "step-query",
+        "remove": "Y",
+        "thenLose": "X",
+        "prediction": {"state":"passive-after-reply","via":"192.0.2.10"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"link.removed","t":0,"via":"Y","route":"passive","installed":["X"],"fd":30},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "candidate.blocked",
+            "t": 1,
+            "via": "Z",
+            "rd": 35,
+            "cd": 45,
+            "fd": 30,
+            "reason": "rd-not-below-fd"
+          },
+          {"type":"route.active","t":1,"name":"N","installed":[],"priorFD":30},
+          {"type":"query.sent","t":1,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"query.acknowledged","t":2,"from":"Z","pending":["Z"]},
+          {"type":"sia-query.sent","t":91,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"sia-query.acknowledged","t":92,"from":"Z","pending":["Z"]},
+          {"type":"reply.received","t":150,"from":"Z","rd":35,"pending":[]},
+          {"type":"route.passive","t":150,"via":"Z","fd":45,"cd":45,"queriesComplete":true},
+          {"type":"prediction.checked","t":150,"errors":[]}
+        ],
+        "residual": {
+          "t": 150,
+          "via": "Z",
+          "fd": 45,
+          "route": "passive",
+          "pending": [],
+          "installed": ["Z"],
+          "proof": [],
+          "retry": "none",
+          "save": "unchanged"
+        },
+        "alternatives": [{"state":"passive-after-reply","via":"Z"}]
+      }
+    },
+    {
+      "id": "NW11.query.unreachable",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "boundary",
+      "sources": ["design","contract","dual","active"],
+      "initial": {
+        "topology": "N",
+        "replies": [{"from":"Z","t":4,"rd":"unreachable"}],
+        "siaReplies": [],
+        "stopAt": 4,
+        "proof": []
+      },
+      "action": {
+        "type": "step-query",
+        "remove": "Y",
+        "thenLose": "X",
+        "prediction": {"state":"withdrawn","via":null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"link.removed","t":0,"via":"Y","route":"passive","installed":["X"],"fd":30},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "candidate.blocked",
+            "t": 1,
+            "via": "Z",
+            "rd": 35,
+            "cd": 45,
+            "fd": 30,
+            "reason": "rd-not-below-fd"
+          },
+          {"type":"route.active","t":1,"name":"N","installed":[],"priorFD":30},
+          {"type":"query.sent","t":1,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"query.acknowledged","t":2,"from":"Z","pending":["Z"]},
+          {"type":"reply.received","t":4,"from":"Z","rd":"unreachable","pending":[]},
+          {"type":"route.withdrawn","t":4,"reason":"all-replied-no-path"},
+          {"type":"prediction.checked","t":4,"errors":[]}
+        ],
+        "residual": {
+          "t": 4,
+          "route": "withdrawn",
+          "fd": null,
+          "via": null,
+          "pending": [],
+          "installed": [],
+          "proof": [],
+          "retry": "none",
+          "save": "unchanged"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.query.pending",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "boundary",
+      "sources": ["design","contract","dual","active"],
+      "initial": {"topology":"N","replies":[],"siaReplies":[],"stopAt":180,"proof":[]},
+      "action": {"type":"step-query","remove":"Y","thenLose":"X","prediction":{"state":"active","via":null}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"link.removed","t":0,"via":"Y","route":"passive","installed":["X"],"fd":30},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "candidate.blocked",
+            "t": 1,
+            "via": "Z",
+            "rd": 35,
+            "cd": 45,
+            "fd": 30,
+            "reason": "rd-not-below-fd"
+          },
+          {"type":"route.active","t":1,"name":"N","installed":[],"priorFD":30},
+          {"type":"query.sent","t":1,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"query.acknowledged","t":2,"from":"Z","pending":["Z"]},
+          {"type":"sia-query.sent","t":91,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"sia-query.acknowledged","t":92,"from":"Z","pending":["Z"]},
+          {"type":"prediction.checked","t":180,"errors":[]}
+        ],
+        "residual": {
+          "t": 180,
+          "via": null,
+          "priorFD": 30,
+          "route": "active",
+          "pending": ["Z"],
+          "installed": [],
+          "proof": [],
+          "retry": "none",
+          "save": "unchanged"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.query.silent",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "positive",
+      "sources": ["design","contract","dual","active"],
+      "initial": {"topology":"N","replies":[],"siaReplies":[],"stopAt":182,"proof":[]},
+      "action": {"type":"step-query","remove":"Y","thenLose":"X","prediction":{"state":"sia","via":null}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"link.removed","t":0,"via":"Y","route":"passive","installed":["X"],"fd":30},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "candidate.blocked",
+            "t": 1,
+            "via": "Z",
+            "rd": 35,
+            "cd": 45,
+            "fd": 30,
+            "reason": "rd-not-below-fd"
+          },
+          {"type":"route.active","t":1,"name":"N","installed":[],"priorFD":30},
+          {"type":"query.sent","t":1,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"query.acknowledged","t":2,"from":"Z","pending":["Z"]},
+          {"type":"sia-query.sent","t":91,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"sia-query.acknowledged","t":92,"from":"Z","pending":["Z"]},
+          {"type":"active.limit","t":181,"pending":["Z"],"reply":false,"siaReply":false},
+          {"type":"route.sia","t":182,"name":"N","at":"R11","awaiting":"Z","route":"active"},
+          {"type":"prediction.checked","t":182,"errors":[]}
+        ],
+        "residual": {
+          "t": 182,
+          "via": null,
+          "priorFD": 30,
+          "route": "active",
+          "pending": ["Z"],
+          "installed": [],
+          "proof": [],
+          "retry": "none",
+          "save": "unchanged",
+          "diagnosis": "sia"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.query.ack-only",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "negative",
+      "sources": ["design","contract","dual","active"],
+      "initial": {"topology":"N","replies":[],"siaReplies":[],"stopAt":182,"proof":[]},
+      "action": {
+        "type": "step-query",
+        "remove": "Y",
+        "thenLose": "X",
+        "prediction": {"state":"passive-after-ack","via":"Z"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"link.removed","t":0,"via":"Y","route":"passive","installed":["X"],"fd":30},
+          {"type":"link.lost","t":1,"via":"X"},
+          {
+            "type": "candidate.blocked",
+            "t": 1,
+            "via": "Z",
+            "rd": 35,
+            "cd": 45,
+            "fd": 30,
+            "reason": "rd-not-below-fd"
+          },
+          {"type":"route.active","t":1,"name":"N","installed":[],"priorFD":30},
+          {"type":"query.sent","t":1,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"query.acknowledged","t":2,"from":"Z","pending":["Z"]},
+          {"type":"sia-query.sent","t":91,"from":"R11","to":"Z","pending":["Z"]},
+          {"type":"sia-query.acknowledged","t":92,"from":"Z","pending":["Z"]},
+          {"type":"active.limit","t":181,"pending":["Z"],"reply":false,"siaReply":false},
+          {"type":"route.sia","t":182,"name":"N","at":"R11","awaiting":"Z","route":"active"},
+          {"type":"prediction.checked","t":182,"errors":["ack-does-not-resolve-query"]}
+        ],
+        "residual": {
+          "t": 182,
+          "via": null,
+          "priorFD": 30,
+          "route": "active",
+          "pending": ["Z"],
+          "installed": [],
+          "proof": [],
+          "retry": "initial",
+          "save": "unchanged",
+          "diagnosis": "sia"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.invalid.schedule",
+      "model": "NW11",
+      "version": 1,
+      "profile": "pass",
+      "scope": "station",
+      "variant": "query",
+      "kind": "authoring-error",
+      "sources": ["design","contract","dual","active"],
+      "initial": {"topology":"N","stopAt":182,"proof":[]},
+      "action": {"type":"validate-pass","remove":"Y","thenLose":"X"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"exercise.blocked","reason":"reply-schedule-required"}],
+        "residual": {"scored":false,"proof":"unchanged","save":"unchanged","retry":"correct-content"},
+        "alternatives": [],
+        "reason": "reply-schedule-required"
+      }
+    },
+    {
+      "id": "NW11.hub.sealed",
+      "model": "NW11",
+      "version": 1,
+      "profile": "hub",
+      "scope": "core",
+      "variant": "query-boundary",
+      "kind": "positive",
+      "sources": ["design","contract","dual","stub","cidr","lpm"],
+      "initial": {"accord":"DUAL","proof":["detour"]},
+      "action": {
+        "type": "test-boundary",
+        "configure": {"stubConnected":["East","West"],"hubSummary":"10.20.0.0/16"},
+        "retest": ["watch-query","inspect-routes","probe"]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"hub.peer-notifications","role":"stub-connected","receivedFrom":["East","West"]},
+          {
+            "type": "hub.summary-table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "localDiscard": {"prefix":"10.20.0.0/16","via":"Null0"}
+          },
+          {"type":"hub.query-received","from":"C","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {
+            "type": "hub.scope",
+            "suppressed": ["East","West"],
+            "queried": [],
+            "reason": "recognized-stub-peers-excluded"
+          },
+          {"type":"hub.reply-sent","to":"C","prefix":"10.20.1.0/24","rd":"unreachable","pending":[]},
+          {
+            "type": "hub.table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "routes": [
+              {"prefix":"10.20.2.0/24","via":"C"},
+              {"prefix":"10.20.0.0/16","via":"Null0"},
+              {"prefix":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {
+            "type": "hub.lookups",
+            "rows": [
+              {"to":"10.20.2.7","match":"10.20.2.0/24","via":"C"},
+              {"to":"10.20.1.7","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.20.255.254","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.21.0.1","match":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {"type":"boundary.checked","errors":[]}
+        ],
+        "residual": {
+          "stubPeers": ["East","West"],
+          "advertisedToBoth": ["10.20.0.0/16"],
+          "routes": [
+            {"prefix":"10.20.2.0/24","via":"C"},
+            {"prefix":"10.20.0.0/16","via":"Null0"},
+            {"prefix":"0.0.0.0/0","via":"C"}
+          ],
+          "pending": [],
+          "proof": ["detour","boundary","O11"],
+          "retry": "none",
+          "save": "unchanged"
+        },
+        "alternatives": [{"case":"NW11.hub.reverse"}]
+      }
+    },
+    {
+      "id": "NW11.hub.reverse",
+      "model": "NW11",
+      "version": 1,
+      "profile": "hub",
+      "scope": "core",
+      "variant": "query-boundary",
+      "kind": "equivalent",
+      "sources": ["design","contract","dual","stub","cidr","lpm"],
+      "initial": {"accord":"DUAL","proof":["detour"]},
+      "action": {
+        "type": "test-boundary",
+        "configure": {"stubConnected":["West","East"],"hubSummary":"10.20.0.0/16"},
+        "retest": ["watch-query","inspect-routes","probe"]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"hub.peer-notifications","role":"stub-connected","receivedFrom":["East","West"]},
+          {
+            "type": "hub.summary-table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "localDiscard": {"prefix":"10.20.0.0/16","via":"Null0"}
+          },
+          {"type":"hub.query-received","from":"C","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {
+            "type": "hub.scope",
+            "suppressed": ["East","West"],
+            "queried": [],
+            "reason": "recognized-stub-peers-excluded"
+          },
+          {"type":"hub.reply-sent","to":"C","prefix":"10.20.1.0/24","rd":"unreachable","pending":[]},
+          {
+            "type": "hub.table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "routes": [
+              {"prefix":"10.20.2.0/24","via":"C"},
+              {"prefix":"10.20.0.0/16","via":"Null0"},
+              {"prefix":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {
+            "type": "hub.lookups",
+            "rows": [
+              {"to":"10.20.2.7","match":"10.20.2.0/24","via":"C"},
+              {"to":"10.20.1.7","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.20.255.254","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.21.0.1","match":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {"type":"boundary.checked","errors":[]}
+        ],
+        "residual": {
+          "stubPeers": ["East","West"],
+          "advertisedToBoth": ["10.20.0.0/16"],
+          "routes": [
+            {"prefix":"10.20.2.0/24","via":"C"},
+            {"prefix":"10.20.0.0/16","via":"Null0"},
+            {"prefix":"0.0.0.0/0","via":"C"}
+          ],
+          "pending": [],
+          "proof": ["detour","boundary","O11"],
+          "retry": "none",
+          "save": "unchanged"
+        },
+        "alternatives": [{"case":"NW11.hub.sealed"}]
+      }
+    },
+    {
+      "id": "NW11.hub.one-open",
+      "model": "NW11",
+      "version": 1,
+      "profile": "hub",
+      "scope": "core",
+      "variant": "query-boundary",
+      "kind": "boundary",
+      "sources": ["design","contract","dual","stub","cidr","lpm"],
+      "initial": {"accord":"DUAL","proof":["detour"]},
+      "action": {
+        "type": "test-boundary",
+        "configure": {"stubConnected":["East"],"hubSummary":"10.20.0.0/16"},
+        "retest": ["watch-query","inspect-routes","probe"]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"hub.peer-notifications","role":"stub-connected","receivedFrom":["East"]},
+          {
+            "type": "hub.summary-table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "localDiscard": {"prefix":"10.20.0.0/16","via":"Null0"}
+          },
+          {"type":"hub.query-received","from":"C","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {
+            "type": "hub.scope",
+            "suppressed": ["East"],
+            "queried": ["West"],
+            "reason": "recognized-stub-peers-excluded"
+          },
+          {"type":"hub.query-sent","to":"West","prefix":"10.20.1.0/24"},
+          {"type":"hub.reply-received","from":"West","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {"type":"hub.reply-sent","to":"C","prefix":"10.20.1.0/24","rd":"unreachable","pending":[]},
+          {
+            "type": "hub.table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "routes": [
+              {"prefix":"10.20.2.0/24","via":"C"},
+              {"prefix":"10.20.0.0/16","via":"Null0"},
+              {"prefix":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {
+            "type": "hub.lookups",
+            "rows": [
+              {"to":"10.20.2.7","match":"10.20.2.0/24","via":"C"},
+              {"to":"10.20.1.7","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.20.255.254","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.21.0.1","match":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {"type":"boundary.checked","errors":["unstubbed-West-queried"]}
+        ],
+        "residual": {
+          "stubPeers": ["East"],
+          "advertisedToBoth": ["10.20.0.0/16"],
+          "routes": [
+            {"prefix":"10.20.2.0/24","via":"C"},
+            {"prefix":"10.20.0.0/16","via":"Null0"},
+            {"prefix":"0.0.0.0/0","via":"C"}
+          ],
+          "pending": [],
+          "proof": ["detour"],
+          "retry": "initial",
+          "save": "unchanged"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.hub.summary-only",
+      "model": "NW11",
+      "version": 1,
+      "profile": "hub",
+      "scope": "core",
+      "variant": "query-boundary",
+      "kind": "negative",
+      "sources": ["design","contract","dual","stub","cidr","lpm"],
+      "initial": {"accord":"DUAL","proof":["detour"]},
+      "action": {
+        "type": "test-boundary",
+        "configure": {"stubConnected":[],"hubSummary":"10.20.0.0/16"},
+        "retest": ["watch-query","inspect-routes","probe"]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"hub.peer-notifications","role":"stub-connected","receivedFrom":[]},
+          {
+            "type": "hub.summary-table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "localDiscard": {"prefix":"10.20.0.0/16","via":"Null0"}
+          },
+          {"type":"hub.query-received","from":"C","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {
+            "type": "hub.scope",
+            "suppressed": [],
+            "queried": ["East","West"],
+            "reason": "recognized-stub-peers-excluded"
+          },
+          {"type":"hub.query-sent","to":"East","prefix":"10.20.1.0/24"},
+          {"type":"hub.query-sent","to":"West","prefix":"10.20.1.0/24"},
+          {"type":"hub.reply-received","from":"East","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {"type":"hub.reply-received","from":"West","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {"type":"hub.reply-sent","to":"C","prefix":"10.20.1.0/24","rd":"unreachable","pending":[]},
+          {
+            "type": "hub.table",
+            "advertisedToBoth": ["10.20.0.0/16"],
+            "routes": [
+              {"prefix":"10.20.2.0/24","via":"C"},
+              {"prefix":"10.20.0.0/16","via":"Null0"},
+              {"prefix":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {
+            "type": "hub.lookups",
+            "rows": [
+              {"to":"10.20.2.7","match":"10.20.2.0/24","via":"C"},
+              {"to":"10.20.1.7","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.20.255.254","match":"10.20.0.0/16","via":"Null0","reason":"aggregate-hole"},
+              {"to":"10.21.0.1","match":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {"type":"boundary.checked","errors":["summary-does-not-signal-stub-status"]}
+        ],
+        "residual": {
+          "stubPeers": [],
+          "advertisedToBoth": ["10.20.0.0/16"],
+          "routes": [
+            {"prefix":"10.20.2.0/24","via":"C"},
+            {"prefix":"10.20.0.0/16","via":"Null0"},
+            {"prefix":"0.0.0.0/0","via":"C"}
+          ],
+          "pending": [],
+          "proof": ["detour"],
+          "retry": "initial",
+          "save": "unchanged"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.hub.stubs-only",
+      "model": "NW11",
+      "version": 1,
+      "profile": "hub",
+      "scope": "core",
+      "variant": "query-boundary",
+      "kind": "negative",
+      "sources": ["design","contract","dual","stub","cidr","lpm"],
+      "initial": {"accord":"DUAL","proof":["detour"]},
+      "action": {
+        "type": "test-boundary",
+        "configure": {"stubConnected":["East","West"],"hubSummary":null},
+        "retest": ["watch-query","inspect-routes","probe"]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"hub.peer-notifications","role":"stub-connected","receivedFrom":["East","West"]},
+          {
+            "type": "hub.summary-table",
+            "advertisedToBoth": ["10.20.1.0/24","10.20.2.0/24"],
+            "localDiscard": null
+          },
+          {"type":"hub.query-received","from":"C","prefix":"10.20.1.0/24","rd":"unreachable"},
+          {
+            "type": "hub.scope",
+            "suppressed": ["East","West"],
+            "queried": [],
+            "reason": "recognized-stub-peers-excluded"
+          },
+          {"type":"hub.reply-sent","to":"C","prefix":"10.20.1.0/24","rd":"unreachable","pending":[]},
+          {
+            "type": "hub.table",
+            "advertisedToBoth": ["10.20.2.0/24"],
+            "routes": [{"prefix":"10.20.2.0/24","via":"C"},{"prefix":"0.0.0.0/0","via":"C"}]
+          },
+          {
+            "type": "hub.lookups",
+            "rows": [
+              {"to":"10.20.2.7","match":"10.20.2.0/24","via":"C"},
+              {"to":"10.20.1.7","match":"0.0.0.0/0","via":"C"},
+              {"to":"10.20.255.254","match":"0.0.0.0/0","via":"C"},
+              {"to":"10.21.0.1","match":"0.0.0.0/0","via":"C"}
+            ]
+          },
+          {"type":"boundary.checked","errors":["no-summary","aggregate-absent-default-selected"]}
+        ],
+        "residual": {
+          "stubPeers": ["East","West"],
+          "advertisedToBoth": ["10.20.2.0/24"],
+          "routes": [{"prefix":"10.20.2.0/24","via":"C"},{"prefix":"0.0.0.0/0","via":"C"}],
+          "pending": [],
+          "proof": ["detour"],
+          "retry": "initial",
+          "save": "unchanged"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.hub.closed",
+      "model": "NW11",
+      "version": 1,
+      "profile": "hub",
+      "scope": "core",
+      "variant": "query-boundary",
+      "kind": "boundary",
+      "sources": ["design","contract","dual","stub","cidr","lpm"],
+      "initial": {"accord":"Link-State","proof":["detour","O11"]},
+      "action": {"type":"inspect-assignment"},
+      "expected": {
+        "outcome": "observed",
+        "events": [{"type":"assignment.closed","reason":"Link-State","assignment":"spoke-stubs-and-summary"}],
+        "residual": {
+          "proof": ["detour","O11"],
+          "save": "unchanged",
+          "scored": false,
+          "proposal": null,
+          "configuration": "unchanged",
+          "queries": []
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.metric.sum",
+      "model": "NW11",
+      "version": 1,
+      "profile": "metric",
+      "scope": "station",
+      "variant": "classic",
+      "kind": "positive",
+      "sources": ["design","contract","classic","wide"],
+      "initial": {"proof":[]},
+      "action": {"type":"calculate-classic","submitted":{"value":3328,"unit":"classic"}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"path.measured","minKbps":1000000,"sumUs":30,"ticks10Us":3},
+          {
+            "type": "terms.scaled",
+            "inverseBandwidth": 10,
+            "scale": 256,
+            "scaledBandwidth": 2560,
+            "scaledDelay": 768
+          },
+          {"type":"classic.shown","value":3328,"unit":"classic"},
+          {
+            "type": "modes.compared",
+            "classic": {"bits":32},
+            "wide": {"bits":64,"requires":"named-mode","ribScaling":true,"calculation":"out-of-scope"}
+          },
+          {"type":"prediction.checked","errors":[]}
+        ],
+        "residual": {"proof":[],"metric":{"value":3328,"unit":"classic"},"retry":"none","save":"unchanged"},
+        "alternatives": [{"scaledBandwidth":2560,"scaledDelay":768,"unit":"classic"}]
+      }
+    },
+    {
+      "id": "NW11.metric.parts",
+      "model": "NW11",
+      "version": 1,
+      "profile": "metric",
+      "scope": "station",
+      "variant": "classic",
+      "kind": "equivalent",
+      "sources": ["design","contract","classic","wide"],
+      "initial": {"proof":[]},
+      "action": {
+        "type": "calculate-classic",
+        "submitted": {"scaledBandwidth":2560,"scaledDelay":768,"unit":"classic"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"path.measured","minKbps":1000000,"sumUs":30,"ticks10Us":3},
+          {
+            "type": "terms.scaled",
+            "inverseBandwidth": 10,
+            "scale": 256,
+            "scaledBandwidth": 2560,
+            "scaledDelay": 768
+          },
+          {"type":"classic.shown","value":3328,"unit":"classic"},
+          {
+            "type": "modes.compared",
+            "classic": {"bits":32},
+            "wide": {"bits":64,"requires":"named-mode","ribScaling":true,"calculation":"out-of-scope"}
+          },
+          {"type":"prediction.checked","errors":[]}
+        ],
+        "residual": {"proof":[],"metric":{"value":3328,"unit":"classic"},"retry":"none","save":"unchanged"},
+        "alternatives": [{"value":3328,"unit":"classic"}]
+      }
+    },
+    {
+      "id": "NW11.metric.microseconds",
+      "model": "NW11",
+      "version": 1,
+      "profile": "metric",
+      "scope": "station",
+      "variant": "classic",
+      "kind": "negative",
+      "sources": ["design","contract","classic","wide"],
+      "initial": {"proof":[]},
+      "action": {"type":"calculate-classic","submitted":{"value":10240,"unit":"classic","ticks10Us":30}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"path.measured","minKbps":1000000,"sumUs":30,"ticks10Us":3},
+          {
+            "type": "terms.scaled",
+            "inverseBandwidth": 10,
+            "scale": 256,
+            "scaledBandwidth": 2560,
+            "scaledDelay": 768
+          },
+          {"type":"classic.shown","value":3328,"unit":"classic"},
+          {
+            "type": "modes.compared",
+            "classic": {"bits":32},
+            "wide": {"bits":64,"requires":"named-mode","ribScaling":true,"calculation":"out-of-scope"}
+          },
+          {"type":"prediction.checked","errors":["convert-microseconds-to-ten-microsecond-ticks"]}
+        ],
+        "residual": {"proof":[],"metric":{"value":3328,"unit":"classic"},"retry":"initial","save":"unchanged"},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.metric.megabits",
+      "model": "NW11",
+      "version": 1,
+      "profile": "metric",
+      "scope": "station",
+      "variant": "classic",
+      "kind": "negative",
+      "sources": ["design","contract","classic","wide"],
+      "initial": {"proof":[]},
+      "action": {"type":"calculate-classic","submitted":{"value":2560768,"unit":"classic","minKbps":1000}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"path.measured","minKbps":1000000,"sumUs":30,"ticks10Us":3},
+          {
+            "type": "terms.scaled",
+            "inverseBandwidth": 10,
+            "scale": 256,
+            "scaledBandwidth": 2560,
+            "scaledDelay": 768
+          },
+          {"type":"classic.shown","value":3328,"unit":"classic"},
+          {
+            "type": "modes.compared",
+            "classic": {"bits":32},
+            "wide": {"bits":64,"requires":"named-mode","ribScaling":true,"calculation":"out-of-scope"}
+          },
+          {"type":"prediction.checked","errors":["use-decimal-kilobits-per-second"]}
+        ],
+        "residual": {"proof":[],"metric":{"value":3328,"unit":"classic"},"retry":"initial","save":"unchanged"},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.metric.mislabel",
+      "model": "NW11",
+      "version": 1,
+      "profile": "metric",
+      "scope": "station",
+      "variant": "classic",
+      "kind": "boundary",
+      "sources": ["design","contract","classic","wide"],
+      "initial": {"proof":[]},
+      "action": {"type":"calculate-classic","submitted":{"value":3328,"unit":"wide"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"path.measured","minKbps":1000000,"sumUs":30,"ticks10Us":3},
+          {
+            "type": "terms.scaled",
+            "inverseBandwidth": 10,
+            "scale": 256,
+            "scaledBandwidth": 2560,
+            "scaledDelay": 768
+          },
+          {"type":"classic.shown","value":3328,"unit":"classic"},
+          {
+            "type": "modes.compared",
+            "classic": {"bits":32},
+            "wide": {"bits":64,"requires":"named-mode","ribScaling":true,"calculation":"out-of-scope"}
+          },
+          {"type":"prediction.checked","errors":["classic-result-mislabeled-wide"]}
+        ],
+        "residual": {"proof":[],"metric":{"value":3328,"unit":"classic"},"retry":"initial","save":"unchanged"},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.metric.widths",
+      "model": "NW11",
+      "version": 1,
+      "profile": "metric",
+      "scope": "station",
+      "variant": "widths",
+      "kind": "boundary",
+      "sources": ["design","contract","classic","wide"],
+      "initial": {"proof":[]},
+      "action": {"type":"read-widths"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "type": "modes.compared",
+            "classic": {"bits":32},
+            "wide": {"bits":64,"requires":"named-mode","ribScaling":true,"calculation":"out-of-scope"}
+          }
+        ],
+        "residual": {"proof":[],"save":"unchanged","scored":false,"metric":null},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW11.invalid.wide",
+      "model": "NW11",
+      "version": 1,
+      "profile": "metric",
+      "scope": "station",
+      "variant": "classic",
+      "kind": "authoring-error",
+      "sources": ["design","contract","classic","wide"],
+      "initial": {"proof":[],"requestedCalculation":"wide"},
+      "action": {"type":"validate-metric"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"exercise.blocked","reason":"wide-arithmetic-out-of-profile"}],
+        "residual": {"scored":false,"proof":"unchanged","save":"unchanged","retry":"correct-content"},
+        "alternatives": [],
+        "reason": "wide-arithmetic-out-of-profile"
+      }
+    }
+  ],
+  "evidence": {
+    "license": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+    "review": "docs/evidence/spec007/T016/verification.md",
+    "context": "Each independent exercise begins on a fresh local board. No assists, persistence, commerce or live traffic. All numeric costs, times and addresses are fixture inputs.",
+    "proof": "On Link-State the correct standard detour can earn O11. DUAL also needs the successful boundary retest. Diagnostic variants and stations give no proof. Existing proof is retained on inspection. A failed prediction remains inspectable and retryable from its initial snapshot.",
+    "semantics": "A topology key selects a complete row set. Missing fields on malformed inputs stay missing. Neighbor roles are keyed by name. Answer members and configured spokes are sets. Observed tables, events and probe lists are ordered. Totals and reports on cards are displayed as computed distance followed by reported distance.",
+    "handoff": "T024 may bind its W22 interfaces, scoped hops and IPv6 destination to profiles.pass.topologies.N. Copy only the graph, original trial and X loss. No IPv6 lesson here."
+  }
+}

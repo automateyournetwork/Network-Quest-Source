@@ -1,0 +1,106 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-hall-placed .nq-hall-render {
+  background: linear-gradient(#072336, #378b9a 34%, #df884a 60%, #311f35);
+}
+/* The still is painted on the room behind the desk. A reordered desk
+   must remain a live target even while this empty layer spans the room. */
+.nq-hall-render[data-mode=low] { pointer-events: none; }
+.nq-hall-render > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.nq-hall-render > .nq-map-room-state {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 5%;
+  margin: auto;
+  inset-block-start: 29%;
+  inline-size: fit-content;
+  padding: .4em .6em;
+  border-radius: .3em;
+  background: #132a36;
+  color: #fff7d9;
+}
+.nq-hall-render > .nq-map-room-state:empty { display: none; }
+.nq-hall-render > .nq-map-room-state button {
+  background: #194249;
+  color: #fff7d9;
+  border: 2px solid #ffd985;
+  font: inherit;
+  min-height: 44px;
+  cursor: pointer;
+}
+/* Keep the warning clear of the illustrated witnesses. On wide stages
+   it sits between the 63% counter labels and the 87% dispatch desk. */
+@container hall (width >= 52em) {
+  .nq-hall-render[data-mode=fallback] .nq-map-room-state {
+    inset-block-start: 74.5%;
+    transform: translateY(-50%);
+  }
+}
+@container hall (width < 52em) {
+  .nq-hall-render[data-mode=fallback] { position: relative; height: auto; margin-block-start: 25cqw; }
+  .nq-hall-render[data-mode=fallback] ~ header { margin-block-start: .75em; }
+  .nq-hall-render .nq-map-room-state { position: relative; inset: auto; }
+}
+/* Project the controls into the court as extensions of their native buttons.
+   Each place has one action and one focus stop for pointer and keyboard alike. */
+@container hall (width >= 52em) {
+  .nq-game .nq-hall-placed .nq-guest-target[data-tag] {
+    width: calc(3.52 * var(--hall-unit));
+    padding: .26em .34em;
+    font-size: .94em;
+    line-height: 1.13;
+    min-height: 3.04em;
+    text-wrap: balance;
+    overflow: visible;
+  }
+  .nq-game .nq-hall-placed .nq-guest-target[data-tag]::before,
+  .nq-game .nq-hall-placed .nq-guest-target[data-tag]::after {
+    position: absolute;
+    display: block;
+    left: calc(50% + var(--hall-pin-x));
+    top: calc(50% + var(--hall-pin-y));
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .nq-game .nq-hall-placed .nq-guest-target[data-tag]::before {
+    content: attr(data-tag);
+    color: #ffe7aa;
+    background: #123334;
+    font: bold .93em/1.2 Georgia, serif;
+    padding: .12em .44em;
+    min-width: 2.8em;
+    width: max-content;
+    white-space: nowrap;
+    border: 1px solid #ffd98b;
+    box-shadow: inset 0 0 0 2px #091c2c, 0 2px 3px #080811;
+    border-radius: .28em;
+  }
+  .nq-game .nq-hall-placed .nq-guest-target[data-tag]::after {
+    content: "";
+    width: calc(2.2 * var(--hall-unit));
+    height: calc(2.26 * var(--hall-unit));
+    margin-top: calc(-.73 * var(--hall-unit));
+    box-shadow: none;
+    background: transparent;
+    border: 0;
+  }
+  .nq-game .nq-hall-placed .nq-guest-target[data-tag]:is(:hover,:focus-visible)::before,
+  .nq-game .nq-hall-placed[data-at=desk] [data-station=desk]::before,
+  .nq-game .nq-hall-placed[data-at=rib] [data-station=rib]::before,
+  .nq-game .nq-hall-placed[data-at=fib] [data-station=fib]::before,
+  .nq-game .nq-hall-placed[data-at=rack] [data-station=rack]::before,
+  .nq-game .nq-hall-placed[data-at=press] [data-station=press]::before {
+    background: #fff3c2;
+    color: #1b1930;
+    box-shadow: inset 0 0 0 2px #ce8142, 0 0 .72em #ffce77;
+  }
+}
+

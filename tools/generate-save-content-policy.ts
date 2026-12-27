@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
+import { buildWildernessPolicy } from './wilderness-save-policy.ts';
 import campaign from '../specs/002-data-link-iron-city/contracts/save-v2.schema.json' with { type: 'json' };
 import cast from '../content/spec002/characters.json' with { type: 'json' };
 import city from '../content/spec002/catalog.json' with { type: 'json' };
@@ -49,6 +50,7 @@ export async function saveContentPolicyArtifact(): Promise<string> {
     const { registry, world } = content.loadIntroductionContent();
     const policy = bridge.introductionSavePolicy(registry, world);
     const paths = [...new Set(['content/spec001/world.json', 'content/spec001/sources.json', 'content/spec002/catalog.json',
+      'content/spec007/catalog.json', 'src/content/wilderness-catalog.ts',
       ...world.documents.map(document => document.path), 'content/schemas/content.schema.json',
       'src/app/content.ts', 'src/app/save-policy.ts', 'src/content/registry.ts', 'src/services/save-validator.ts',
       'src/state/notebook.ts', 'src/content/maintenance-record.ts', 'src/content/optional-maintenance.ts', 'src/state/optional-maintenance.ts', 'src/content/optional-activities.ts', 'src/content/optional-symbol-loom.ts', 'src/content/optional-optical-bench.ts', 'src/state/optional-optical-bench.ts', 'src/state/optional-activities.ts', 'src/state/optional-power-audit.ts', 'src/state/optional-radio-diary.ts', 'src/content/optional-radio-diary.ts', 'src/state/conditions.ts', 'src/state/party.ts', 'src/state/objective-history.ts', 'src/domain/copper.ts', 'docs/evidence/spec001/rule-source-review.md',
@@ -395,11 +397,26 @@ async function campaignContentPolicyArtifact(): Promise<string> {
   }, null, 2) + '\n';
 }
 
+export async function wildernessContentPolicyArtifact(): Promise<string> {
+  const loader = await policyLoader();
+  try {
+    const { readCanopy } = await loader.ssrLoadModule('/src/state/canopy-reading.ts');
+    const { deliverToGateway } = await loader.ssrLoadModule('/src/state/hall-gateway.ts');
+    const { initialCityRun } = await loader.ssrLoadModule('/src/state/navigation.ts');
+    return JSON.stringify(await buildWildernessPolicy({ readCanopy, deliverToGateway, initialCityRun }), null, 2) + '\n';
+  } finally { await loader.close(); }
+}
+
 async function main(): Promise<void> {
   if (process.argv.slice(2).some(argument => argument !== '--generate')) throw new Error('Use no arguments to check, or --generate to regenerate');
   const campaignPolicy = await campaignContentPolicyArtifact();
-  for (const path of ['src/services/campaign-policy.generated.json', 'server/content/campaign-policy.generated.json', output]) {
-    const artifact = path === output ? await saveContentPolicyArtifact() : campaignPolicy;
+  const wildernessPolicy = await wildernessContentPolicyArtifact();
+  const artifacts: [string, string][] = [[output, await saveContentPolicyArtifact()]];
+  for (const directory of ['src/services', 'server/content']) {
+    artifacts.push([directory + '/campaign-policy.generated.json', campaignPolicy],
+      [directory + '/wilderness-policy.generated.json', wildernessPolicy]);
+  }
+  for (const [path, artifact] of artifacts) {
     const file = resolve(root, path);
     if (process.argv.includes('--generate')) {
       await mkdir(dirname(file), { recursive: true });

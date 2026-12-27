@@ -1,0 +1,88 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-game .nq-field-hints {
+  margin: auto;
+  padding: clamp(12px, 2vw, 24px);
+  width: min(35em, calc(100% - 1em));
+  max-width: calc(100% - 10px);
+  max-height: calc(100dvh - 1em);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scroll-padding: .7em;
+  font: inherit;
+  line-height: 1.48;
+  color: #fff1cd;
+  border: 3px solid #d0a469;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #173d3c, #0a252b);
+  box-shadow: inset 0 0 0 3px #061a1d, inset 0 0 0 4px #b48450, 0 12px 36px #000c;
+  scrollbar-color: #c49c60 #081f24;
+  &::backdrop { background: #020e15a6; }
+  & :is(h2, h3) { color: #ffdd9c; margin: 0; font: bold 1.35em/1.22 Georgia, serif; }
+  & h3 { font-size: 1.2em; margin-bottom: .55em; }
+  & header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .45em;
+    padding-bottom: .55em;
+    border-bottom: 3px double #cb9a58;
+  }
+  & p { margin: .5em 0; }
+  & .nq-hint-topic { font-variant-numeric: tabular-nums; margin-bottom: .1em; }
+  & :is(button, summary) {
+    font: bold 1em/1.25 Georgia, serif;
+    min-height: 44px;
+    max-inline-size: 100%;
+    cursor: pointer;
+    white-space: normal;
+    padding: .45em .75em;
+    color: inherit;
+  }
+  & button {
+    border: 2px solid #d6a262;
+    border-radius: 5px;
+    background: #123b3b;
+  }
+  & button:hover:enabled { background: #285958; text-decoration: underline; }
+  & .nq-hint-step { margin-top: .45em; }
+  & .nq-hint-step > button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    text-align: start;
+  }
+  & .nq-hint-step > button > span { color: #ffde98; border-inline-end: 1px solid; padding-inline-end: .6em; }
+  & button[aria-expanded=true] { background: #285958; text-decoration: underline; text-underline-offset: .18em; }
+  & button:disabled { color: #b8c7be; background: #102931; border-color: #768d85; cursor: default; }
+  & button:disabled > span { color: inherit; }
+  & button + button { margin: .35em 0 0 .4em; }
+  & .nq-hint-text {
+    margin: .42em 0;
+    padding: .65em .8em;
+    white-space: pre-line;
+    color: #302114;
+    background: #f8e8be;
+    border-inline-start: .32em solid #b48044;
+    border-radius: 4px;
+  }
+  & .nq-hint-text:focus-visible { outline: 3px solid #ffe5ae; outline-offset: 2px; }
+  & details { border-top: 1px solid #b48450; margin-top: .8em; }
+  & summary { padding: .7em 0 .25em; text-decoration: underline; color: #ffdd9c; }
+  & ol { padding: 0; list-style-position: inside; margin: 0; }
+  & li { padding-block: .4em; border-top: 1px solid #789a8c; }
+  & :focus-visible { outline: 3px solid #ffe5ae; outline-offset: 2px; }
+}
+@container frame (width < 24em) {
+  .nq-game .nq-field-hints {
+    & button + button { display: block; margin-inline-start: 0; }
+    & .nq-hint-step > button { gap: .35em; padding-inline: .4em; }
+    & .nq-hint-step > button > span { padding-inline-end: .35em; }
+    & .nq-hint-text { padding: .5em; }
+  }
+}
+@media (forced-colors: active) {
+  .nq-game .nq-field-hints :focus-visible { outline-color: Highlight; }
+}

@@ -23,19 +23,45 @@ const cityManifestFile = 'assets-src/spec002/asset-manifest.json';
 const cityRegisters = { plates: 'assets-src/spec002/guides/room-plates.json', bench: 'assets-src/spec002/guides/bench-plates.json' };
 const cityRooms = Array.from({ length: 12 }, (_, i) => 'C' + String(i + 1).padStart(2, '0'));
 const benchSpecimens = { PR026: ['C03', 'address-die'], PR067: ['C06', 'tag-press'], PR105: ['C09', 'bpdu-leaf'] };
+const wildernessMediaPath = /^public\/assets\/spec007\/(?:audio|characters|images|props|rooms|sprites)\/(?:[\w-]+\/)*[\w-]+\.(?:glb|mp3|webp)$/;
+const wildernessVolume = 'manual/wilderness/index.html';
+const wildernessRooms = Array.from({ length: 24 }, (_, i) => 'W' + String(i + 1).padStart(2, '0'));
+const openers = ['accord', 'controls', 'fieldcraft', 'first-steps', 'i-borderlands', 'ii-cartographers',
+  'iii-forest', 'iv-sovereign', 'saving', 'v-highways', 'verdict', 'vi-hexadecimal', 'vii-edge'];
+const physicalBench = ['R03-R04/PR021', 'PR043', 'R07-R08/PR061'];
+const wildernessBench = ['ipv4-header-drum', 'ipv6-extension-chain', 'mpls-spindle'];
 // Guide inventory paths are relative to the game path. Every group is a fixed set so a missing or misplaced file cannot pass.
 export const inventoryGroups = ['volumes', 'faq', 'pdf', 'bench', 'atlas'];
+const combinedGroups = [...inventoryGroups, 'illustrations'];
+const groupsFor = inventory => Object.hasOwn(inventory, 'illustrations') ? combinedGroups : inventoryGroups;
 const staticInventory = {
   volumes: ['manual/index.html', 'manual/iron-city/index.html'],
   faq: ['guides/network-quest-faq.txt', 'guides/iron-city-faq.txt'],
   pdf: ['guides/titans-field-sheet.pdf', 'guides/iron-city-field-sheet.pdf'],
 };
-export function expectedInventoryPaths() {
-  return {
+export function expectedInventoryPaths(threeVolumes = false) {
+  // Keep the exact legacy inventory (including its row order) verifiable.
+  const paths = {
     ...structuredClone(staticInventory),
     bench: Object.entries(benchSpecimens).flatMap(([id, [room, still]]) => ['assets/spec002/props/' + room + '/' + id + '.glb', 'guides/iron-city/bench/' + still + '.webp']),
     atlas: cityRooms.flatMap(code => ['guides/iron-city/' + code + '-plate.webp', 'guides/iron-city/' + code + '-thumbnail.webp']),
   };
+  if (!threeVolumes) return paths;
+  paths.volumes.push(wildernessVolume);
+  paths.faq.push('guides/wilderness/faq.txt');
+  paths.pdf.push('guides/combined/iron-city-field-sheet.pdf', 'guides/wilderness/route-ticket.pdf', 'guides/wilderness/worksheets.pdf');
+  for (const model of physicalBench) paths.bench.push('assets/models/' + model + '.glb', 'guides/bench/' + path.basename(model) + '.webp');
+  for (const model of wildernessBench) paths.bench.push(...['glb', 'webp'].map(ext => 'guides/wilderness/bench/' + model + '.' + ext));
+  for (let i = 1; i <= 12; i++) {
+    const name = 'guides/rooms/R' + String(i).padStart(2, '0');
+    paths.atlas.push(name + '.webp', name + '-thumb.webp');
+  }
+  for (const plate of ['combined/iron-city/C12', ...wildernessRooms.map(code => 'wilderness/' + code)]) {
+    paths.atlas.push('guides/' + plate + '-plate.webp', 'guides/' + plate + '-thumbnail.webp');
+  }
+  paths.illustrations = ['guides/frontispiece.webp', 'guides/iron-city-canopy.png', 'guides/iron-city/cover.webp',
+    'guides/wilderness/frontispiece.webp', ...openers.map(id => 'guides/wilderness/openers/' + id + '.webp')];
+  return paths;
 }
 
 const gameRoute = /^\/(?:[A-Za-z0-9_-]+\/)+$/;
@@ -48,7 +74,7 @@ const projectPhp = [
 ];
 const migrations = ['001_game.sql', '002_delete_reauth.sql'].map(name => 'server/migrations/' + name);
 const webMigrations = ['004_web_orders.sql', '005_web_checkout_branding.sql', '006_web_funding.sql',
-  '007_web_launch_generation.sql', '008_web_catalog_verification.sql', '009_web_order_tax.sql', '010_web_sku_catalog.sql', '011_web_reverse_upgrade.sql'].map(name => 'server/migrations/' + name);
+  '007_web_launch_generation.sql', '008_web_catalog_verification.sql', '009_web_order_tax.sql', '010_web_sku_catalog.sql', '011_web_reverse_upgrade.sql', '012_web_wilderness.sql'].map(name => 'server/migrations/' + name);
 const checkoutArt = {
   'assets/commerce/network-quest-logo.png': { bytes: 12605, sha256: 'b155f96efcd5fb8aebeaee3693aa8e82d3eebb8e7f28f4fbe5f17ad83376ce69' },
   'assets/commerce/physical-layer.jpg': { bytes: 339637, sha256: 'f92f05bd1193cdd7d2d28688e09aac2fff4d67dc91f152dce8faa8adce6745f0' },
@@ -60,6 +86,18 @@ export const campaignMigrations = ['003_campaign_parts.sql', '004_city_choices.s
 export const campaignServiceFiles = ['server/src/CampaignChoicePolicy.php', 'server/src/CampaignSaveParts.php', 'server/src/CityRuns.php', 'server/src/EpisodeOneSavePolicy.php',
   'server/src/Routes/CityChoice.php', 'server/content/campaign-policy.generated.json', 'specs/002-data-link-iron-city/contracts/save-v2.schema.json'];
 export const campaignGameLedger = 5;
+// The commercial release carries the reader, writer and recovery code. Migration
+// 006 preserves the first five checksums. Never include the local provisioning chain.
+export const wildernessMigration = 'server/migrations/wilderness/006_issued.sql';
+const wildernessLedger = 6;
+export const wildernessReaderFiles = [
+  ...['Records', 'ImageReader', 'Origins', 'Ledger', 'Trials', 'Readings', 'SavePolicy',
+    'ChoiceService', 'JournalProjection', 'OperationService', 'ProofReceipt', 'Reference', 'Replay',
+    'ReplayOverlay', 'ReplayService', 'Verdict'].map(part => 'server/src/Wilderness' + part + '.php'),
+  'server/src/Routes/Wilderness.php', 'server/src/Operations/WildernessRecovery.php',
+  'server/content/history/spec001-0.9.1.json', 'server/content/history/spec001-1.0.0.json',
+  'server/content/wilderness-policy.generated.json', 'specs/007-network-endless-wilderness/contracts/campaign.schema.json',
+];
 const ledger = 'server/recovery/001_ledger.sql';
 const serviceFiles = [
   ...projectPhp.map(name => 'server/src/' + name + '.php'), 'server/public/index.php', 'server/bin/backup.php', 'server/bin/restore.php',
@@ -77,6 +115,15 @@ async function json(file) { return JSON.parse(await readFile(file, 'utf8')); }
 
 // The two-realm campaign (Underworld + Iron City) is an opt-in identity. Game-only manifests keep the shipped spec001 name and digest.
 export const campaignIdentity = { id: 'network-quest-underworld-iron-city', name: 'Network Quest', realms: ['spec001', 'spec002'], releasePrefix: 'spec002-2.0.0' };
+export const threeRealmIdentity = { id: 'network-quest-underworld-iron-city-wilderness', name: 'Network Quest',
+  realms: ['spec001', 'spec002', 'spec007'], releasePrefix: 'spec007-3.0.0' };
+// codeRevision identifies the complete source checkout. Earlier audio and
+// artwork can also be traced to their original independent editions.
+const threeBookSources = {
+  repository: 'https://github.com/automateyournetwork/Network-Quest-Source',
+  earlierRelease: 'ab6c0b77e50e6a407f61ce87da97412df865d47e',
+  index: 'credits/media.html#field-guides', status: 'source-included',
+};
 // Release identity folds in, in order, the optional campaign id and the optional Level 1 web-edition facts (Spec003).
 // Manifests carrying neither keep the original digest.
 function releaseVersion(revision, gamePath, hashes, campaign = undefined, web = undefined) {
@@ -84,14 +131,17 @@ function releaseVersion(revision, gamePath, hashes, campaign = undefined, web = 
   if (campaign) inputs.push(campaign.id);
   if (web) inputs.push([web.edition, web.launchGeneration, web.migrations]);
   const build = digest(JSON.stringify(inputs));
-  return (campaign ? campaignIdentity.releasePrefix : 'spec001-1.0.0') + '-' + revision.slice(0, 12) + '-' + build.slice(0, 12);
+  const prefix = campaign?.id === threeRealmIdentity.id ? threeRealmIdentity.releasePrefix
+    : campaign ? campaignIdentity.releasePrefix : 'spec001-1.0.0';
+  return prefix + '-' + revision.slice(0, 12) + '-' + build.slice(0, 12);
 }
-export function inventoryDigest(inventory) { return digest(JSON.stringify(inventoryGroups.map(group => [group, inventory[group].map(e => [e.path, e.sha256, e.bytes])]))); }
-export function validateInventory(inventory) {
+export function inventoryDigest(inventory) { return digest(JSON.stringify(groupsFor(inventory).map(group => [group, inventory[group].map(e => [e.path, e.sha256, e.bytes])]))); }
+export function validateInventory(inventory, threeVolumes = Boolean(inventory?.illustrations)) {
   assert(inventory && typeof inventory === 'object' && !Array.isArray(inventory), 'Missing release inventory');
-  assert.deepEqual(Object.keys(inventory).sort(), [...inventoryGroups].sort(), 'Unexpected inventory groups');
-  const expected = expectedInventoryPaths();
-  for (const group of inventoryGroups) {
+  const groups = threeVolumes ? combinedGroups : inventoryGroups;
+  assert.deepEqual(Object.keys(inventory).sort(), [...groups].sort(), 'Unexpected inventory groups');
+  const expected = expectedInventoryPaths(threeVolumes);
+  for (const group of groups) {
     const rows = inventory[group];
     assert(Array.isArray(rows), 'Inventory group must be a list: ' + group);
     for (const row of rows) {
@@ -110,14 +160,18 @@ export function makeManifest(revision, gamePath, mediaRevision, hashes, inventor
   if (inventory && Object.hasOwn(inventory, 'edition') && !Object.hasOwn(inventory, 'rooms')) { web = inventory; inventory = undefined; }
   if (campaign) assert(inventory, 'A campaign release needs the guide inventory');
   if (inventory) hashes = { ...hashes, inventory: inventoryDigest(inventory) };
-  const named = campaign ? { id: campaignIdentity.id, name: campaignIdentity.name, realms: [...campaignIdentity.realms] } : undefined;
+  const combined = Boolean(inventory?.illustrations);
+  if (combined) assert(campaign, 'The three-volume edition requires a campaign');
+  const identity = combined ? threeRealmIdentity : campaignIdentity;
+  const named = campaign ? { id: identity.id, name: identity.name, realms: [...identity.realms] } : undefined;
   return {
     manifestVersion: web ? 2 : 1, episode: 'spec001', releaseVersion: releaseVersion(revision, gamePath, hashes, named, web), ...(named ? { campaign: named } : {}), codeRevision: revision, gamePath,
     ...(web ? { web } : {}),
     contentVersion: '1.0.0', api: { path: gamePath + 'api/v1', version: 1, contractVersion: '1.0.0' },
     save: { schema: 1, readContent: ['0.9.1', '1.0.0'], writeContent: ['1.0.0'] },
-    database: { current: 2, migrateFrom: [0, 1], ledger: 1, ...(named ? { campaignCurrent: campaignGameLedger } : {}) },
-    source: { repository: 'https://github.com/automateyournetwork/Network-Quest-Source', mediaRevision, index: 'assets-src/source-index.json' }, hashes,
+    database: { current: 2, migrateFrom: [0, 1], ledger: 1, ...(named ? { campaignCurrent: combined ? wildernessLedger : campaignGameLedger } : {}) },
+    source: combined ? { ...threeBookSources } :
+      { repository: 'https://github.com/automateyournetwork/Network-Quest-Source', mediaRevision, index: 'assets-src/source-index.json' }, hashes,
     ...(inventory ? { inventory } : {}),
   };
 }
@@ -130,11 +184,21 @@ export function validateManifest(manifest) {
     assert.equal(manifest.web.launchGeneration, commercial ? 1 : 0, 'Incorrect launch generation');
   }
   assert.equal(manifest.releaseVersion, releaseVersion(manifest.codeRevision, manifest.gamePath, manifest.hashes, manifest.campaign, manifest.web), 'Release identity mismatch');
+  const combined = manifest.campaign?.id === threeRealmIdentity.id;
+  if (combined) assert.deepEqual(manifest.source, threeBookSources, 'Incorrect three-volume source provenance');
+  else assert(manifest.source.mediaRevision, 'Missing media revision');
+  if (combined) {
+    assert(manifest.hashes.wildernessSchema && manifest.hashes.wildernessPolicy, 'Missing Wilderness rule bindings');
+    if (manifest.web) assert.equal(manifest.web.migrations.length, webMigrations.length, 'Missing web migration');
+  } else {
+    assert(!('wildernessPolicy' in manifest.hashes || 'wildernessSchema' in manifest.hashes), 'Unexpected Wilderness bindings');
+  }
   if (manifest.campaign) {
-    assert.deepEqual(manifest.campaign, { id: campaignIdentity.id, name: campaignIdentity.name, realms: campaignIdentity.realms }, 'Unknown campaign identity');
+    const identity = combined ? threeRealmIdentity : campaignIdentity;
+    assert.deepEqual(manifest.campaign, { id: identity.id, name: identity.name, realms: identity.realms }, 'Unknown campaign identity');
     assert(manifest.inventory, 'A campaign release needs the guide inventory');
-    assert.equal(manifest.database.campaignCurrent, campaignGameLedger, 'A campaign release carries the campaign service ledger');
-    assert(Array.isArray(manifest.hashes.campaignMigrations) && manifest.hashes.campaignMigrations.length === campaignMigrations.length
+    assert.equal(manifest.database.campaignCurrent, combined ? wildernessLedger : campaignGameLedger, 'A campaign release carries the campaign service ledger');
+    assert(Array.isArray(manifest.hashes.campaignMigrations) && manifest.hashes.campaignMigrations.length === campaignMigrations.length + Number(combined)
       && manifest.hashes.campaignPolicy && manifest.hashes.campaignSchema, 'A campaign release carries the campaign service parts');
   } else {
     assert(!Object.hasOwn(manifest.database, 'campaignCurrent') && !['campaignMigrations', 'campaignPolicy', 'campaignSchema'].some(key => Object.hasOwn(manifest.hashes, key)),
@@ -142,7 +206,7 @@ export function validateManifest(manifest) {
   }
   assert.equal(Object.hasOwn(manifest, 'inventory'), Object.hasOwn(manifest.hashes, 'inventory'), 'Inventory and its digest must appear together');
   if (manifest.inventory) {
-    validateInventory(manifest.inventory);
+    validateInventory(manifest.inventory, combined);
     assert.equal(manifest.hashes.inventory, inventoryDigest(manifest.inventory), 'Inventory digest mismatch');
   }
 }
@@ -162,31 +226,33 @@ async function inventoryRow(root, group, name, registered) {
   const file = path.join(root, name);
   let info;
   try { info = await lstat(file); } catch { assert.fail('Missing ' + group + ' file ' + name); }
-  assert(info.isFile() && !info.isSymbolicLink(), 'Inventory file must be regular: ' + name);
+  assert(info.isFile() && !info.isSymbolicLink() && await realpath(file) === path.join(await realpath(root), name),
+    'Inventory file must be regular and local: ' + name);
   const row = { path: name, sha256: await hashFile(file), bytes: info.size };
   const pinned = registered.get(name);
   if (pinned) assert.deepEqual({ sha256: row.sha256, bytes: row.bytes }, pinned, 'Register digest mismatch for ' + name);
   return row;
 }
-export async function collectInventory(gameRoot, registered = new Map()) {
+export async function collectInventory(gameRoot, registered = new Map(), threeVolumes = false) {
   const inventory = {};
-  for (const [group, names] of Object.entries(expectedInventoryPaths())) {
+  for (const [group, names] of Object.entries(expectedInventoryPaths(threeVolumes))) {
     inventory[group] = [];
     for (const name of names) inventory[group].push(await inventoryRow(gameRoot, group, name, registered));
   }
-  validateInventory(inventory);
+  validateInventory(inventory, threeVolumes);
   return inventory;
 }
 // Recompute every listed file beneath an extracted or staged game directory and compare with the manifest.
 export async function verifyInventory(gameRoot, manifest, registered = new Map()) {
   validateManifest(manifest);
   assert(manifest.inventory, 'Manifest has no release inventory');
-  for (const group of inventoryGroups) {
+  const groups = groupsFor(manifest.inventory);
+  for (const group of groups) {
     for (const row of manifest.inventory[group]) {
       assert.deepEqual(await inventoryRow(gameRoot, group, row.path, registered), row, 'Digest mismatch for ' + row.path);
     }
   }
-  return inventoryGroups.reduce((n, group) => n + manifest.inventory[group].length, 0);
+  return groups.reduce((n, group) => n + manifest.inventory[group].length, 0);
 }
 
 function safeRelative(name) {
@@ -201,7 +267,7 @@ export async function copyRegular(root, name, destination) {
   await mkdir(path.dirname(destination), { recursive: true });
   await copyFile(file, destination, constants.COPYFILE_EXCL);
 }
-export function planClient(manifest, reference, vite, includesGuide = Object.hasOwn(vite, 'manual/index.html'), city = undefined, includesCheckoutArt = false, detail = undefined, includesCanopy = detail !== undefined) {
+export function planClient(manifest, reference, vite, includesGuide = Object.hasOwn(vite, 'manual/index.html'), city = undefined, includesCheckoutArt = false, detail = undefined, includesCanopy = detail !== undefined, wilderness = undefined) {
   const files = new Map();
   function allowMedia(file) {
     safeRelative(file.path);
@@ -254,6 +320,27 @@ export function planClient(manifest, reference, vite, includesGuide = Object.has
     for (const name of [...staticInventory.volumes, ...staticInventory.faq, ...staticInventory.pdf, 'guides/iron-city/cover.webp']) files.set(name, null);
     for (const name of [...expectedInventoryPaths().bench, ...expectedInventoryPaths().atlas]) files.set(name, null);
   }
+  if (wilderness) {
+    const paths = expectedInventoryPaths(true);
+    assert(city && includesGuide && vite[wildernessVolume]?.isEntry, 'Missing Wilderness volume');
+    assert.deepEqual(Object.keys(vite).filter(key => vite[key].isEntry).sort(), ['index.html', ...paths.volumes].sort(),
+      'Only the game and three reader entries belong to this edition');
+    // Every atlas, printable, inspection still and illustrated opening is a
+    // fixed path. Bench models in the earlier games must already be registered.
+    for (const name of Object.values(paths).flat()) {
+      if (name.startsWith('assets/')) assert(files.has(name), 'Missing earlier bench model ' + name);
+      else if (!files.has(name)) files.set(name, null);
+    }
+    // T166 includes planning records (including an answers PDF superseded by
+    // WS01–06 in the FAQ). Only game media can enter via the media register.
+    for (const row of [...wilderness.assets, ...wilderness.additional]) {
+      const name = row.target ?? row.export;
+      if (!name.startsWith('public/assets/')) continue;
+      assert(wildernessMediaPath.test(name) && !name.split('/').some(s => /^(backups?|sessions?|logs?|private-data|player-data|secrets)$/i.test(s)),
+        'Unapproved Wilderness media path');
+      files.set(name.slice('public/'.length), null);
+    }
+  }
   for (const chunk of Object.values(vite)) {
     for (const name of [chunk.file, ...(chunk.css ?? []), ...(chunk.assets ?? [])]) {
       assert(bundlePath.test(name), 'Unapproved generated browser file');
@@ -261,6 +348,19 @@ export function planClient(manifest, reference, vite, includesGuide = Object.has
     }
   }
   return files;
+}
+// Match the canonical T207 file-set digests. These cover all assets under
+// guides/ (including supplements) and every registered Wilderness export.
+export function verifyCreditedFiles(distribution, credits) {
+  assert.equal(credits.sources.project, threeBookSources.repository);
+  assert.equal(credits.sources.earlierRelease, threeBookSources.earlierRelease);
+  for (const [prefix, field] of [['guides/', 'guideFiles'], ['assets/spec007/', 'wildernessFiles']]) {
+    const rows = distribution.filter(row => row.path.startsWith(prefix))
+      .map(row => ({ bytes: row.bytes, path: 'public/' + row.path, sha256: row.sha256 }))
+      .sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+    assert.deepEqual({ files: rows.length, bytes: rows.reduce((sum, row) => sum + row.bytes, 0), sha256: digest(JSON.stringify(rows)) },
+      credits.checks[field], 'Credited distribution mismatch in ' + prefix);
+  }
 }
 async function tree(root, prefix = '') {
   const files = [];
@@ -277,6 +377,7 @@ async function client(source, game, stage) {
   const vite = await json(path.join(dist, '.vite/manifest.json'));
   const parity = await json(path.join(source, 'assets-src/rooms/R01-animation-parity.json'));
   const hasCity = existsSync(path.join(source, 'manual/iron-city/index.html'));
+  const hasWilderness = existsSync(path.join(source, wildernessVolume));
   const detailPath = path.join(source, 'assets-src/spec004/detail.json');
   const detail = existsSync(detailPath) ? await json(detailPath) : undefined;
   if (detail) {
@@ -293,10 +394,12 @@ async function client(source, game, stage) {
   const files = planClient(await json(path.join(source, 'assets-src/manifest.json')), parity.exportStructure['R01.glb'], vite,
     existsSync(path.join(source, 'manual/index.html')), hasCity ? await json(path.join(source, cityManifestFile)) : undefined,
     existsSync(path.join(source, 'specs/003-layer-one-monetization/checkout-art.md')), detail,
-    existsSync(path.join(source, 'assets-src/spec004/canopy.json')));
+    existsSync(path.join(source, 'assets-src/spec004/canopy.json')),
+    hasWilderness ? await json(path.join(source, 'assets-src/spec007/inventory.json')) : undefined);
   const actual = await tree(dist);
   assert.deepEqual(new Set(actual), new Set([...files.keys(), '.vite/manifest.json']), 'Unexpected or absent client distribution file');
   const distribution = [];
+  const credited = [];
   for (const name of actual) {
     const file = path.join(dist, name);
     const hash = await hashFile(file);
@@ -308,13 +411,17 @@ async function client(source, game, stage) {
     }
     const expected = files.get(name);
     if (expected) { assert.equal(hash, expected.sha256, name); assert.equal((await lstat(file)).size, expected.bytes, name); }
-    if (name.startsWith('credits/') || name.startsWith('guides/') || name.startsWith('assets/spec002/')) assert.equal(hash, await hashFile(path.join(source, 'public', name)), name);
+    if (/^(?:credits|guides|assets\/spec00[27])\//.test(name)) assert.equal(hash, await hashFile(path.join(source, 'public', name)), name);
+    if (hasWilderness && (name.startsWith('guides/') || name.startsWith('assets/spec007/'))) {
+      credited.push({ path: name, sha256: hash, bytes: (await lstat(file)).size });
+    }
     await copyRegular(dist, name, path.join(game, name));
   }
+  if (hasWilderness) verifyCreditedFiles(credited, await json(path.join(source, 'assets-src/spec007/credits.json')));
   let inventory;
   if (hasCity) {
     const registered = registeredDigests(await json(path.join(source, cityRegisters.plates)), await json(path.join(source, cityRegisters.bench)));
-    inventory = await collectInventory(game, registered);
+    inventory = await collectInventory(game, registered, hasWilderness);
   }
   return { clientHash: digest(JSON.stringify(distribution)), inventory };
 }
@@ -326,6 +433,7 @@ async function installService(source, stage, env, php, composer, installedWebMig
   if (installedWebMigrations.length) files.push('server/src/StripeOrders.php', 'server/src/Routes/Commerce.php');
   if (campaign) files.push(...campaignMigrations, ...campaignServiceFiles);
   else if (existsSync(path.join(source, 'server/src/EpisodeOneSavePolicy.php'))) files.push('server/src/EpisodeOneSavePolicy.php');
+  if (campaign && existsSync(path.join(source, 'server/src/WildernessRecords.php'))) files.push(...wildernessReaderFiles, wildernessMigration);
   for (const file of files) await copyRegular(source, file, path.join(stage, 'private', file));
   const server = path.join(stage, 'private/server');
   const args = composer ? [php, [composer]] : ['composer', []];
@@ -415,7 +523,9 @@ async function main() {
     }
     // The archive includes the two indexes and the derivative register.
     // Resolve other checkout-only references at this exact source revision.
-    await copyRegular(source, 'docs/source-derivatives.json', path.join(stage, 'docs/source-derivatives.json'));
+    for (const name of ['docs/source-derivatives.json', 'docs/wilderness-copies.json', 'assets-src/wilderness-source-index.json']) {
+      await copyRegular(source, name, path.join(stage, name));
+    }
     for (const name of ['docs/source-retrieval.md', 'docs/iron-city-sources.md', 'docs/operations.md',
       'release/INTEGRATION.md', 'specs/003-layer-one-monetization/checkout-art.md']) {
       const local = path.join(stage, name);
@@ -456,10 +566,15 @@ async function main() {
       Object.assign(hashes, { campaignMigrations: await Promise.all(campaignMigrations.map(inputHash)),
         campaignPolicy: await inputHash('server/content/campaign-policy.generated.json'), campaignSchema: await inputHash('specs/002-data-link-iron-city/contracts/save-v2.schema.json') });
     }
+    if (inventory?.illustrations) {
+      hashes.campaignMigrations.push(await inputHash(wildernessMigration));
+      hashes.wildernessSchema = await inputHash('specs/007-network-endless-wilderness/contracts/campaign.schema.json');
+      hashes.wildernessPolicy = await inputHash('server/content/wilderness-policy.generated.json');
+    }
     const web = installedWebMigrations.length ? { edition: values.edition, launchGeneration: commercial ? 1 : 0,
       migrations: await Promise.all(installedWebMigrations.map(inputHash)) } : undefined;
     const manifest = makeManifest(revision, gamePath, index.revision, hashes, inventory, Boolean(inventory), web);
-    assert.equal(index.repository, manifest.source.repository);
+    if (!inventory?.illustrations) assert.equal(index.repository, manifest.source.repository);
     validateManifest(manifest);
     await writeFile(path.join(game, 'release.json'), JSON.stringify(manifest, null, 2) + '\n');
     await mkdir(out, { recursive: true });
@@ -472,7 +587,7 @@ async function main() {
     await publishFile(archive, path.join(out, basename));
     await publishFile(archive + '.sha256', path.join(out, basename + '.sha256'));
     console.log(JSON.stringify({ artifact: path.join(out, basename), bytes: (await lstat(archive)).size, sha256, clientHash, revision,
-      inventory: inventory ? Object.fromEntries(inventoryGroups.map(group => [group, inventory[group].length])) : undefined }));
+      inventory: inventory ? Object.fromEntries(groupsFor(inventory).map(group => [group, inventory[group].length])) : undefined }));
   } finally {
     if (publishing) await rm(publishing, { recursive: true, force: true });
     await rm(tmp, { recursive: true, force: true });

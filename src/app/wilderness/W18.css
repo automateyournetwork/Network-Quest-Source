@@ -1,0 +1,93 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-express {
+  position: relative;
+  isolation: isolate;
+  width: min(100%,235cqh);
+  min-height: 27em;
+  height: 100%;
+  margin: auto;
+  text-align: center;
+  color: #fff4d4;
+  background: #192c3c;
+  font: 1em/1.2 Georgia,serif;
+}
+.nq-express-art { position: absolute; inset: 0; z-index: -1; }
+.nq-express-art svg { display: block; width: 100%; height: 100%; }
+.nq-express[data-arrived=false] .receipts { display: none; }
+.nq-express[data-stop=montgomery] .travellers { transform: translate(12px,-24px); }
+.nq-express[data-stop=signal] .travellers { transform: translate(533px,-194px); }
+.nq-express[data-stop=claw] .travellers { transform: translate(332px,-44px); }
+.nq-express[data-stop=sid] .travellers { transform: translate(-262px,-183px); }
+.nq-express[data-stop=vex] .travellers { transform: translate(-12px,-85px); }
+.nq-express[data-stop=evan] .travellers { transform: translate(644px,-177px); }
+.nq-express[data-stop=perry] .travellers { transform: translate(-329px,39px); }
+.nq-express[data-stop=bridget] .travellers { transform: translate(438px,-73px); }
+.nq-express[data-stop=veronica] .travellers { transform: translate(517px,-90px); }
+.nq-express header {
+  display: inline-block;
+  margin: .4em auto;
+  padding: .4em 1.4em;
+  max-width: 95%;
+  border: 2px solid #efc677;
+  border-radius: 6px 6px 20px 20px;
+  background: linear-gradient(#354f60,#142334);
+  box-shadow: inset 0 0 0 2px #0b1724,0 3px 8px #07161fb3;
+}
+.nq-express header h2 { margin: 0; font: bold 1.06em Georgia,serif; color: #ffe396; }
+.nq-express header p { margin: .15em 0 0; }
+.nq-game .nq-express-actions button {
+  position: absolute;
+  width: max-content;
+  justify-content: center;
+  text-align: center;
+  transform: translate(-50%,-50%);
+  min-height: 46px;
+  max-width: 20%;
+  padding: .25em .72em;
+  color: #fff5d3;
+  font: bold 1em/1.15 Georgia,serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#324d61,#172435);
+  border: 1px solid #ffd68e;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px #0c1a29,0 3px 6px #170e24b8;
+}
+.nq-game .nq-express-actions button:is(:focus-visible,:hover), .nq-game .nq-express-actions [data-place=montgomery] {
+  color: #24170f;
+  background: linear-gradient(#fff2bf,#ffb353);
+}
+.nq-game .nq-express-actions button:focus-visible { outline: 3px solid #fff4b9; outline-offset: 3px; }
+.nq-express-actions [data-place=montgomery] { left: 51.5%; top: 86%; }
+.nq-express-actions [data-place=signal] { left: 75%; top: 18%; }
+.nq-express-actions [data-place=claw] { left: 62%; top: 49%; }
+.nq-express-actions [data-place=sid] { left: 9%; top: 25%; }
+.nq-express-actions [data-place=vex] { left: 26%; top: 84%; }
+.nq-express-actions [data-place=evan] { left: 91%; top: 26%; }
+.nq-express-actions [data-place=perry] { left: 8%; top: 63%; }
+.nq-express-actions [data-place=bridget] { left: 74%; top: 86%; }
+.nq-express-actions [data-place=veronica] { left: 90%; top: 81%; }
+.nq-express-targets { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(15em,100%),1fr)); gap: .6em; }
+.nq-express-targets fieldset { min-width: 0; padding: .4em; border: 1px solid #f4c76d; }
+.nq-express-targets legend { font-weight: bold; color: #ffe396; }
+.nq-express-targets label { display: inline-flex; align-items: center; min-height: 44px; padding: .3em; cursor: pointer; }
+.nq-express-targets input { width: 1.15em; height: 1.15em; margin: 0 .3em 0 0; }
+.nq-express-targets label:focus-within { outline: 2px solid #ffe396; }
+@container frame (width < 60em) {
+  .nq-express { min-height: 100%; height: auto; padding-block-end: .6em; }
+  .nq-express-art { position: static; }
+  .nq-express-actions { display: grid; gap: .5em; margin: .35em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-express-actions button { position: static; width: auto; transform: none; max-width: 100%; }
+  .nq-game .nq-express-actions [data-place=montgomery] { grid-column: 1/-1; }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 27em)) {
+  .nq-express:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-express-actions { order: -1; }
+}
+.nq-scenery > .nq-express-actions { display: none; }
+@container stage (width >= 57em) and (height >= 27em) {
+  .nq-express [data-stop] { --label-width: 10.8%; }
+  .nq-express [data-stop=montgomery] { --label-width: 14.8%; }
+  .nq-express [data-stop=veronica] { --label-width: 13%; }
+  .nq-express [data-stop=signal] { --label-width: 15%; }
+}

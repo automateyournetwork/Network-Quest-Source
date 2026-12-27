@@ -1,0 +1,98 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-room-text {
+  color: #fff1cd;
+  background: #0b262c;
+  min-height: 100%;
+  padding: .7em max(.6em, (100% - 67em) / 2);
+  font: 1em/1.32 Georgia, 'Times New Roman', serif;
+  overflow-wrap: anywhere;
+}
+.nq-room-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35em;
+  align-items: center;
+  justify-content: space-between;
+}
+.nq-room-summary :is(header, .w21-title) {
+  min-width: 0;
+  padding: 0;
+  background: none;
+  text-align: start;
+  text-shadow: none;
+}
+.nq-room-summary h2 { margin: 0; color: #ffdb98; font: bold 1.35em/1.2 Georgia, serif; }
+.nq-room-summary p { margin: .12em 0; }
+.nq-room-text > p { margin: .32em 0; }
+.nq-room-text table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+}
+.nq-room-text thead th {
+  font: bold .82em/1.4 system-ui, sans-serif;
+  text-align: start;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: #efc788;
+}
+.nq-room-text tr { border-bottom: 1px solid #799790; }
+.nq-room-text tbody tr:nth-child(odd) { background: #123239; }
+.nq-room-text :is(th, td) { padding: .19em .45em; }
+.nq-room-text th:first-child { width: 37%; }
+.nq-room-text strong { color: #ffe5a3; }
+.nq-room-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin-block: .65em;
+  overflow-wrap: anywhere;
+}
+.nq-room-views > p { flex: 1 0 100%; min-width: 0; margin: 0; }
+.nq-game .nq-guest-stage :is([data-scenery=low], [data-art=low], .nq-hall:has(> [data-mode=low])) button[aria-current=location] {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  text-decoration-thickness: .12em;
+}
+.nq-game .nq-room-text button,
+.nq-game .nq-room-views button {
+  display: block;
+  position: static;
+  transform: none;
+  min-height: 46px;
+  max-width: 100%;
+  color: #fff4d3;
+  border: 1px solid #dab475;
+  border-radius: .3em;
+  padding: .28em .62em;
+  font: bold 1em/1.22 Georgia, serif;
+  text-align: start;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+  background: #174349;
+  box-shadow: none;
+  transition: none;
+}
+.nq-game .nq-room-text .nq-guest-target { width: 100%; border-width: 1px; background-image: none; }
+.nq-game .nq-room-text .w21-pin::before { display: inline; font: inherit; color: inherit; }
+.nq-game .nq-room-text button:is(:focus-visible, :hover),
+.nq-game .nq-room-views button:is(:focus-visible, :hover, [aria-pressed=true]) {
+  color: #151510;
+  background: #ffe3a6;
+}
+.nq-game :is(.nq-room-text button, .nq-room-views button):focus-visible {
+  outline: 3px solid #fff8d2;
+  outline-offset: 2px;
+}
+.nq-game .nq-room-views button[aria-pressed=true]::after { content: ' · On'; }
+.nq-game .nq-room-views button[aria-pressed=false]::after { content: ' · Off'; }
+@container frame (width < 42em) {
+  .nq-room-text table { table-layout: auto; }
+  .nq-room-text :is(th, td) { padding: .22em .08em; }
+  .nq-room-text :is(tbody, tr, td, th) { display: block; }
+  .nq-room-text tr { padding-block: .3em; }
+  .nq-room-text th:first-child { width: 100%; }
+  .nq-room-text thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .nq-room-summary h2 { font-size: 1.12em; }
+}

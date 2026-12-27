@@ -1,0 +1,566 @@
+{
+  "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+  "items": [
+    {
+      "id": "spec007:item-great-atlas",
+      "name": "The Great Atlas",
+      "award": "spec007:O05",
+      "topic": "Routing table",
+      "sample": "Two marks sit on the same page of the Atlas. A letter to 198.51.100.7 takes the /25 trail. One to 198.51.100.200 takes the /24 road.",
+      "question": "Which part of the map changed?",
+      "reading": "Neither route moved. Both addresses match the installed /24. Only the first also matches 198.51.100.0/25. Use the longest installed match for each destination.",
+      "caseId": "NW05.pass",
+      "source": {
+        "deck": "T012",
+        "id": "rfc1812",
+        "edition": "RFC 1812",
+        "section": "5.2.1, 5.2.2, 5.2.4.3–5.2.4.5, 5.3.1",
+        "reference": "https://www.rfc-editor.org/rfc/rfc1812.html"
+      }
+    },
+    {
+      "id": "spec007:item-pathfinders-compass",
+      "name": "The Pathfinder's Compass",
+      "award": "spec007:O01",
+      "topic": "Next hop",
+      "sample": "At the Postern, the sender is 192.0.2.31/24. The letter is addressed to 198.51.100.7. The compass needle swings toward 192.0.2.1.",
+      "question": "Why does it point to a different address?",
+      "reading": "The recipient is off this link. The sender passes the frame to its local gateway. Compare the IP destination inside with the first recipient of the outer envelope.",
+      "caseId": "NW01.direct",
+      "source": {
+        "deck": "T008",
+        "id": "mask",
+        "edition": "RFC 1122",
+        "section": "3.3.1.1–2, local delivery and gateway choice",
+        "reference": "https://www.rfc-editor.org/rfc/rfc1122.html#page-47"
+      }
+    },
+    {
+      "id": "spec007:item-professor-ribbits-ledger",
+      "name": "Professor Ribbit's Ledger",
+      "award": "spec007:O05",
+      "topic": "Routing information base (RIB)",
+      "sample": "Two cartographers offer the Hall exactly the same prefix. Ribbit selects the offer marked d24 even though the two maps use different units for cost.",
+      "question": "Which column can Ribbit compare?",
+      "reading": "In the Hall’s Cisco profile, the lower administrative distance wins between these sources for one prefix. Compare path costs within their own protocol. Then inspect what reached the forwarding table.",
+      "caseId": "NW05.protocols",
+      "source": {
+        "deck": "T012",
+        "id": "ad",
+        "edition": "Cisco IOS XE 26, IP Routing Configuration Guide for Cisco Routing Platforms, 2026-09-28",
+        "section": "Basic IP Routing, Static Routes, Table 1 and paragraph on distance 255",
+        "reference": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_iri-iprouting.html"
+      }
+    },
+    {
+      "id": "spec007:item-fibbers-running-shoes",
+      "name": "Fibber's Running Shoes",
+      "award": "spec007:O05",
+      "topic": "Forwarding information base (FIB)",
+      "sample": "Fibber puts one toe on 198.51.100.127 and one on 198.51.100.128. The table lights up two different rows.",
+      "question": "Where does the /25 end?",
+      "reading": "The first address still matches 198.51.100.0/25. The next falls back to the installed /24. This lookup checks prefix membership only. It never sends a packet to the subnet broadcast.",
+      "caseId": "NW05.edge",
+      "source": {
+        "deck": "T012",
+        "id": "fib",
+        "edition": "Cisco IOS XE Everest 16.6, IP Switching Cisco Express Forwarding Configuration Guide, 2018-03-29",
+        "section": "CEF Overview, FIB Overview and CEF Adjacency Tables Overview",
+        "reference": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipswitch_cef/configuration/xe-16-6/isw-cef-xe-16-6-book/isw-cef-overview.html"
+      }
+    },
+    {
+      "id": "spec007:item-arp-seals-stamp",
+      "name": "The ARP Seal's Stamp",
+      "award": "spec007:O01",
+      "topic": "IPv4 neighbour lookup",
+      "sample": "The stamp reads 203.0.113.2 on one side and 02:00:00:00:30:02 on the other. Gary has a matching entry on Gi0/1.",
+      "question": "Which envelope gets the stamp?",
+      "reading": "Use the cached hardware address for this IPv4 next hop on the outgoing link. Leave the far IP destination inside the packet. Check the interface and age before trusting a cached entry.",
+      "caseId": "NW01.cache-live",
+      "source": {
+        "deck": "T008",
+        "id": "arp",
+        "edition": "RFC 826",
+        "section": "Packet Format, Packet Generation and Packet Reception",
+        "reference": "https://www.rfc-editor.org/rfc/rfc826.html"
+      }
+    },
+    {
+      "id": "spec007:item-nadias-glowing-lantern",
+      "name": "Nadia's Glowing Lantern",
+      "award": "spec007:O21",
+      "topic": "IPv6 neighbour discovery",
+      "sample": "Nadia shines her lantern at ff02::1:ffcd:1234. Two neighbours see the light. Only one answers for 2001:db8:21::abcd:1234.",
+      "question": "Why did the other stay silent?",
+      "reading": "A solicited-node group uses just the final 24 bits of the address. Compare the full target in the Neighbor Solicitation with the address on each interface. A shared group alone identifies no owner.",
+      "caseId": "NW21.seal.sameGroup",
+      "source": {
+        "deck": "T023",
+        "id": "nd",
+        "edition": "RFC 4861",
+        "section": "4.1–4.4, 4.6.1–2, 6.1, 6.2.1, 6.2.4, 6.2.6, 6.3.4–7, 7.1–3, 10, Appendix C",
+        "reference": "https://www.rfc-editor.org/rfc/rfc4861.html#section-4.1"
+      }
+    },
+    {
+      "id": "spec007:item-chisel-of-configuration",
+      "name": "The Chisel of Configuration",
+      "award": "spec007:O06",
+      "topic": "Tracked static routes",
+      "sample": "Two fresh cuts appear in the stone. The backup B10 went in at 1,220 ms. The tracked primary T came back at 3,020 ms.",
+      "question": "How can a static route come and go?",
+      "reading": "In this exercise the primary depends on a reachability check. Follow the probe and track state through loss and recovery. Check the installed route each time, even if the local port stayed up.",
+      "caseId": "NW06.rehearsal.host",
+      "source": {
+        "deck": "T013",
+        "id": "monitor",
+        "edition": "Cisco IOS 15.0S, Reliable Static Routing Backup Using Object Tracking, 2009-11-20",
+        "section": "pp. 3 and 20–21, Cisco IOS IP SLAs and static routing with a multipoint primary gateway",
+        "reference": "https://www.cisco.com/c/en/us/td/docs/ios/dial/configuration/guide/15_0s/dia_15_0s_book/dia_rel_stc_rtg_bckup.pdf#page=3"
+      }
+    },
+    {
+      "id": "spec007:item-mask-of-many-sizes",
+      "name": "The Mask of Many Sizes",
+      "award": "spec007:O02",
+      "topic": "Variable-length subnet masks",
+      "sample": "A fence surrounds 10.20.0.0/25. There are 128 numbered plots, but Maskwell has only 126 keys.",
+      "question": "Which two plots have no house keys?",
+      "reading": "For this ordinary subnet, 10.20.0.0 names the network and 10.20.0.127 is the broadcast. Count usable addresses between them. The Valley’s point-to-point /31 bridge has different rules.",
+      "caseId": "NW02.capacity.exact",
+      "source": {
+        "deck": "T009",
+        "id": "hosts",
+        "edition": "RFC 1878",
+        "section": "Mask table and Table 1-2, historical ordinary subnet examples only",
+        "reference": "https://www.rfc-editor.org/rfc/rfc1878.html"
+      }
+    },
+    {
+      "id": "spec007:item-crown-of-redundancy",
+      "name": "The Crown of Redundancy",
+      "award": "spec007:X2",
+      "topic": "Gateway failover",
+      "sample": "Harriet puts on the crown. The royal MAC moves from p1 to p2 in the switch book. The hosts keep the same entry.",
+      "question": "Which page needs fresh ink?",
+      "reading": "In this HSRP exercise the virtual IP still maps to the same virtual MAC. The switch learns the new port from the source of the gratuitous ARP frame. Check the host and switch tables separately.",
+      "caseId": "T026.X2.takeover",
+      "source": {
+        "deck": "T026",
+        "id": "r2281",
+        "edition": "RFC 2281",
+        "section": "5.2–5.7, 6.1 active timer, action I and active source MAC",
+        "reference": "https://www.rfc-editor.org/rfc/rfc2281.html"
+      }
+    },
+    {
+      "id": "spec007:item-sixteen-hop-charm",
+      "name": "The Sixteen-Hop Charm",
+      "award": "spec007:O07",
+      "topic": "RIP hop count",
+      "sample": "The frogs offer a fast path with metric 4 and a slower one with metric 2. The charm settles on 2.",
+      "question": "Why ignore the faster link?",
+      "reading": "With unit link costs here, RIP prefers fewer hops. Compare the resulting metrics after adding the local hop. A metric of 16 means unreachable, even on the fastest road.",
+      "caseId": "NW07.path.hops",
+      "source": {
+        "deck": "T014",
+        "id": "rip1",
+        "edition": "RFC 1058, June 1988",
+        "section": "2.2.1–2.2.2, 3.1–3.3, 3.4.2, 3.5",
+        "reference": "https://www.rfc-editor.org/rfc/rfc1058.html#section-2.2.1"
+      }
+    },
+    {
+      "id": "spec007:item-dijkstras-silver-thread",
+      "name": "Dijkstra's Silver Thread",
+      "award": "spec007:O09",
+      "topic": "Shortest path first",
+      "sample": "The thread from A to D costs 9 through C and B. When C loses its link to B, two threads tie at 11.",
+      "question": "Which first hops survive the cut?",
+      "reading": "Add each path’s link costs again. A → B → D and A → C → E → D tie. The Observatory installs both B and C as equal-cost first hops. A path with fewer links can cost just as much.",
+      "caseId": "NW09.spf.both",
+      "source": {
+        "deck": "T015",
+        "id": "spf",
+        "edition": "RFC 2328, April 1998",
+        "section": "9, 12.2, 16.1, 16.1.1 and 16.8. Positive output cost, LSDB, shortest paths, next hops and ECMP.",
+        "reference": "https://www.rfc-editor.org/rfc/rfc2328.html#page-161"
+      }
+    },
+    {
+      "id": "spec007:item-amulet-of-area-zero",
+      "name": "The Amulet of Area Zero",
+      "award": "spec007:O10",
+      "topic": "OSPF backbone and stub areas",
+      "sample": "The amulet shows a local network, a remote network and an exit. A separate external route has vanished from the stub area.",
+      "question": "How can the village still send a traveller outside?",
+      "reading": "Read the area border router’s default route into the stub area. The border can advertise this way out without flooding Type 5 external advertisements into the area. Check the return path separately.",
+      "caseId": "NW10.area.stub",
+      "source": {
+        "deck": "T015",
+        "id": "areas",
+        "edition": "RFC 2328, April 1998",
+        "section": "3.1–3.6, 12.4.1–12.4.4 and 12.4.3.1. LSA origin, ranges, stub default and suppression.",
+        "reference": "https://www.rfc-editor.org/rfc/rfc2328.html#page-135"
+      }
+    },
+    {
+      "id": "spec007:item-twin-compass-of-dual",
+      "name": "The Twin Compass of DUAL",
+      "award": "spec007:O11",
+      "topic": "EIGRP feasibility",
+      "sample": "One needle marks a feasible distance of 30. Y reports 25 and Z reports 30. Z’s full cost is inside the sharing window.",
+      "question": "Can Z take over immediately?",
+      "reading": "The reported distance must be strictly below the feasible distance. Y passes. Equality keeps Z out, even with variance 2 in this example. Compare the report first and the full cost second.",
+      "caseId": "NW11.pass.strict",
+      "source": {
+        "deck": "T016",
+        "id": "dual",
+        "edition": "RFC 7868, May 2016, Informational",
+        "section": "§§2, 3.2–3.5. FD, RD, feasibility test and DUAL state changes",
+        "reference": "https://www.rfc-editor.org/rfc/rfc7868.html#section-3.3"
+      }
+    },
+    {
+      "id": "spec007:item-sacred-tlv-tablet",
+      "name": "The Sacred TLV Tablet",
+      "award": "spec007:O12",
+      "topic": "IS-IS type, length and value",
+      "sample": "A tablet from a Level 1 Hello shows type 132, length 4 and the bytes c0 00 02 0c.",
+      "question": "Is the Hello riding inside IPv4?",
+      "reading": "Those four bytes represent 192.0.2.12 inside an IP Interface Address TLV. Examine the outer frame separately. This IS-IS Hello travels over the data link without an IP header.",
+      "caseId": "NW12.tlv.decode",
+      "source": {
+        "deck": "T017",
+        "id": "codes",
+        "edition": "IANA IS-IS TLV Codepoints, checked 2026-12-19",
+        "section": "Top-level rows 1, 2, 22, 129 and 132",
+        "reference": "https://www.iana.org/assignments/isis-tlv-codepoints/isis-tlv-codepoints.xhtml"
+      }
+    },
+    {
+      "id": "spec007:item-diplomatic-passport",
+      "name": "The Diplomatic Passport",
+      "award": "spec007:O13",
+      "topic": "BGP session establishment",
+      "sample": "Both envoys stamp Established at 8 seconds. A receives the first prefix one second later. B still has zero received prefixes.",
+      "question": "Does an empty passport mean the session failed?",
+      "reading": "Read the state separately from the prefix count. OPEN and KEEPALIVE establish the session here. An UPDATE can then carry a route. Check the next hop before relying on it.",
+      "caseId": "NW13.session.bazaar",
+      "source": {
+        "deck": "T018",
+        "id": "bgp",
+        "edition": "RFC 4271",
+        "section": "3, 4.2–4.5, 5.1.1–5.1.5, 6.2, 8.2.2, 9.1.2–9.1.3, 10",
+        "reference": "https://www.rfc-editor.org/rfc/rfc4271.html"
+      }
+    },
+    {
+      "id": "spec007:item-ambassadors-treaty",
+      "name": "The Ambassador's Treaty",
+      "award": "spec007:O14",
+      "topic": "BGP policy",
+      "sample": "Two eligible roads to 198.51.100.0/24 tie on Weight. P has local preference 100. Q has 200.",
+      "question": "Which line settles the vote?",
+      "reading": "The Parliament’s Cisco profile prefers the higher local preference, so Q wins here. Stop at the first decisive comparison. Check origin validation separately from the policy applied to that result.",
+      "caseId": "NW14.treaty.prefer",
+      "source": {
+        "deck": "T018",
+        "id": "cisco-best",
+        "edition": "Cisco 13753, 2026-04-28",
+        "section": "Why Routers Ignore Paths and How the Best Path Algorithm Works, steps 1–13",
+        "reference": "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/13753-25.html"
+      }
+    },
+    {
+      "id": "spec007:item-cloak-of-translation",
+      "name": "The Cloak of Translation",
+      "award": "spec007:O15",
+      "topic": "Address and port translation",
+      "sample": "The RED village sends UDP from 10.1.1.10 port 51000. The library sees 203.0.113.20 port 1024.",
+      "question": "How does a reply find the right desk?",
+      "reading": "Match the reply against the recorded translation, including protocol and port. Follow it back into RED. A matching street number in the other village tells you nothing about this binding.",
+      "caseId": "NW15.library.link-rose",
+      "source": {
+        "deck": "T019",
+        "id": "pat",
+        "edition": "RFC 3022",
+        "section": "2.2, 3.1–3.3 and 4.1, NAPT and checksum changes",
+        "reference": "https://www.rfc-editor.org/rfc/rfc3022.html"
+      }
+    },
+    {
+      "id": "spec007:item-book-of-forbidden-addresses",
+      "name": "The Book of Forbidden Addresses",
+      "award": "spec007:O15",
+      "topic": "Access control lists",
+      "sample": "The first rule denies 10.1.1.0/24 access to the library. The second permits a particular UDP request from 10.1.1.10.",
+      "question": "Does the exception get a turn?",
+      "reading": "The broad deny already matched. This list stops at the first match. Move the narrow exception ahead of it, then test both the intended request and one that should stay blocked.",
+      "caseId": "NW15.scroll.move-permit",
+      "source": {
+        "deck": "T019",
+        "id": "acl",
+        "edition": "Cisco Catalyst 9200 IOS XE 17.18.x",
+        "section": "Configuring IPv4 ACLs pp. 3, 7–9, 19–20 and 34, Table 1 and named lists",
+        "reference": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-18/configuration_guide/sec/b_1718_sec_9200_cg/configuring_ipv4_acls.pdf#page=8"
+      }
+    },
+    {
+      "id": "spec007:item-multidimensional-key",
+      "name": "The Multidimensional Key",
+      "award": "spec007:O15",
+      "topic": "Virtual routing and forwarding (VRF)",
+      "sample": "The BLUE desk lists 10.1.1.10 alongside 203.0.113.21. RED has a house with exactly the same inside number.",
+      "question": "What must you know before looking up the house?",
+      "reading": "Identify the routing table for the arriving traffic. RED and BLUE use separate forwarding contexts. Compare each lookup and translation in its own VRF before following the shared service route.",
+      "caseId": "NW15.library.inspect-blue",
+      "source": {
+        "deck": "T019",
+        "id": "vrf",
+        "edition": "RFC 4364",
+        "section": "3 and 3.1, separate tables",
+        "reference": "https://www.rfc-editor.org/rfc/rfc4364.html"
+      }
+    },
+    {
+      "id": "spec007:item-flute-of-selective-delivery",
+      "name": "The Flute of Selective Delivery",
+      "award": "spec007:X5",
+      "topic": "Multicast membership",
+      "sample": "Two tunes share MAC 01:00:5e:01:01:01. After a new query and report, the audience hears 239.1.1.1 again.",
+      "question": "Can a MAC alone name the tune?",
+      "reading": "Compare the IP group and listener ports. The other group, 239.129.1.1, maps to the same MAC. In this concert the switch uses group membership, and the audience needs a current report or an approved static join.",
+      "caseId": "T026.X5.renew",
+      "source": {
+        "deck": "T026",
+        "id": "r4541",
+        "edition": "RFC 4541",
+        "section": "2.1.1–2 snooping recommendations",
+        "reference": "https://www.rfc-editor.org/rfc/rfc4541.html"
+      }
+    },
+    {
+      "id": "spec007:item-gregorys-golden-shovel",
+      "name": "Gregory's Golden Shovel",
+      "award": "spec007:O17",
+      "topic": "GRE encapsulation",
+      "sample": "The shovel uncovers a packet of 1,476 bytes. By the time it enters the tunnel it occupies 1,500 bytes at the outer IP layer.",
+      "question": "Where did the extra 24 bytes come from?",
+      "reading": "This tunnel adds a 20-byte IPv4 header and a 4-byte basic GRE header. Subtract both from the path IP MTU. Other tunnel options can change the allowance.",
+      "caseId": "NW17.passage.fit",
+      "source": {
+        "deck": "T021",
+        "id": "r7588",
+        "edition": "RFC 7588",
+        "section": "3.2–3.3",
+        "reference": "https://www.rfc-editor.org/rfc/rfc7588.html"
+      }
+    },
+    {
+      "id": "spec007:item-armoured-scales",
+      "name": "The Armoured Scales",
+      "award": "spec007:O17",
+      "topic": "IPsec protection",
+      "sample": "Gregory’s bare tunnel shows protocol 47. An armoured sample shows protocol 50 with confidentiality and integrity enabled.",
+      "question": "Which record tells you the contents were protected?",
+      "reading": "Read the negotiated services. This ESP profile encrypts and checks integrity. GRE supplies an envelope. A protocol number alone cannot tell you which ESP services were selected.",
+      "caseId": "NW17.roles.services",
+      "source": {
+        "deck": "T021",
+        "id": "r4303",
+        "edition": "RFC 4303",
+        "section": "2, 3.1",
+        "reference": "https://www.rfc-editor.org/rfc/rfc4303.html"
+      }
+    },
+    {
+      "id": "spec007:item-enchanted-luggage-label",
+      "name": "The Enchanted Luggage Label",
+      "award": "spec007:O18",
+      "topic": "MPLS label stack",
+      "sample": "At Pine the top luggage tag changes from 160 to 240. The tag underneath still reads 401. At Ridge only 401 remains.",
+      "question": "Which tag chooses the village?",
+      "reading": "The outer transport label is swapped, then removed before the final router. The inner service label still guides delivery into RED. Follow the top label at each step and check what remains beneath it.",
+      "caseId": "NW18.express.through",
+      "source": {
+        "deck": "T021",
+        "id": "r3032",
+        "edition": "RFC 3032",
+        "section": "2.1, 5",
+        "reference": "https://www.rfc-editor.org/rfc/rfc3032.html"
+      }
+    },
+    {
+      "id": "spec007:item-necklace-of-segments",
+      "name": "The Necklace of Segments",
+      "award": "spec007:O18",
+      "topic": "Segment routing over MPLS",
+      "sample": "The necklace marks Ridge with index 1. The next router’s segment routing block starts at 16000.",
+      "question": "Which label belongs on the string?",
+      "reading": "This example uses one continuous label block. Count from index zero to obtain 16001. Check the advertised block for the router that will interpret the label before reusing that number elsewhere.",
+      "caseId": "NW18.sid.node",
+      "source": {
+        "deck": "T021",
+        "id": "r8660",
+        "edition": "RFC 8660",
+        "section": "2.3–2.4",
+        "reference": "https://www.rfc-editor.org/rfc/rfc8660.html"
+      }
+    },
+    {
+      "id": "spec007:item-crystal-hexadecimal-decoder",
+      "name": "The Crystal Hexadecimal Decoder",
+      "award": "spec007:O19",
+      "topic": "IPv6 compression",
+      "sample": "Two equal runs of zeroes glint in 2001:db8:0:0:1:0:0:1. The crystal shows 2001:db8::1:0:0:1.",
+      "question": "Why did the first gap win?",
+      "reading": "Canonical spelling compresses the first of the equally longest runs. Expand the double colon until you have eight groups to check that the address stayed the same.",
+      "caseId": "NW19.render.first",
+      "source": {
+        "deck": "T022",
+        "id": "rfc5952",
+        "edition": "RFC 5952",
+        "section": "4.1–4.3 and 5",
+        "reference": "https://www.rfc-editor.org/rfc/rfc5952.html#section-4"
+      }
+    },
+    {
+      "id": "spec007:item-compass-of-two-worlds",
+      "name": "The Compass of Two Worlds",
+      "award": "spec007:O23",
+      "topic": "Dual stack",
+      "sample": "A host speaks both families. DNS returns an A record for 198.51.100.7 and no AAAA record. The request starts at 192.0.2.10.",
+      "question": "Did this journey require a translator?",
+      "reading": "The host used native IPv4 and the reply returned over IPv4. Look at the address family at each endpoint. A successful trip here leaves the IPv6 path untested.",
+      "caseId": "NW23.native.direct",
+      "source": {
+        "deck": "T024",
+        "id": "r4213",
+        "edition": "RFC 4213",
+        "section": "2",
+        "reference": "https://datatracker.ietf.org/doc/html/rfc4213"
+      }
+    },
+    {
+      "id": "spec007:item-count-downulas-candle",
+      "name": "Count Downula's Candle",
+      "award": "spec007:O01",
+      "topic": "IPv4 Time to Live",
+      "sample": "A transit packet reaches Gary with TTL 1. The last flame goes out before he can send it onward.",
+      "question": "Should the Seal look up the next hop now?",
+      "reading": "Gary discards this packet when the TTL expires. In this recording he sends an ICMP Time Exceeded error back to the source. The discarded packet needs no outgoing address resolution.",
+      "caseId": "NW01.ttl-one",
+      "source": {
+        "deck": "T008",
+        "id": "forward",
+        "edition": "RFC 1812",
+        "section": "3.3.2, 5.2.1–2, 5.2.4, 5.3.1, forwarding and TTL",
+        "reference": "https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.1"
+      }
+    },
+    {
+      "id": "spec007:item-echos-tuning-fork",
+      "name": "Echo's Tuning Fork",
+      "award": "spec007:O05",
+      "topic": "Diagnostic probes",
+      "sample": "Echo’s first two IPv4 probes bring back Time Exceeded. The third brings back an Echo Reply.",
+      "question": "What did the last note establish?",
+      "reading": "The destination answered this probe and a reply made it back. Inspect the type of each response. Testing a particular service takes a separate request and a check of its reply.",
+      "caseId": "NW24.trace4.echo",
+      "source": {
+        "deck": "T025",
+        "id": "r792",
+        "edition": "RFC 792",
+        "section": "Destination Unreachable, Time Exceeded, Echo or Echo Reply",
+        "reference": "https://www.rfc-editor.org/rfc/rfc792.html"
+      }
+    },
+    {
+      "id": "spec007:item-enchanted-measuring-tape",
+      "name": "The Enchanted Measuring Tape",
+      "award": "spec007:X6",
+      "topic": "Path MTU",
+      "sample": "A short message passes. A larger one draws an IPv6 Packet Too Big. The repaired sample tests a 1,476-byte limit in each direction.",
+      "question": "Is one small reply enough to close the ticket?",
+      "reading": "Check that the error belongs to the sent packet and inspect the reported MTU. Adjust the source size for this path, then test full-size traffic both ways. A return path can have a different limit.",
+      "caseId": "T026.X6.mtu",
+      "source": {
+        "deck": "T026",
+        "id": "r8201",
+        "edition": "RFC 8201",
+        "section": "3 and 4 validate PTB",
+        "reference": "https://www.rfc-editor.org/rfc/rfc8201.html"
+      }
+    },
+    {
+      "id": "spec007:item-quartermasters-invitation",
+      "name": "The Quartermaster's Invitation",
+      "award": "spec007:O24",
+      "topic": "The Great Crossing · Future boundary",
+      "sample": "The Quartermaster’s bundle log reads 1, 3, 4, 3. The sample IPv4 header cards show protocol numbers 6 and 17.",
+      "question": "Does the invitation certify delivery?",
+      "reading": "Bundle 2 is absent and 3 appears twice. The numbers 6 and 17 identify TCP and UDP. Keep the question of delivery for the Great Crossing. The ship marks a future boundary even after Responsible Closure.",
+      "caseId": "NW24.handoff.unverified",
+      "source": {
+        "deck": "T025",
+        "id": "proto",
+        "edition": "IANA Protocol Numbers 2026-03-09",
+        "section": "1, 6, 17, 58 and 60",
+        "reference": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+      }
+    },
+    {
+      "id": "spec007:item-spectacles-of-broadcast-domains",
+      "name": "The Spectacles of Broadcast Domains",
+      "award": "spec007:X3",
+      "topic": "Broadcast domains",
+      "sample": "Two neighbours share a /24. One sends an ARP request in VLAN 30. The other waits in VLAN 31.",
+      "question": "Why is the gateway book still closed?",
+      "reading": "The sender believes its neighbour is on-link and asks for that neighbour directly. Check the mask and access VLAN at both ends. The ARP broadcast stays inside its own VLAN.",
+      "caseId": "T026.X3.move",
+      "source": {
+        "deck": "T026",
+        "id": "r1122",
+        "edition": "RFC 1122",
+        "section": "3.3.1.1 local or remote",
+        "reference": "https://www.rfc-editor.org/rfc/rfc1122.html"
+      }
+    },
+    {
+      "id": "spec007:item-cloak-of-overlay-vision",
+      "name": "The Cloak of Overlay Vision",
+      "award": "spec007:X4",
+      "topic": "VXLAN overlay",
+      "sample": "Both tunnel endpoints answer an underlay ping. One maps VLAN 50 to VNI 10050. The other uses 10051.",
+      "question": "Which numbers need to agree for this bridge?",
+      "reading": "Compare the Layer 2 VNI mappings across both ends. Retest the tenant after matching them. A successful underlay ping leaves that mapping untested.",
+      "caseId": "T026.X4.east",
+      "source": {
+        "deck": "T026",
+        "id": "r7348",
+        "edition": "RFC 7348",
+        "section": "4.3 and 5 VNI and VXLAN header",
+        "reference": "https://www.rfc-editor.org/rfc/rfc7348.html"
+      }
+    },
+    {
+      "id": "spec007:item-ancient-serial-compass",
+      "name": "The Ancient Serial Compass",
+      "award": "spec007:X8",
+      "topic": "PPP negotiation",
+      "sample": "The link opens. IPCP records 203.0.113.30 for the client. The IPv6CP card shows only an interface identifier.",
+      "question": "Where is the IPv6 prefix?",
+      "reading": "IPv6CP did not supply one in this negotiation. Inspect the link control exchange first, then read each network control exchange separately. The IPv4 address cannot establish an IPv6 prefix.",
+      "caseId": "T026.X8.negotiated",
+      "source": {
+        "deck": "T026",
+        "id": "r5072",
+        "edition": "RFC 5072",
+        "section": "4.1 IPv6CP Interface-Identifier",
+        "reference": "https://www.rfc-editor.org/rfc/rfc5072.html"
+      }
+    }
+  ]
+}

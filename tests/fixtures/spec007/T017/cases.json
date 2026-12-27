@@ -1,0 +1,4464 @@
+{
+  "schemaVersion": 1,
+  "task": "T017",
+  "sources": [
+    {
+      "id": "afi",
+      "edition": "RFC 941, April 1985",
+      "section": "Table 8-2, AFI allocations for local use",
+      "reference": "https://www.rfc-editor.org/rfc/rfc941.html"
+    },
+    {
+      "id": "net",
+      "edition": "Junos OS IS-IS Overview, web edition checked 2026-12-19",
+      "section": "NET example and area, system identifier and selector fields",
+      "reference": "https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/is-is-routing-overview.html"
+    },
+    {
+      "id": "levels",
+      "edition": "RFC 1195, December 1990",
+      "section": "§§1.2, 4.3–4.4, area overlap and level eligibility",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1195.html#section-1.2"
+    },
+    {
+      "id": "default",
+      "edition": "RFC 1195, December 1990",
+      "section": "§1.2 and Appendix C.2.1, L1-only forwarding to the nearest attached router",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1195.html#appendix-C.2.1"
+    },
+    {
+      "id": "attachment",
+      "edition": "Cisco IOS XE 26 IP Routing Configuration Guide, 2026-09-28",
+      "section": "IS-IS Overview of the Shortest Path Calculation, Glossary and verifying adjacency information",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/ip-routing/b-ip-routing/m_irs-ovrvw-cf.html"
+    },
+    {
+      "id": "dis",
+      "edition": "Cisco Document 49627, Cisco IOS 12.1(5)T9 profile",
+      "section": "Page 2, DIS election and pseudonode on a broadcast LAN",
+      "reference": "https://www.cisco.com/c/en/us/support/docs/ip/integrated-intermediate-system-to-intermediate-system-is-is/49627-DIS-LSP-1.pdf#page=2"
+    },
+    {
+      "id": "cost",
+      "edition": "Cisco Catalyst 9000 IS-IS Configuration Guide, revised 2026-07-17",
+      "section": "Page 20, interface settings step 4, isis metric",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/isis/is-is-configuration-guide.pdf#page=20"
+    },
+    {
+      "id": "wide",
+      "edition": "RFC 5305, October 2008",
+      "section": "§3, extended IS reachability TLV 22, 24-bit link metric and normal SPF exclusion",
+      "reference": "https://www.rfc-editor.org/rfc/rfc5305.html#section-3"
+    },
+    {
+      "id": "ethernet",
+      "edition": "IEEE P802.3as Draft 0.1, March 2005, public working text",
+      "section": "Figure 3-1 and §§3.2.6–3.2.9, untagged Length, pad, FCS and bit order",
+      "reference": "https://www.ieee802.org/3/as/public/0503/3d0_1_CMP.pdf"
+    },
+    {
+      "id": "sap",
+      "edition": "FRRouting 10.4.1, isisd/isis_constants.h",
+      "section": "Lines 19–24, ISO_SAP and ISO10589_ISIS",
+      "reference": "https://raw.githubusercontent.com/FRRouting/frr/frr-10.4.1/isisd/isis_constants.h#L19"
+    },
+    {
+      "id": "llc",
+      "edition": "FRRouting 10.4.1, isisd/isis_pfpacket.c",
+      "section": "Lines 35–64, 209–214, 375–400, filter, AllL1ISs and LLC transmission",
+      "reference": "https://raw.githubusercontent.com/FRRouting/frr/frr-10.4.1/isisd/isis_pfpacket.c#L375"
+    },
+    {
+      "id": "header",
+      "edition": "FRRouting 10.4.1, isisd/isis_pdu.h",
+      "section": "Lines 52–83, common and LAN Hello headers",
+      "reference": "https://raw.githubusercontent.com/FRRouting/frr/frr-10.4.1/isisd/isis_pdu.h#L52"
+    },
+    {
+      "id": "hello",
+      "edition": "FRRouting 10.4.1, isisd/isis_pdu.c",
+      "section": "Lines 1767–1911, common header, LAN Hello and optional padding",
+      "reference": "https://raw.githubusercontent.com/FRRouting/frr/frr-10.4.1/isisd/isis_pdu.c#L1767"
+    },
+    {
+      "id": "circuit",
+      "edition": "FRRouting 10.4.1, isisd/isis_circuit.c",
+      "section": "Lines 93 and 801, initially zero designated IS",
+      "reference": "https://raw.githubusercontent.com/FRRouting/frr/frr-10.4.1/isisd/isis_circuit.c#L93"
+    },
+    {
+      "id": "election",
+      "edition": "FRRouting 10.4.1, isisd/isis_dr.c",
+      "section": "Lines 115–169 and 236–275, priority, SNPA, lone circuit and elected LAN ID",
+      "reference": "https://raw.githubusercontent.com/FRRouting/frr/frr-10.4.1/isisd/isis_dr.c#L145"
+    },
+    {
+      "id": "area-tlv",
+      "edition": "FRRouting 10.4.1, isisd/isis_tlvs.c",
+      "section": "Lines 2846–2857 and 7047–7065, area address length and LAN neighbor list",
+      "reference": "https://raw.githubusercontent.com/FRRouting/frr/frr-10.4.1/isisd/isis_tlvs.c#L2846"
+    },
+    {
+      "id": "nlpid",
+      "edition": "IANA Network Layer Protocol Identifiers, checked 2026-12-19",
+      "section": "0x83 IS-IS and 0xCC IPv4",
+      "reference": "https://www.iana.org/assignments/nlpids"
+    },
+    {
+      "id": "codes",
+      "edition": "IANA IS-IS TLV Codepoints, checked 2026-12-19",
+      "section": "Top-level rows 1, 2, 22, 129 and 132",
+      "reference": "https://www.iana.org/assignments/isis-tlv-codepoints/isis-tlv-codepoints.xhtml"
+    },
+    {
+      "id": "ipv4-tlv",
+      "edition": "RFC 1195, December 1990",
+      "section": "§5.3.1, Protocols Supported and IP Interface Address in a Level 1 LAN Hello",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1195.html#section-5.3.1"
+    },
+    {
+      "id": "scope",
+      "edition": "Spec007 NW12 v1, T007",
+      "section": "models[NW12], fixed NET, finite links, station scope and unsupported inputs",
+      "reference": "specs/007-network-endless-wilderness/contracts/models.json"
+    },
+    {
+      "id": "objective",
+      "edition": "Spec007, December 19 local contract",
+      "section": "O12, read-only cards and EW-B1 on either accord",
+      "reference": "specs/007-network-endless-wilderness/spec.md#story-progression-and-consequences"
+    }
+  ],
+  "profiles": {
+    "temples": {
+      "family": "IPv4",
+      "vrf": "default",
+      "timeS": 0,
+      "observer": "Sphinx",
+      "allowedActions": ["decode-temples","inspect-neighbors","predict-attachment"],
+      "topology": {
+        "nodes": {
+          "Sphinx": {"net":"49.0001.1921.6800.1001.00","level":"L1-L2"},
+          "Reed": {"net":"49.0001.1921.6800.1002.00","level":"L1"},
+          "Gate": {"net":"49.0001.1921.6800.1003.00","level":"L1-L2"},
+          "East": {"net":"49.0002.1921.6800.1004.00","level":"L1-L2"},
+          "West": {"net":"49.0003.1921.6800.1005.00","level":"L2"}
+        },
+        "links": [
+          ["SR","Sphinx","Reed",5],
+          ["SG","Sphinx","Gate",10],
+          ["SE","Sphinx","East",10],
+          ["SW","Sphinx","West",10],
+          ["RG","Reed","Gate",12],
+          ["GE","Gate","East",10],
+          ["EW","East","West",10]
+        ],
+        "linkFields": ["id","left","right","symmetricCost"],
+        "media": "Independent two-router LANs, both interfaces use the node level. All non-level prerequisites hold, including bidirectional Hellos, compatible IPv4 and unique system IDs."
+      },
+      "tables": {
+        "initialLinks": "all up",
+        "derive": "Converged per-level neighbors and ordinary L1 costs from links. Consider only reachable attached routers for the default at L1-only Reed. No leaks, overrides, other defaults, overload or ATT suppression.",
+        "observerCard": "Use link IDs as interface labels. One Up row per eligible neighbor and level in link order. No remaining hold timer is modeled.",
+        "scheduleRule": "The failure schedule runs on decode-temples and predict-attachment. Additional declared failures follow it. The neighbor card alone is read-only at t=0.",
+        "settled": "A snapshot replaces the prior live observation. Historical observations keep their timestamp. Link losses do not change the player’s saved game or accord.",
+        "attachment": "Cisco teaching profile. A qualifying neighbor is a directly adjacent L2 peer in a different area. Only the two dual-level exits in Reed’s area are evaluated for ATT.",
+        "routing": "The final optional cut isolates the remote area component. The local area stays connected. No partition repair, reachability beyond the default or general LSP flooding is asserted."
+      },
+      "schedule": [{"timeS":10,"down":"SE"},{"timeS":20,"down":"SW"}],
+      "clockEndS": 30,
+      "frameExhibit": {
+        "family": "IPv4",
+        "vrf": "default",
+        "timeS": 0,
+        "observer": "Sphinx",
+        "topology": {
+          "lan": "Tablet",
+          "sender": "Sphinx",
+          "interface": "Gi0/4",
+          "mac": "02:00:00:00:12:01",
+          "level": "L1",
+          "ip": "192.0.2.12",
+          "net": "49.0001.1921.6800.1001.00",
+          "tagged": false,
+          "helloPadding": false,
+          "holdSeconds": 30,
+          "priority": 64
+        },
+        "tables": {"neighbors":[],"dis":null},
+        "byteOrder": "Capture from destination through FCS in hex. No preamble, SFD or interframe gap.",
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+        "independent": true,
+        "familyScope": "IPv4 routing context. The frame carries an IS-IS control PDU."
+      },
+      "titles": {"Link-State":"IS-IS core","DUAL":"IS-IS field lesson"},
+      "sphinxName": "Double-Crowned Sphinx"
+    },
+    "matrix": {
+      "family": "IPv4",
+      "vrf": "default",
+      "timeS": 0,
+      "observer": "Left",
+      "allowedActions": ["compare-levels"],
+      "topology": {
+        "lan": "Two-router broadcast LAN",
+        "systemIds": ["1921.6800.1001","1921.6800.1002"],
+        "conditions": "All conditions except level and area match. Each row starts on an independent LAN. One area address per router. Node and interface levels agree."
+      },
+      "tables": {"neighborsBeforeExchange":[]}
+    },
+    "marker": {
+      "family": "IPv4",
+      "vrf": "default",
+      "timeS": 0,
+      "observer": "Sphinx",
+      "allowedActions": ["read-net"],
+      "topology": {"device":"Sphinx","shapeBytes":[1,2,6,1]},
+      "tables": {"assignments":[]}
+    },
+    "tablet": {
+      "family": "IPv4",
+      "vrf": "default",
+      "timeS": 0,
+      "observer": "Sphinx",
+      "topology": {
+        "lan": "Tablet",
+        "sender": "Sphinx",
+        "interface": "Gi0/4",
+        "mac": "02:00:00:00:12:01",
+        "level": "L1",
+        "ip": "192.0.2.12",
+        "net": "49.0001.1921.6800.1001.00",
+        "tagged": false,
+        "helloPadding": false,
+        "holdSeconds": 30,
+        "priority": 64
+      },
+      "tables": {"neighbors":[],"dis":null},
+      "byteOrder": "Capture from destination through FCS in hex. No preamble, SFD or interframe gap.",
+      "allowedActions": ["identify-envelope","read-tlvs","inspect-frame"],
+      "familyScope": "IPv4 routing context. The frame carries an IS-IS control PDU."
+    },
+    "lan": {
+      "family": "IPv4",
+      "vrf": "default",
+      "timeS": 0,
+      "observer": "Ash",
+      "allowedActions": ["predict-dis"],
+      "topology": {
+        "lan": "Court",
+        "area": "49.0001",
+        "conditions": "Each participating pair hears each other at each common level. No parallel LAN. Each router contributes its system ID and nonzero local circuit octet if elected.",
+        "members": {
+          "Ash": {"system":"1921.6800.3001","mac":"02:00:00:00:00:10","circuit":"01","L1":"default","L2":90},
+          "Brine": {"system":"1921.6800.1001","mac":"02:00:00:00:00:20","circuit":"02","L1":"default","L2":"default"},
+          "Cinder": {"system":"1921.6800.9001","mac":"02:00:00:00:00:01","circuit":"03","L1":95,"L2":"default"},
+          "Dune": {"system":"1921.6800.2001","mac":"02:00:00:00:00:30","circuit":"04","L1":null,"L2":90}
+        }
+      },
+      "tables": {"online":["Ash","Brine"],"previousDIS":{"L1":null,"L2":null}},
+      "clockEndS": 30,
+      "profile": "Cisco 49627 broadcast semantics. Null is disabled, default means unset priority.",
+      "submission": "For each snapshot choose each level’s DIS and identify the backup, the pseudonode and its originator. A unique elected LAN ID identifies its router."
+    },
+    "cost": {
+      "family": "IPv4",
+      "vrf": "default",
+      "timeS": 0,
+      "observer": "Ash",
+      "allowedActions": ["compare-metrics"],
+      "topology": {
+        "link": "Ash to Brine",
+        "level": "L1",
+        "style": "Separate narrow interface proposals and extended IS reachability link advertisements, no transition mode or IP prefix metric."
+      },
+      "tables": {"otherPaths":[],"configuredCost":null},
+      "units": "Integer link cost. Use Catalyst page 20 only for narrow interface settings. Wide inputs test RFC 5305 encoding and normal SPF eligibility.",
+      "submission": "For each independent row predict its effective cost for normal SPF, refused for an invalid narrow setting, or excluded for an advertised all-ones wide link metric."
+    }
+  },
+  "cases": [
+    {
+      "id": "NW12.net.fields",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "marker",
+      "variant": "net-fields",
+      "kind": "positive",
+      "sources": ["net","afi"],
+      "initial": {"net":"49.0001.1921.6800.1001.00"},
+      "action": {
+        "type": "read-net",
+        "answer": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"1921.6800.1001","nsel":"00"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "net": "49.0001.1921.6800.1001.00",
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"field":"systemId","sameSixBytes":"192168001001","formats":["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]}]
+      }
+    },
+    {
+      "id": "NW12.net.bytes",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "marker",
+      "variant": "net-fields",
+      "kind": "equivalent",
+      "sources": ["net","afi"],
+      "initial": {"net":"49.0001.1921.6800.1001.00"},
+      "action": {
+        "type": "read-net",
+        "answer": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"19:21:68:00:10:01","nsel":"00"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "net": "49.0001.1921.6800.1001.00",
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"field":"systemId","sameSixBytes":"192168001001","formats":["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]}]
+      }
+    },
+    {
+      "id": "NW12.net.wrong-area",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "marker",
+      "variant": "net-fields",
+      "kind": "negative",
+      "sources": ["net","afi"],
+      "initial": {"net":"49.0001.1921.6800.1001.00"},
+      "action": {
+        "type": "read-net",
+        "answer": {"afi":"49","use":"private","area":"0001","areaAddress":"0001","systemId":"1921.6800.1001","nsel":"00"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {"type":"submission.rejected","reason":"area-address-includes-afi","retry":true}
+        ],
+        "residual": {
+          "net": "49.0001.1921.6800.1001.00",
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"field":"systemId","sameSixBytes":"192168001001","formats":["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]}],
+        "reason": "area-address-includes-afi"
+      }
+    },
+    {
+      "id": "NW12.net.selector",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "marker",
+      "variant": "net-fields",
+      "kind": "negative",
+      "sources": ["net","afi"],
+      "initial": {"net":"49.0001.1921.6800.1001.00"},
+      "action": {
+        "type": "read-net",
+        "answer": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"1921.6800.1001","nsel":"01"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {"type":"submission.rejected","reason":"net-selector-is-zero","retry":true}
+        ],
+        "residual": {
+          "net": "49.0001.1921.6800.1001.00",
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"field":"systemId","sameSixBytes":"192168001001","formats":["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]}],
+        "reason": "net-selector-is-zero"
+      }
+    },
+    {
+      "id": "NW12.net.short-id",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "marker",
+      "variant": "net-fields",
+      "kind": "boundary",
+      "sources": ["net","afi"],
+      "initial": {"net":"49.0001.1921.6800.1001.00"},
+      "action": {
+        "type": "read-net",
+        "answer": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"1921.6800.10","nsel":"00"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {"type":"submission.rejected","reason":"system-id-needs-six-octets","retry":true}
+        ],
+        "residual": {
+          "net": "49.0001.1921.6800.1001.00",
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"field":"systemId","sameSixBytes":"192168001001","formats":["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]}],
+        "reason": "system-id-needs-six-octets"
+      }
+    },
+    {
+      "id": "NW12.net.truncated",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "marker",
+      "variant": "net-fields",
+      "kind": "authoring-error",
+      "sources": ["scope"],
+      "initial": {"net":"49.0001.1921.6800.1001"},
+      "action": {"type":"read-net"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"content.refused","reason":"net-length"}],
+        "residual": {
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": false,
+          "recoverable": true,
+          "started": false
+        },
+        "alternatives": [],
+        "reason": "net-length"
+      }
+    },
+    {
+      "id": "NW12.levels.matrix",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "positive",
+      "sources": ["levels"],
+      "initial": {
+        "fields": ["leftLevel","rightLevel","leftArea","rightArea"],
+        "pairs": [
+          ["L1","L1","49.0001","49.0001"],
+          ["L1","L2","49.0001","49.0001"],
+          ["L1","L1-L2","49.0001","49.0001"],
+          ["L2","L1","49.0001","49.0001"],
+          ["L2","L2","49.0001","49.0001"],
+          ["L2","L1-L2","49.0001","49.0001"],
+          ["L1-L2","L1","49.0001","49.0001"],
+          ["L1-L2","L2","49.0001","49.0001"],
+          ["L1-L2","L1-L2","49.0001","49.0001"],
+          ["L1","L1","49.0001","49.0002"],
+          ["L1","L2","49.0001","49.0002"],
+          ["L1","L1-L2","49.0001","49.0002"],
+          ["L2","L1","49.0001","49.0002"],
+          ["L2","L2","49.0001","49.0002"],
+          ["L2","L1-L2","49.0001","49.0002"],
+          ["L1-L2","L1","49.0001","49.0002"],
+          ["L1-L2","L2","49.0001","49.0002"],
+          ["L1-L2","L1-L2","49.0001","49.0002"]
+        ]
+      },
+      "action": {
+        "type": "compare-levels",
+        "answers": [["L1"],[],["L1"],[],["L2"],["L2"],["L1"],["L2"],["L1","L2"],[],[],[],[],["L2"],["L2"],[],["L2"],["L2"]]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "levels.compared",
+            "results": [
+              {"row":1,"levels":["L1"],"denied":{"L2":"no-common-level"}},
+              {"row":2,"levels":[],"denied":{"L1":"no-common-level","L2":"no-common-level"}},
+              {"row":3,"levels":["L1"],"denied":{"L2":"no-common-level"}},
+              {"row":4,"levels":[],"denied":{"L1":"no-common-level","L2":"no-common-level"}},
+              {"row":5,"levels":["L2"],"denied":{"L1":"no-common-level"}},
+              {"row":6,"levels":["L2"],"denied":{"L1":"no-common-level"}},
+              {"row":7,"levels":["L1"],"denied":{"L2":"no-common-level"}},
+              {"row":8,"levels":["L2"],"denied":{"L1":"no-common-level"}},
+              {"row":9,"levels":["L1","L2"],"denied":{}},
+              {"row":10,"levels":[],"denied":{"L1":"different-areas","L2":"no-common-level"}},
+              {"row":11,"levels":[],"denied":{"L1":"no-common-level","L2":"no-common-level"}},
+              {"row":12,"levels":[],"denied":{"L1":"different-areas","L2":"no-common-level"}},
+              {"row":13,"levels":[],"denied":{"L1":"no-common-level","L2":"no-common-level"}},
+              {"row":14,"levels":["L2"],"denied":{"L1":"no-common-level"}},
+              {"row":15,"levels":["L2"],"denied":{"L1":"no-common-level"}},
+              {"row":16,"levels":[],"denied":{"L1":"different-areas","L2":"no-common-level"}},
+              {"row":17,"levels":["L2"],"denied":{"L1":"no-common-level"}},
+              {"row":18,"levels":["L2"],"denied":{"L1":"different-areas"}}
+            ]
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "settled": [["L1"],[],["L1"],[],["L2"],["L2"],["L1"],["L2"],["L1","L2"],[],[],[],[],["L2"],["L2"],[],["L2"],["L2"]],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"permute-each-level-set"}]
+      }
+    },
+    {
+      "id": "NW12.levels.both",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "equivalent",
+      "sources": ["levels"],
+      "initial": {"fields":["leftLevel","rightLevel","leftArea","rightArea"],"pairs":[["L1-L2","L1-L2","49.0001","49.0001"]]},
+      "action": {"type":"compare-levels","answers":[["L2","L1"]]},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"levels.compared","results":[{"row":1,"levels":["L1","L2"],"denied":{}}]},
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {"settled":[["L1","L2"]],"proof":null,"saveChanged":false,"learnerFailure":false,"retry":false,"inspect":true},
+        "alternatives": [{"rule":"permute-each-level-set"}]
+      }
+    },
+    {
+      "id": "NW12.levels.cross-l1",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "negative",
+      "sources": ["levels"],
+      "initial": {"fields":["leftLevel","rightLevel","leftArea","rightArea"],"pairs":[["L1-L2","L1-L2","49.0001","49.0002"]]},
+      "action": {"type":"compare-levels","answers":[["L1","L2"]]},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"levels.compared","results":[{"row":1,"levels":["L2"],"denied":{"L1":"different-areas"}}]},
+          {"type":"submission.rejected","reason":"l1-needs-common-area","retry":true}
+        ],
+        "residual": {"settled":[["L2"]],"proof":null,"saveChanged":false,"learnerFailure":true,"retry":true,"inspect":true},
+        "alternatives": [],
+        "reason": "l1-needs-common-area"
+      }
+    },
+    {
+      "id": "NW12.levels.cross-l2",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "negative",
+      "sources": ["levels"],
+      "initial": {"fields":["leftLevel","rightLevel","leftArea","rightArea"],"pairs":[["L1-L2","L1-L2","49.0001","49.0002"]]},
+      "action": {"type":"compare-levels","answers":[[]]},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"levels.compared","results":[{"row":1,"levels":["L2"],"denied":{"L1":"different-areas"}}]},
+          {"type":"submission.rejected","reason":"l2-can-cross-areas","retry":true}
+        ],
+        "residual": {"settled":[["L2"]],"proof":null,"saveChanged":false,"learnerFailure":true,"retry":true,"inspect":true},
+        "alternatives": [],
+        "reason": "l2-can-cross-areas"
+      }
+    },
+    {
+      "id": "NW12.levels.no-common",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "boundary",
+      "sources": ["levels"],
+      "initial": {
+        "fields": ["leftLevel","rightLevel","leftArea","rightArea"],
+        "pairs": [["L1","L2","49.0001","49.0001"],["L2","L1","49.0001","49.0002"]]
+      },
+      "action": {"type":"compare-levels","answers":[[],[]]},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "levels.compared",
+            "results": [
+              {"row":1,"levels":[],"denied":{"L1":"no-common-level","L2":"no-common-level"}},
+              {"row":2,"levels":[],"denied":{"L1":"no-common-level","L2":"no-common-level"}}
+            ]
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {"settled":[[],[]],"proof":null,"saveChanged":false,"learnerFailure":false,"retry":false,"inspect":true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW12.levels.incompatible",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "negative",
+      "sources": ["levels"],
+      "initial": {"fields":["leftLevel","rightLevel","leftArea","rightArea"],"pairs":[["L1","L2","49.0001","49.0001"]]},
+      "action": {"type":"compare-levels","answers":[["L1"]]},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "levels.compared",
+            "results": [{"row":1,"levels":[],"denied":{"L1":"no-common-level","L2":"no-common-level"}}]
+          },
+          {"type":"submission.rejected","reason":"both-ends-need-level","retry":true}
+        ],
+        "residual": {"settled":[[]],"proof":null,"saveChanged":false,"learnerFailure":true,"retry":true,"inspect":true},
+        "alternatives": [],
+        "reason": "both-ends-need-level"
+      }
+    },
+    {
+      "id": "NW12.levels.no-area",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "authoring-error",
+      "sources": ["scope"],
+      "initial": {"fields":["leftLevel","rightLevel","leftArea","rightArea"],"pairs":[["L1","L1","49.0001",null]]},
+      "action": {"type":"compare-levels"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"content.refused","reason":"unspecified-area"}],
+        "residual": {
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": false,
+          "recoverable": true,
+          "started": false
+        },
+        "alternatives": [],
+        "reason": "unspecified-area"
+      }
+    },
+    {
+      "id": "NW12.levels.no-level",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "matrix",
+      "variant": "level-matrix",
+      "kind": "authoring-error",
+      "sources": ["scope"],
+      "initial": {"fields":["leftLevel","rightLevel","leftArea","rightArea"],"pairs":[["L1",null,"49.0001","49.0001"]]},
+      "action": {"type":"compare-levels"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"content.refused","reason":"unspecified-interface-level"}],
+        "residual": {
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": false,
+          "recoverable": true,
+          "started": false
+        },
+        "alternatives": [],
+        "reason": "unspecified-interface-level"
+      }
+    },
+    {
+      "id": "NW12.llc.identify",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "tablet",
+      "variant": "frame-view",
+      "kind": "positive",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {"type":"identify-envelope","answer":{"format":"802.3-LLC","protocol":"IS-IS","ipHeader":false,"etherType":null}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]}]
+      }
+    },
+    {
+      "id": "NW12.llc.stack",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "tablet",
+      "variant": "frame-view",
+      "kind": "equivalent",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {"type":"identify-envelope","answer":{"stack":["802.3-length","802.2-LLC","IS-IS"]}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]}]
+      }
+    },
+    {
+      "id": "NW12.llc.ip",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "tablet",
+      "variant": "frame-view",
+      "kind": "negative",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {
+        "type": "identify-envelope",
+        "answer": {"format":"Ethernet-II","protocol":"IS-IS","ipHeader":true,"etherType":"0800"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.rejected","reason":"length-and-llc-not-ipv4","retry":true}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]}],
+        "reason": "length-and-llc-not-ipv4"
+      }
+    },
+    {
+      "id": "NW12.llc.inner",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "tablet",
+      "variant": "frame-view",
+      "kind": "negative",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {"type":"identify-envelope","answer":{"format":"802.3-LLC","protocol":"IS-IS","ipHeader":true,"etherType":null}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.rejected","reason":"ipv4-tlv-is-not-an-ip-header","retry":true}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]}],
+        "reason": "ipv4-tlv-is-not-an-ip-header"
+      }
+    },
+    {
+      "id": "NW12.llc.bytes",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "tablet",
+      "variant": "frame-view",
+      "kind": "boundary",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {"type":"inspect-frame"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "type": "frame.shown",
+            "observer": "Sphinx",
+            "interface": "Gi0/4",
+            "timeS": 0,
+            "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+          },
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          }
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW12.llc.truncated",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "tablet",
+      "variant": "frame-view",
+      "kind": "authoring-error",
+      "sources": ["scope","ethernet","llc","hello"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002cfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c005e1cf7d5"
+      },
+      "action": {"type":"inspect-frame"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"content.refused","reason":"length-truncates-hello"}],
+        "residual": {
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": false,
+          "recoverable": true,
+          "started": false
+        },
+        "alternatives": [],
+        "reason": "length-truncates-hello"
+      }
+    },
+    {
+      "id": "NW12.tlv.decode",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "tablet",
+      "variant": "tlv-practice",
+      "kind": "positive",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {
+        "type": "read-tlvs",
+        "answer": [
+          {"code":1,"value":"49.0001","field":"area-address"},
+          {"code":129,"value":"IPv4","field":"supported-protocol"},
+          {"code":132,"value":"192.0.2.12","field":"interface-address"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"permute-complete-choice-set"}]
+      }
+    },
+    {
+      "id": "NW12.tlv.permutation",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "tablet",
+      "variant": "tlv-practice",
+      "kind": "equivalent",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {
+        "type": "read-tlvs",
+        "answer": [
+          {"code":132,"value":"192.0.2.12","field":"interface-address"},
+          {"code":129,"value":"IPv4","field":"supported-protocol"},
+          {"code":1,"value":"49.0001","field":"area-address"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"permute-complete-choice-set"}]
+      }
+    },
+    {
+      "id": "NW12.tlv.payload",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "tablet",
+      "variant": "tlv-practice",
+      "kind": "negative",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {
+        "type": "read-tlvs",
+        "answer": [
+          {"code":1,"value":"49.0001","field":"area-address"},
+          {"code":129,"value":"IPv4","field":"outer-ip-version"},
+          {"code":132,"value":"192.0.2.12","field":"interface-address"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.rejected","reason":"supported-protocol-is-a-capability","retry":true}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"permute-complete-choice-set"}],
+        "reason": "supported-protocol-is-a-capability"
+      }
+    },
+    {
+      "id": "NW12.tlv.length",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "tablet",
+      "variant": "tlv-practice",
+      "kind": "boundary",
+      "sources": ["ethernet","sap","llc","header","hello","circuit","election","area-tlv","nlpid","codes","ipv4-tlv"],
+      "initial": {
+        "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc"
+      },
+      "action": {
+        "type": "read-tlvs",
+        "answer": [
+          {"code":1,"value":"03.4900.01","field":"area-address"},
+          {"code":129,"value":"IPv4","field":"supported-protocol"},
+          {"code":132,"value":"192.0.2.12","field":"interface-address"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.rejected","reason":"first-area-octet-is-size","retry":true}
+        ],
+        "residual": {
+          "frameHex": "0180c2000014020000001201002dfefe03831b01000f01000001192168001001001e002a40000000000000000104034900018101cc8404c000020c003b178ebc",
+          "decoded": true,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"permute-complete-choice-set"}],
+        "reason": "first-area-octet-is-size"
+      }
+    },
+    {
+      "id": "NW12.proof.core",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "temple-proof",
+      "kind": "positive",
+      "sources": [
+        "objective",
+        "net",
+        "afi",
+        "levels",
+        "default",
+        "attachment",
+        "ethernet",
+        "sap",
+        "llc",
+        "header",
+        "hello",
+        "circuit",
+        "election",
+        "area-tlv",
+        "nlpid",
+        "codes",
+        "ipv4-tlv"
+      ],
+      "initial": {"accord":"Link-State","proof":null},
+      "action": {
+        "type": "decode-temples",
+        "answer": {
+          "net": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"1921.6800.1001","nsel":"00"},
+          "neighbors": {"L1":["Reed","Gate"],"L2":["Gate","East","West"]},
+          "attachment": {"sphinxATT":[true,true,false],"reedDefault":["Sphinx","Sphinx","Gate"]},
+          "frame": {"format":"802.3-LLC","protocol":"IS-IS","ipHeader":false,"etherType":null}
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"temples.shown","accord":"Link-State","role":"IS-IS core"},
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.accepted","proof":"spec007:O12"}
+        ],
+        "residual": {
+          "accord": "Link-State",
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "frameInspected": true,
+          "stationRequired": false,
+          "proof": "spec007:O12",
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [
+          {
+            "field": "net.systemId",
+            "sameSixBytes": "192168001001",
+            "formats": ["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]
+          },
+          {"field":"neighbors","rule":"permute-each-level-set"},
+          {"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]},
+          {"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}
+        ]
+      }
+    },
+    {
+      "id": "NW12.proof.field",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "temple-proof",
+      "kind": "positive",
+      "sources": [
+        "objective",
+        "net",
+        "afi",
+        "levels",
+        "default",
+        "attachment",
+        "ethernet",
+        "sap",
+        "llc",
+        "header",
+        "hello",
+        "circuit",
+        "election",
+        "area-tlv",
+        "nlpid",
+        "codes",
+        "ipv4-tlv"
+      ],
+      "initial": {"accord":"DUAL","proof":null},
+      "action": {
+        "type": "decode-temples",
+        "answer": {
+          "net": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"1921.6800.1001","nsel":"00"},
+          "neighbors": {"L1":["Reed","Gate"],"L2":["Gate","East","West"]},
+          "attachment": {"sphinxATT":[true,true,false],"reedDefault":["Sphinx","Sphinx","Gate"]},
+          "frame": {"format":"802.3-LLC","protocol":"IS-IS","ipHeader":false,"etherType":null}
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"temples.shown","accord":"DUAL","role":"IS-IS field lesson"},
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.accepted","proof":"spec007:O12"}
+        ],
+        "residual": {
+          "accord": "DUAL",
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "frameInspected": true,
+          "stationRequired": false,
+          "proof": "spec007:O12",
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [
+          {
+            "field": "net.systemId",
+            "sameSixBytes": "192168001001",
+            "formats": ["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]
+          },
+          {"field":"neighbors","rule":"permute-each-level-set"},
+          {"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]},
+          {"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}
+        ]
+      }
+    },
+    {
+      "id": "NW12.proof.other-order",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "temple-proof",
+      "kind": "equivalent",
+      "sources": [
+        "objective",
+        "net",
+        "afi",
+        "levels",
+        "default",
+        "attachment",
+        "ethernet",
+        "sap",
+        "llc",
+        "header",
+        "hello",
+        "circuit",
+        "election",
+        "area-tlv",
+        "nlpid",
+        "codes",
+        "ipv4-tlv"
+      ],
+      "initial": {"accord":"Link-State","proof":null},
+      "action": {
+        "type": "decode-temples",
+        "answer": {
+          "net": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"192168001001","nsel":"00"},
+          "neighbors": {"L1":["Gate","Reed"],"L2":["West","East","Gate"]},
+          "attachment": {"sphinxATT":[true,true,false],"reedDefault":["Sphinx","Sphinx","Gate"]},
+          "frame": {"format":"802.3-LLC","protocol":"IS-IS","ipHeader":false,"etherType":null}
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"temples.shown","accord":"Link-State","role":"IS-IS core"},
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.accepted","proof":"spec007:O12"}
+        ],
+        "residual": {
+          "accord": "Link-State",
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "frameInspected": true,
+          "stationRequired": false,
+          "proof": "spec007:O12",
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [
+          {
+            "field": "net.systemId",
+            "sameSixBytes": "192168001001",
+            "formats": ["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]
+          },
+          {"field":"neighbors","rule":"permute-each-level-set"},
+          {"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]},
+          {"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}
+        ]
+      }
+    },
+    {
+      "id": "NW12.proof.cross-area",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "temple-proof",
+      "kind": "negative",
+      "sources": [
+        "objective",
+        "net",
+        "afi",
+        "levels",
+        "default",
+        "attachment",
+        "ethernet",
+        "sap",
+        "llc",
+        "header",
+        "hello",
+        "circuit",
+        "election",
+        "area-tlv",
+        "nlpid",
+        "codes",
+        "ipv4-tlv"
+      ],
+      "initial": {"accord":"Link-State","proof":null},
+      "action": {
+        "type": "decode-temples",
+        "answer": {
+          "net": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"1921.6800.1001","nsel":"00"},
+          "neighbors": {"L1":["Reed","Gate","East"],"L2":["Gate","East","West"]},
+          "attachment": {"sphinxATT":[true,true,false],"reedDefault":["Sphinx","Sphinx","Gate"]},
+          "frame": {"format":"802.3-LLC","protocol":"IS-IS","ipHeader":false,"etherType":null}
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"temples.shown","accord":"Link-State","role":"IS-IS core"},
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.rejected","reason":"l1-needs-common-area","retry":true}
+        ],
+        "residual": {
+          "accord": "Link-State",
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "frameInspected": true,
+          "stationRequired": false,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [
+          {
+            "field": "net.systemId",
+            "sameSixBytes": "192168001001",
+            "formats": ["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]
+          },
+          {"field":"neighbors","rule":"permute-each-level-set"},
+          {"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]},
+          {"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}
+        ],
+        "reason": "l1-needs-common-area"
+      }
+    },
+    {
+      "id": "NW12.proof.over-ip",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "temple-proof",
+      "kind": "negative",
+      "sources": [
+        "objective",
+        "net",
+        "afi",
+        "levels",
+        "default",
+        "attachment",
+        "ethernet",
+        "sap",
+        "llc",
+        "header",
+        "hello",
+        "circuit",
+        "election",
+        "area-tlv",
+        "nlpid",
+        "codes",
+        "ipv4-tlv"
+      ],
+      "initial": {"accord":"DUAL","proof":null},
+      "action": {
+        "type": "decode-temples",
+        "answer": {
+          "net": {"afi":"49","use":"private","area":"0001","areaAddress":"49.0001","systemId":"1921.6800.1001","nsel":"00"},
+          "neighbors": {"L1":["Reed","Gate"],"L2":["Gate","East","West"]},
+          "attachment": {"sphinxATT":[true,true,false],"reedDefault":["Sphinx","Sphinx","Gate"]},
+          "frame": {"format":"Ethernet-II","protocol":"IS-IS","ipHeader":true,"etherType":"0800"}
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"temples.shown","accord":"DUAL","role":"IS-IS field lesson"},
+          {
+            "type": "net.decoded",
+            "bytes": "49000119216800100100",
+            "afi": "49",
+            "use": "private",
+            "area": "0001",
+            "areaAddress": "49.0001",
+            "systemId": "1921.6800.1001",
+            "nsel": "00"
+          },
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {
+            "type": "frame.checked",
+            "frameBytes": 64,
+            "destination": "01:80:c2:00:00:14",
+            "source": "02:00:00:00:12:01",
+            "tagged": false,
+            "fieldHex": "002d",
+            "lengthBytes": 45,
+            "padHex": "00",
+            "fcsHex": "3b178ebc",
+            "validFcs": true
+          },
+          {
+            "type": "envelope.opened",
+            "format": "802.3-LLC",
+            "protocol": "IS-IS",
+            "ipHeader": false,
+            "etherType": null,
+            "dsapHex": "fe",
+            "ssapHex": "fe",
+            "controlHex": "03",
+            "nlpidHex": "83"
+          },
+          {
+            "type": "hello.decoded",
+            "pduType": 15,
+            "level": "L1",
+            "circuit": "L1",
+            "fixedBytes": 27,
+            "pduBytes": 42,
+            "sourceId": "1921.6800.1001",
+            "holdSeconds": 30,
+            "priority": 64,
+            "lanIdHex": "00000000000000"
+          },
+          {
+            "type": "tablet.read",
+            "tlvs": [
+              {"code":1,"length":4,"hex":"03490001","areas":["49.0001"]},
+              {"code":129,"length":1,"hex":"cc","protocols":["IPv4"]},
+              {"code":132,"length":4,"hex":"c000020c","addresses":["192.0.2.12"]}
+            ]
+          },
+          {"type":"submission.rejected","reason":"length-and-llc-not-ipv4","retry":true}
+        ],
+        "residual": {
+          "accord": "DUAL",
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "frameInspected": true,
+          "stationRequired": false,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [
+          {
+            "field": "net.systemId",
+            "sameSixBytes": "192168001001",
+            "formats": ["hex12","xxxx.xxxx.xxxx","xx:xx:xx:xx:xx:xx"]
+          },
+          {"field":"neighbors","rule":"permute-each-level-set"},
+          {"rule":"equivalent-complete-layer-stack","stack":["802.3-length","802.2-LLC","IS-IS"]},
+          {"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}
+        ],
+        "reason": "length-and-llc-not-ipv4"
+      }
+    },
+    {
+      "id": "NW12.proof.inspect",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "neighbor-card",
+      "kind": "boundary",
+      "sources": ["objective","levels","attachment"],
+      "initial": {"accord":"Link-State","proof":null},
+      "action": {"type":"inspect-neighbors"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          }
+        ],
+        "residual": {
+          "timeS": 0,
+          "accord": "Link-State",
+          "down": [],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate","East","West"]},
+          "att": {"Sphinx":true,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW12.exit.nearest",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "attachment",
+      "kind": "positive",
+      "sources": ["levels","default","attachment"],
+      "initial": {"extraFailures":[]},
+      "action": {"type":"predict-attachment","answer":{"sphinxATT":[true,true,false],"reedDefault":["Sphinx","Sphinx","Gate"]}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}]
+      }
+    },
+    {
+      "id": "NW12.exit.router-ids",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "attachment",
+      "kind": "equivalent",
+      "sources": ["levels","default","attachment"],
+      "initial": {"extraFailures":[]},
+      "action": {
+        "type": "predict-attachment",
+        "answer": {"sphinxATT":[true,true,false],"reedDefault":["1921.6800.1001","1921.6800.1001","1921.6800.1003"]}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}]
+      }
+    },
+    {
+      "id": "NW12.exit.first",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "attachment",
+      "kind": "negative",
+      "sources": ["levels","default","attachment"],
+      "initial": {"extraFailures":[]},
+      "action": {"type":"predict-attachment","answer":{"sphinxATT":[true,false,false],"reedDefault":["Sphinx","Gate","Gate"]}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {"type":"submission.rejected","reason":"west-still-qualifies","retry":true}
+        ],
+        "residual": {
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}],
+        "reason": "west-still-qualifies"
+      }
+    },
+    {
+      "id": "NW12.exit.local",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "attachment",
+      "kind": "negative",
+      "sources": ["levels","default","attachment"],
+      "initial": {"extraFailures":[]},
+      "action": {"type":"predict-attachment","answer":{"sphinxATT":[true,true,true],"reedDefault":["Sphinx","Sphinx","Sphinx"]}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {"type":"submission.rejected","reason":"same-area-l2-is-insufficient","retry":true}
+        ],
+        "residual": {
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}],
+        "reason": "same-area-l2-is-insufficient"
+      }
+    },
+    {
+      "id": "NW12.exit.remaining",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "attachment",
+      "kind": "negative",
+      "sources": ["levels","default","attachment"],
+      "initial": {"extraFailures":[]},
+      "action": {"type":"predict-attachment","answer":{"sphinxATT":[true,true,false],"reedDefault":["Sphinx","Sphinx",null]}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {"type":"submission.rejected","reason":"gate-remains-attached","retry":true}
+        ],
+        "residual": {
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}],
+        "reason": "gate-remains-attached"
+      }
+    },
+    {
+      "id": "NW12.exit.farther",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "attachment",
+      "kind": "negative",
+      "sources": ["levels","default","attachment"],
+      "initial": {"extraFailures":[]},
+      "action": {"type":"predict-attachment","answer":{"sphinxATT":[true,true,false],"reedDefault":["Gate","Gate","Gate"]}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {"type":"submission.rejected","reason":"reed-prefers-nearest-attached","retry":true}
+        ],
+        "residual": {
+          "timeS": 20,
+          "down": ["SE","SW"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":true},
+          "reedDefault": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}],
+        "reason": "reed-prefers-nearest-attached"
+      }
+    },
+    {
+      "id": "NW12.exit.all-lost",
+      "model": "NW12",
+      "version": 1,
+      "scope": "core",
+      "profile": "temples",
+      "variant": "attachment",
+      "kind": "boundary",
+      "sources": ["levels","default","attachment"],
+      "initial": {"extraFailures":[{"timeS":30,"down":"GE"}]},
+      "action": {
+        "type": "predict-attachment",
+        "answer": {"sphinxATT":[true,true,false,false],"reedDefault":["Sphinx","Sphinx","Gate",null]}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 0,
+            "columns": ["interface","peer","level","state"],
+            "rows": [
+              ["SR","Reed","L1","Up"],
+              ["SG","Gate","L1","Up"],
+              ["SG","Gate","L2","Up"],
+              ["SE","East","L2","Up"],
+              ["SW","West","L2","Up"]
+            ]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 0,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["East","West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 0,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":10,"link":"SE","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 10,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"],["SW","West","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 10,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":["West"],"Gate":["East"]},
+            "att": {"Sphinx":true,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 10,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Sphinx","cost":5},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":20,"link":"SW","lost":["L2"]},
+          {
+            "type": "neighbors.shown",
+            "command": "show isis neighbors",
+            "observer": "Sphinx",
+            "family": "IPv4",
+            "vrf": "default",
+            "timeS": 20,
+            "columns": ["interface","peer","level","state"],
+            "rows": [["SR","Reed","L1","Up"],["SG","Gate","L1","Up"],["SG","Gate","L2","Up"]]
+          },
+          {
+            "type": "attachment.shown",
+            "timeS": 20,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":["East"]},
+            "att": {"Sphinx":false,"Gate":true}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 20,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": {"prefix":"0.0.0.0/0","via":"Gate","cost":12},
+            "reason": "nearest-attached"
+          },
+          {"type":"link.down","timeS":30,"link":"GE","lost":["L2"]},
+          {
+            "type": "attachment.shown",
+            "timeS": 30,
+            "level": "L1",
+            "fragment": 0,
+            "crossAreaL2": {"Sphinx":[],"Gate":[]},
+            "att": {"Sphinx":false,"Gate":false}
+          },
+          {
+            "type": "default.shown",
+            "timeS": 30,
+            "observer": "Reed",
+            "family": "IPv4",
+            "vrf": "default",
+            "reachableL1": {"Sphinx":5,"Gate":12},
+            "selected": null,
+            "reason": "no-attached-exit"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "timeS": 30,
+          "down": ["SE","SW","GE"],
+          "sphinxNeighbors": {"L1":["Reed","Gate"],"L2":["Gate"]},
+          "att": {"Sphinx":false,"Gate":false},
+          "reedDefault": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"field":"reedDefault","rule":"router-name-or-unique-canonical-system-id-at-each-time"}]
+      }
+    },
+    {
+      "id": "NW12.dis.election",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "positive",
+      "sources": ["dis","election"],
+      "initial": {"changes":[{"timeS":10,"join":"Cinder"},{"timeS":20,"join":"Dune"},{"timeS":30,"leave":"Cinder"}]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {
+          "L1": ["Brine","Cinder","Cinder","Brine"],
+          "L2": ["Ash","Ash","Dune","Dune"],
+          "backup": null,
+          "pseudonode": "virtual-lan",
+          "originator": "per-level-DIS"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"membership.changed","timeS":10,"join":"Cinder"},
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64,"Cinder":95},
+            "dis": "Cinder",
+            "reason": "higher-priority-preempts",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.9001.03","originator":"Cinder","attached":["Ash","Brine","Cinder"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Cinder":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine","Cinder"]}
+          },
+          {"type":"membership.changed","timeS":20,"join":"Dune"},
+          {
+            "type": "dis.elected",
+            "timeS": 20,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64,"Cinder":95},
+            "dis": "Cinder",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.9001.03","originator":"Cinder","attached":["Ash","Brine","Cinder"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 20,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Cinder":64,"Dune":90},
+            "dis": "Dune",
+            "reason": "higher-snpa-preempts",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.2001.04","originator":"Dune","attached":["Ash","Brine","Cinder","Dune"]}
+          },
+          {"type":"membership.changed","timeS":30,"leave":"Cinder"},
+          {
+            "type": "dis.elected",
+            "timeS": 30,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "reelect-highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 30,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Dune":90},
+            "dis": "Dune",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.2001.04","originator":"Dune","attached":["Ash","Brine","Dune"]}
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "timeS": 30,
+          "online": ["Ash","Brine","Dune"],
+          "dis": {"L1":"Brine","L2":"Dune"},
+          "pseudonodes": {"L1":"1921.6800.1001.02","L2":"1921.6800.2001.04"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}]
+      }
+    },
+    {
+      "id": "NW12.dis.priority-tie",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "boundary",
+      "sources": ["dis","election"],
+      "initial": {"changes":[]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {"L1":["Brine"],"L2":["Ash"],"backup":null,"pseudonode":"virtual-lan","originator":"per-level-DIS"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "timeS": 0,
+          "online": ["Ash","Brine"],
+          "dis": {"L1":"Brine","L2":"Ash"},
+          "pseudonodes": {"L1":"1921.6800.1001.02","L2":"1921.6800.3001.01"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}]
+      }
+    },
+    {
+      "id": "NW12.dis.system-id",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "negative",
+      "sources": ["dis","election"],
+      "initial": {"changes":[]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {"L1":["Ash"],"L2":["Ash"],"backup":null,"pseudonode":"virtual-lan","originator":"per-level-DIS"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"submission.rejected","reason":"snpa-breaks-priority-tie","retry":true}
+        ],
+        "residual": {
+          "timeS": 0,
+          "online": ["Ash","Brine"],
+          "dis": {"L1":"Brine","L2":"Ash"},
+          "pseudonodes": {"L1":"1921.6800.1001.02","L2":"1921.6800.3001.01"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}],
+        "reason": "snpa-breaks-priority-tie"
+      }
+    },
+    {
+      "id": "NW12.dis.incumbent",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "negative",
+      "sources": ["dis","election"],
+      "initial": {"changes":[{"timeS":10,"join":"Cinder"}]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {
+          "L1": ["Brine","Brine"],
+          "L2": ["Ash","Ash"],
+          "backup": null,
+          "pseudonode": "virtual-lan",
+          "originator": "per-level-DIS"
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"membership.changed","timeS":10,"join":"Cinder"},
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64,"Cinder":95},
+            "dis": "Cinder",
+            "reason": "higher-priority-preempts",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.9001.03","originator":"Cinder","attached":["Ash","Brine","Cinder"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Cinder":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine","Cinder"]}
+          },
+          {"type":"submission.rejected","reason":"higher-priority-preempts","retry":true}
+        ],
+        "residual": {
+          "timeS": 10,
+          "online": ["Ash","Brine","Cinder"],
+          "dis": {"L1":"Cinder","L2":"Ash"},
+          "pseudonodes": {"L1":"1921.6800.9001.03","L2":"1921.6800.3001.01"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}],
+        "reason": "higher-priority-preempts"
+      }
+    },
+    {
+      "id": "NW12.dis.level-two",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "negative",
+      "sources": ["dis","election"],
+      "initial": {"changes":[{"timeS":10,"join":"Cinder"},{"timeS":20,"join":"Dune"}]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {
+          "L1": ["Brine","Cinder","Cinder"],
+          "L2": ["Ash","Ash","Ash"],
+          "backup": null,
+          "pseudonode": "virtual-lan",
+          "originator": "per-level-DIS"
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"membership.changed","timeS":10,"join":"Cinder"},
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64,"Cinder":95},
+            "dis": "Cinder",
+            "reason": "higher-priority-preempts",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.9001.03","originator":"Cinder","attached":["Ash","Brine","Cinder"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Cinder":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine","Cinder"]}
+          },
+          {"type":"membership.changed","timeS":20,"join":"Dune"},
+          {
+            "type": "dis.elected",
+            "timeS": 20,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64,"Cinder":95},
+            "dis": "Cinder",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.9001.03","originator":"Cinder","attached":["Ash","Brine","Cinder"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 20,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Cinder":64,"Dune":90},
+            "dis": "Dune",
+            "reason": "higher-snpa-preempts",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.2001.04","originator":"Dune","attached":["Ash","Brine","Cinder","Dune"]}
+          },
+          {"type":"submission.rejected","reason":"higher-snpa-preempts-on-tie","retry":true}
+        ],
+        "residual": {
+          "timeS": 20,
+          "online": ["Ash","Brine","Cinder","Dune"],
+          "dis": {"L1":"Cinder","L2":"Dune"},
+          "pseudonodes": {"L1":"1921.6800.9001.03","L2":"1921.6800.2001.04"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}],
+        "reason": "higher-snpa-preempts-on-tie"
+      }
+    },
+    {
+      "id": "NW12.dis.backup",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "negative",
+      "sources": ["dis","election"],
+      "initial": {"changes":[]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {"L1":["Brine"],"L2":["Ash"],"backup":"other-candidate","pseudonode":"virtual-lan","originator":"per-level-DIS"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"submission.rejected","reason":"no-backup-dis","retry":true}
+        ],
+        "residual": {
+          "timeS": 0,
+          "online": ["Ash","Brine"],
+          "dis": {"L1":"Brine","L2":"Ash"},
+          "pseudonodes": {"L1":"1921.6800.1001.02","L2":"1921.6800.3001.01"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}],
+        "reason": "no-backup-dis"
+      }
+    },
+    {
+      "id": "NW12.dis.pseudonode",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "negative",
+      "sources": ["dis","election"],
+      "initial": {"changes":[]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {"L1":["Brine"],"L2":["Ash"],"backup":null,"pseudonode":"standby-router","originator":"per-level-DIS"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"submission.rejected","reason":"pseudonode-models-lan","retry":true}
+        ],
+        "residual": {
+          "timeS": 0,
+          "online": ["Ash","Brine"],
+          "dis": {"L1":"Brine","L2":"Ash"},
+          "pseudonodes": {"L1":"1921.6800.1001.02","L2":"1921.6800.3001.01"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}],
+        "reason": "pseudonode-models-lan"
+      }
+    },
+    {
+      "id": "NW12.dis.lan-id",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "lan",
+      "variant": "dis-election",
+      "kind": "equivalent",
+      "sources": ["dis","election"],
+      "initial": {"changes":[{"timeS":10,"join":"Cinder"},{"timeS":20,"join":"Dune"},{"timeS":30,"leave":"Cinder"}]},
+      "action": {
+        "type": "predict-dis",
+        "answer": {
+          "L1": ["1921.6800.1001.02","1921.6800.9001.03","1921.6800.9001.03","1921.6800.1001.02"],
+          "L2": ["1921.6800.3001.01","1921.6800.3001.01","1921.6800.2001.04","1921.6800.2001.04"],
+          "backup": null,
+          "pseudonode": "virtual-lan",
+          "originator": "per-level-DIS"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 0,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine"]}
+          },
+          {"type":"membership.changed","timeS":10,"join":"Cinder"},
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64,"Cinder":95},
+            "dis": "Cinder",
+            "reason": "higher-priority-preempts",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.9001.03","originator":"Cinder","attached":["Ash","Brine","Cinder"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 10,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Cinder":64},
+            "dis": "Ash",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.3001.01","originator":"Ash","attached":["Ash","Brine","Cinder"]}
+          },
+          {"type":"membership.changed","timeS":20,"join":"Dune"},
+          {
+            "type": "dis.elected",
+            "timeS": 20,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64,"Cinder":95},
+            "dis": "Cinder",
+            "reason": "highest-priority",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.9001.03","originator":"Cinder","attached":["Ash","Brine","Cinder"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 20,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Cinder":64,"Dune":90},
+            "dis": "Dune",
+            "reason": "higher-snpa-preempts",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.2001.04","originator":"Dune","attached":["Ash","Brine","Cinder","Dune"]}
+          },
+          {"type":"membership.changed","timeS":30,"leave":"Cinder"},
+          {
+            "type": "dis.elected",
+            "timeS": 30,
+            "level": "L1",
+            "priorities": {"Ash":64,"Brine":64},
+            "dis": "Brine",
+            "reason": "reelect-highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.1001.02","originator":"Brine","attached":["Ash","Brine"]}
+          },
+          {
+            "type": "dis.elected",
+            "timeS": 30,
+            "level": "L2",
+            "priorities": {"Ash":90,"Brine":64,"Dune":90},
+            "dis": "Dune",
+            "reason": "highest-snpa",
+            "backup": null,
+            "pseudonode": {"lan":"Court","id":"1921.6800.2001.04","originator":"Dune","attached":["Ash","Brine","Dune"]}
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "timeS": 30,
+          "online": ["Ash","Brine","Dune"],
+          "dis": {"L1":"Brine","L2":"Dune"},
+          "pseudonodes": {"L1":"1921.6800.1001.02","L2":"1921.6800.2001.04"},
+          "backup": null,
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"unique-router-name-or-elected-lan-id-at-each-level"}]
+      }
+    },
+    {
+      "id": "NW12.cost.compare",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "positive",
+      "sources": ["cost","wide"],
+      "initial": {
+        "proposals": [
+          {"style":"narrow","cost":"default"},
+          {"style":"narrow","cost":0},
+          {"style":"narrow","cost":63},
+          {"style":"narrow","cost":64},
+          {"style":"wide","cost":64}
+        ]
+      },
+      "action": {"type":"compare-metrics","answer":[10,0,63,"refused",64]},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"cost.compared","style":"narrow","proposal":"default","cost":10,"result":"eligible"},
+          {"type":"cost.compared","style":"narrow","proposal":0,"cost":0,"result":"eligible"},
+          {"type":"cost.compared","style":"narrow","proposal":63,"cost":63,"result":"eligible"},
+          {"type":"cost.compared","style":"narrow","proposal":64,"cost":null,"result":"outside-narrow-range"},
+          {
+            "type": "cost.compared",
+            "style": "wide",
+            "proposal": 64,
+            "cost": 64,
+            "result": "eligible",
+            "tlv": 22,
+            "metricHex": "000040"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "configuredCost": null,
+          "readings": ["eligible","eligible","eligible","outside-narrow-range","eligible"],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"ordinary-wide-cost-as-integer-or-0x-with-six-digits"}]
+      }
+    },
+    {
+      "id": "NW12.cost.default",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "negative",
+      "sources": ["cost","wide"],
+      "initial": {"proposals":[{"style":"narrow","cost":"default"}]},
+      "action": {"type":"compare-metrics","answer":[64]},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"cost.compared","style":"narrow","proposal":"default","cost":10,"result":"eligible"},
+          {"type":"submission.rejected","reason":"priority-is-not-link-cost","retry":true}
+        ],
+        "residual": {
+          "configuredCost": null,
+          "readings": ["eligible"],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [],
+        "reason": "priority-is-not-link-cost"
+      }
+    },
+    {
+      "id": "NW12.cost.boundary",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "boundary",
+      "sources": ["cost","wide"],
+      "initial": {"proposals":[{"style":"narrow","cost":63},{"style":"narrow","cost":64},{"style":"wide","cost":64}]},
+      "action": {"type":"compare-metrics","answer":[63,"refused",64]},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type":"cost.compared","style":"narrow","proposal":63,"cost":63,"result":"eligible"},
+          {"type":"cost.compared","style":"narrow","proposal":64,"cost":null,"result":"outside-narrow-range"},
+          {
+            "type": "cost.compared",
+            "style": "wide",
+            "proposal": 64,
+            "cost": 64,
+            "result": "eligible",
+            "tlv": 22,
+            "metricHex": "000040"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "configuredCost": null,
+          "readings": ["eligible","outside-narrow-range","eligible"],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"ordinary-wide-cost-as-integer-or-0x-with-six-digits"}]
+      }
+    },
+    {
+      "id": "NW12.cost.overflow",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "negative",
+      "sources": ["cost","wide"],
+      "initial": {"proposals":[{"style":"narrow","cost":64}]},
+      "action": {"type":"compare-metrics","answer":[64]},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type":"cost.compared","style":"narrow","proposal":64,"cost":null,"result":"outside-narrow-range"},
+          {"type":"submission.rejected","reason":"narrow-stops-at-63","retry":true}
+        ],
+        "residual": {
+          "configuredCost": null,
+          "readings": ["outside-narrow-range"],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [],
+        "reason": "narrow-stops-at-63"
+      }
+    },
+    {
+      "id": "NW12.cost.wide-limit",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "boundary",
+      "sources": ["cost","wide"],
+      "initial": {"proposals":[{"style":"wide","cost":16777214},{"style":"wide","cost":16777215}]},
+      "action": {"type":"compare-metrics","answer":[16777214,"excluded"]},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "cost.compared",
+            "style": "wide",
+            "proposal": 16777214,
+            "cost": 16777214,
+            "result": "eligible",
+            "tlv": 22,
+            "metricHex": "fffffe"
+          },
+          {
+            "type": "cost.compared",
+            "style": "wide",
+            "proposal": 16777215,
+            "cost": 16777215,
+            "result": "excluded-from-normal-spf",
+            "tlv": 22,
+            "metricHex": "ffffff"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "configuredCost": null,
+          "readings": ["eligible","excluded-from-normal-spf"],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"ordinary-wide-cost-as-integer-or-0x-with-six-digits"}]
+      }
+    },
+    {
+      "id": "NW12.cost.last-value",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "negative",
+      "sources": ["cost","wide"],
+      "initial": {"proposals":[{"style":"wide","cost":16777215}]},
+      "action": {"type":"compare-metrics","answer":[16777215]},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "cost.compared",
+            "style": "wide",
+            "proposal": 16777215,
+            "cost": 16777215,
+            "result": "excluded-from-normal-spf",
+            "tlv": 22,
+            "metricHex": "ffffff"
+          },
+          {"type":"submission.rejected","reason":"all-ones-excluded-from-normal-spf","retry":true}
+        ],
+        "residual": {
+          "configuredCost": null,
+          "readings": ["excluded-from-normal-spf"],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": true,
+          "retry": true,
+          "inspect": true
+        },
+        "alternatives": [],
+        "reason": "all-ones-excluded-from-normal-spf"
+      }
+    },
+    {
+      "id": "NW12.cost.bytes",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "equivalent",
+      "sources": ["cost","wide"],
+      "initial": {"proposals":[{"style":"wide","cost":64},{"style":"wide","cost":16777214}]},
+      "action": {"type":"compare-metrics","answer":["0x000040","0xfffffe"]},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "cost.compared",
+            "style": "wide",
+            "proposal": 64,
+            "cost": 64,
+            "result": "eligible",
+            "tlv": 22,
+            "metricHex": "000040"
+          },
+          {
+            "type": "cost.compared",
+            "style": "wide",
+            "proposal": 16777214,
+            "cost": 16777214,
+            "result": "eligible",
+            "tlv": 22,
+            "metricHex": "fffffe"
+          },
+          {"type":"submission.accepted","proof":null}
+        ],
+        "residual": {
+          "configuredCost": null,
+          "readings": ["eligible","eligible"],
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": true
+        },
+        "alternatives": [{"rule":"ordinary-wide-cost-as-integer-or-0x-with-six-digits"}]
+      }
+    },
+    {
+      "id": "NW12.cost.too-wide",
+      "model": "NW12",
+      "version": 1,
+      "scope": "station",
+      "profile": "cost",
+      "variant": "metric-ranges",
+      "kind": "authoring-error",
+      "sources": ["scope","wide"],
+      "initial": {"proposals":[{"style":"wide","cost":16777216}]},
+      "action": {"type":"compare-metrics"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type":"content.refused","reason":"invalid-24-bit-advertisement"}],
+        "residual": {
+          "proof": null,
+          "saveChanged": false,
+          "learnerFailure": false,
+          "retry": false,
+          "inspect": false,
+          "recoverable": true,
+          "started": false
+        },
+        "alternatives": [],
+        "reason": "invalid-24-bit-advertisement"
+      }
+    }
+  ],
+  "evidence": {
+    "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+    "verification": "docs/evidence/spec007/T017/verification.md",
+    "clock": "Scripted integer seconds. At each step observe settled state in array order. No protocol convergence time, ambient time or deadline is implied.",
+    "inputs": "Isolated fictional scenes and costs. Cases reset to the profile plus initial state. Each simulation runs on a scratch copy. Only the combined core action can earn spec007:O12.",
+    "order": "Only submitted neighbor, level and choice sets are unordered. Repetitions are invalid. Events and timelines are ordered. Residual snapshots retain their profile inputs and explicitly named final observations."
+  }
+}

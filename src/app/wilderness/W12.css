@@ -1,0 +1,75 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-temples {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 235cqh);
+  min-height: 27em;
+  height: 100%;
+  margin: auto;
+  text-align: center;
+  color: #fff4d4;
+  background: #102c2c;
+  font: 1em/1.2 Georgia,serif;
+}
+.nq-temples-art { position: absolute; inset: 0; z-index: -1; }
+.nq-temples-art svg { display: block; width: 100%; height: 100%; }
+.nq-temples[data-losses="2"] :is(.tall,.west), .nq-temples:not([data-losses="0"]) .east,
+.nq-temples[data-released="true"] .letter, .nq-temples[data-core="false"] .relief { display: none; }
+.nq-temples[data-stop="ibis"] .travellers { transform: translate(-82px,-50px); }
+.nq-temples[data-stop="press"] .travellers { transform: translate(-321px,-3px); }
+.nq-temples[data-stop="guardian"] .travellers { transform: translate(69px,-115px); }
+.nq-temples[data-stop="tray"] .travellers { transform: translate(327px,-48px); }
+.nq-temples[data-stop="dial"] .travellers { transform: translate(422px,-141px); }
+.nq-temples[data-stop="chisel"] .travellers { transform: translate(569px,40px); }
+.nq-temples header {
+  display: inline-block;
+  margin: .4em auto;
+  padding: .4em 1.15em;
+  max-width: 96%;
+  border: 1px solid #edbb73;
+  border-radius: 9px 2px;
+  background: linear-gradient(#1e4640,#0b272b);
+  box-shadow: inset 0 0 0 2px #102224, 0 4px 8px #25151daa;
+}
+.nq-temples header h2 { margin: 0; font: bold 1.06em Georgia,serif; color: #ffe39c; }
+.nq-temples header p { margin: .15em 0 0; }
+.nq-game .nq-temples-actions button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  min-height: 46px;
+  max-width: 20%;
+  padding: .24em .8em;
+  color: #fff6d6;
+  font: bold 1em/1.15 Georgia,serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#224d49,#0a232a);
+  border: 1px solid #ffd68e;
+  border-radius: 8px 2px;
+  box-shadow: inset 0 0 0 2px #142629, 0 3px 6px #170e24b8;
+}
+.nq-game .nq-temples-actions button:is(:focus-visible,:hover), .nq-game .nq-temples-actions [data-place=ibis] {
+  color: #271c08;
+  background: linear-gradient(#fff2bf,#ffb15c);
+}
+.nq-game .nq-temples-actions button:focus-visible { outline: 3px solid #fff4b9; outline-offset: 3px; }
+.nq-temples-actions [data-place=ibis] { left: 28%; top: 84%; }
+.nq-temples-actions [data-place=guardian] { left: 50%; top: 78%; }
+.nq-temples-actions [data-place=tray] { left: 72%; top: 88%; }
+.nq-temples-actions [data-place=press] { left: 12%; top: 62%; }
+.nq-temples-actions [data-place=dial] { left: 88%; top: 48%; }
+.nq-temples-actions [data-place=chisel] { left: 89%; top: 74%; }
+@container frame (width < 54em) {
+  .nq-temples { min-height: 100%; height: auto; padding-block-end: .6em; }
+  .nq-temples-art { position: static; }
+  .nq-temples-actions { display: grid; gap: .5em; margin: .35em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-temples-actions button { position: static; transform: none; max-width: 100%; }
+  .nq-game .nq-temples-actions [data-place=ibis] { grid-column: 1/-1; }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 27em)) {
+  .nq-temples:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-temples-actions { order: -1; }
+}
+
+.nq-scenery > .nq-temples-actions { display: none; }
+.nq-temples.nq-scenery .nq-scenery-row { --label-width: min(14.6%, 28cqh); }

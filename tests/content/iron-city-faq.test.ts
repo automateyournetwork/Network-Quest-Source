@@ -1,5 +1,6 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto';
+import { beforeWebUpdate } from './faq-editions';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import world from '../../content/spec002/world.json';
@@ -151,11 +152,59 @@ it('separates binding signatures from the save slot and spells out replay losses
 
 it('pins Volume I Edition 1.2 and resolves the Volume II manuscript and library references', () => {
   const first = readFileSync('public/guides/network-quest-faq.txt');
-  // Confirm both the exact delivered bytes and the reviewed text before the address change.
-  expect(createHash('sha256').update(first).digest('hex')).toBe('4a829a485ae4f96ec170f296c8d9e98ce7385c0bee31ec8a84cfca8364820dfe');
-  const origin = 'https://github.com/automateyournetwork/Network-Quest-Source';
-  const earlier = first.toString('utf8').replace(origin, origin.slice(0, origin.lastIndexOf('-Source')));
-  expect(createHash('sha256').update(earlier).digest('hex')).toBe('4e9ac9f545320afe0cd10e16000595ba5f5c9ad89758cdbde55c3e4155a69ec7');
+  // Undo the three-world notes, bookmark updates, shared slots and source attribution.
+  // Compare everything else, including every solution, to the two prior digests.
+  const text = first.toString('utf8');
+  const project = 'https://github.com/automateyournetwork/Network-Quest';
+  const published = '  Published source for the earlier two-realm edition\n  ' + project + '-Source\n';
+  const issued = (s: string) => {
+    expect(s.split(published)).toHaveLength(2);
+    expect(s).not.toContain(project + '\n');
+    return s.replace(published, '  Project and current source\n  ' + project + '\n');
+  };
+  const insert = text.slice(text.indexOf('  One letter, three journeys.'), text.indexOf('  FULL SPOILERS'));
+  expect(insert).toContain('Walk to a stop or an exit');
+  expect(insert).toContain('Talk to the crew');
+  expect(insert).toContain('C12');
+  const cityViews = `For a lighter picture, choose Low detail in Scene. Illustrated brings
+back the full picture. Read opens the caption and the station report.
+Press Q at a room target to read the reply and Escape to return there.
+In Sound and reading, try larger text or Reduced motion. Escape returns
+you to the same stop.
+
+`;
+  expect(faq.split(cityViews)).toHaveLength(2);
+  const cityMenu = 'Game > Return to title keeps this room in the tab. Use Resume Level 2\nto come back. Resume Level 1 and Resume Level 3 work in their own worlds.\nReturning to the title does not save. After a direct city start, choose\nPlay Level 1 to keep the city run. New Adventure starts over.\nI opens Inventory, N opens Notebook and C opens Compendium. Open Party\nto check your crew. Scene lists available targets and exits for each verb.\nThe Level 3 Expedition register uses the same account slot where available.\nA new city verdict or replay leaves your original expedition intact.\nThe account remembers your decision even if you reload the older room.\nUse Save here or Game > Expedition register in the Wilderness. Choose\nUpdate account save before signing or restarting there if prompted.\nIf the Expedition register loses a reply, keep this tab open. Choose\nResume first import or Retry same operation to check that request.\nReview account instead reads the slot without saving or loading. If\nthe read fails, choose Read account again. If sign-in expires, sign\nback in with the same account and compare both copies before choosing.\nIn Notebook, choose Guides for the room map. Evidence keeps captions.\nIf a line runs long, choose Read for the full caption. Open Game > Controls\nfor the route to the next world. Sound and reading has the volume controls.\n\n';
+  for (const guide of [text, faq, readFileSync('public/guides/wilderness/faq.txt', 'ascii')]) {
+    for (const label of ['Walk', 'Look', 'Talk', 'Use', 'Inventory', 'Notebook', 'Compendium', 'Party',
+      'Scene', 'Evidence', 'Guides', 'Game', 'Controls', 'Sound and reading', 'Read', 'Low detail', 'Text scene', 'Reduced motion', 'R12', 'C01', 'C12',
+      'Postern', 'Return to title', 'Resume Level 1', 'Resume Level 2', 'Resume Level 3', 'Expedition register', 'Update account save',
+      'Resume first import', 'Retry same operation', 'Review account instead', 'Read account again'])
+      expect(fold(guide)).toContain(label);
+  }
+  expect(text).toContain('Each account has one slot for all three levels. A new run starts in memory.');
+  expect(faq).toContain('one save slot per account for the whole adventure across all three levels.');
+  expect(faq.split(cityMenu)).toHaveLength(2);
+  const underworld = beforeWebUpdate('network-quest-faq', text)
+    .replace(insert, '')
+    .replace('Each account has one slot for all three levels. A new run starts in memory.', 'Each account has one slot for both levels. New Adventure starts in memory.')
+    .replace(/   manual\/#atlas\/R01 [^]*?(?=\n\n\[MAP\])/, `   manual/iron-city/#atlas/C01      Start at Threshold Customs in Volume II
+   guides/iron-city-faq.txt          Iron City walkthrough, full spoilers
+
+The Iron City is playable. Try the Canopy exercise in the book without
+changing your adventure. Only Layers 3 through 7 are previews.
+`)
+    .replace('  Three-world update / 26 DEC 2026     Controls, saving and Volume III.\n', '');
+  const city = beforeWebUpdate('iron-city-faq', faq)
+    .replace(cityViews, '').replace(cityMenu, '')
+    .replace(/The same letter travels from R12[^]*?(?=\n\[ACCESS\])/, '')
+    .replace('one save slot per account for the whole adventure across all three levels.', 'one save slot per account for the whole adventure, both levels together.')
+    .replace('All realms share two travelling', 'Both realms share two travelling')
+    .replace(/  Three-world update [^]*?(?=  Network Quest original writing)/, `  This edition accompanies the two-realm game. The December 3 Underworld
+  FAQ describes the earlier edition, when the city door was still shut.
+`);
+  expect(createHash('sha256').update(issued(underworld)).digest('hex')).toBe('4e9ac9f545320afe0cd10e16000595ba5f5c9ad89758cdbde55c3e4155a69ec7');
+  expect(createHash('sha256').update(issued(city)).digest('hex')).toBe('39181b92eb595735ebe9838646382c5af22a054f23bf4b977846307dbe20e98f');
   const library = readFileSync('src/manual/reference.ts','utf8').split('\n').filter(line => line.includes('guides/iron-city-faq.txt'));
   expect(codes(library.join(' '))).toEqual(['IC01','KEY','REPLAY']);
   const references = new Set([...codes(JSON.stringify(manual)), ...codes(library.join(' '))]);

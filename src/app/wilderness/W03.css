@@ -1,0 +1,88 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-gatehouse {
+  width: min(100%, 213cqh);
+  margin: auto;
+  height: 100%;
+  min-height: 27em;
+  position: relative;
+  background: #172b2e;
+  isolation: isolate;
+  color: #fff3ce;
+  text-align: center;
+  font: 1em/1.3 Georgia, serif;
+}
+.nq-gate-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.nq-gate-art svg { width: 100%; height: 100%; display: block; }
+.nq-gatehouse[data-active=Henry] .nq-crown-right,
+.nq-gatehouse[data-active=Harriet] .nq-crown-left { display: none; }
+.nq-gatehouse header {
+  display: inline-block;
+  position: relative;
+  margin: .5em auto;
+  padding: .4em 1.4em;
+  max-width: 95%;
+  background: linear-gradient(#174347, #0b262a);
+  border: 1px solid #e4ab66;
+  border-radius: 4px;
+  box-shadow: 0 3px 9px #0009, inset 0 0 0 2px #061b1d;
+}
+.nq-gatehouse header h2 { color: #ffdc99; font: bold .98em/1.2 Georgia,serif; margin: 0; }
+.nq-gatehouse header p { font-weight: bold; margin: .18em 0 0; }
+.nq-game .nq-gate-actions button {
+  position: absolute;
+  min-height: 46px;
+  padding: .3em .72em;
+  color: #fff2cf;
+  font: bold 1em/1.16 Georgia,serif;
+  border: 1px solid #edbc77;
+  border-radius: 4px 8px;
+  background: linear-gradient(#204d48, #092627);
+  box-shadow: 0 2px 5px #000a, inset 0 0 0 2px #10221d;
+  transform: translate(-50%, -50%);
+  max-width: 21%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.nq-game .nq-gate-actions button:is(:focus-visible,:hover),
+.nq-game .nq-gate-actions [data-place=cart] {
+  color: #25180c;
+  background: linear-gradient(#fff3c1, #efb267);
+}
+.nq-game .nq-gate-actions button:focus-visible { outline: 3px solid #fff9d8; outline-offset: 3px; }
+.nq-game .nq-gate-actions [data-place=cart] { left: 50%; top: 83%; }
+.nq-gate-actions [data-place=henry] { left: 31%; top: 70%; }
+.nq-gate-actions [data-place=harriet] { left: 69%; top: 70%; }
+.nq-gate-actions [data-place=seal] { left: 84%; top: 89%; }
+.nq-gate-actions [data-place=victor] { left: 12%; top: 21%; }
+.nq-gate-actions [data-place=llamas] { left: 87%; top: 21%; }
+.nq-gate-actions [data-place=vector] { left: 12%; top: 49%; }
+.nq-gate-actions [data-place=dot] { left: 16%; top: 89%; }
+.nq-gate-actions [data-place=rudy] { left: 87%; top: 49%; }
+.nq-gate-reader { overflow-wrap: anywhere; line-height: 1.4; }
+.nq-gate-reader h3 { margin: .2em 0; color: #ffda90; }
+.nq-gate-reader p { margin: .5em 0; }
+.nq-gate-reader details { margin: .25em 0; }
+.nq-gate-reader summary { cursor: pointer; padding: .65em .1em; min-height: 44px; color: #ffdb9d; }
+.nq-game .nq-gate-reader > button, .nq-game .nq-gate-reader > div:not(.nq-packet-console) > button {
+  margin: .2em .35em .2em 0; min-height: 44px; font-weight: bold; color: #fff3d8; background: #1b4d4c; border: 1px solid #f0bd7d;
+}
+.nq-gate-reader table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+.nq-gate-reader caption { padding-block: .2em; color: #ffd787; font-weight: bold; }
+.nq-gate-reader :is(th,td) { padding: .32em .5em; border: 1px solid #7c9684; white-space: pre-line; }
+.nq-gate-reader thead { background: #28524c; }
+.nq-gate-reader th { color: #ffe9ae; }
+.nq-gate-reader tr > :first-child { width: 26%; }
+.nq-gate-reader tr > :last-child { width: 43%; }
+.nq-gate-reader .nq-packet-console { margin-block: .55em; }
+@container frame (width < 52em) {
+  .nq-gatehouse { min-height: 100%; height: auto; padding-block-end: .65em; }
+  .nq-gate-art { position: static; height: auto; }
+  .nq-gate-actions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); gap: .45em; margin: .4em .6em; }
+  .nq-game .nq-gate-actions button { position: static; transform: none; max-width: 100%; }
+  .nq-gate-reader table { table-layout: auto; }
+  .nq-gate-reader thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nq-gate-reader :is(tbody,tr,th,td) { display: block; }
+  .nq-gate-reader tr { margin-block: .5em; }
+  .nq-gate-reader tr > :is(:first-child,:last-child) { width: auto; }
+  .nq-gate-reader .nq-hall-column::before { content: attr(data-column) ' · '; font-weight: bold; color: #ffe6ad; }
+}

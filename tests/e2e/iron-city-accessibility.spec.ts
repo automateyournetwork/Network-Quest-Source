@@ -201,7 +201,7 @@ async function signature(page: Page, tag: string, table: boolean) {
     .filter(name => name && !/^(Model unavailable|Retry (?:artwork|demonstration))|unavailable · Retry$/.test(name));
   const people = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('.nq-city-visit [role=img][aria-label], .nq-city-visit img[alt]'))
     .map(e => (e.getAttribute('aria-label') || e.getAttribute('alt') || '').trim()).filter(Boolean));
-  await page.getByRole('button', { name: 'Field notebook', exact: true }).focus();
+  await page.getByRole('button', { name: 'Notebook', exact: true }).focus();
   await page.keyboard.press('n');
   const book = page.getByRole('dialog', { name: 'Field notebook', exact: true });
   await expect(book, tag + ' notebook').toBeVisible();
@@ -365,7 +365,7 @@ city.describe('rooms at 200% text and with graphics absent', () => {
       expect(found.ports, id + ' table').toBe(base.ports);
       // 200% text must not push a control off the frame or force sideways scrolling.
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      for (const name of ['Walk', 'Look', 'Talk', 'Use', 'Field notebook', 'Compendium']) {
+      for (const name of ['Walk', 'Look', 'Talk', 'Use', 'Notebook', 'Compendium']) {
         const control = button(page, name);
         await control.focus();
         expect(await inFrame(control), id + ' ' + name + ' stays on screen').toBe(true);

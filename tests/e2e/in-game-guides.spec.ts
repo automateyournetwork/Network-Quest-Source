@@ -57,8 +57,15 @@ async function checkWalkthrough(tab: Page, path: string) {
   expect((await response.body()).equals(source)).toBe(true);
   const text = source.toString('utf8');
   expect(text).not.toMatch(/[^ -~\n]| $/m);
-  expect(text).toMatch(/END OF FILE\n$/);
   expect(Math.max(...text.split('\n').map(line => line.length))).toBeLessThanOrEqual(77);
+  if (path === 'guides/wilderness/faq.txt') {
+    expect(text).toMatch(/END OF VOLUME III \| NETWORK QUEST\n$/);
+    expect(text).toContain('Campaign data 3.0.0');
+    expect(text.match(/^\[EW\d\d\] W\d\d /gm)).toHaveLength(24);
+    expect(text.match(/^\[WS0[1-6]\] /gm)).toHaveLength(6);
+    return;
+  }
+  expect(text).toMatch(/END OF FILE\n$/);
   const city = path.endsWith('iron-city-faq.txt');
   const rooms = city ? 'IC01 IC02 IC03 IC04 IC05 IC06 IC07 IC08 IC09 IC10 IC11 IC12' : 'W01 W03 W05 W07 W09 W11 W12';
   const other = city
@@ -82,11 +89,15 @@ async function checkWalkthrough(tab: Page, path: string) {
   }
 }
 
-test('both guide shelves keep dark ink against parchment, including the FAQ lookup and focus', async ({ page }) => {
+test('all three guide shelves keep dark ink against parchment, including the FAQ lookup and focus', async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto('./');
   const shelf = page.getByRole('navigation', { name: 'Guide links' });
-  await expect(shelf.getByRole('link')).toHaveCount(8);
+  for (const [volume, path] of [['underworld', 'manual/'], ['iron-city', 'manual/iron-city/'], ['wilderness', 'manual/wilderness/']]) {
+    const book = shelf.locator('[data-volume="' + volume + '"]');
+    await expect(book.getByRole('link')).toHaveCount(7);
+    await expect(book.getByRole('link', { name: 'Walk, Look, Talk & Use' })).toHaveAttribute('href', new RegExp(path + '#controls$'));
+  }
   for (const [width, height] of [[1280, 720], [390, 844]] as const) {
     await page.setViewportSize({ width, height });
     await page.mouse.move(1, 1);
@@ -107,13 +118,14 @@ test('both guide shelves keep dark ink against parchment, including the FAQ look
   }
 });
 
-test('the title opens both books at their covers, first rooms and spoiler indexes', async ({ page, baseURL }) => {
+test('the title opens all three books at their covers, first rooms and spoiler indexes', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('./');
   const shelf = page.getByRole('navigation', { name: 'Guide links' });
   const original = await page.evaluate(() => [location.href, history.length]);
   await expect(shelf).toContainText('[W01] R01');
   await expect(shelf).toContainText('[IC01] C01');
+  await expect(shelf).toContainText('[EW01] W01');
   for (const [label, path, heading] of [
     ['Field guide & maps', 'manual/', 'The Underworld'],
     ['Atlas · R01', 'manual/#atlas/R01', 'The Arrival Lift'],
@@ -121,6 +133,9 @@ test('the title opens both books at their covers, first rooms and spoiler indexe
     ['Iron City field guide', 'manual/iron-city/', 'The Switchmaster’s Field Guide'],
     ['Atlas · C01', 'manual/iron-city/#atlas/C01', 'Threshold Customs'],
     ['Iron City FAQ (spoilers)', 'guides/iron-city-faq.txt', '[IC01] C01 THRESHOLD CUSTOMS'],
+    ['Pathfinder’s field guide', 'manual/wilderness/', 'The Pathfinder’s Field Guide'],
+    ['Atlas · W01', 'manual/wilderness/#atlas/W01', 'The Outer Postern'],
+    ['Wilderness FAQ (spoilers)', 'guides/wilderness/faq.txt', '[EW01] W01 THE OUTER POSTERN'],
   ] as const) {
     const link = shelf.getByRole('link', { name: label, exact: true });
     const tab = await openResource(page, link);
@@ -131,10 +146,10 @@ test('the title opens both books at their covers, first rooms and spoiler indexe
     } else {
       await expect(tab.getByRole('heading', { name: heading, exact: true })).toBeVisible();
       if (!path.includes('#')) {
-        const file = path === 'manual/' ? 'network-quest-faq.txt' : 'iron-city-faq.txt';
+        const file = path === 'manual/' ? 'network-quest-faq.txt' : path === 'manual/iron-city/' ? 'iron-city-faq.txt' : 'wilderness/faq.txt';
         const download = tab.getByRole('link', { name: 'Download .txt', exact: true });
         const [received] = await Promise.all([tab.waitForEvent('download'), download.press('Enter')]);
-        expect(received.suggestedFilename()).toBe(file);
+        expect(received.suggestedFilename()).toBe(file.split('/').at(-1));
         const location = await received.path();
         if (!location) throw Error('Incomplete download of ' + file);
         expect((await readFile(location)).equals(await readFile('public/guides/' + file))).toBe(true);
@@ -204,11 +219,14 @@ test('the Exchange guide preserves both a pinned note and a live draft through t
     await expect(shelf).toContainText('[IC01] C01');
     await expect(shelf).not.toContainText('C03');
     await checkGuideStops(page, shelf);
-    // F22 / GUIDE-06: with a Volume II save on the account, the title still looks up the other volume.
+    // F22 / GUIDE-06: a Volume II save leaves both other volumes available.
     await expect(shelf).toContainText('[W01] R01');
+    await expect(shelf).toContainText('[EW01] W01');
     for (const [label, path, heading] of [
       ['Atlas · R01', 'manual/#atlas/R01', 'The Arrival Lift'],
       ['ASCII walkthrough (spoilers)', 'guides/network-quest-faq.txt', '[W01] R01 / R02'],
+      ['Atlas · W01', 'manual/wilderness/#atlas/W01', 'The Outer Postern'],
+      ['Wilderness FAQ (spoilers)', 'guides/wilderness/faq.txt', '[EW01] W01 THE OUTER POSTERN'],
     ] as const) {
       const foreign = shelf.getByRole('link', { name: label, exact: true });
       const tab = await openResource(page, foreign);
@@ -243,7 +261,9 @@ test('the Exchange guide preserves both a pinned note and a live draft through t
     const address = game + 'manual/iron-city/#atlas/C03';
     await expect(guides).toContainText('In the FAQ, find “[IC03] C03” for this room.');
     await expect(link('Field guide & maps')).toHaveAttribute('href', /manual\/iron-city\/$/);
-    await expect(link('Switchmaster’s foldout field sheet (PDF)')).toHaveAttribute('href', /guides\/iron-city-field-sheet\.pdf$/);
+    await expect(guides.locator('[data-volume="wilderness"]')).toHaveCount(1);
+    await expect(link('Switchmaster’s foldout field sheet (PDF)')).toHaveAttribute('href',
+      /guides\/combined\/iron-city-field-sheet\.pdf$/);
     await checkGuideStops(page, guides);
     await page.setViewportSize({ width: 390, height: 844 });
     const room = await openResource(page, atlas);
@@ -274,7 +294,7 @@ test('the Exchange guide preserves both a pinned note and a live draft through t
     await expect(book.getByRole('heading', { name: 'Walk map · 3 of 12 visited' })).toBeVisible();
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
-    await expect(button('Field notebook')).toBeFocused();
+    await expect(button('Notebook')).toBeFocused();
     await page.setViewportSize({ width: 320, height: 700 });
     await activate(button('Guides'));
     await expect(atlas).toHaveAttribute('href', /manual\/iron-city\/#atlas\/C03$/);
@@ -288,7 +308,7 @@ test('the Exchange guide preserves both a pinned note and a live draft through t
     await expect(menu.getByRole('link', { name: 'Open this room in the field guide' })).toHaveAttribute('href', /#atlas\/C03$/);
     await page.keyboard.press('Escape');
     await expect(button('Game')).toBeFocused();
-    await activate(button('Field notebook'));
+    await activate(button('Notebook'));
     await expect(editor).toHaveValue(draft);
     await expect(notes).toContainText(pinned);
     expect(await page.evaluate(() => [location.href, history.length])).toEqual(original);

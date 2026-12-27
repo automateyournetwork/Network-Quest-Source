@@ -1,0 +1,78 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-plate {
+  container: plate / inline-size;
+  box-sizing: border-box;
+  flex: 1 0 100%;
+  margin-block: 1em .6em;
+  padding: .7em .9em .9em;
+  border: 1px solid #deb473;
+  border-radius: 7px;
+  color: #fff1cd;
+  background: #0a2226;
+}
+.nq-plate-example { display: block; margin-bottom: .3em; color: #a7e2d0; font-weight: bold; }
+.nq-plate h3 { margin: 0; font: bold 1.28em/1.2 Georgia, 'Times New Roman', serif; color: #ffd790; }
+.nq-plate p { margin: .4em 0 .7em; }
+.nq-plate-body { display: grid; gap: .8em 1.2em; }
+/* The square is reserved, so a late or missing file moves nothing. */
+.nq-plate-view {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 30em;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #1c4a48;
+}
+.nq-plate-view > :is(img, svg) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.nq-plate-view path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.nq-plate-under { stroke: #06191e; stroke-width: 8px; }
+.nq-plate-line { stroke: #ffdf8f; stroke-width: 3.5px; }
+.nq-plate-line[data-dashed] { stroke-dasharray: 9 8; }
+.nq-plate-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  width: max-content;
+  padding: .12em .5em .12em .14em;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffdf8f;
+  border-radius: 1em;
+  font: bold .88em/1.35 system-ui, sans-serif;
+  white-space: pre;
+  color: #fff6da;
+  background: #06191e;
+}
+.nq-plate-tag:not(:has(span)) { padding: 0; }
+.nq-plate-tag b { min-width: 1.4em; border-radius: 1em; text-align: center; color: #241803; background: #ffdf8f; }
+.nq-plate ol { margin: 0; padding-inline-start: 1.9em; }
+.nq-plate li { padding-block: .22em; }
+.nq-plate li::marker { font-weight: bold; color: #ffdf8f; }
+.nq-plate-address { display: inline-block; max-inline-size: 100%; overflow-wrap: normal; vertical-align: top; }
+@container plate (width >= 46em) {
+  .nq-plate-body { grid-template-columns: minmax(0, 30em) minmax(0, 1fr); align-items: center; }
+}
+/* Too narrow for words on the picture. Its numbers still match the list. */
+@container plate (width < 27em) {
+  .nq-plate-tag { padding: 0; border-width: 2px; }
+  .nq-plate-tag span { display: none; }
+}
+/* Large type on a small screen. Whole words come before frames and margins,
+   and the numbers stay inside the smallest plot. */
+@container plate (width < 15em) {
+  .nq-plate h3 { font-size: 1.05em; }
+  .nq-plate ol { padding-inline-start: 0; list-style-position: inside; }
+  .nq-plate-tag { font-size: min(.88em, 6.5cqi); }
+}
+@container frame (width < 15em) {
+  .nq-plate { padding-inline: 0; border-width: 1px 0; border-radius: 0; background: none; }
+  .nq-packet-console:has(.nq-plate) { padding-inline: .25em; }
+}
+@media (forced-colors: active) {
+  .nq-plate-under { stroke: Canvas; }
+  .nq-plate-line { stroke: CanvasText; }
+  .nq-plate-tag { border-color: CanvasText; }
+}

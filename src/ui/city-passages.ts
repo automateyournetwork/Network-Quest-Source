@@ -8,6 +8,7 @@ import { commandIcon } from './canopy-etching';
 
 export interface CityTravel {
   run: CityRun;
+  wildernessConnected?: boolean;
   epilogue?: CityEpilogue | null;
   walk: (roomId: string) => void;
   view: { mode: string };

@@ -1,0 +1,24 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-rune-legend .nq-rune {
+  display: inline-block;
+  position: relative;
+  margin-inline-end: .7em;
+  vertical-align: middle;
+  overflow: hidden;
+  width: 4em;
+  height: 3.5em;
+  border-radius: .3em;
+}
+.nq-rune img {
+  position: absolute;
+  max-width: none;
+  width: 400%;
+  height: 400%;
+  left: calc(var(--across) * -100%);
+  top: calc(var(--down) * -100%);
+}
+.nq-gate-reader .nq-rune-legend :is(th,td) { vertical-align: middle; }
+@container frame (width >= 52em) {
+  .nq-gate-reader .nq-rune-legend tr > * { width: 20%; }
+  .nq-gate-reader .nq-rune-legend tr > :nth-child(2) { width: 40%; }
+}

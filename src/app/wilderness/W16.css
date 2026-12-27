@@ -1,0 +1,74 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-concert {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 235cqh);
+  min-height: 27em;
+  height: 100%;
+  margin: auto;
+  text-align: center;
+  color: #fff4d4;
+  background: #102c2c;
+  font: 1em/1.2 Georgia,serif;
+}
+.nq-concert-art { position: absolute; inset: 0; z-index: -1; }
+.nq-concert-art svg { display: block; width: 100%; height: 100%; }
+.nq-concert[data-tree=ready] :is(.shared,.solo), .nq-concert[data-tree=shared] .solo,
+.nq-concert[data-tree=solo] .shared, .nq-concert[data-filed=true] .echo,
+.nq-concert[data-ticket=false] .renewed { display: none; }
+.nq-concert[data-stop=pimothy] .travellers { transform: translate(50px,-31px); }
+.nq-concert[data-stop=harmonium] .travellers { transform: translate(327px,-30px); }
+.nq-concert[data-stop=rupert] .travellers { transform: translate(-84px,-19px); }
+.nq-concert[data-stop=organ] .travellers { transform: translate(-98px,28px); }
+.nq-concert[data-stop=baton] .travellers { transform: translate(-39px,-21px); }
+.nq-concert[data-stop=shells] .travellers { transform: translate(657px,-69px); }
+.nq-concert header {
+  display: inline-block;
+  margin: .4em auto;
+  padding: .4em 1.15em;
+  max-width: 96%;
+  border: 1px solid #edbb73;
+  border-radius: 9px 2px;
+  background: linear-gradient(#65223b,#321630);
+  box-shadow: inset 0 0 0 2px #102224, 0 4px 8px #25151daa;
+}
+.nq-concert header h2 { margin: 0; font: bold 1.06em Georgia,serif; color: #ffe39c; }
+.nq-concert header p { margin: .15em 0 0; }
+.nq-game .nq-concert-actions button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  min-height: 46px;
+  max-width: 20%;
+  padding: .24em .8em;
+  color: #fff6d6;
+  font: bold 1em/1.15 Georgia,serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#662a44,#23172f);
+  border: 1px solid #ffd68e;
+  border-radius: 8px 2px;
+  box-shadow: inset 0 0 0 2px #142629, 0 3px 6px #170e24b8;
+}
+.nq-game .nq-concert-actions button:is(:focus-visible,:hover), .nq-game .nq-concert-actions [data-place=pimothy] {
+  color: #271c08;
+  background: linear-gradient(#fff2bf,#ffb15c);
+}
+.nq-game .nq-concert-actions button:focus-visible { outline: 3px solid #fff4b9; outline-offset: 3px; }
+.nq-concert-actions [data-place=pimothy] { left: 50%; top: 84%; }
+.nq-concert-actions [data-place=harmonium] { left: 74%; top: 85%; }
+.nq-concert-actions [data-place=rupert] { left: 24%; top: 41%; }
+.nq-concert-actions [data-place=organ] { left: 11%; top: 76%; }
+.nq-concert-actions [data-place=baton] { left: 32%; top: 59%; }
+.nq-concert-actions [data-place=shells] { left: 89%; top: 47%; }
+@container frame (width < 54em) {
+  .nq-concert { min-height: 100%; height: auto; padding-block-end: .6em; }
+  .nq-concert-art { position: static; }
+  .nq-concert-actions { display: grid; gap: .5em; margin: .35em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-concert-actions button { position: static; transform: none; max-width: 100%; }
+  .nq-game .nq-concert-actions [data-place=pimothy] { grid-column: 1/-1; }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 27em)) {
+  .nq-concert:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-concert-actions { order: -1; }
+}
+.nq-scenery > .nq-concert-actions { display: none; }

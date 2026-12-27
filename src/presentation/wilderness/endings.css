@@ -1,0 +1,67 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* The scenes of the W24 endings and debriefs. Every scene is text first. The
+   picture is decoration, and nothing here hides a word the record needs. */
+.nq-game .nq-ending-stage {
+  margin-block: .8em;
+  padding: .8em;
+  color: #fff0d0;
+  background: linear-gradient(#25465a, #0c2535);
+  border: 2px solid #f6c78a;
+  border-radius: .5em;
+  box-shadow: inset 0 0 0 2px #162332;
+  overflow-wrap: anywhere;
+  & .nq-ending-art { display: grid; gap: .4em; margin: 0 0 .8em; }
+  & .nq-ending-art svg { display: block; inline-size: 100%; max-block-size: 8em; border-radius: .35em; background: linear-gradient(#3b3a63, #e0875e 66%, #17384d 66%); }
+  & figcaption { font-size: .9em; font-style: italic; color: #ffdfaa; }
+  & .nq-ending-beats { display: grid; gap: .8em; margin: 0; padding: 0; list-style: none; }
+  & .nq-ending-beat { min-inline-size: 0; padding: .1em .2em; }
+  & .nq-ending-beat[hidden] { display: none; }
+  & .nq-ending-beat:focus-visible { outline: 3px solid #ffe29e; outline-offset: 3px; }
+  & .nq-ending-beat p { margin: .25em 0; }
+  & .nq-ending-line { font-size: 1.05em; }
+  & .nq-ending-score { margin-block: .8em; padding-block-start: .6em; border-block-start: 1px solid #cd9456; }
+  & .nq-ending-count { margin: .6em 0 .3em; color: #ffdfaa; }
+  & .nq-ending-controls, & .nq-ending-sound { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em; }
+  & .nq-ending-sound p { margin: 0; flex: 1 1 10em; }
+  & button {
+    min-block-size: 44px; min-inline-size: 44px; touch-action: manipulation; margin: 0;
+    color: #fff1ce; background: #183042; border: 1px solid #ffd692; font-weight: bold;
+  }
+  & button[hidden] { display: none; }
+  & .nq-ending-next { color: #231635; background: #ffdc98; }
+  & button:focus-visible { outline: 3px solid #fff8d5; outline-offset: 3px; }
+  /* The cover of the scene. These classes only color the drawing. */
+  & .sun { fill: #ffd08a; }
+  & .road { stroke: #ffe3a8; stroke-width: 3; stroke-linecap: round; }
+  & .road.gap { stroke-dasharray: 3 8; stroke: #c98d5f; }
+  & .road.grown { stroke: #9ee2c2; }
+  & .lamp { fill: #fff0a8; }
+  & .globe { fill: #1f6c7d; stroke: #ffe3a8; stroke-width: 2; }
+  & .meridian { fill: none; stroke: #bfe9ee; stroke-width: 1.5; }
+  & .orbit { fill: #ffd08a; }
+  & .chest { fill: #8a4c34; stroke: #ffe3a8; stroke-width: 2; }
+  & .lid { fill: #a45d3c; stroke: #ffe3a8; stroke-width: 2; }
+  & .seal { fill: #f2b84a; stroke: #fff0a8; stroke-width: 2; }
+}
+/* The scene fades in and the lamps breathe, only when motion is welcome.
+   The settings choice and the system choice both end it. */
+@media (prefers-reduced-motion: no-preference) {
+  .nq-game .nq-ending-stage[data-calm=false] {
+    & .nq-ending-beat { animation: nq-ending-in .6s ease-out; }
+    & .lamp, & .seal { animation: nq-ending-glow 3.2s ease-in-out infinite alternate; }
+    & .orbit.a { transform-origin: 120px 56px; animation: nq-ending-turn 9s linear infinite; }
+    & .orbit.b { transform-origin: 120px 56px; animation: nq-ending-turn 9s linear infinite reverse; }
+  }
+}
+@keyframes nq-ending-in { from { opacity: 0; transform: translateY(.4em); } }
+@keyframes nq-ending-glow { from { opacity: .55; } }
+@keyframes nq-ending-turn { to { transform: rotate(360deg); } }
+.nq-game .nq-ending-boundary {
+  margin-block: .8em;
+  padding: .6em .8em;
+  color: #fff0d0;
+  background: repeating-linear-gradient(135deg, #1b2c3a 0 .6em, #213a4c .6em 1.2em);
+  border: 2px dashed #f6c78a;
+  border-radius: .35em;
+  & p { margin: 0; font-weight: bold; }
+}

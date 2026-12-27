@@ -14,33 +14,49 @@ export interface Conflict extends Problem { readonly code: 'save-conflict'; read
 export interface EpisodeOwnership {
   readonly sku: 'NQ-EP01'; readonly storefront: 'web'; readonly currency: 'usd'; readonly unitAmount: 499; readonly owned: boolean;
 }
-export type CommerceSku = 'NQ-EP01' | 'NQ-EP02' | 'NQ-EP01-UPGRADE' | 'NQ-EP02-UPGRADE' | 'NQ-BUNDLE-EP01-EP02';
+export type CommerceSku = 'NQ-EP01' | 'NQ-EP02' | 'NQ-EP03' | 'NQ-EP01-UPGRADE' | 'NQ-EP02-UPGRADE' | 'NQ-BUNDLE-EP01-EP02';
 export interface CommerceOffer {
-  readonly sku: CommerceSku; readonly name: string; readonly episodes: readonly (1 | 2)[]; readonly unitAmount: number;
+  readonly sku: CommerceSku; readonly name: string; readonly episodes: readonly (1 | 2 | 3)[]; readonly unitAmount: number;
   readonly listAmount?: number; readonly savingsAmount?: number; readonly savingsPercent?: number;
   readonly owned: boolean; readonly offered: boolean;
 }
 export interface CommerceCatalog {
   readonly currency: 'usd'; readonly pricesIncludeTax: false; readonly supportContact: string;
-  readonly entitlements: { readonly episode1: boolean; readonly episode2: boolean };
+  readonly entitlements: { readonly episode1: boolean; readonly episode2: boolean; readonly episode3?: boolean };
   readonly offers: readonly CommerceOffer[];
 }
 const commerceRoutes: Readonly<Record<CommerceSku, string>> = Object.freeze({
-  'NQ-EP01': 'episode-1', 'NQ-EP02': 'episode-2', 'NQ-EP01-UPGRADE': 'episode-1-upgrade', 'NQ-EP02-UPGRADE': 'episode-2-upgrade', 'NQ-BUNDLE-EP01-EP02': 'bundle' });
-const commerceAmounts: Readonly<Record<CommerceSku, number>> = Object.freeze({ 'NQ-EP01': 499, 'NQ-EP02': 699, 'NQ-EP01-UPGRADE': 379, 'NQ-EP02-UPGRADE': 579, 'NQ-BUNDLE-EP01-EP02': 1078 });
+  'NQ-EP01': 'episode-1', 'NQ-EP02': 'episode-2', 'NQ-EP03': 'episode-3', 'NQ-EP01-UPGRADE': 'episode-1-upgrade', 'NQ-EP02-UPGRADE': 'episode-2-upgrade', 'NQ-BUNDLE-EP01-EP02': 'bundle' });
+const commerceAmounts: Readonly<Record<CommerceSku, number>> = Object.freeze({ 'NQ-EP01': 499, 'NQ-EP02': 699, 'NQ-EP03': 999, 'NQ-EP01-UPGRADE': 379, 'NQ-EP02-UPGRADE': 579, 'NQ-BUNDLE-EP01-EP02': 1078 });
+const commerceLevels: Readonly<Record<CommerceSku, readonly number[]>> = {
+  'NQ-EP01': [1], 'NQ-EP02': [2], 'NQ-EP03': [3], 'NQ-EP01-UPGRADE': [1], 'NQ-EP02-UPGRADE': [2], 'NQ-BUNDLE-EP01-EP02': [1, 2],
+};
 function validOffer(v: unknown): v is CommerceOffer {
   if (!record(v) || !text(v['sku'], 32) || !Object.hasOwn(commerceAmounts, v['sku'])) return false;
   const allowed = ['sku', 'name', 'episodes', 'unitAmount', 'owned', 'offered', 'listAmount', 'savingsAmount', 'savingsPercent'];
   if (Object.keys(v).some(key => !allowed.includes(key))) return false;
   const bundle = v['sku'] === 'NQ-BUNDLE-EP01-EP02';
-  if (!text(v['name'], 80, 1) || !Array.isArray(v['episodes']) || v['episodes'].length < 1 || v['episodes'].length > 2
-    || !v['episodes'].every(e => e === 1 || e === 2) || v['unitAmount'] !== commerceAmounts[v['sku'] as CommerceSku]
+  const episodes = commerceLevels[v['sku'] as CommerceSku];
+  if (!text(v['name'], 80, 1) || !Array.isArray(v['episodes']) || v['episodes'].length !== episodes.length
+    || !v['episodes'].every((e, index) => e === episodes[index]) || v['unitAmount'] !== commerceAmounts[v['sku'] as CommerceSku]
     || typeof v['owned'] !== 'boolean' || typeof v['offered'] !== 'boolean' || (v['owned'] && v['offered'])) return false;
   if (v['sku'] === 'NQ-EP02-UPGRADE' || v['sku'] === 'NQ-EP01-UPGRADE') {
     return v['listAmount'] === (v['sku'] === 'NQ-EP01-UPGRADE' ? 499 : 699) && v['savingsAmount'] === 120 && (!Object.hasOwn(v, 'savingsPercent') || Number.isSafeInteger(v['savingsPercent']));
   }
   if (!bundle) return !['listAmount', 'savingsAmount', 'savingsPercent'].some(key => Object.hasOwn(v, key));
   return v['listAmount'] === 1198 && v['savingsAmount'] === 120 && v['savingsPercent'] === 10;
+}
+// A legacy deployment may still offer only the first two levels. An incomplete
+// rollout or a contradictory price row must never confer Wilderness access.
+function validCatalog(v: unknown): v is CommerceCatalog {
+  if (!fields(v, ['currency', 'pricesIncludeTax', 'supportContact', 'entitlements', 'offers']) || v['currency'] !== 'usd'
+      || v['pricesIncludeTax'] !== false || !text(v['supportContact'], 120, 3)) return false;
+  const grants = v['entitlements'], offers = v['offers'];
+  if (!record(grants) || typeof grants['episode1'] !== 'boolean' || typeof grants['episode2'] !== 'boolean'
+      || !Array.isArray(offers) || !offers.every(validOffer) || new Set(offers.map(o => o.sku)).size !== offers.length) return false;
+  const third = offers.find(o => o.sku === 'NQ-EP03');
+  if (!third) return fields(grants, ['episode1', 'episode2']) && offers.length === 5;
+  return fields(grants, ['episode1', 'episode2', 'episode3']) && offers.length === 6 && grants['episode3'] === third.owned;
 }
 export type EpisodeCheckout = { readonly status: 'owned' } | { readonly status: 'checkout'; readonly url: string };
 export interface AuthorizationStart { readonly authorizationUrl: string; readonly expiresAt: string }
@@ -217,7 +233,15 @@ export class GameApi {
   private readonly fetcher: typeof globalThis.fetch;
   private readonly timeoutMs: number;
   private acceptsCampaign = false;
+  private acceptsWilderness = false;
   get supportsCampaignWrites(): boolean { return this.acceptsCampaign; }
+  /** True only after a save read in which the service also advertised the three-realm writer (`X-Wilderness-Writes: 1`).
+   * The issued service never sends it, so this stays false for every ordinary Level 1 and Level 2 player. */
+  get supportsWildernessSlot(): boolean { return this.acceptsWilderness; }
+  private readCapability(campaign: string | null, wilderness: string | null) {
+    this.acceptsCampaign = campaign === '2';
+    this.acceptsWilderness = campaign === '2' && wilderness === '1';
+  }
   private readonly saveGenerationHeaders: Record<string, string>;
   private epoch = 0;
   private sessionRead = 0;
@@ -279,13 +303,8 @@ export class GameApi {
   }
   getCommerceCatalog(): Promise<ApiResult<CommerceCatalog>> {
     if (this.current?.state !== 'authenticated') return Promise.resolve(failure('session-required'));
-    return this.request('/commerce/catalog', 'GET', [200], v =>
-      fields(v, ['currency', 'pricesIncludeTax', 'supportContact', 'entitlements', 'offers']) && v['currency'] === 'usd' && v['pricesIncludeTax'] === false
-      && text(v['supportContact'], 120, 3)
-      && fields(v['entitlements'], ['episode1', 'episode2']) && typeof v['entitlements']['episode1'] === 'boolean'
-      && typeof v['entitlements']['episode2'] === 'boolean' && Array.isArray(v['offers']) && v['offers'].length === 5
-      && v['offers'].every(validOffer) && new Set(v['offers'].map(o => o['sku'])).size === 5,
-    [400, 401, 403, 429, 503], { 'X-CSRF-Token': this.current.csrfToken });
+    return this.request('/commerce/catalog', 'GET', [200], validCatalog,
+    [400, 401, 403, 429, 503], { 'X-CSRF-Token': this.current.csrfToken, 'X-Quest-Levels': '3' });
   }
   startEpisodeCheckout(): Promise<ApiResult<EpisodeCheckout>> { return this.startCheckout('NQ-EP01'); }
   startCheckout(sku: CommerceSku): Promise<ApiResult<EpisodeCheckout>> {
@@ -319,7 +338,8 @@ export class GameApi {
     const result = await this.request<Stored>('/save', 'GET', [200], v => record(v) && summary(v['summary'])
       && ((fields(v, ['summary', 'snapshot']) && record(v['snapshot']))
         || (fields(v, ['summary', 'parts']) && campaignManifest(v['parts'])
-          && (v['summary'] as SaveSummary).saveSchemaVersion === 2 && (v['summary'] as SaveSummary).contentVersion === '2.0.0')),
+          && (((v['summary'] as SaveSummary).saveSchemaVersion === 2 && (v['summary'] as SaveSummary).contentVersion === '2.0.0')
+            || ((v['summary'] as SaveSummary).saveSchemaVersion === 3 && (v['summary'] as SaveSummary).contentVersion === '3.0.0')))),
       [401, 403, 404, 409, 503], headers, undefined, true);
     if (!result.ok) return result;
     if (!this.isCurrent(result.generation)) return failure('stale');
@@ -382,7 +402,7 @@ export class GameApi {
       || !(input.precondition.header === 'If-Match' ? saveTag.test(input.precondition.value) : input.precondition.header === 'If-None-Match' && input.precondition.value === '*')) return failure('invalid-request');
     let raw: string;
     try { raw = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(input.bodyBytes);
-      if (input.bodyBytes.byteLength > SAVE_BODY_BYTES && JSON.parse(raw)?.saveSchemaVersion !== 2) return failure('invalid-request');
+      if (input.bodyBytes.byteLength > SAVE_BODY_BYTES && ![2, 3].includes(JSON.parse(raw)?.saveSchemaVersion)) return failure('invalid-request');
     } catch { return failure('invalid-request'); }
     const request = Object.freeze({ bodyBytes: Object.freeze(Array.from(input.bodyBytes)), requestId: input.requestId, mode: input.mode,
       precondition: Object.freeze({ header: input.precondition.header, value: input.precondition.value }), confirmAdventureReplacement: input.confirmAdventureReplacement, clientGeneration: this.capture() });
@@ -417,7 +437,7 @@ export class GameApi {
 
   /** Called only by a confirmed decision. Submit cited observations and their current context.
    * Personal notes, retired journals and unrelated trace history stay in the adventure. */
-  cityChoice(action: 'IC-B1' | 'IC-B2' | 'replay', operationId: string, campaign: CampaignState) {
+  cityChoice(action: 'IC-B1' | 'IC-B2' | 'replay', operationId: string, campaign: CampaignState, expeditionRevision?: number) {
     const run = campaign.episodes.spec002.activeRun;
     type Receipt = { operationId: string; adventureId: string; runId: string; action: typeof action; nextRunId: string | null; current: boolean };
     let body: string;
@@ -441,7 +461,20 @@ export class GameApi {
       && v['operationId'] === operationId && v['runId'] === run.runId && typeof v['adventureId'] === 'string'
       && v['adventureId'].toLowerCase() === campaign.adventureId.toLowerCase() && v['action'] === action && typeof v['current'] === 'boolean'
       && (action === 'replay' ? typeof v['nextRunId'] === 'string' && uuid.test(v['nextRunId']) : v['nextRunId'] === null),
-      [400,401,403,409,413,422,429,503], { 'Idempotency-Key': operationId }, body, true);
+      [400,401,403,409,413,422,429,503], { 'Idempotency-Key': operationId,
+        ...(expeditionRevision !== undefined && { 'If-Match': '"save-' + expeditionRevision + '"' }) }, body, true);
+  }
+  /** Three-realm decision overlay (Level 3 account saving). Only a service that advertises the writer answers. */
+  getWildernessDecisions(): Promise<ApiResult<ObjectValue>> {
+    return this.mutate('/wilderness/decisions', 'GET', [200], v => record(v) && Array.isArray(v['changes']),
+      [401, 403, 404, 409, 422, 503], {}, undefined, true);
+  }
+  /** One confirmed Level 3 account decision: an accord, a verdict or a replay. The body is built by the decision itself. */
+  wildernessOperation(route: 'choice' | 'replay', operationId: string, body: string): Promise<ApiResult<ObjectValue>> {
+    if (!uuid.test(operationId) || (route !== 'choice' && route !== 'replay')) return Promise.resolve(failure('invalid-request'));
+    if (new TextEncoder().encode(body).length > SAVE_BODY_BYTES) return Promise.resolve(failure('body-too-large'));
+    return this.mutate('/wilderness/' + route, 'POST', [200], v => record(v) && typeof v['operationId'] === 'string',
+      [400, 401, 403, 409, 413, 422, 429, 503], { 'Idempotency-Key': operationId }, body, true);
   }
   patchPreferences(patch: Partial<PreferencesValues>, etag: string): Promise<ApiResult<Preferences>> {
     if (!preferencesPatch(patch) || !prefsTag.test(etag)) return Promise.resolve(failure('invalid-request'));
@@ -517,7 +550,7 @@ export class GameApi {
         if (errors.includes(response.status)) {
           if (!problem(data, route === '/save' && response.status === 412)) return failure('invalid-response');
           if (route === '/save' && method === 'GET' && response.status === 404 && (data as Problem).code === 'save-not-found') {
-            this.acceptsCampaign = response.headers.get('X-Campaign-Writes') === '2';
+            this.readCapability(response.headers.get('X-Campaign-Writes'), response.headers.get('X-Wilderness-Writes'));
           }
           return { ok: false, kind: 'http', status: response.status, problem: freeze(data as Problem), ...retryMetadata };
         }
@@ -532,7 +565,7 @@ export class GameApi {
           }
           if (!etag || etag !== expected) return failure('invalid-response');
         }
-        if (saveRead) this.acceptsCampaign = response.headers.get('X-Campaign-Writes') === '2';
+        if (saveRead) this.readCapability(response.headers.get('X-Campaign-Writes'), response.headers.get('X-Wilderness-Writes'));
         return { ok: true, data: freeze(data as T), generation, status: response.status, ...retryMetadata,
           ...(saveRead && response.headers.get('X-City-Reconciliation') === 'required' && { cityReconciliationRequired: true,
             ...(positive(Number(response.headers.get('X-City-Epoch'))) && { cityEpoch: Number(response.headers.get('X-City-Epoch')) }) }),

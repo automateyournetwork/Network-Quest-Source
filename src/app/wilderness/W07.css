@@ -1,0 +1,72 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-creek {
+  position: relative;
+  width: min(100%, 234cqh);
+  height: 100%;
+  min-height: 27em;
+  margin: auto;
+  background: #0b2830;
+  color: #fff4d1;
+  text-align: center;
+  font: 1em/1.25 Georgia,serif;
+  isolation: isolate;
+}
+.nq-creek-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nq-creek-art { position: absolute; inset: 0; z-index: -1; }
+.nq-creek-art svg { display: block; width: 100%; height: 100%; }
+.nq-creek[data-sunk=true] .floating, .nq-creek[data-sunk=false] .submerged { display: none; }
+.nq-creek header {
+  display: inline-block;
+  margin: .45em auto;
+  max-width: 96%;
+  padding: .42em 1.4em;
+  background: linear-gradient(#1e484a,#092830);
+  border: 1px solid #e9b468;
+  border-radius: .35em;
+  box-shadow: inset 0 0 0 2px #071c23, 0 3px 9px #45211e91;
+}
+.nq-creek header h2 { color: #ffdf9a; font: bold 1.02em/1.15 Georgia,serif; margin: 0; }
+.nq-creek header p { font-weight: bold; margin: .14em 0 0; }
+.nq-game .nq-creek-actions button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  max-width: 21%;
+  min-height: 46px;
+  padding: .28em .85em;
+  font: bold 1em/1.15 Georgia,serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  border: 1px solid #ffca72;
+  color: #fff2d3;
+  background: linear-gradient(#184b4f,#082629);
+  box-shadow: inset 0 0 0 2px #0e222b, 0 3px 6px #120e21a0;
+  border-radius: .32em;
+}
+.nq-game .nq-creek-actions button:is(:focus-visible,:hover), .nq-game .nq-creek-actions [data-place=frog] {
+  color: #241209; background: linear-gradient(#fff5cd,#ffb362);
+}
+.nq-game .nq-creek-actions button:focus-visible { outline: 3px solid #ffedb2; outline-offset: 3px; }
+.nq-creek-actions [data-place=frog] { left: 50%; top: 88%; }
+.nq-creek-actions [data-place=paddle] { left: 22%; top: 48%; }
+.nq-creek-actions [data-place=buoy] { left: 85%; top: 86%; }
+.nq-creek-actions [data-place=boat] { left: 16%; top: 86%; }
+.nq-creek-actions [data-place=count] { left: 87%; top: 39%; }
+@container frame (width < 54em) {
+  .nq-creek { min-height: 100%; height: auto; padding-block-end: .6em; }
+  .nq-creek-art { position: static; }
+  .nq-creek-actions { display: grid; gap: .5em; margin: .35em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-creek-actions button { position: static; transform: none; max-width: 100%; }
+  .nq-game .nq-creek-actions [data-place=frog] { grid-column: 1/-1; }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 27em)) {
+  .nq-creek:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-creek-actions { order: -1; }
+}
+
+.nq-scenery > .nq-creek-actions { display: none; }

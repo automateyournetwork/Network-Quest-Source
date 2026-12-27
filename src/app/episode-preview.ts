@@ -17,8 +17,9 @@ export type EpisodePreviewOptions = { readonly edition: 'steam'; readonly steam:
   readonly commercialLaunch?: boolean;
   readonly ownsEpisode?: () => boolean;
   readonly ownsLevelTwo?: () => boolean;
+  readonly ownsLevelThree?: () => boolean;
   readonly mountOffer?: (host: HTMLElement, api: GameApi | null, signIn: (provider: 'google' | 'github') => void,
-    canAccessAccount: (background: boolean) => boolean) => void;
+    canAccessAccount: (background: boolean) => boolean, layout?: 'menu' | 'visit') => void | (() => void);
   readonly sessionChanged?: (api: GameApi | null) => void;
 };
 

@@ -1,13 +1,32 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import type { ManualChapter } from './chapters';
-import { index, node } from './reference';
-import { roomAddress, roomAtHash, type Volume } from './room-address';
+import { wildernessGuide } from './edition';
+import { bookLink, index, node } from './reference';
+import { roomAddress, roomAtHash, type EarlierVolume, type Volume } from './room-address';
 
 type Atlas = { element: HTMLElement; selectRoom(id: string): void; focusRoom(): void };
+/** A volume with its own rooms and with places inside its chapters. */
+export type Bookmarks = {
+  readonly atlasTitle: string;
+  roomAddress(id: string): { readonly code: string; readonly hash: string } | undefined;
+  roomAtHash(hash: string): string | undefined;
+  /** The chapter that prints an element with this ID. */
+  chapterOf(place: string): string | undefined;
+};
 type CreateAtlas = (initial: string, onRoomChange: (id: string) => void) => Atlas;
 
+const earlier = (volume: EarlierVolume): Bookmarks => ({
+  atlasTitle: index[volume].find(([id]) => id === 'atlas')![1],
+  roomAddress, roomAtHash: hash => roomAtHash(hash, volume), chapterOf: () => undefined,
+});
+
+export function bindReader(volume: EarlierVolume, firstRoom: string, makeAtlas: CreateAtlas,
+  manuscript: readonly (ManualChapter | 'atlas')[]): void;
+export function bindReader(volume: 'wilderness', firstRoom: string, makeAtlas: CreateAtlas,
+  manuscript: readonly (ManualChapter | 'atlas')[], bookmarks: Bookmarks): void;
 export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateAtlas,
-  manuscript: readonly (ManualChapter | 'atlas')[]) {
+  manuscript: readonly (ManualChapter | 'atlas')[], bookmarks = earlier(volume as EarlierVolume)) {
+  const { atlasTitle, roomAddress, roomAtHash, chapterOf } = bookmarks;
   const book = document.querySelector<HTMLElement>('#book')!;
   const cover = book.querySelector<HTMLElement>('.title-spread')!;
   // This native target is only used while reading the static front matter.
@@ -28,7 +47,6 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
   const progress = document.querySelector<HTMLElement>('#page-status')!;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const print = matchMedia('print');
-  const atlasTitle = index[volume].find(([id]) => id === 'atlas')![1];
   const pages: ManualChapter[] = [
     { id: 'title', title: 'Title spread', section: 'Front matter', render: () => cover },
     ...manuscript.map(page => page === 'atlas' ? {
@@ -43,6 +61,8 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
   let atlas: Atlas | undefined;
   let atlasRoom = firstRoom;
   let selected = 0;
+  /** An ID inside the selected chapter, or empty for its title. */
+  let place = '';
   let continuous = false;
   let restorePrint: (() => void) | undefined;
   let stopTurn: (() => void) | undefined;
@@ -102,11 +122,12 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
   }
   function refreshToolbar() {
     // Retry can appear after landing. Scroll anchoring then changes scrollY
-    // while leaving the room title at the old margin. Only correct that
+    // while leaving a bookmarked heading at the old margin. Only fix that
     // landing, never a chapter the reader has since scrolled or left.
     const title = document.activeElement;
-    const landing = selected === atlasIndex && currentURL === location.href && !restorePrint && !print.matches
-      && title instanceof HTMLElement && title.classList.contains('atlas-room-name')
+    const landing = currentURL === location.href && !restorePrint && !print.matches
+      && title instanceof HTMLElement
+      && ((selected === atlasIndex && title.classList.contains('atlas-room-name')) || (place !== '' && title.id === place))
       && Math.abs(title.getBoundingClientRect().top - parseFloat(getComputedStyle(title).scrollMarginTop)) <= 1.5;
     measureToolbar();
     if (landing && title.getBoundingClientRect().top < toolbar.getBoundingClientRect().bottom) {
@@ -118,7 +139,13 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
 
   function focusReadingPosition() {
     const sticky = measureToolbar();
-    if (atlas && roomAtHash(location.hash, volume)) atlas.focusRoom();
+    const spot = place ? document.getElementById(place) : null;
+    if (spot) {
+      spot.tabIndex = -1;
+      spot.style.scrollMarginTop = 'max(.5rem, var(--toolbar-space, 0px))';
+      spot.focus({ preventScroll: true });
+      spot.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else if (atlas && roomAtHash(location.hash)) atlas.focusRoom();
     else {
       const heading = selected ? document.getElementById('heading-' + pages[selected]!.id)! : cover.querySelector('h1')!;
       heading.focus({ preventScroll: true });
@@ -137,6 +164,7 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
   function visitRoom(id: string) {
     cancelPending();
     atlasRoom = id;
+    place = '';
     remember(roomAddress(id)!.hash);
     selected = atlasIndex;
     markPosition();
@@ -162,12 +190,13 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
     }
   }
 
-  function navigate(folio: number, room?: string) {
+  function navigate(folio: number, room?: string, spot = '') {
     const page = pages[folio];
     if (!page) return;
     if (room) atlasRoom = room;
+    place = spot;
     const precise = folio === atlasIndex && (room || atlasRoom !== firstRoom);
-    remember(precise ? roomAddress(atlasRoom)!.hash : '#' + page.id);
+    remember(precise ? roomAddress(atlasRoom)!.hash : '#' + (spot || page.id));
     show(folio, true, true);
   }
 
@@ -175,10 +204,15 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
     if (!initial && location.href === currentURL) return;
     if (contents.open) contents.close();
     const hash = location.hash;
-    const room = roomAtHash(hash, volume);
+    const room = roomAtHash(hash);
     let folio = byId.get(room ? 'atlas' : hash.slice(1) || 'title');
+    place = '';
     if (folio === undefined) {
-      const fallback = volume === 'iron-city' ? 'volumes' : hash.startsWith('#atlas/') ? 'atlas' : 'title';
+      folio = byId.get(chapterOf(hash.slice(1)) ?? '');
+      if (folio !== undefined) place = hash.slice(1);
+    }
+    if (folio === undefined) {
+      const fallback = volume !== 'underworld' ? 'volumes' : hash.startsWith('#atlas/') ? 'atlas' : 'title';
       folio = byId.get(fallback)!;
       history.replaceState(null, '', '#' + fallback);
     }
@@ -237,12 +271,13 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
     const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
     if (!(link instanceof HTMLAnchorElement) || event.defaultPrevented || event.metaKey || event.ctrlKey
       || event.shiftKey || event.altKey || event.button !== 0) return;
-    const room = roomAtHash(link.hash, volume);
-    const folio = room ? atlasIndex : byId.get(link.hash.slice(1));
+    const room = roomAtHash(link.hash);
+    const id = link.hash.slice(1), page = byId.get(id);
+    const folio = room ? atlasIndex : page ?? byId.get(chapterOf(id) ?? '');
     if (folio === undefined) return;
     event.preventDefault();
     if (contents.open) contents.close();
-    navigate(folio, room);
+    navigate(folio, room, room || page !== undefined ? '' : id);
   });
   // A wrapped link may otherwise be only partly visible at the edge of the
   // scrolling dialog or beneath the sticky toolbar when tabbing backwards.
@@ -269,8 +304,27 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
   motion.addEventListener('change', () => { if (motion.matches) cancelPending(); });
   window.addEventListener('popstate', () => readAddress());
   window.addEventListener('hashchange', () => readAddress());
-  window.addEventListener('pagehide', cancelPending);
-  window.addEventListener('pageshow', event => { if (event.persisted) focusReadingPosition(); });
+  let savedFocus: Element | null = null;
+  window.addEventListener('pagehide', () => {
+    savedFocus = document.activeElement;
+    cancelPending();
+  });
+  window.addEventListener('pageshow', event => {
+    // A history reload can drop the bookmark's focus just after pageshow.
+    // A cached page can instead retain the link the reader left from.
+    const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (!event.persisted && entry?.type !== 'back_forward') return;
+    const target = event.persisted ? savedFocus : document.activeElement;
+    savedFocus = null;
+    if (!(target instanceof HTMLElement) || target === document.body) return;
+    const serial = navigation;
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body && target.isConnected && serial === navigation
+        && location.href === currentURL && !restorePrint && !print.matches) {
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
   window.addEventListener('beforeprint', () => {
     if (restorePrint) return;
     cancelPending();
@@ -317,14 +371,21 @@ export function bindReader(volume: Volume, firstRoom: string, makeAtlas: CreateA
       }
       if (folio !== selected) {
         selected = folio;
+        place = '';
         history.replaceState(null, '', folio === atlasIndex ? roomAddress(atlasRoom)!.hash : '#' + pages[folio]!.id);
         currentURL = location.href;
         markPosition();
       }
     });
   }, { passive: true });
-  document.querySelector('#reading-position')!.textContent = volume === 'iron-city'
-    ? 'Volume II  /  The Data Link Layer' : 'Volume I  /  The Physical Layer';
+  document.querySelector('#reading-position')!.textContent = wildernessGuide && volume === 'wilderness'
+    ? 'Volume III  /  The Network Layer' : volume === 'iron-city'
+      ? 'Volume II  /  The Data Link Layer' : 'Volume I  /  The Physical Layer';
+  if (wildernessGuide && volume !== 'wilderness') {
+    const link = bookLink((volume === 'iron-city' ? '../' : '') + 'wilderness/', 'Volume III · Wilderness');
+    link.className = 'volume-link';
+    document.querySelector('.masthead nav a:nth-child(2)')!.after(link);
+  }
   document.body.classList.remove('closed');
   toolbar.hidden = false;
   readAddress(true);

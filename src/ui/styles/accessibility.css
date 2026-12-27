@@ -1,4 +1,11 @@
 /* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-game .nq-reading-space {
+  position:absolute; top:0; left:0; width:1px; height:1px;
+  white-space:pre; clip-path:inset(50%); overflow:hidden; pointer-events:none;
+}
+/* Orca trims ordinary spaces between a table's caption, headers and first
+ * value. Use a word break without changing the copyable data or column widths. */
+.nq-game .nq-guest-reader :is(th, caption)::after { content:'\200b'; }
 .nq-game .nq-presentation-settings {
   min-inline-size: 0;
   display: flex;

@@ -1,0 +1,129 @@
+{
+  "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+  "W01": {
+    "register": {
+      "title": "The messenger’s register",
+      "method": "Look at the NQ letter, then Use it. Who wrote it? Who takes the first envelope when the letter must leave town?",
+      "worked": "The messenger lives on {near}. Compare the first three numbers of {destination} with that /24. The letter needs a gateway to get out.",
+      "answer": "Choose {source} for Sender IP and {gateway} for Local gateway IP. Hand the letter to Gary. He receives the first envelope."
+    },
+    "seal": {
+      "title": "The Seal’s next hop",
+      "method": "Talk to the ARP Seal about the distant host. When the beach chair comes out, ask Gary which neighbour is one hop closer. Use the Seal for that neighbour.",
+      "worked": "On {far} the two host addresses end in .1 and .2. Gary owns {local}. The Seal can ask the other host on this link for its MAC.",
+      "answer": "After the Seal refuses {destination}, Use the ARP Seal and choose {nextHop} on {port}. Gary’s route sends the next envelope there. The letter is still addressed to {destination}."
+    },
+    "arrival": {
+      "title": "The old wax seal",
+      "method": "Use the NQ letter again. Picture the envelope as it reached Gary. Which face of the gate was looking at the messenger?",
+      "worked": "The messenger sent from {oldSource}. That is the old source MAC. Find the other mark on the city side of Gary’s counter.",
+      "answer": "Choose {oldDestination} as the arriving destination MAC. Gary’s city interface was the local receiver."
+    },
+    "departure": {
+      "title": "Annie’s new envelope",
+      "method": "Annie needs two fresh marks. Find the neighbour who accepts this frame and the interface Gary sends from.",
+      "worked": "The Seal matched {nextHop} to {newDestination}. That gives Annie the destination. Look for Gary’s own mark on {port} for the source.",
+      "answer": "Set the departing destination MAC to {newDestination} and the departing source MAC to {newSource}. These two neighbours share Gary’s outgoing link."
+    },
+    "endpoints": {
+      "title": "Inside the letter",
+      "method": "Read the addresses inside the envelope. Gary forwards this packet without address translation. Who wrote the letter, and who is meant to read it?",
+      "worked": "Gary has a new neighbour on the outgoing link, but the original writer at {source} still appears as the source IP. Trace the same letter to its intended reader.",
+      "answer": "Keep {source} as the departing source IP and {destination} as the departing destination IP. The next hop only gets the new local envelope."
+    },
+    "ttl": {
+      "title": "One hop off the clock",
+      "method": "Count the routers that forward the packet here. The Seal’s ARP exchange uses separate frames and costs the letter no hops.",
+      "worked": "Gary forwards once. Start with the arriving time to live of {before} and subtract one for his hop.",
+      "answer": "Choose {after} for departing TTL. Seal and send to test the prediction. A send here can establish one hop. Distant delivery still needs evidence."
+    }
+  },
+  "W02": {
+    "fences": {
+      "title": "The folding fence",
+      "method": "Use the folding fence. Try giving the largest family half the valley, then halve the free land again. Move whole plots until no family shares ground.",
+      "worked": "For 100 Badger cottages, a /25 gives 128 addresses. Reserve the first and last, leaving 126 homes. A /26 for the Herons starts on a multiple of 64 outside that half.",
+      "answer": "One working layout\nBadgers {Badgers}\nHerons {Herons}\nVoles {Voles}\nWrens {Wrens}\nBridge {Bridge}\nUse the plot controls or type each network, then Raise fences."
+    },
+    "quilt": {
+      "title": "The fallow quilt",
+      "method": "Use the fallow quilt. The farms leave a single strip of sixteen squares. Cross out every square inside the bridge fence before marking unused pairs.",
+      "worked": "The bridge takes {size} addresses in {bridge}, including any reserved ones. Subtract {size} from 16 to find how many squares the quilt must cover.",
+      "answer": "For this survey, enter {unused} in Unused prefixes. Then Lay the quilt. You can also mark the pairs that cover exactly the same land."
+    },
+    "full": {
+      "title": "The fallow quilt",
+      "method": "Check the size of the last strip against the whole bridge fence. Maskwell can put the quilt away if every square belongs to someone.",
+      "worked": "The four farms take 128 + 64 + 32 + 16 addresses. A /28 bridge takes sixteen more, bringing the total to all 256.",
+      "answer": "Use Clear marks, leave Unused prefixes empty and Lay the quilt. Your bridge at {bridge} occupies the entire last field."
+    },
+    "cottage": {
+      "title": "A cottage for the {family}",
+      "method": "Use the cottage weathercock. The first address names this farm and the last carries its directed broadcast. Pick a home between them.",
+      "worked": "The {family} fence at {farm} starts at {base} and spans {size} addresses. Add one to the base for the first cottage. Add {offset} instead to find the rooster’s call.",
+      "answer": "With {family} selected, enter {host} for Cottage address and {broadcast} for Directed broadcast. Any home from {host} through {lastHost} works here."
+    },
+    "bridge": {
+      "title": "Two boots on the footbridge",
+      "method": "Use the footbridge. Maskwell is testing the first pair as its own point-to-point /31. Set aside the farm rule about reserving two addresses.",
+      "worked": "Start at the low end of {bridge}. Its first two addresses form {pair}. A /31 gives exactly two places, one for each bank.",
+      "answer": "Choose {west} and {east} together as endpoints and None for directed broadcast. Both addresses belong to the two ends of this point-to-point /31."
+    }
+  },
+  "W05": {
+    "ada": {
+      "title": "Lady Ada’s ledger",
+      "method": "Use Longshot’s desk. Read Ribbit’s three claims to the same /24. Compare how much Ada trusts each source before picking a road for a packet.",
+      "worked": "In this Hall, a smaller administrative distance wins between sources of the same prefix. eBGP at 20 beats OSPF at 110. Now compare the static claim.",
+      "answer": "Choose Static via {nextHop} with AD 1 and Lowest AD for the same prefix. Ada has settled only the /24."
+    },
+    "eels": {
+      "title": "Metrick’s two roads",
+      "method": "Compare costs only among these OSPF roads in the same class. Check how many places R5 has, then follow the mark for one pair of hosts.",
+      "worked": "Both roads cost 20 and the table has two places. The Eels mark a source and destination together. A second letter between those same hosts keeps the mark while the table stays still.",
+      "answer": "Keep both .10 and .26. Choose Equal costs in one OSPF class, then Keep the same path for the same pair with the table unchanged."
+    },
+    "adjacency": {
+      "title": "Recursey and the rack",
+      "method": "Follow the static road to its next hop. Find the connected block containing that neighbour and match its address on Annie’s envelope rack.",
+      "worked": "Each /30 covers four consecutive addresses. Count in fours from .0 to find the block that includes the neighbour at {nextHop}.",
+      "answer": "Choose connected link {connected} and envelope {envelope} for {nextHop} on {port}. The local frame goes to this neighbour."
+    },
+    "pair": {
+      "title": "The Eels’ mark · Send {number}",
+      "method": "Check which installed prefixes include the destination. Take the longest match, then read the Eels’ mark for these two hosts together.",
+      "worked": "The /25 spans .0 through .127. That includes {destination}. The static /24 covers it too, but its lower distance settled only which /24 to install.",
+      "answer": "For {source} to {destination}, choose OSPF /25 via {nextHop} and The /25 is the longest installed match. This is the marked path for this pair here."
+    },
+    "outer": {
+      "title": "The far side · Send {number}",
+      "method": "Trace the ink barrel’s destination through Fibber’s installed map. Keep only prefixes that cover it before comparing their lengths.",
+      "worked": "The /25 runs out at .127. The barrel is headed to {destination}. Check the wider /24 before you try the default.",
+      "answer": "Choose Static /24 via {nextHop} and Outside the /25, still inside the /24. The /24 covers .200 and is more specific than the default."
+    },
+    "away": {
+      "title": "The postcard · Send {number}",
+      "method": "Check the first numbers on the postcard against both valley routes. Look in the installed map for a road that can take every IPv4 destination.",
+      "worked": "The postcard to {destination} starts with 192.0.2. Neither 198.51.100 block nor any connected 203.0.113 link includes it.",
+      "answer": "Choose Static /0 via {nextHop} and Only the default matches. A local send on this road still leaves the distant delivery unverified."
+    },
+    "practice": {
+      "title": "Metrick’s cost 21 retest",
+      "method": "The tree changed one cost, so check which OSPF roads still qualify for the /25. Pick Annie’s envelope for the remaining neighbour.",
+      "worked": "The path via .10 now costs 21. Compare it with 20 via .26 in the same OSPF class. The old pair mark belonged to the earlier map.",
+      "answer": "Choose OSPF /25 via {nextHop}, Lower OSPF cost for the same /25 and envelope {envelope}. This is a separate practice run."
+    },
+    "courier": {
+      "title": "The Last Courier’s envelope",
+      "method": "Help the courier prepare before releasing the letter. Find the longest installed match and read the Eels’ mark for both hosts. Then match the neighbour on Annie’s rack.",
+      "worked": "The /25 covers {destination}. Look up the pair from {source} to that destination, then match its next hop with the address printed on an envelope.",
+      "answer": "Choose OSPF /25 via {nextHop}, The /25 is the longest installed match and envelope {envelope}. Prepare the courier’s envelope before releasing the letter."
+    },
+    "release": {
+      "title": "The Last Courier’s latch",
+      "method": "Annie can lay out the envelope while the letter stays at Longshot’s desk. Check both the route and the local neighbour before lifting the latch.",
+      "worked": "The prepared /25 uses {nextHop}. Envelope {envelope} carries that neighbour’s MAC on {port}. The courier still needs permission to leave.",
+      "answer": "Choose Release the Last Courier at the desk. Check the local send on {port}. That hop leaves the city’s missing span and distant delivery unverified."
+    }
+  }
+}

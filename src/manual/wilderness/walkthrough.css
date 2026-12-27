@@ -1,0 +1,48 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* Load after manuscript.css. Only the walkthrough's own pages are styled. */
+.walk-notes b {
+  color: var(--notes-emphasis);
+  font-weight: 700;
+}
+.walk-notes ol {
+  max-width: 72ch;
+  margin: .6rem 0 1.15rem;
+  padding-inline-start: 1.7em;
+}
+.walk-notes li {
+  margin: 0 0 .6em;
+  padding-inline-start: .2em;
+}
+.walk-notes li::marker {
+  color: var(--notes-emphasis);
+  font-weight: 700;
+}
+.walk-notes :is(h2, h3, ol, dl > div) {
+  scroll-margin-block-start: max(6rem, var(--toolbar-space, 0px));
+}
+
+@container desk (width < 22rem) {
+  .walk-notes :is(h2, h3) {
+    font-size: 1.15em;
+  }
+  .walk-notes ol {
+    padding-inline-start: 1.4em;
+  }
+}
+
+@media print {
+  .walk-notes ol {
+    max-width: none;
+    margin: 0 0 .52em;
+  }
+  .walk-notes li {
+    margin: 0 0 .3em;
+  }
+  .walk-notes :is(li, dl > div) {
+    break-inside: avoid;
+  }
+  .walk-notes :is(h2, h3) {
+    margin: 1em 0 .3em;
+    break-after: avoid;
+  }
+}

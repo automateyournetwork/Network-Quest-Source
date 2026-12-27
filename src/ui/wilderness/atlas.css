@@ -1,0 +1,108 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-atlas-book {
+  container: greatatlas / inline-size;
+  --ink:#352411;
+  --paper:#f7e8c5;
+  --pine:#173f3d;
+  --gilt:#ffda91;
+  --line:#af8a54;
+  --type:Georgia, 'Times New Roman', serif;
+  font:inherit;
+  line-height:1.45;
+  min-width:0;
+  overflow-wrap:anywhere;
+  color:#fff2d9;
+  background:repeating-linear-gradient(121deg,#baf9df08 0 1px,transparent 1px 5px), #102e30;
+  padding:clamp(.55em, 1.6vw, 1.3em);
+  border:4px double #bf985c;
+  border-radius:8px;
+  & *, & *::before { box-sizing:border-box; min-width:0; }
+  & [hidden], & .nq-atlas-notice:empty { display:none; }
+  & header { display:flex; align-items:center; gap:.5em 1em; flex-wrap:wrap; margin-block-end:.85em; }
+  & header h2 { font:bold 1.85em/1.15 var(--type); margin:0; color:var(--gilt); }
+  & header p { flex:1 1 16em; margin:0; color:#c7f1dd; font:italic 1.08em/1.3 var(--type); }
+  & header span { color:#ffe4ac; font-weight:600; }
+  & .nq-atlas-spread { display:grid; gap:1em; align-items:start; }
+  & .nq-atlas-chart { display:none; }
+  & .nq-atlas-map {
+    position:relative;
+    aspect-ratio:810/450;
+    background:linear-gradient(90deg,#e7c588,#f2daaa 6%,#f8e6bc 50%,#f2daaa 94%,#e7c588);
+    border-radius:5px;
+    box-shadow:inset 0 0 0 2px #be935d,inset 0 0 0 5px #e6c287,inset 0 0 0 6px #895d35;
+  }
+  & .nq-atlas-map svg { display:block; width:100%; height:auto; stroke-linejoin:round; stroke-linecap:round; }
+  & .nq-atlas-legend { color:#d4ede2; margin:.65em 0 0; font-size:.98em; }
+  & :is(button,select) {
+    cursor:pointer;
+    min-height:46px;
+    max-width:100%;
+    color:#fff1cf;
+    background:linear-gradient(#235652,#113a38);
+    border:2px solid #a87a39;
+    border-radius:5px;
+    padding:.55em .7em;
+    font:bold 1em/1.3 var(--type);
+    white-space:normal;
+  }
+  & button.nq-atlas-pin {
+    position:absolute;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    border:2px solid #173b38;
+    width:3em;
+    height:3em;
+    min-height:44px;
+    min-width:44px;
+    padding:0;
+    font:bold 1em/1.2 var(--type);
+    box-shadow:0 0 0 2px #f4dca9,0 3px 4px #40241cab;
+    color:#143d3b;
+    background:#fff1cf;
+  }
+  & button.nq-atlas-pin[data-closed] { border-radius:6px; border-style:dashed; color:#762b16; border-color:#872d17; }
+  & button.nq-atlas-pin[aria-pressed=true] { color:#fff0ca; background:#184740; text-decoration:underline; text-underline-offset:.2em; }
+  & button.nq-atlas-pin[aria-current] { box-shadow:0 0 0 3px #fbe5b4,0 0 0 6px #662e16; }
+  & .nq-atlas-page {
+    color:var(--ink);
+    background:linear-gradient(90deg,#e4c28c,var(--paper) 4%,#f5e3b9);
+    border-inline-start:6px solid #9b5d38;
+    box-shadow:inset 0 0 0 2px #d7b57f,inset 0 0 0 3px #a37a42;
+    padding:1em 1.15em;
+    border-radius:4px 9px 9px 4px;
+  }
+  & .nq-atlas-page label { display:block; font:bold 1em/1.35 var(--type); }
+  & .nq-atlas-page select {
+    display:block; width:100%; color:var(--pine); background:#fff5dc; margin-top:.35em;
+    text-align:start; white-space:nowrap; text-overflow:ellipsis; color-scheme:light;
+    height:max(46px, 2.7em);
+  }
+  & .nq-atlas-page :is(h3,h4) { color:var(--pine); font:bold 1.32em/1.2 var(--type); margin:.2em 0; }
+  & .nq-atlas-page h4 { font-size:1.1em; margin-top:.8em; padding-top:.45em; border-top:3px double var(--line); }
+  & .nq-atlas-page p { margin:.25em 0; color:#702817; }
+  & .nq-atlas-page .nq-atlas-region { font:bold .98em/1.4 var(--type); margin-block-start:.85em; }
+  & .nq-atlas-page ul { list-style:disc; margin:0; padding-left:1.1em; }
+  & .nq-atlas-page li { padding:.2em 0; border:none; }
+  & .nq-atlas-go { margin-top:.5em; width:100%; }
+  & .nq-atlas-explain { color:#c7f1dd; margin:.85em 0; }
+  & .nq-atlas-log { border-top:1px solid var(--line); padding-top:.7em; }
+  & .nq-atlas-log h3 { font:bold 1.3em/1.3 var(--type); margin:0; color:var(--gilt); }
+  & .nq-atlas-log ul {
+    list-style:none; display:grid; gap:.5em 1.1em;
+    margin:.45em 0; padding:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));
+  }
+  & .nq-atlas-log li { padding:.35em 0 .35em 2.05em; border:none; position:relative; }
+  & .nq-atlas-log li span { position:absolute; left:0; top:.2em; font-size:1.5em; color:var(--gilt); }
+  & .nq-atlas-log strong { display:block; color:#ffe4ac; font:bold 1.08em/1.35 var(--type); }
+  & .nq-atlas-notice { padding:.55em .8em; border-left:4px solid var(--line); background:#071e21; }
+  & :is(button,select):focus-visible { outline:3px solid #fff8dd; outline-offset:3px; }
+  & .nq-atlas-page :focus-visible, & button.nq-atlas-pin:focus-visible { outline:3px solid #071d25; outline-offset:4px; }
+  & button.nq-atlas-pin:focus-visible { outline-offset:8px; }
+  & button:hover { text-decoration:underline; text-underline-offset:.2em; }
+}
+@container greatatlas (min-width: 39em) {
+  .nq-atlas-book .nq-atlas-chart { display:block; }
+}
+@container greatatlas (min-width: 58em) {
+  .nq-atlas-book .nq-atlas-spread { grid-template-columns:minmax(0,2.2fr) minmax(18em,1fr); }
+}

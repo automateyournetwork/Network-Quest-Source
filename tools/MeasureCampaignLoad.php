@@ -44,6 +44,25 @@ function campaignBodies(): array
 }
 function campaignNode(): string { return \NetworkQuest\Tests\Support\TestEnvironment::nodeBinary(); }
 
+/** EW-T060. Build one synthetic v3 body at a time, outside the timed section.
+ * No service bootstrap or authorization. Existing --campaign still uses v2. */
+function wildernessCampaignBody(string $profile, string $node = 'node'): string
+{
+    $root = dirname(__DIR__);
+    $process = proc_open(
+        [$node, __DIR__ . '/measurement/wilderness-save-bodies.mjs', $profile],
+        [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['file', '/dev/null', 'w']],
+        $pipes, $root, ['LANG' => 'C', 'LC_ALL' => 'C', 'PATH' => getenv('PATH') ?: '']
+    );
+    if (!is_resource($process)) throw new RuntimeException('Wilderness body generator unavailable.');
+    $body = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    if (proc_close($process) !== 0 || !$body || !str_ends_with($body, '}')) {
+        throw new RuntimeException('Wilderness body generation failed. Check the profile and pinned Node binary.');
+    }
+    return $body;
+}
+
 function campaignSpec(stdClass $c,int $a,string $cookieKind,string $label,string $method,string $route,array $headers,string $body=''): array
 {
     $auth=$c->auth[$a];

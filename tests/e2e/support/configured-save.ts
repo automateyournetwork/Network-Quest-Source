@@ -58,6 +58,16 @@ try {
       'stripeEpisodeTwoPriceId'=>'price_LocalCity','stripeEpisodeTwoUpgradePriceId'=>'price_LocalCityUpgrade',
       'stripeEpisodeOneUpgradePriceId'=>'price_LocalUnderworldUpgrade','stripeBundlePriceId'=>'price_LocalBundle',
       'stripeSandboxLogoFileId'=>'file_LocalWordmark','stripeEpisodeOneTaxCode'=>'txcd_12345678'];
+    if ($argv[5] === 'wilderness') {
+      $migrations = [];
+      foreach (Database::MIGRATIONS + [3=>'003_campaign_parts.sql',4=>'004_city_choices.sql',
+        5=>'005_city_observation_freshness.sql',6=>'wilderness/006_issued.sql'] as $number=>$file) {
+        $migrations[$number] = file_get_contents($server.'/migrations/'.$file);
+      }
+      $database->migrate($migrations);
+      $database->migrateWeb();
+      $config += ['wildernessRollout'=>'write','stripeEpisodeThreePriceId'=>'price_LocalWilderness'];
+    }
     if ($package !== '' && $argv[4] === 'funded') {
       // Historical paid-room SAVE journeys start with a funded synthetic account.
       // The commerce journey starts free and sends its own signed payment and refund.
@@ -193,14 +203,14 @@ try {
 } finally { unset($sessions,$pdo,$database,$ledger); $external->close(); $game->close(); }
 `;
 
-export async function configuredSave(commercial = false) {
+export async function configuredSave(commercial = false, chapter: 'earlier' | 'wilderness' = 'earlier') {
   const root = fileURLToPath(new URL('../../../', import.meta.url));
   const release = process.env['NQ_TEST_RELEASE_PACKAGE'];
   const edition = commercial || release ? 'commercial' : 'prelaunch';
   const access = process.env['NQ_TEST_RELEASE_FUNDED'] === '1' ? 'funded' : 'free';
   // fgets(STDIN) on the control pipe otherwise times out during a long browser route.
   // The stop command or the parent's closed pipe still terminates this synthetic CLI.
-  const child = spawn(process.env['NQ_PHP_BIN'] ?? 'php', ['-d', 'default_socket_timeout=-1', '-d', 'display_errors=stderr', '-d', 'auto_prepend_file=', '-d', 'auto_append_file=', '-r', program, root, edition, release ?? '', access], {
+  const child = spawn(process.env['NQ_PHP_BIN'] ?? 'php', ['-d', 'default_socket_timeout=-1', '-d', 'display_errors=stderr', '-d', 'auto_prepend_file=', '-d', 'auto_append_file=', '-r', program, root, edition, release ?? '', access, chapter], {
     env: { PATH: process.env['PATH'] ?? '', LANG: 'C', LC_ALL: 'C', ...(release ? { TMPDIR: tmpdir() } : {}) }, stdio: ['pipe', 'pipe', 'pipe'],
   });
   let diagnostic = '';

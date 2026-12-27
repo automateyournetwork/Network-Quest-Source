@@ -30,7 +30,7 @@ for (const variant of [
     const errors: string[] = [], external: string[] = [], writes: string[] = [];
     try {
       context = await firefox.launchPersistentContext(local.profile, { headless: true, ignoreHTTPSErrors: false,
-        reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
+        reducedMotion: 'reduce', firefoxUserPrefs: { 'media.volume_scale': '0.0' }, viewport: { width: 1280, height: 900 } });
       if (variant.authenticated) {
         const [name, value] = local.cookies[0]!.split('=');
         await context.addCookies([{ name: name!, value: value!, domain: '127.0.0.1', path: '/arcade/play/network-quest/',

@@ -11,13 +11,13 @@ describe('stripe catalog dry run (Spec005)', () => {
     expect(result.status).toBe(2);
     expect(result.stdout).toBe('');
   });
-  it('prints exact exclusive USD one-time payloads for the five SKUs', () => {
+  it('prints exact exclusive USD one-time payloads for the six SKUs', () => {
     const result = run('--dry-run', '--tax-code', 'txcd_12345678');
     expect(result.status).toBe(0);
     const out = JSON.parse(result.stdout);
     const rows = Object.fromEntries(out.objects.map((o: any) => [o.sku, o]));
-    expect(Object.keys(rows)).toEqual(['NQ-EP01', 'NQ-EP02', 'NQ-EP02-UPGRADE', 'NQ-EP01-UPGRADE', 'NQ-BUNDLE-EP01-EP02']);
-    expect(Object.values(rows).map((o: any) => o.price.unit_amount)).toEqual([499, 699, 579, 379, 1078]);
+    expect(Object.keys(rows)).toEqual(['NQ-EP01', 'NQ-EP02', 'NQ-EP02-UPGRADE', 'NQ-EP01-UPGRADE', 'NQ-BUNDLE-EP01-EP02', 'NQ-EP03']);
+    expect(Object.values(rows).map((o: any) => o.price.unit_amount)).toEqual([499, 699, 579, 379, 1078, 999]);
     expect(499 + 699).toBe(1198);
     expect(1078).toBe(Math.round(1198 * 0.9));
     for (const o of Object.values(rows) as any[]) {
@@ -25,13 +25,13 @@ describe('stripe catalog dry run (Spec005)', () => {
       expect(o.product).toMatchObject({ tax_code: 'txcd_12345678', metadata: { app: 'network-quest', sku: o.sku } });
     }
     expect(Object.keys(out.serverConfiguration)).toEqual(expect.arrayContaining(['stripeEpisodeOnePriceId', 'stripeEpisodeTwoPriceId',
-      'stripeEpisodeTwoUpgradePriceId', 'stripeEpisodeOneUpgradePriceId', 'stripeBundlePriceId', 'stripeSandboxApiKey', 'stripeSandboxWebhookSecret']));
+      'stripeEpisodeTwoUpgradePriceId', 'stripeEpisodeOneUpgradePriceId', 'stripeBundlePriceId', 'stripeEpisodeThreePriceId', 'stripeSandboxApiKey', 'stripeSandboxWebhookSecret']));
   });
   it('contains no network client, no key material and matches the server catalog constants', () => {
     const source = readFileSync('tools/stripe-catalog.mjs', 'utf8');
     expect(source).not.toMatch(/fetch\(|node:https|node:http|from 'stripe'|require\('stripe'\)|sk_(live|test)_[A-Za-z0-9]{8}/);
     const php = readFileSync('server/src/StripeOrders.php', 'utf8');
-    for (const [sku, cents] of [['NQ-EP01', 499], ['NQ-EP02', 699], ['NQ-EP02-UPGRADE', 579], ['NQ-EP01-UPGRADE', 379], ['NQ-BUNDLE-EP01-EP02', 1078]] as const) {
+    for (const [sku, cents] of [['NQ-EP01', 499], ['NQ-EP02', 699], ['NQ-EP02-UPGRADE', 579], ['NQ-EP01-UPGRADE', 379], ['NQ-BUNDLE-EP01-EP02', 1078], ['NQ-EP03', 999]] as const) {
       expect(php).toContain(`'${sku}'`);
       expect(php).toMatch(new RegExp(`'amount'=>${cents}`));
     }

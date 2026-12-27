@@ -1,0 +1,86 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-runes {
+  position: relative;
+  isolation: isolate;
+  width: min(100%,235cqh);
+  min-height: 27em;
+  height: 100%;
+  margin: auto;
+  text-align: center;
+  background: #172350;
+  color: #f6ffff;
+  font: 1em/1.2 Georgia,serif;
+}
+.nq-runes-art { position: absolute; inset: 0; z-index: -1; }
+.nq-runes-art svg { display: block; width: 100%; height: 100%; }
+.nq-runes[data-open=false] .open-shaft, .nq-runes[data-open=true] .shut { display: none; }
+.nq-runes[data-faint=true] .colonel { transform: translate(-38px,27px) rotate(83deg); }
+.nq-runes[data-stop=gate] .travellers { transform: translate(-90px,-33px); }
+.nq-runes[data-stop=steps] .travellers { transform: translate(-329px,-46px); }
+.nq-runes[data-stop=colonel] .travellers { transform: translate(129px,-23px); }
+.nq-runes[data-stop=prefix] .travellers { transform: translate(-535px,-45px); }
+.nq-runes[data-stop=key] .travellers { transform: translate(-481px,-147px); }
+.nq-runes[data-stop=privacy] .travellers { transform: translate(146px,-155px); }
+.nq-runes header {
+  display: inline-block;
+  margin: .4em auto;
+  padding: .36em 1.2em;
+  max-width: 95%;
+  border: 2px solid #8df9ef;
+  border-radius: 18px 4px;
+  background: linear-gradient(#39366d,#172350);
+  box-shadow: inset 0 0 0 2px #13122f,0 3px 15px #07161fcc;
+}
+.nq-runes header h2 { margin: 0; font: bold 1.06em Georgia,serif; color: #ffe396; }
+.nq-runes header p { margin: .15em 0 0; }
+.nq-game .nq-runes-actions button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  min-height: 46px;
+  max-width: 19%;
+  padding: .26em .75em;
+  color: #f6ffff;
+  font: bold 1em/1.15 Georgia,serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#403974,#141639);
+  border: 1px solid #89ecea;
+  border-radius: 10px 2px;
+  box-shadow: inset 0 0 0 2px #17152c,0 3px 6px #170e24b8;
+}
+.nq-game .nq-runes-actions button:is(:focus-visible,:hover), .nq-game .nq-runes-actions [data-place=gate] {
+  color: #231336;
+  background: linear-gradient(#fff2bf,#ffb353);
+  border-color: #ffe0a7;
+}
+.nq-game .nq-runes-actions button:focus-visible { outline: 3px solid #fff4b9; outline-offset: 3px; }
+.nq-runes-actions [data-place=gate] { left: 50%; top: 87%; }
+.nq-runes-actions [data-place=steps] { left: 30%; top: 91%; }
+.nq-runes-actions [data-place=prefix] { left: 10%; top: 91%; }
+.nq-runes-actions [data-place=colonel] { left: 87%; top: 90%; }
+.nq-runes-actions [data-place=key] { left: 11%; top: 41%; }
+.nq-runes-actions [data-place=privacy] { left: 89%; top: 41%; }
+.nq-stone-script { margin-block: .6em; border-inline-start: .2em solid #96eade; padding: .12em .7em; background: #081e2a; }
+.nq-stone-script p { color: #d0fff5; font-family: ui-monospace, monospace; }
+@container frame (width >= 52em) {
+  .nq-gate-reader .nq-restored-seals tr > :first-child { width: 9%; }
+}
+.nq-stone-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(6em,100%),1fr)); gap: .25em; padding: 0; list-style: none; }
+.nq-stone-row li { background: #172350; color: #c1ffff; padding: .4em .15em; text-align: center; border: 1px solid #39bdc7; border-radius: .55em .15em; font: 1em monospace; }
+@container frame (width < 56em) {
+  .nq-runes { min-height: 100%; height: auto; padding-block-end: .6em; }
+  .nq-runes-art { position: static; }
+  .nq-runes-actions { display: grid; gap: .5em; margin: .35em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-runes-actions button { position: static; transform: none; max-width: 100%; }
+  .nq-game .nq-runes-actions [data-place=gate] { grid-column: 1/-1; }
+}
+@container stage (width < 18em) or ((width < 56em) and (height < 27em)) {
+  .nq-runes:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-runes-actions { order: -1; }
+}
+/* In 3D the renderer moves these same buttons to its projected row. */
+.nq-scenery > .nq-runes-actions { display: none; }
+.nq-runes.nq-scenery .nq-scenery-row { --label-width: min(15%, 34cqh); }
+.nq-runes.nq-scenery:is(.nq-crystal,.nq-universes) .nq-scenery-row {
+  --label-width: min(10.8%, 21cqh);
+}

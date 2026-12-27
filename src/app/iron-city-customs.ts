@@ -195,9 +195,9 @@ export function mountCustomsFoundry(host: HTMLElement, room: typeof customs | ty
       if (name === 'Notebook') { notebook(opener); return; }
       selectAction(name,target);
       write({ Walk:'Choose a street sign or walk up to an instrument.', Look:'Choose a plate to inspect it.',
-        Talk:'Choose a plate to ask Photon about it.', Use:atGate ? 'Choose the meter to test the fitted connection.' : 'Choose the press to run a die, then compare both receipts.' }[name]);
+        Talk:'Choose a speaker or ask Photon about a plate.', Use:atGate ? 'Choose the meter to test the fitted connection.' : 'Choose the press to run a die, then compare both receipts.' }[name]);
     },'canopy-command');
-    b.setAttribute('aria-label',name === 'Notebook' ? 'Field notebook' : name);
+    b.setAttribute('aria-label',name);
     b.append(commandIcon(doc,name));
     shortcut(b,name[0]!,add(b,'span','canopy-command-name',name));
     return b;

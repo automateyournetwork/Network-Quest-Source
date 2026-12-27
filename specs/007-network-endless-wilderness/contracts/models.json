@@ -1,0 +1,938 @@
+{
+  "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+  "edition": 1,
+  "episode": "spec007",
+  "requirements": "../spec.md#scored-learning-rules-and-paper-cases",
+  "objectives": "../spec.md#story-progression-and-consequences",
+  "sourceIndex": "../research.md",
+  "caseSchema": "cases.schema.json",
+  "trial": [
+    "NW01",
+    "NW02",
+    "NW05"
+  ],
+  "assumptions": [
+    "Version 1 uses isolated authored scenarios, virtual time and bounded inputs. No infrastructure discovery, live traffic or general protocol implementation.",
+    "Use RFC 5737 or RFC 1918 IPv4 unicast examples, RFC 3849 IPv6 examples and RFC 5398 ASNs. Preserve defined special ranges, protocol constants and router identifiers in their stated roles.",
+    "Cisco defaults and order apply only to the pinned vendor profile. Label fictional values and authored event schedules. Every graded core and station case needs independent evidence before scoring.",
+    "The model ID joins the research heading. Paper references index the specification only. Pin authoritative editions, sections and any vendor replacements in each independent deck.",
+    "Only W19–W23 introduce scored IPv6 lessons. W17 and W18 identify carriage and labels, X8 names IPv6CP, W23 owns the IPv6 half of X6 and W24 reuses Dominion observations."
+  ],
+  "models": [
+    {
+      "id": "NW01",
+      "version": 1,
+      "title": "Two envelopes, one letter",
+      "room": "spec007:W01",
+      "objective": "spec007:O01",
+      "deck": "T008",
+      "paperReferences": [
+        "RFC 1812",
+        "RFC 791",
+        "RFC 826",
+        "RFC 1027"
+      ],
+      "scope": "IPv4 host decision, Ethernet II, one transit hop, ARP and eligible ICMP errors.",
+      "profile": "Spec002 C12 UDP letter to 198.51.100.7. Untagged capture after VLAN 10 repair, no NAT. Gary selects 198.51.100.0/24 via 203.0.113.2 on Gi0/1. Keep the 30 IP bytes distinct from 16 zero pad bytes and the FCS. Capture ID 1, UDP protocol 17, source MAC 02:00:00:00:10:31. Compare the same datagram payload on departure.",
+      "core": {
+        "action": "Hand the letter across Gary's counter (W01).",
+        "proof": "NW01 graded fields. Seal's beach-chair refusal observed.",
+        "evidence": [
+          "Hand Gary the envelope from 192.0.2.31/24. Identify his arriving destination MAC 02:00:00:00:10:01. For the Blank Atlas identify the sender and gateway 192.0.2.1. For the Dead Letter distinguish a retained receipt or supplied example from this isolated transmission.",
+          "Ask the Seal for 198.51.100.7 and observe refusal. Resolve 203.0.113.2 locally after forwarding checks. Prepare destination 02:00:00:00:30:02 and source 02:00:00:00:30:01. Compare both unchanged IP endpoints and TTL 64 → 63."
+        ]
+      },
+      "stations": [
+        "Inspect both 64-byte frames, the UDP payload NQ, checksums 8e74 → 8f74 and capture-order FCS b2 b9 48 2d → 32 1b 53 eb. Only the arrival is a city capture.",
+        "Compare cache hits with requests after expiry. In a separate Proxy ARP lab 10.20.0.31/16 asks for 10.20.1.7. With a route out another interface and proxy enabled Gary answers with his ingress MAC. Restoring /24 makes the host ask for its gateway. Label the workaround."
+      ],
+      "reject": "Remote host MAC on departure, changed destination IP or unchanged TTL.",
+      "boundary": "TTL 1 expires with Time Exceeded before any onward ARP for the discarded packet. A local destination 192.0.2.20 bypasses Gary entirely.",
+      "alternatives": "Compare MAC bytes across equivalent spellings. Warm and cold cache variants converge on the same rewrite with different event traces.",
+      "limits": "One hop, no options, negligible delay. Manual byte arithmetic and the proxy lab never gate O01. The carriage and error paths still need byte and event checks.",
+      "authoringErrors": "Conflicting lengths, missing route or rewrite inputs in a claimed successful trace, or substituting the historical 40-byte example."
+    },
+    {
+      "id": "NW02",
+      "version": 1,
+      "title": "The Great Land Dispute",
+      "room": "spec007:W02",
+      "objective": "spec007:O02",
+      "deck": "T009",
+      "paperReferences": [
+        "RFC 3021",
+        "RFC 1918",
+        "RFC 4632",
+        "RFC 6890"
+      ],
+      "scope": "IPv4 CIDR and VLSM for four LANs and one numbered point-to-point link.",
+      "profile": "Parent 10.20.0.0/24. Badgers 100, Herons 50, Voles 25, Wrens 10 and bridge 2. Example prefixes /25, /26, /27, /28 and /30 or /31.",
+      "core": {
+        "action": "Settle the Great Land Dispute (W02).",
+        "proof": "Valid VLSM plan. Broadcast and /31 boundary cases answered.",
+        "evidence": [
+          "Fence aligned, disjoint subnets within the parent. Show network, broadcast where applicable, usable hosts and the exact unused address set for the submitted layout.",
+          "Test a cottage against its subnet broadcast and both /31 bridge endpoints. For the example /30 layout leave .244/30 and .248/29. Switching to /31 adds .242/31."
+        ]
+      },
+      "stations": [
+        "Compare one /32 host or loopback with a two-endpoint /31. Classify RFC 1918 private, 127.0.0.0/8 loopback, 169.254.0.0/16 link-local and 100.64.0.0/10 shared ranges. Try a CIDR summary."
+      ],
+      "reject": "Overlap, outside the parent, insufficient capacity, 10.20.0.100/26 or assigning .127 to a host in the example low /25.",
+      "boundary": "A /25 accommodates 126 ordinary hosts but fails at 127. Both /31 endpoints are usable on the bridge with no directed broadcast. Recompute .127 after moves.",
+      "alternatives": "Any aligned non-overlapping allocation meeting all needs, including relocations. Compare unused addresses by set, allowing equivalent lossless prefix decompositions.",
+      "limits": "Largest-first is an example. Exclude network and broadcast on ordinary LANs only. The point-to-point exception does not create a two-host LAN.",
+      "authoringErrors": "Ambiguous parent, duplicate families, missing link kind or impossible authored requirements. A learner's misaligned fence is a valid negative input."
+    },
+    {
+      "id": "NW03",
+      "version": 1,
+      "title": "The King Is Sleeping",
+      "room": "spec007:W03",
+      "objective": "spec007:O03",
+      "deck": "T010",
+      "paperReferences": [
+        "RFC 9568",
+        "RFC 2281"
+      ],
+      "scope": "IPv4 first-hop redundancy and switch learning on VLAN 30, including X2.",
+      "profile": "Cisco HSRPv1 group 30 on 10.30.0.0/24. VIP 10.30.0.1, MAC 0000.0c07.ac1e, hello 3 s, hold 10 s. Henry .2 priority 110 with preempt, Harriet .3 priority 100.",
+      "core": {
+        "action": "Keep the king's gate open (W03, X2).",
+        "proof": "Failover with the virtual MAC unchanged. Switch table moved. Preemption result.",
+        "evidence": [
+          "Stop Henry's hellos. At hold expiry observe Harriet take over and send gratuitous ARP. Compare the same host mapping with the switch learning the virtual MAC on Harriet's port from the frame source.",
+          "Restore Henry and show his preemption. In the disabled variant he stays standby. Distinguish a stale physical-MAC entry in X2."
+        ]
+      },
+      "stations": [
+        "Compare IPv4 VRRP group 30 MAC 0000.5e00.011e with GLBP's AVG returning different forwarder MACs for one VIP. Pin each election, forwarder ID, preemption and timer profile independently.",
+        "Compare Vlan30 SVI, 802.1Q g0/0.10 and g0/0.30 subinterfaces, and a routed port. In X3 test same-prefix hosts across VLANs 30 and 31."
+      ],
+      "reject": "Predict a different virtual MAC after HSRP failover or mandatory host re-ARP.",
+      "boundary": "Check immediately before and at hold expiry from the last valid hello. Reordering return and expiry needs a declared tie order.",
+      "alternatives": "Use the C03 or W03 loan observation with the same switch and host facts. Equivalent MAC spellings represent the same value.",
+      "limits": "Finite election trace. Do not transfer the HSRPv1 virtual MAC or timers to VRRP or GLBP. GLBP group 1 uses the documented IOS XE 17.7.x two-forwarder example unless the deck independently supports another group.",
+      "authoringErrors": "Undeclared protocol version, conflicting port ownership at one instant, missing GLBP forwarder or timer origin."
+    },
+    {
+      "id": "NW04",
+      "version": 1,
+      "title": "The Three-Layer Disaster",
+      "room": "spec007:W04",
+      "objective": "spec007:O04",
+      "deck": "T011",
+      "paperReferences": [
+        "RFC 2131",
+        "RFC 1542"
+      ],
+      "scope": "X1 composite incident with independent optical, switching and routing observers.",
+      "profile": "Spec001 optical profile and Spec002 trunk, STP and MAC observations. Severed span, VLAN 40 omitted, DHCPv4 helper missing on SVI 10.40.0.1. Distinguish a current lease from a new client. Pin the SVI line state and VLAN 40 router peer. One pool, initially empty giaddr, no option 82 override.",
+      "core": {
+        "action": "Repair the Broken Bridge (W04, X1). Opens W05.",
+        "proof": "Three faults repaired in any order. Each is proven with fresh evidence at its own layer, and the proofs become observable bottom-up.",
+        "evidence": [
+          "Repair in any order and retest each layer bottom-up. Check receive power and carrier, then STP, VLAN 10 control, VLAN 40 trunk, gateway ARP and MAC learning. Observe the connected route and restored OSPF neighbor.",
+          "Verify relay unicast of DISCOVER with giaddr 10.40.0.1 selecting 10.40.0.0/24. Follow DISCOVER, OFFER, REQUEST and ACK to a fresh DHCP binding. Distinguish recovery for an existing lease from new service."
+        ]
+      },
+      "stations": [
+        "Investigate the separate DAI static-host drop without a DHCP snooping binding. An approved binding or ARP ACL addresses that host. Compare lease options independently of the outage."
+      ],
+      "reject": "Carrier alone, any single fix, the old lease or a static workaround offered as full restoration.",
+      "boundary": "Try all six repair orders. A helper set before carrier or trunk recovery remains unproven until both lower layers work. Recheck after a configuration change.",
+      "alternatives": "All repair permutations with fresh observations. Use actual eligible earlier rooms or the W04 loan station.",
+      "limits": "One authored DHCP exchange and independent current layer evidence. No synthetic pass inferred from a repair click or a different observer.",
+      "authoringErrors": "Missing inherited profile identity, no relay-to-pool mapping in a successful case, or combined evidence with no layer provenance."
+    },
+    {
+      "id": "NW05",
+      "version": 1,
+      "title": "The Routing Tribunal",
+      "room": "spec007:W05",
+      "objective": "spec007:O05",
+      "deck": "T012",
+      "paperReferences": [
+        "RFC 1812"
+      ],
+      "scope": "Per-VRF IPv4 route selection, RIB installation, FIB lookup, recursion, ECMP and adjacency.",
+      "profile": "R5 on 203.0.113.4/30, .8/30, .12/30 and .24/30 with local .5, .9, .13, .25 respectively. Cisco IOS XE distance subset in order of preference 0 connected, 1 static, 5 EIGRP summary, 20 eBGP, 90 internal EIGRP, 110 OSPF, 115 IS-IS, 120 RIP, 170 external EIGRP, 200 iBGP, 255 unusable. Illustrative source/destination pair mapping.",
+      "core": {
+        "action": "Win the Routing Tribunal (W05).",
+        "proof": "Correct installed route and forwarding choice for three packets, ECMP and recursion.",
+        "evidence": [
+          "Compare metrics within a protocol and AD between eligible sources for the identical prefix. Install 198.51.100.0/24 static via .6 over eBGP .14 and OSPF .10. Keep /25 OSPF cost 20 via both .10 and .26 and the static default via .14.",
+          "Predict and send 198.51.100.7 via /25, 198.51.100.200 via /24 and 192.0.2.99 via /0. Show the installed match, outgoing link and rewrite. For the Last Courier prepare the chosen envelope before dispatch.",
+          "Repeat two selected pairs on stable different ECMP members. Resolve .6 through 203.0.113.4/30 to its cached adjacency."
+        ]
+      },
+      "stations": [
+        "Change sources or withdraw a candidate and inspect RIB, FIB and rewrite changes. Try three-level recursion and expose a cycle or unresolved next hop. Compare additional host pairs, including collisions."
+      ],
+      "reject": "Letting lower AD beat a longer installed prefix, comparing unrelated protocol metrics or alternating successive packets from one stable pair.",
+      "boundary": "Check /25 coverage ending at .127 against .128 outside it using prefix lookup. Exclude AD 255 from installation.",
+      "alternatives": "Accept both equal-cost members as a set in either order. For a pinned flow require its exact member. Accept equivalent prefix notation.",
+      "limits": "Profile-selected pairs illustrate CEF per-destination stability. No vendor hash reconstruction or reachability claim from an installed route.",
+      "authoringErrors": "Absent VRF, unspecified pair selection, dangling interface or missing recursion termination rule. An explicitly authored unresolved route yields an exclusion with a reason."
+    },
+    {
+      "id": "NW06",
+      "version": 1,
+      "title": "The Road That Never Changes",
+      "room": "spec007:W06",
+      "objective": "spec007:O06",
+      "deck": "T013",
+      "paperReferences": [
+        "RFC 5880"
+      ],
+      "scope": "IPv4 static forwarding, reachability tracking, floating fallback and summary discard.",
+      "profile": "Cisco IP SLA Track 1 to 198.51.100.254 pinned to the primary via 203.0.113.2 for 198.51.100.0/24. Static AD 1 with backup via 203.0.113.18 AD 10. Null0 for 10.20.0.0/16.",
+      "core": {
+        "action": "Teach Sir Static to watch the road (W06).",
+        "proof": "Tracked primary, floating backup and Null0 summary verified through a failure and a recovery.",
+        "evidence": [
+          "Break the distant bridge while the adjacent peer remains up. For the Spare Road choose the distant probe. Show untracked loss, then tracked withdrawal. Deliver .7 via the backup while the primary-only probe still fails.",
+          "Repair the bridge. Require actual primary probe recovery and reinstall. Test a covered more-specific and an unused summary address with Null0 preventing default-route feedback."
+        ]
+      },
+      "stations": [
+        "Compare adjacent-peer loss against far loss with single-hop BFD and virtual timers. Inspect default, network, /32 host and fully specified static entries. Remove Null0 and trace the loop. Test PPP and PPPoE sequencing in X8."
+      ],
+      "reject": "Treat backup success as primary recovery or single-hop BFD as evidence of the far link.",
+      "boundary": "With eligible equal-cost routes and multipath enabled, AD 1 on both statics installs a tie, carrying traffic on the backup while healthy. Check higher backup AD and withdrawal.",
+      "alternatives": "Equivalent paths to pin the probe must keep it off the backup before and after withdrawal. Compare their actual egress traces.",
+      "limits": "Only declared probe and route events. BFD observes one adjacency. A summary discard protects unused space.",
+      "authoringErrors": "Probe path unspecified while the primary is absent or no event establishing genuine recovery."
+    },
+    {
+      "id": "NW07",
+      "version": 1,
+      "title": "The Village Sixteen Hops Away",
+      "room": "spec007:W07",
+      "objective": "spec007:O07",
+      "deck": "T014",
+      "paperReferences": [
+        "RFC 2453",
+        "RFC 1058"
+      ],
+      "scope": "RIPv1 distance-vector updates and loop control in bounded rounds.",
+      "profile": "A–B–C with N one hop from C. Broadcast UDP 520 with no mask. Virtual seconds for update 30, timeout 180 and garbage collection 120 use the RIPv2 timer profile here.",
+      "core": {
+        "action": "Stop the frogs' loop (W07).",
+        "proof": "The breaking update identified. Metric-16 boundary.",
+        "evidence": [
+          "Break N. Before C's poison reaches B, step B's stale 2 toward C, then C at 3, B at 4 and successive increases through 16. Mark unreachable.",
+          "Repeat with split horizon and poisoned reverse variants. Identify the suppressed or poisoned reverse advertisement and the route poison that ends the loop."
+        ]
+      },
+      "stations": [
+        "Replay full tables per round and expire a route by silence. Separate timeout, metric poisoning and later garbage collection. Contrast hop count with link speed."
+      ],
+      "reject": "Treat 16 as reachable or select by bandwidth.",
+      "boundary": "15 is finite. Cap at 16 and distinguish a poisoned entry from a deleted one.",
+      "alternatives": "Accept the correct directional update identified by its endpoints, round and metric or by the matching trace event.",
+      "limits": "Explicit exchange order within each synchronous round. No stochastic timer jitter or general convergence model.",
+      "authoringErrors": "Unordered competing updates, missing initial metrics or a trace with no finite stopping condition."
+    },
+    {
+      "id": "NW08",
+      "version": 1,
+      "title": "The Missing Masks",
+      "room": "spec007:W08",
+      "objective": "spec007:O08",
+      "deck": "T014",
+      "paperReferences": [
+        "RFC 2453",
+        "RFC 4822"
+      ],
+      "scope": "Discontiguous IPv4 subnets and RIPv2 masked updates.",
+      "profile": "Two /24s, 172.16.1.0 and 172.16.2.0, separated by 10.0.0.0/30. Compare maskless RIPv1, auto-summary and RIPv2 multicast 224.0.0.9 with auto-summary off. No fallback route or broadcast compatibility mode in this comparison.",
+      "core": {
+        "action": "Restore the masks (W08). Opens W09.",
+        "proof": "Discontiguous networks reachable under RIPv2. Authentication mismatch diagnosed.",
+        "evidence": [
+          "Show why only the classful 172.16.0.0 summary crosses the boundary initially. Restore both /24s with masks and verify reachability in both directions.",
+          "Inject an MD5 authentication mismatch, identify the rejected update and retest with matching settings."
+        ]
+      },
+      "stations": [
+        "Insert a middle router receiving two equal /16 summaries and observe possible wrong-side forwarding. Compare a manual summary with a passive host-facing interface suppressing updates while its subnet remains advertised."
+      ],
+      "reject": "Expect broadcast in the selected RIPv2 profile or claim passive removes the subnet.",
+      "boundary": "Two-router loss of mutual /24 visibility differs from the three-router ambiguous summary. Test accepted versus rejected updates with identical routes.",
+      "alternatives": "Accept independent repair order for version, summary settings and authentication once both learned prefixes and return traffic are present.",
+      "limits": "Model only a supplied authentication match flag. No key material, digest operation or live exchange.",
+      "authoringErrors": "Missing major-network boundary, unspecified summary mode or absent authentication comparison state."
+    },
+    {
+      "id": "NW09",
+      "version": 1,
+      "title": "The Spider's Perfect Web",
+      "room": "spec007:W09",
+      "objective": "spec007:O09",
+      "deck": "T015",
+      "paperReferences": [
+        "RFC 2328"
+      ],
+      "scope": "OSPFv2 adjacency and single-area shortest paths before and after failure.",
+      "profile": "IP protocol 89. Pair checklist then synchronized LSDB and Dijkstra from A over symmetric point-to-point links AB 10, AC 5, CB 3, BD 1, CD 9, DE 4, CE 2.",
+      "core": {
+        "action": "Rebuild the spider's web (W09). Then sign EW-B1.",
+        "proof": "Adjacency fault fixed. SPF before and after the failure, including ECMP.",
+        "evidence": [
+          "Fix the selected area, hello/dead, authentication, stub, MTU or broadcast subnet/mask mismatch. Observe Down, Init, 2-Way, ExStart, Exchange, Loading and Full for a pair intended to form adjacency.",
+          "Predict and inspect SPF costs C 5, E 7, B 8, D 9 via C and B. Remove CB. Retain C 5 and E 7, reach B at 10 and install both D paths at 11 via B and via C–E. Only then offer EW-B1."
+        ]
+      },
+      "stations": [
+        "Test the full mismatch matrix including MTU stalling at ExStart/Exchange and broadcast hello/dead 10/40 s. Vary Cisco router ID selection from manual to highest loopback to highest active interface.",
+        "Compare Cisco reference bandwidth 100 Mb/s with 100000 Mb/s. Costs for 1 and 10 Gb/s change from 1 and 1 to 100 and 10. Interface costs are configurable."
+      ],
+      "reject": "Retain the failed link, choose cost 14 to D, or omit one equal path.",
+      "boundary": "Check both equal predecessors after failure. Broadcast eligibility determines whether a 2-Way pair should progress.",
+      "alternatives": "Either order of equal predecessors gives the same ECMP set. Pin a traversal order separately for step observations.",
+      "limits": "Abstract flooding only. A real shortest-path calculation uses the declared costs. Broadcast checks use a separate segment from the SPF graph. For MTU failure the peer advertises more than the receiver accepts, with no override. In the automatic cost example use a floor of 1.",
+      "authoringErrors": "Unknown endpoints, nonpositive costs, inconsistent LSDB versions or an undefined adjacency target."
+    },
+    {
+      "id": "NW10",
+      "version": 1,
+      "title": "The Election Nobody Wanted",
+      "room": "spec007:W10",
+      "objective": "spec007:O10",
+      "deck": "T015",
+      "paperReferences": [
+        "RFC 2328",
+        "RFC 3101"
+      ],
+      "scope": "OSPF broadcast election, area filtering and the Link-State assignment.",
+      "profile": "Cisco profile with simultaneous RIDs 1.1.1.1, 2.2.2.2, 3.3.3.3 at priority 1, Dora at 0, then Bruno at 200. Area 0 backbone. Inventory types 1 router, 2 network, 3 summary, 4 ASBR summary, 5 external, 7 NSSA external. No incumbents at startup. Use a zero forwarding address in the ASBR comparison.",
+      "core": {
+        "action": "Hold the Council's election (W10).",
+        "proof": "DR/BDR outcome without preemption. Correct LSA filtering for the chosen area type. On the Link-State Accord: ABR summary with a Null0 discard.",
+        "evidence": [
+          "Elect DR 3.3.3.3 and BDR 2.2.2.2. Exclude Dora and preserve both incumbents on Bruno's arrival. Show subsequent failure and replacement in order.",
+          "Filter the chosen area. Stub excludes 4 and 5 and receives a default. Totally stubby also suppresses nondefault type 3. NSSA carries 7 and an elected translator exports eligible externals as 5.",
+          "Only on Link-State summarize area 1 toward Area 0 at the ABR and test the Null0 discard for a gap."
+        ]
+      },
+      "stations": [
+        "Compare every other area type and a clear P-bit preventing translation. Compare E1 adding internal cost to the ASBR with E2 retaining the seed, typically 20 for most redistributed sources in this Cisco profile."
+      ],
+      "reject": "Let priority 0 win, preempt a healthy DR or export an ineligible type 7.",
+      "boundary": "Contrast late join with loss of both incumbents or a fresh process election. A default type 3 survives the totally stubby filter.",
+      "alternatives": "Accept equivalent unordered permitted LSA sets with the same scope and default. Preserve the event order of the election.",
+      "limits": "Declared interfaces and existing translator only. No full flooding, alternate forwarding address calculation or universal seed metric.",
+      "authoringErrors": "Missing election timing, unknown area type or an NSSA translation claim without P-bit, translator and eligibility inputs."
+    },
+    {
+      "id": "NW11",
+      "version": 1,
+      "title": "The Mountain Pass Collapse",
+      "room": "spec007:W11",
+      "objective": "spec007:O11",
+      "deck": "T016",
+      "paperReferences": [
+        "RFC 7868"
+      ],
+      "scope": "EIGRP DUAL feasibility, variance and the DUAL assignment.",
+      "profile": "Illustrative distances for N, reported plus link. X 20 + 10, Y 25 + 15, Z 35 + 10. Prior FD 30. Cisco variance 2 with a threshold of 60 in this example.",
+      "core": {
+        "action": "Find a way through the pass (W11).",
+        "proof": "FS/non-FS classification, the failover result and variance. On the DUAL Accord: a stub router and summary that stop query flooding.",
+        "evidence": [
+          "Classify X as successor, Y feasible from 25 < 30, Z ineligible from 35 ≥ 30. Predict Y on X loss without a query. With X healthy show X and Y qualify under variance while Z stays out.",
+          "Only on DUAL configure stub spokes and a hub summary with Null0. Observe where queries stop and verify unused-space discard."
+        ]
+      },
+      "stations": [
+        "Remove Y and lose X. Step the active query, replies or missing reply leading to stuck in active. Compute the classic metric for 1 Gb/s and three 10 µs delays as 3,328. Compare named-mode wide metrics separately."
+      ],
+      "reject": "Admit Z from its total alone or let variance waive feasibility.",
+      "boundary": "Reported distance equal to FD fails the strict feasibility test. Separate pre-failure variance from post-failure selection.",
+      "alternatives": "Any equivalent classification by neighbor and eligible set order is valid. Show the same query boundary through the stub and summary tables.",
+      "limits": "Authored query trace only. Keep scaled distances separate from the classic formula. Wide metric is a labeled comparison. Keep the supplied variance examples away from equality with the window ceiling.",
+      "authoringErrors": "No prior feasible distance, mixed metric units, or unspecified reply schedule for a query case."
+    },
+    {
+      "id": "NW12",
+      "version": 1,
+      "title": "The Lost Temples",
+      "room": "spec007:W12",
+      "objective": "spec007:O12",
+      "deck": "T017",
+      "paperReferences": [
+        "RFC 5305",
+        "RFC 1195"
+      ],
+      "scope": "Integrated IS-IS over Layer 2, levels and attached-router defaults.",
+      "profile": "NET 49.0001.1921.6800.1001.00. L1, L2 and L1-L2 capabilities. Cisco profile attachment in L1 LSP 0 when connected by L2 to another area.",
+      "core": {
+        "action": "Decode the temples (W12).",
+        "proof": "NET fields, the adjacency rules, the attached bit and the L2-encapsulation observation.",
+        "evidence": [
+          "Decode private AFI 49, area component 0001 (full area address 49.0001), system ID 1921.6800.1001 and NSEL 00. Compare common-level pairs. L1 requires matching area, L2 can cross areas.",
+          "Observe the nearest attached default and loss of the last qualifying connection. Read the TLV tablet and IEEE 802.3/802.2 LLC dump with DSAP/SSAP FE, control 03, NLPID 83 and no IP header. Show the temple core on Link-State."
+        ]
+      },
+      "stations": [
+        "Elect a preemptive DIS per level by priority then highest SNPA MAC, with no backup. Compare the pseudonode and Cisco priority 64 and interface metric 10 defaults with narrow and wide metrics."
+      ],
+      "reject": "Form cross-area L1 adjacency or identify an IPv4 EtherType on the LLC frame.",
+      "boundary": "Narrow interface metric 63 is the maximum. Compare attachment before and after loss of the last cross-area L2 link.",
+      "alternatives": "Equivalent system ID formatting after byte normalization or the same eligible neighbor set in any order.",
+      "limits": "Fixed NET format, level matrix and an authored connected graph. No arbitrary LSP flooding or general CLNS parser. Inspect a short untagged frame.",
+      "authoringErrors": "Truncated NET, unspecified area or interface level, or a supposed LLC capture with incoherent length."
+    },
+    {
+      "id": "NW13",
+      "version": 1,
+      "title": "International Relations",
+      "room": "spec007:W13",
+      "objective": "spec007:O13",
+      "deck": "T018",
+      "paperReferences": [
+        "RFC 4271",
+        "RFC 4456"
+      ],
+      "scope": "BGP neighbor establishment, path rejection and next-hop reachability.",
+      "profile": "AS 64496 and 64497, B initially expecting 64498. Supplied TCP 179 status. Finite transitions among Idle, Connect, Active, OpenSent, OpenConfirm and Established.",
+      "core": {
+        "action": "Open the Bazaar (W13).",
+        "proof": "Established session. Next-hop and AS_PATH cases.",
+        "evidence": [
+          "Inspect A's OPEN after TCP connection. Identify B's Bad Peer AS NOTIFICATION, OPEN Message Error code 2, subcode 2, reset to Idle and retry. Correct remote AS to 64496 and observe Established, KEEPALIVE and UPDATE.",
+          "Track the inherited eBGP next hop over iBGP. Restore reachability before use. Reject an AS_PATH containing the local 64496."
+        ]
+      },
+      "stations": [
+        "Compare connected eBGP TTL 1 with configured multihop. Compare Cisco default keepalive/hold 60/180 s with RFC 4271's suggested 90 s hold and one-third keepalive. Negotiate the lower positive hold time."
+      ],
+      "reject": "Infer Established from a working TCP connection, assume default iBGP next-hop rewrite or admit the local AS loop.",
+      "boundary": "Compare a reachable and an unreachable next hop on the same established session. Active represents a retry and can be absent from a successful trace.",
+      "alternatives": "Use next-hop-self or supply the missing IGP route and verify the resulting reachable next hop.",
+      "limits": "Fixed session faults and message observations. TCP greeting remains an unscored handoff. No real peering.",
+      "authoringErrors": "Undefined AS identities, incomplete OPEN inputs, inconsistent neighbor family or a successful path with no reachability context."
+    },
+    {
+      "id": "NW14",
+      "version": 1,
+      "title": "The Long Way Is the Right Way",
+      "room": "spec007:W14",
+      "objective": "spec007:O14",
+      "deck": "T018",
+      "paperReferences": [
+        "RFC 4271",
+        "RFC 6811",
+        "RFC 1997"
+      ],
+      "scope": "BGP selection among eligible paths to one prefix and separate RPKI origin validation.",
+      "profile": "Cisco abridged order for 198.51.100.0/24. Reachable next hop, high local Weight, high LOCAL_PREF, local origin, shorter AS_PATH, lower ORIGIN (IGP, EGP, incomplete), lower MED within one neighboring AS, eBGP over iBGP, lower IGP cost, then tie-breakers. Omit AIGP.",
+      "core": {
+        "action": "Settle the Parliament (W14).",
+        "proof": "Policy-selected path, attribute order and RPKI states.",
+        "evidence": [
+          "Predict Q (64499 64510 64498, LOCAL_PREF 200) over P (64497 64498, 100). Show the first decisive attribute and why path length comes later. Remove policy and observe P win at equal LOCAL_PREF 100.",
+          "Test the /24 maxLength 24 AS64498 ROA. Matching /24 is Valid. The /25 exceeds the length and AS64511 is the wrong /24 origin, both Invalid. An uncovered route is NotFound."
+        ]
+      },
+      "stations": [
+        "Isolate each attribute with earlier choices tied. Extend ties in order through oldest eBGP path, lowest router ID, shortest cluster list and lowest neighbor address.",
+        "Compare three outbound 64499 prepends for remote preference, community tagging and route-reflector propagation without a full mesh.",
+        "For the optional confederation comparison, label member and external AS identities separately. Pin a supporting reference and trace before scoring."
+      ],
+      "reject": "Choose the shortest AS path before LOCAL_PREF, compare MED by default across different neighboring ASes or call NotFound Invalid.",
+      "boundary": "Check maxLength exactly and one bit longer. Keep origin validation separate from acceptance policy and longest prefix match.",
+      "alternatives": "Equivalent route identifiers or table orders are valid for the same decisive step. An explicit tie needs its own deterministic trace.",
+      "limits": "One declared policy and supplied ROA records. No validation infrastructure, traffic guarantee from prepending or path-wide trust claim. Disable multipath and special tie options.",
+      "authoringErrors": "Missing decisive attributes, ambiguous MED grouping, unpinned tie state or an unspecified covering-ROA set."
+    },
+    {
+      "id": "NW15",
+      "version": 1,
+      "title": "The Two Villages With the Same Address",
+      "room": "spec007:W15",
+      "objective": "spec007:O15",
+      "deck": "T019",
+      "paperReferences": [
+        "RFC 3022",
+        "RFC 3704",
+        "RFC 4364"
+      ],
+      "scope": "VRF-Lite, NAT/PAT, IPv4 ACLs, source validation, redistribution and PBR.",
+      "profile": "RED and BLUE both hold 10.1.1.0/24. Leak only the library 192.0.2.50 route. Cisco order with separate ingress VRFs and return bindings. Outside local and global coincide.",
+      "core": {
+        "action": "Separate the twin villages (W15).",
+        "proof": "Both VRFs reach the shared service with correct translation and ACL order. uRPF and redistribution cases.",
+        "evidence": [
+          "From each 10.1.1.10:51000 reach the library. Compare RED 203.0.113.20:1024 and BLUE 203.0.113.21:1024 and verify replies reach the correct village.",
+          "Reorder permit before broad deny. Show first match and implicit deny. Compare strict uRPF requiring reverse best interface with loose accepting a usable nondefault route in this profile.",
+          "Redistribute the accord IGP, OSPF on Link-State or EIGRP on DUAL. Inspect tags suppressing feedback."
+        ]
+      },
+      "stations": [
+        "Apply PBR to one source and follow its alternate next hop. Compare standard source-only and extended source, destination, protocol and port matching. Test a sequence edit and placement near destination or source respectively.",
+        "Compare named and Cisco numbered standard 1–99 or 1300–1999 and extended 100–199 or 2000–2699 lists. Remove the redistribution tag and follow the bounded feedback trace."
+      ],
+      "reject": "Merge overlapping VRFs, rely on a later permit after a matching deny or deliver a reply using only the overlapping local address.",
+      "boundary": "Same inside tuple across two VRFs. Compare no route, default only and a nondefault reverse path on another interface.",
+      "alternatives": "Equivalent named or numbered ACLs with the same ordered matches. Permit independent village test order while retaining VRF keys.",
+      "limits": "Fixed pools, tuples and policy order. No outside NAT or live service, and no universal ACL placement rule.",
+      "authoringErrors": "Overlapping connected subnets inside one VRF, ambiguous return binding, unknown policy order or unqualified table reference."
+    },
+    {
+      "id": "NW16",
+      "version": 1,
+      "title": "The Concert Nobody Asked For",
+      "room": "spec007:W16",
+      "objective": "spec007:O16",
+      "deck": "T020",
+      "paperReferences": [
+        "RFC 1112",
+        "RFC 7761",
+        "RFC 4541",
+        "RFC 4607",
+        "RFC 3618"
+      ],
+      "scope": "IPv4 multicast mapping, VLAN snooping and PIM trees.",
+      "profile": "Low 23 group bits under 01:00:5e. IGMP reports, listener and multicast-router ports in one VLAN. PIM-SM graph with Rupert as RP.",
+      "core": {
+        "action": "Quiet the concert (W16).",
+        "proof": "Correct listener and multicast-router egress set, RPF and tree cases. MAC overlap identified.",
+        "evidence": [
+          "Compare 239.1.1.1 and 239.129.1.1 mapping to 01:00:5e:01:01:01. Identify 32 possible groups per MAC.",
+          "Deliver known data to the union of listener and multicast-router ports minus ingress. Compare shared (*,G) and source (S,G) trees. Check RPF toward RP or source respectively and drop a wrong-interface copy."
+        ]
+      },
+      "stations": [
+        "Age reports without a querier in X5. Compare router-port-only unregistered forwarding with flooding. Flood non-IGMP 224.0.0.x locally. Restore with renewed reports or approved static membership.",
+        "Compare dense flood/prune, SSM 232.0.0.0/8 with IGMPv3 source selection, and MSDP source sharing between RPs on TCP 639."
+      ],
+      "reject": "Treat a MAC as one unique group, include ingress or flood every known stream.",
+      "boundary": "Check an empty listener set, a coincident listener/router port, and wrong RPF arrival after tree switch.",
+      "alternatives": "Accept any order of the same deduplicated egress set. Both X5 remedies require restored listener observations.",
+      "limits": "Only the specified snooping policy, tree transitions and supplied reverse paths. No general IGMP or PIM state machine.",
+      "authoringErrors": "Unspecified unregistered-group policy, a missing graph endpoint, or no RP or reverse path definition for a claimed working shared tree."
+    },
+    {
+      "id": "NW17",
+      "version": 1,
+      "title": "The Secret Passage",
+      "room": "spec007:W17",
+      "objective": "spec007:O17",
+      "deck": "T021",
+      "paperReferences": [
+        "RFC 2784",
+        "RFC 1191",
+        "RFC 4303",
+        "RFC 7296",
+        "RFC 2332",
+        "RFC 9300",
+        "RFC 4213"
+      ],
+      "scope": "IPv4 tunnel carriage, GRE sizing, privacy distinctions and the 6in4 portal.",
+      "profile": "Outer IPv4 20 bytes and GRE 4 over a 1,500-byte IP MTU. No options or extra headers. Separate protocol 41 tunnel for IPv6 carriage.",
+      "core": {
+        "action": "Open the Secret Passage (W17). Opens W19.",
+        "proof": "Tunnel up with an MTU that fits. Confidentiality need stated. 6in4 portal established.",
+        "evidence": [
+          "Choose an inner IP MTU that fits 1,476 bytes or less and observe the packet pass. Show exposed GRE contents and identify the need for confidentiality.",
+          "Establish the separate 6in4 passage and verify encapsulation. Defer all IPv6 networking decisions to the Dominion."
+        ]
+      },
+      "stations": [
+        "Test a 1,500-byte DF packet with ICMP type 3 code 4 advertising 1,476 and with the error filtered. X6 compares the return path and an MSS of 1,436 for 20-byte IPv4 and TCP headers.",
+        "Inspect IPsec roles by fields only. ESP protocol 50 can provide confidentiality and integrity. AH 51 authenticates addresses that NAT changes. Compare IKEv2 UDP 500 and NAT traversal 4500.",
+        "Count 58–73 overhead bytes only in the separate IPv4 ESP tunnel example with AES-CBC-128, HMAC-SHA1-96 and 0–15 padding bytes. Compare conservative MTU and MSS.",
+        "Step DMVPN NHRP tunnel-to-NBMA registration at the hub and direct spoke resolution. Match LISP EIDs to RLOCs."
+      ],
+      "reject": "Assume GRE hides data, conflate GRE with 6in4 or treat tunnel-up as proof large packets fit.",
+      "boundary": "Compare 1,476 and 1,477 inner bytes with DF. Show a lost error alongside a passing small probe.",
+      "alternatives": "Accept any supported fitting configuration with actual carriage evidence. X6 allows a suitable MTU or TCP MSS remedy on the declared traffic.",
+      "limits": "Header arithmetic and roles only. No encryption, authentication implementation, dynamic tunnel negotiation or unconditional MSS fix for arbitrary packets.",
+      "authoringErrors": "Unspecified encapsulation, IP MTU units, header options, padding profile, DF value or ICMP filter state in the corresponding test."
+    },
+    {
+      "id": "NW18",
+      "version": 1,
+      "title": "Push, Swap, Pop",
+      "room": "spec007:W18",
+      "objective": "spec007:O18",
+      "deck": "T021",
+      "paperReferences": [
+        "RFC 3031",
+        "RFC 3032",
+        "RFC 4364",
+        "RFC 8402",
+        "RFC 7348",
+        "RFC 7432"
+      ],
+      "scope": "MPLS transport and VPN isolation, VXLAN overhead and overlay comparison.",
+      "profile": "Four-byte MPLS shim with 20 label bits, 3 TC, 1 S and 8 TTL. Per-LSR label tables. Two overlapping customer prefixes from W15. Untagged IPv4 VXLAN underlay, UDP 4789, 24-bit VNI.",
+      "core": {
+        "action": "Run the Label Express (W18). With O23, opens both roads into W24.",
+        "proof": "A working LSP with PHP. Two customers carried without merging. VXLAN overhead.",
+        "evidence": [
+          "Trace ingress push, LSR swap and penultimate hop popping the transport label on implicit-null advertisement. Keep the proper customer context. Compare RD uniqueness in MP-BGP and RT import to distinct VRFs.",
+          "Calculate 50 bytes on the wire from outer Ethernet 14 plus IPv4 20, UDP 8 and VXLAN 8. Show minimum underlay IP MTU 1,550 from inner Ethernet frame 1,514 without FCS plus 36."
+        ]
+      },
+      "stations": [
+        "Compare implicit null 3 signaled only with explicit null 0 for IPv4 and 2 for IPv6 as label identifiers. Contrast LDP distribution, RSVP-TE reservation and SR-MPLS node SID index 1 giving label 16001 in Cisco SRGB 16000–23999.",
+        "Inspect EVPN type 2 MAC/IP advertisement, X4 VNI repair and the separate missing L3 VNI association. Compare L2TPv3 and AToM pseudowires and IRB/BVI routing at a bridge domain."
+      ],
+      "reject": "Put label 3 on the wire, require an inner IP lookup at every LSR, use RD to decide imports or count outer Ethernet toward IP MTU.",
+      "boundary": "Compare underlay MTUs 1,549 and 1,550 carrying 1,500 inner IP bytes. Distinguish the last transport label from an inner VPN label.",
+      "alternatives": "Equivalent isolated import sets and either end of the X4 VNI alignment, with the resulting state checked.",
+      "limits": "Authored LSP and import tables. Explicit-null examples identify labels only. No generic signaling, IPv6 lesson or added VLAN tag.",
+      "authoringErrors": "Undefined label transition, impossible stack bottom, missing RT policy, or unspecified headers in a sizing task."
+    },
+    {
+      "id": "NW19",
+      "version": 1,
+      "title": "Speak the Ancient Language",
+      "room": "spec007:W19",
+      "objective": "spec007:O19",
+      "deck": "T022",
+      "paperReferences": [
+        "RFC 5952",
+        "RFC 4291",
+        "RFC 8064"
+      ],
+      "scope": "IPv6 hexadecimal input, canonical spelling and modified EUI-64.",
+      "profile": "RFC 4291 input and RFC 5952 display. Eight hextets, 128 bits. Prefix 2001:db8:19::/64 and MAC 00:00:5e:00:53:0a.",
+      "core": {
+        "action": "Open the Gates of Hexadecimal (W19).",
+        "proof": "Canonical forms and EUI-64 cases.",
+        "evidence": [
+          "Normalize case and leading zeros to 2001:db8::ff00:42:8329. Compress the longest run of at least two zero hextets, choosing the first tie in 2001:db8::1:0:0:1. Preserve the lone zero in 2001:db8:0:1:1:1:1:1. Reject 2001:db8::1::1.",
+          "Flip the U/L bit and insert fffe. Compare IID 0200:5eff:fe00:530a and canonical address 2001:db8:19:0:200:5eff:fe00:530a."
+        ]
+      },
+      "stations": [
+        "Expand a /64 and compare its 2^64 IID space with 2^32 IPv4 addresses. Contrast this historical IID construction with stable privacy and temporary host identifiers."
+      ],
+      "reject": "Compress a single zero as a canonical answer, compress the later tied run or accept two double colons.",
+      "boundary": "2001:db8:19::200:5eff:fe00:530a parses to the same address but fails canonical spelling.",
+      "alternatives": "Expanded or compressed equivalent inputs normalize to one value. The canonical-output prompt requires the exact canonical spelling.",
+      "limits": "Hexadecimal exercises and one modified EUI-64 example. No assumption that all hosts use MAC-derived identifiers.",
+      "authoringErrors": "Invalid authored reference bytes, non-/64 EUI-64 exercise, or a prompt failing to distinguish syntax, address equality and canonical output."
+    },
+    {
+      "id": "NW20",
+      "version": 1,
+      "title": "The Frog Who Couldn't Leave His Island",
+      "room": "spec007:W20",
+      "objective": "spec007:O20",
+      "deck": "T022",
+      "paperReferences": [
+        "RFC 4291",
+        "RFC 4193",
+        "RFC 4007"
+      ],
+      "scope": "IPv6 address categories, interface scope and source choice.",
+      "profile": "Demonstration GUA in 2000::/3 using 2001:db8::/32, link-local fe80::/10 with fe80::/64 examples, ULA fc00::/7 with locally assigned fd00::/8, multicast ff00::/8, loopback ::1, unspecified :: and topology-declared anycast from unicast space.",
+      "core": {
+        "action": "Free Effie from her island (W20).",
+        "proof": "Correct address choice for each journey. Scope cases.",
+        "evidence": [
+          "Attempt fe80::e1 to 2001:db8:20::7 across a router. Observe the link-local source drop. Select Effie's GUA to leave the link and keep the link-local for neighbor conversations.",
+          "Choose addresses for the supplied local, site and routed journeys. Distinguish anycast by assignment, loopback and unspecified use, and all-nodes multicast ff02::1 from broadcast."
+        ]
+      },
+      "stations": [
+        "Inspect multiple GUAs, ULAs and a link-local on one interface. Use a zone index such as fe80::1%eth0 to disambiguate equivalent link-local literals."
+      ],
+      "reject": "Route link-local traffic beyond the link, advertise ULA as public Internet space or call ff02::1 a broadcast.",
+      "boundary": "Use the same link-local literal on different links. The interface determines the zone. IPv6 has no broadcast.",
+      "alternatives": "Any assigned source and interface satisfying the declared journey and return evidence. Accept equivalent IPv6 spellings.",
+      "limits": "Authored journey constraints only. No general host preference algorithm or actual global reachability.",
+      "authoringErrors": "Ambiguous interface zone, missing site policy, or requiring an anycast finding from address bits alone."
+    },
+    {
+      "id": "NW21",
+      "version": 1,
+      "title": "The Retirement of the ARP Seal",
+      "room": "spec007:W21",
+      "objective": "spec007:O21",
+      "deck": "T023",
+      "paperReferences": [
+        "RFC 4861",
+        "RFC 4862",
+        "RFC 2464",
+        "RFC 6105",
+        "RFC 9915"
+      ],
+      "scope": "NDP exchange, SLAAC, DAD, router discovery and the ARP comparison.",
+      "profile": "Target 2001:db8:21::abcd:1234. ICMPv6 RS 133, RA 134, NS 135 and NA 136. Supplied RA lifetime and prefix flags. DHCPv6 UDP 546/547.",
+      "core": {
+        "action": "Teach the Seal the lanterns (W21).",
+        "proof": "NS/NA mapping, SLAAC/DAD, RA flags. Compare Neighbours unlocked.",
+        "evidence": [
+          "Compare the Seal's IPv4 ARP broadcast (EtherType 0x0806) with Nadia's NS to ff02::1:ffcd:1234 from the low 24 target bits and Ethernet 33:33:ff:cd:12:34 from the low 32 group bits. Observe the ordinary NA and unlock Compare Neighbours at O21.",
+          "Compare periodic and solicited RA. Build a tentative address with the autonomous prefix A flag. Show DAD NS from :: and success or duplicate before use.",
+          "Inspect M for managed addressing and O for other DHCPv6 information with M clear. Preserve the independent A flag and derive default-router lifetime only from RA."
+        ]
+      },
+      "stations": [
+        "Compare RA guard on trusted and untrusted ports, and MLD membership and snooping with IGMP.",
+        "Use a STALE neighbor for a send, move to DELAY and then PROBE without confirmation. Remove the mapping after failed probes in this trace. Compare recovery with confirmation."
+      ],
+      "reject": "Broadcast IPv6 ARP, send every NS to ff02::1, or infer a default gateway from DHCPv6.",
+      "boundary": "Compare duplicate and unopposed DAD, autonomous and managed flags together, and zero versus positive router lifetime.",
+      "alternatives": "Equivalent normalized addresses and matching resolution through a scheduled or solicited RA variant. Preserve message order for each variant.",
+      "limits": "Ordinary multicast resolution and a separate DAD trace. No claim that all NS messages are multicast or that flags force identical host behavior. Preserve the separate ICMPv6 frame in the T041 envelope checks.",
+      "authoringErrors": "Missing trust direction, prefix lifetime, target or cache timer inputs where required. Ambiguous ordinary versus DAD solicitation."
+    },
+    {
+      "id": "NW22",
+      "version": 1,
+      "title": "The Great Recalculation",
+      "room": "spec007:W22",
+      "objective": "spec007:O22",
+      "deck": "T024",
+      "paperReferences": [
+        "RFC 8200",
+        "RFC 5340",
+        "RFC 2080",
+        "RFC 5308",
+        "RFC 4760",
+        "RFC 8201",
+        "RFC 4443"
+      ],
+      "scope": "IPv6 replica routing, link-local adjacencies and path MTU.",
+      "profile": "2001:db8:22::/48 and W09/W11 topology profiles. Link-local default via fe80::2 on Gi0/1. Single-area OSPFv3 for both accords. Minimum IPv6 link MTU 1,280 bytes.",
+      "core": {
+        "action": "Recalculate the Citadel (W22).",
+        "proof": "IPv6 static routes, one OSPFv3 adjacency on either accord, and the accord's IGP recalculation in IPv6. Packet Too Big case.",
+        "evidence": [
+          "Pair each link-local static next hop with its interface. Configure a 32-bit router ID in the IPv6-only scenario and reach OSPFv3 adjacency over link-local addresses on both accords.",
+          "Recompute W09 SPF and ECMP under Link-State or W11 EIGRP for IPv6 feasible-successor failover under DUAL. Show the selected IPv6 routes before and after the failure.",
+          "Step Hop Limit. Drop an oversized forwarded packet, observe valid ICMPv6 Packet Too Big type 2 and the source's path MTU update, then verify smaller packets."
+        ]
+      },
+      "stations": [
+        "Compare the other accord's backbone without earning that assignment. Follow RIPng UDP 521 to ff02::9, IS-IS IPv6 reachability TLVs and multi-topology, and MP-BGP IPv6 unicast.",
+        "Inspect the source's optional Fragment header, compare an extension chain and contrast IPv4 fragmentation."
+      ],
+      "reject": "Use an ambiguous link-local next hop without an exit interface, form this adjacency using global addresses, skip OSPFv3 on DUAL or fragment at the router.",
+      "boundary": "Compare exactly fitting and one-byte oversized packets on a link at or above 1,280. Test missing router ID before configuring one.",
+      "alternatives": "Equivalent IPv6 notation or vertex order with the identical eligible set. The required backbone follows the signed accord.",
+      "limits": "Reuse approved SPF and DUAL calculations but rederive IPv6 tables. No claim of independent proof from IPv4 results alone.",
+      "authoringErrors": "Missing accord context for the backbone, cross-family next hop, invalid link MTU, or unpinned prior topology inputs."
+    },
+    {
+      "id": "NW23",
+      "version": 1,
+      "title": "The Impossible Friendship",
+      "room": "spec007:W23",
+      "objective": "spec007:O23",
+      "deck": "T024",
+      "paperReferences": [
+        "RFC 6052",
+        "RFC 6296",
+        "RFC 6146",
+        "RFC 6147",
+        "RFC 8986"
+      ],
+      "scope": "DNS64 synthesis, stateful NAT64 round trip and native dual stack.",
+      "profile": "Isolated network-specific prefix 2001:db8:23:64::/96 with 198.51.100.7. IPv6-only initiator and IPv4-only destination. Separate native dual-stack comparison.",
+      "core": {
+        "action": "Build the Bridge Between Universes (W23). With O18, opens both roads into W24.",
+        "proof": "DNS64 synthesis, an IPv6-initiated request and the translated reply on the same NAT64 binding. Dual-stack comparison.",
+        "evidence": [
+          "Synthesize AAAA 2001:db8:23:64::c633:6407 from the A record. Trace the IPv6-initiated request, record the created binding and prove the translated reply at the originating client on that same binding.",
+          "Show the comparison host taking its available native dual-stack path without a translator."
+        ]
+      },
+      "stations": [
+        "Show 64:ff9b::/96 as notation only for this documentation server. Compare experimental one-to-one NPTv6 without port state and an SRv6 segment view.",
+        "Compare IPv4 router fragmentation with IPv6 source fragmentation, PMTUD and TCP MSS across the translator. X6 reuses Packet Too Big and requires tests in both directions for EW-E3."
+      ],
+      "reject": "Allow unsolicited IPv4 initiation through this translator, assume a new reply binding or require translation for native dual stack.",
+      "boundary": "Missing or mismatched binding blocks the return. The well-known prefix cannot translate this non-global example.",
+      "alternatives": "Accept equivalent address spellings. Compare full matching binding identities for the pinned tuple, independently of row order.",
+      "limits": "One /96 lab and finite supplied mappings. No general DNS, Internet gateway or universal preference for one address family.",
+      "authoringErrors": "Missing translation prefix, non-global example used for actual well-known-prefix translation, or ambiguous session and return tuples."
+    },
+    {
+      "id": "NW24",
+      "version": 1,
+      "title": "The Letter That Finally Arrived",
+      "room": "spec007:W24",
+      "objective": "spec007:O24",
+      "deck": "T025",
+      "paperReferences": [
+        "RFC 792",
+        "RFC 4443",
+        "RFC 1812"
+      ],
+      "scope": "End-to-end traces, return verification, incident rehearsal and verdict evidence.",
+      "profile": "IPv4 198.51.100.7 and Dominion counterpart 2001:db8:24::7. Finite per-hop TTL or Hop Limit probes and separately supplied source reply observations. Reuse Dominion checks for IPv6.",
+      "core": {
+        "action": "Sign a delivery verdict or file a responsible closure (W24).",
+        "proof": "O01–O23, EW-B1 and the selected EW-B2 verdict's evidence.",
+        "evidence": [
+          "Inspect the docket and the three incident faults. Choose a remedy or document an unresolved risk. Compare the observed final ARP and NDP next hops where tested.",
+          "Trace Time Exceeded (ICMP 11 or ICMPv6 3) to a destination Echo Reply (8/0 or 128/129 request/reply) or UDP Port Unreachable (3/3 or 1/4 type/code). Test asymmetric return separately at the source for each certified family.",
+          "Require all current distinct O01–O23, signed EW-B1 and the selected verdict evidence. Warn and allow cancellation before signing EW-B2. Award O24 and the Invitation only after a valid signature."
+        ]
+      },
+      "stations": [
+        "Compare a filtered or rate-limited silent intermediate hop with a confirmed drop. Silence is insufficient evidence. Test the second family optionally outside EW-E3. In X7 compare successful ping with denied port or absent listener.",
+        "Inspect Protocol or Next Header 6 TCP and 17 UDP. Keep the bundle sequence 1, 3, 4, 3 with missing 2 as an unscored future question."
+      ],
+      "reject": "Treat a silent hop as proof of outage, forward arrival as a verified return, ping as service success, or incomplete fieldwork as signing authority.",
+      "boundary": "An early visit with gaps is valid. Any single missing proof prevents every signature, including EW-E4. A complete unsafe or unverified report can support EW-E4 without delivery.",
+      "alternatives": "Accept a verified asymmetric path. Preserve distinct ICMP and UDP traces and the selected verdict conditions. Never substitute a closure report for delivery.",
+      "limits": "Reachability observations and supplied service facts only. No transport simulation, speculative return evidence or new IPv6 rule at W24.",
+      "authoringErrors": "Unidentified probe family, no endpoint criterion, conflicting evidence provenance or unspecified incident profile. Deliberate stale-proof and omission tests are valid inputs."
+    }
+  ],
+  "crossovers": {
+    "deck": "T026",
+    "requirements": "../spec.md#cross-realm-quests",
+    "controls": "Compare each layer independently, including a negative for every positive. Record earlier room or local loan, evidence owner, layer, virtual observation time, attempt, configuration and family. Recheck after medium, port, VLAN, route or family changes. A loan runs the same model on a local copy. No earlier achievement or purchase required.",
+    "tickets": [
+      {
+        "id": "X1",
+        "models": [
+          "NW04"
+        ],
+        "requiredFor": [
+          "spec007:O04"
+        ],
+        "loan": [
+          "spec007:W04"
+        ],
+        "visits": [
+          "spec001:R11",
+          "spec001:R06",
+          "spec002:C06"
+        ],
+        "test": "Separate optical, trunk and routing/DHCP proofs. All six repair orders need fresh bottom-up verification. A carrier or lease alone is insufficient."
+      },
+      {
+        "id": "X2",
+        "models": [
+          "NW03"
+        ],
+        "requiredFor": [
+          "spec007:O03"
+        ],
+        "loan": [
+          "spec007:W03"
+        ],
+        "visits": [
+          "spec002:C03"
+        ],
+        "test": "Confirm the virtual host mapping stays and the learned switch port moves. Distinguish a physical-MAC stale entry."
+      },
+      {
+        "id": "X3",
+        "models": [
+          "NW03"
+        ],
+        "requiredFor": [],
+        "loan": [
+          "spec007:W03"
+        ],
+        "visits": [
+          "spec002:C05"
+        ],
+        "test": "Hosts sharing 10.30.0.0/24 in VLANs 30 and 31 cannot resolve one another directly. Routing alone leaves the on-link error. Move the access VLAN or readdress with appropriate gateways and verify the path."
+      },
+      {
+        "id": "X4",
+        "models": [
+          "NW18",
+          "NW15"
+        ],
+        "requiredFor": [],
+        "loan": [
+          "spec007:W18"
+        ],
+        "visits": [
+          "spec007:W15"
+        ],
+        "test": "With a working underlay align VLAN 50 on VNI 10050 or 10051 at both ends. A VRF edit fails here. For the separate matched-L2 case with missing L3 VNI association, prove bridged success and routed failure before restoring the association."
+      },
+      {
+        "id": "X5",
+        "models": [
+          "NW16"
+        ],
+        "requiredFor": [],
+        "loan": [
+          "spec007:W16"
+        ],
+        "visits": [
+          "spec002:C03"
+        ],
+        "test": "Compare snooping expiry with no querier, router-port-only forwarding and flooding. Recover using a querier with renewed reports or an approved static join. Check MAC overlap."
+      },
+      {
+        "id": "X6",
+        "models": [
+          "NW17",
+          "NW23"
+        ],
+        "requiredFor": [
+          "EW-E3"
+        ],
+        "loan": [
+          "spec007:W17",
+          "spec007:W23"
+        ],
+        "visits": [
+          "spec007:W23"
+        ],
+        "test": "Show small success, oversized DF loss with filtered ICMP and the IPv6 Packet Too Big counterpart. Verify both directions after correcting MTU or a suitable TCP MSS clamp. Keep the MSS lead unscored."
+      },
+      {
+        "id": "X7",
+        "models": [
+          "NW24"
+        ],
+        "requiredFor": [],
+        "loan": [
+          "spec007:W24"
+        ],
+        "visits": [],
+        "test": "Ping passes while service fails. Compare supplied extended ACL denial and absent listener. Produce a Layer 4 lead with no Invitation or objective credit."
+      },
+      {
+        "id": "X8",
+        "models": [
+          "NW06"
+        ],
+        "requiredFor": [],
+        "loan": [
+          "spec007:W06"
+        ],
+        "visits": [
+          "spec001:R03"
+        ],
+        "test": "For PPP require LCP open before IPCP assigns 203.0.113.30. LCP failure leaves NCPs closed. IPv6CP negotiates an interface identifier only. PPPoE removes 8 bytes from 1,500 for MTU 1,492."
+      }
+    ]
+  },
+  "hearing": {
+    "deck": "T027",
+    "model": "NW24",
+    "requirements": "../spec.md#critical-choices-and-replay",
+    "incident": [
+      "Leak by AS 64510 of 198.51.100.0/25 overrides a /24 by longest match. NW14 marks it Invalid from maxLength 24. Filter at the border for dynamic recovery.",
+      "Rehearse backbone link loss with BFD. On Link-State verify SPF recomputation. On DUAL verify feasible-successor failover.",
+      "Repair the withdrawn return summary with its Null0 discard and verify the reply independently. Report unresolved faults where service cannot be certified."
+    ],
+    "common": "Four origins share eligibility. On either signed EW-B1 accord require every distinct current O01–O23 including X2 and X1. Exclude stale, repeated substitutes, wrong-run and retired proofs. After Observatory return retain only eligible O01–O08 and re-earn O09 onward. Full replay retires all proofs. Back or refusal leaves preparation intact.",
+    "verdicts": {
+      "EW-E1": "Verify IPv4 delivery and return via tracked static with floating backup. Filter the leak or use a winning static at least as specific, such as 198.51.100.7/32. Dynamic proof unnecessary.",
+      "EW-E2": "Filter the leak and verify dynamic IPv4 delivery and return over the accord IGP and BGP after observed convergence.",
+      "EW-E3": "Meet EW-E2 and verify IPv6 delivery and return over the accord IPv6 IGP plus both directions of the NAT64 exchange. Require complete X1, X2 and X6.",
+      "EW-E4": "File a complete report identifying the unsafe or unverified condition. Leave the onward question open. Require no delivery claim."
+    },
+    "coverage": "Test eight eligible pairs and 184 single-proof omissions. Vary all four origins in the 32 story combinations without changing technical eligibility. Record each actually verified family or leave it unverified. Preserve the earlier receipt and origin-specific return scene under F1–F4."
+  }
+}

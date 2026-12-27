@@ -47,7 +47,7 @@ if (!correctDestination(webhookUrl)) {
 }
 
 // Integer USD cents, before tax. Same figures as server/src/StripeOrders.php Catalog (a vitest and PHPUnit pin both).
-const EP01 = 499, EP02 = 699;
+const EP01 = 499, EP02 = 699, EP03 = 999;
 const BUNDLE = Math.floor(((EP01 + EP02) * 90 + 50) / 100); // 90% of the sum, rounded half up
 const UPGRADE = BUNDLE - EP01;
 if (BUNDLE !== 1078 || UPGRADE !== 579 || EP01 + EP02 !== 1198) throw new Error('Catalog arithmetic drifted.');
@@ -63,6 +63,8 @@ const catalog = [
     description: 'One-time web purchase for Level 2 owners. Unlocks Level 1 only.' },
   { sku: 'NQ-BUNDLE-EP01-EP02', name: 'Network Quest · Both levels', cents: BUNDLE, lookup: 'nq_bundle_ep01_ep02_usd', config: 'stripeBundlePriceId',
     description: 'One-time web purchase, 10% off Levels 1 and 2 together. Unlocks both on the buying account.' },
+  { sku: 'NQ-EP03', name: 'Network Quest Level 3 · The Endless Wilderness', cents: EP03, lookup: 'nq_ep03_usd', config: 'stripeEpisodeThreePriceId',
+    description: 'One-time web purchase. Unlocks Level 3 on the buying account. Levels 1 and 2 are sold separately.' },
 ];
 
 const objects = catalog.map(row => ({
@@ -97,19 +99,19 @@ const runbook = [
       commands: ['stripe prices create' + live + ' -d ' + q('product=<prod_id for ' + row.sku + '>') + ' -d currency=usd -d ' + q('unit_amount=' + row.cents) + ' -d tax_behavior=exclusive -d '
         + q('lookup_key=' + row.lookup) + ' -d ' + q('metadata[sku]=' + row.sku) + ' -d ' + q('metadata[storefront]=web')], note: 'Copy the returned id (price_...) into ' + row.config + '.' },
   ]),
-  live ? { step: 14, who: 'owner', title: 'Only if missing and separately authorized, register the live webhook. Preserve existing deliveries and signing secret.',
+  live ? { step: 16, who: 'owner', title: 'Only if missing and separately authorized, register the live webhook. Preserve existing deliveries and signing secret.',
     commands: ['stripe webhook_endpoints create' + live + ' -d ' + q('url=' + webhookUrl) + events.map((e, i) => ' -d ' + q('enabled_events[' + i + ']=' + e)).join('')
       + ' -d ' + q('description=Network Quest web purchases (' + mode + ')')], note: 'Store the response secret privately as stripeLiveWebhookSecret.' }
-    : { step: 14, who: 'owner', title: 'After sandbox authorization, start the local CLI listener in a private foreground terminal. Verify TLS trust first.',
+    : { step: 16, who: 'owner', title: 'After sandbox authorization, start the local CLI listener in a private foreground terminal. Verify TLS trust first.',
       commands: ['stripe listen --events-from @self --events ' + events.join(',') + ' --forward-to ' + q(webhookUrl)],
       note: 'Store this listener’s signing secret privately as stripeSandboxWebhookSecret. See docs/implementation/spec006/local-stage.md.' },
-  { step: 15, who: 'owner', title: 'Verify each Price the way the server does (expand product and currency_options). Compare with the objects above.',
+  { step: 17, who: 'owner', title: 'Verify each Price the way the server does (expand product and currency_options). Compare with the objects above.',
     commands: catalog.map(row => 'stripe prices retrieve' + live + ' <price_id for ' + row.sku + '> -d ' + q('expand[0]=product') + ' -d ' + q('expand[1]=currency_options')) },
-  { step: 16, who: 'owner', title: 'Prepare private configuration with five Price IDs, restricted API key, tax code, business logo file ID and webhook secret for this mode. Verify generation 1. Never reset an existing store.', commands: [] },
-  { step: 17, who: 'owner', title: live ? 'Check that the enabled endpoint lists exactly the eight events.'
+  { step: 18, who: 'owner', title: 'Prepare private configuration with six Price IDs, restricted API key, tax code, business logo file ID and webhook secret for this mode. Verify generation 1. Never reset an existing store.', commands: [] },
+  { step: 19, who: 'owner', title: live ? 'Check that the enabled endpoint lists exactly the eight events.'
     : 'Check the local listener forwards exactly eight events and start the local launcher with --stripe-test.',
     commands: live ? ['stripe webhook_endpoints list' + live] : [] },
-  { step: 18, who: 'owner', title: mode === 'live'
+  { step: 20, who: 'owner', title: mode === 'live'
     ? 'Reconcile readback with the approved catalog and offline preflight. Publication and a real purchase require separate authority.'
     : 'Rehearse sandbox Checkout, reversals and T511 evidence for every offer against the local commercial archive.', commands: [] },
 ];

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 
-const { validateManifest, makeManifest, planClient, copyRegular, expectedInventoryPaths, inventoryGroups, collectInventory, verifyInventory, registeredDigests, campaignIdentity, campaignMigrations, campaignServiceFiles } = await import(new URL('../../tools/package-release.mjs', import.meta.url).href);
+const { validateManifest, makeManifest, planClient, copyRegular, expectedInventoryPaths, inventoryGroups, collectInventory, verifyInventory, registeredDigests, campaignIdentity, campaignMigrations, campaignServiceFiles, wildernessMigration, wildernessReaderFiles } = await import(new URL('../../tools/package-release.mjs', import.meta.url).href);
 const revision = 'a'.repeat(40);
 const sha = 'b'.repeat(64);
 const hashes = { client: sha, policy: sha, index: sha, schema: sha, npm: sha, composer: sha, recipe: sha, migrations: [sha, sha], ledger: sha };
@@ -186,7 +186,7 @@ describe('two-realm campaign identity', () => {
   it('lists every private service file that the server source loads, so the archive runs without the source tree', async () => {
     const dir = new URL('../../', import.meta.url).pathname;
     const { readdir } = await import('node:fs/promises');
-    const packaged = new Set([...campaignMigrations, ...campaignServiceFiles]);
+    const packaged = new Set([...campaignMigrations, ...campaignServiceFiles, wildernessMigration, ...wildernessReaderFiles]);
     expect(campaignMigrations.map((name: string) => name.slice('server/migrations/'.length))).toEqual(['003_campaign_parts.sql', '004_city_choices.sql', '005_city_observation_freshness.sql']);
     for (const name of packaged) expect(existsSync(join(dir, name)), name).toBe(true);
     const walk = async (d: string): Promise<string[]> => (await readdir(join(dir, d), { withFileTypes: true }))

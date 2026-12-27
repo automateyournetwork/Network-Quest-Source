@@ -1,0 +1,37 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-painted-layer {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.nq-hall-render > .nq-painted-layer[data-layer=distance] { left: 5%; width: 82%; height: auto; }
+.nq-hall-render > .nq-painted-layer[data-layer=middle] {
+  /* Align each end with the upright, clear of the outermost hanging map. */
+  top: -.5%;
+  width: 24%;
+  margin-inline: -15%;
+  height: auto;
+}
+.w21-stage > .nq-painted-layer[data-layer=distance] { object-fit: cover; }
+.w21-stage > .nq-painted-layer[data-layer=middle] {
+  top: -2%;
+  width: 30%;
+  height: auto;
+  left: 35%;
+  opacity: .75;
+}
+.nq-painted-layer[data-layer=near] {
+  top: auto;
+  width: 23%;
+  height: auto;
+  bottom: 14%;
+}
+.w21-stage > .nq-painted-layer[data-layer=near] { width: 42%; bottom: -2%; }
+.nq-painted-layer[data-side=left] { right: auto; }
+.nq-painted-layer[data-side=right] { left: auto; }
+.nq-painted-layer[data-layer=near][data-side=left] { clip-path: inset(0 50% 0 0); }
+.nq-painted-layer[data-layer=near][data-side=right] { clip-path: inset(0 0 0 50%); }

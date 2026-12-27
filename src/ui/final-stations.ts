@@ -75,7 +75,7 @@ export function readFinalStation(station: Station, run: CityRun): Glass {
         : !service ? 'The pigeonhole awaits the signed verdict.'
         : !lead ? 'The letter awaits its local test at Alder.'
         : (service.earned ? 'Handover filed. ' : 'Handover still to file. ') + lead.fields.status)
-        + ' The Wilderness road is closed in this episode.',
+        + (service?.earned ? ' Check Wilderness routes at the Postern.' : ' The Postern needs a filed handover.'),
     };
   }
   const live = station.incident.read() ?? readCityIncident(run);

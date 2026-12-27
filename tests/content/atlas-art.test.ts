@@ -1,6 +1,5 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto';
-import { distributionSize, distributionHash } from '../../tools/distribution-sources.ts';
 import { readFile } from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import world from '../../content/spec001/world.json';
@@ -17,6 +16,9 @@ import cityProps4 from '../../assets-src/spec002/props/C10-C12.json';
 import cityLayers from '../../assets-src/spec002/images/scene-layers.json';
 import cityManifest from '../../assets-src/spec002/asset-manifest.json';
 import sourceIndex from '../../assets-src/source-index.json';
+import { distributionSize, distributionHash } from '../../tools/distribution-sources.ts';
+import editionSources from '../../src/manual/edition-sources.json';
+import credits from '../../assets-src/spec007/credits.json';
 import spec001Manifest from '../../assets-src/manifest.json';
 import { readdirSync } from 'node:fs';
 import detail from '../../assets-src/spec004/detail.json';
@@ -160,50 +162,53 @@ it('keeps the printable field sheet tied to its vector source and two letter-lan
   expect(source).toContain('CC BY 4.0');
 });
 
-it('names one exact Underworld source revision in the index, the register, the retrieval note and both volumes', async () => {
+it('retains the original Underworld pin and links each source in the independently issued edition', async () => {
   const revision = sourceIndex.revision;
-  expect(revision).toMatch(/^[0-9a-f]{40}$/);
+  expect(revision).toBe(editionSources.underworld);
+  expect(credits.previous.originalUnderworld).toBe('1d8dc07ca4f5c74926f32c47e0e99ad9df04720e');
+  expect(credits.previous.originalRetrievalGuide).toBe('138511d0fa0f7887149e9d2470bdb36b2259cfb8');
   const media = await text('public/credits/media.html');
   // The retrieval instructions were authored after the immutable media tree they name.
   // Only the guide may use its own pin. All media links must still match the index.
-  const guide = 'blob/fedd7a9cd569e0d1146b6cbb7a7b1a62275f8ad8/docs/source-retrieval.md';
+  const guide = 'blob/' + editionSources.ironCity + '/docs/source-retrieval.md';
   expect(media.split(guide)).toHaveLength(2);
   const split = media.indexOf('<h2 id="iron-city">');
   expect(split).toBeGreaterThan(0);
   const pins = new Set(media.slice(0, split).replace(guide, '').match(/blob\/[0-9a-f]{40}/g));
-  expect([...pins]).toEqual(['blob/' + revision]);
+  expect([...pins]).toEqual(['blob/' + editionSources.underworld]);
   expect(await text('docs/source-retrieval.md')).toContain(revision);
   const reference = await text('src/manual/reference.ts');
-  expect(reference).toContain(`UNDERWORLD_SOURCE_REVISION = '${revision}'`);
+  expect(reference).toContain('sources.underworld');
   expect(reference).toContain("'Edition & credits'");
 });
 
-it('credits Volume II to one exact commit of the Iron City branch that exists in this repository', async () => {
+it('ties each published Iron City path to its public commit and index', async () => {
   const reference = await text('src/manual/reference.ts');
-  const pin = reference.match(/IRON_CITY_SOURCE_REVISION = '([0-9a-f]{40})'/);
-  expect(pin).not.toBeNull();
+  const pin = editionSources.ironCity;
+  expect(credits.previous.originalIronCity).toBe('0d69a63dd98c3831106d2b7f394b9ff1c25ba2af');
   const { execFileSync } = await import('node:child_process');
-  const type = execFileSync('git', ['cat-file', '-t', String(pin?.[1])], { encoding: 'utf8' }).trim();
-  expect(type).toBe('commit');
+  for (const revision of [pin, sourceIndex.revision, editionSources.wilderness]) {
+    expect(execFileSync('git', ['cat-file', '-t', revision], { encoding: 'utf8' }).trim()).toBe('commit');
+  }
   const index = JSON.parse(await text('assets-src/iron-city-source-index.json'));
-  expect(index.revision).toBe(pin?.[1]);
+  expect(index.revision).toBe(pin);
   const media = (await text('public/credits/media.html')).split('<h2 id="iron-city">')[1]!;
   const links = [...media.matchAll(/blob\/([0-9a-f]{40})\/(assets-src\/spec002\/[^"]+)/g)];
   const expected = [...cityManifest.assets, ...cityManifest.additionalRenditions].map(row => row.source);
   expect(links.map(link => decodeURIComponent(link[2]!)).sort()).toEqual(expected.sort());
   const paths = new Set(index.files.map((row: { path: string }) => row.path));
   for (const [,revision,path] of links) {
-    expect(revision).toBe(index.revision);
+    expect(revision).toBe(editionSources.ironCity);
     expect(paths.has(decodeURIComponent(path!))).toBe(true);
   }
-  expect(reference).toContain("volume === city ? [node('p', 'The Iron City artwork and audio are indexed at revision ");
+  expect(reference).toContain('sources.ironCity');
 });
 
 it('credits both volumes to the project under the registered code, asset and third-party terms', async () => {
   const reference = await text('src/manual/reference.ts');
   for (const phrase of ['© 2026 John Capobianco and Network Quest contributors', 'Apache-2.0', 'CC BY 4.0',
     'Third-party works retain their own terms', 'credits/media.html', 'credits/notices.txt',
-    'https://github.com/automateyournetwork/Network-Quest-Source', 'The frontispiece of Volume II shows a detail of the Spanning Tree Canopy',
+    'Published source for the two-realm edition', 'The frontispiece of Volume II shows a detail of the Spanning Tree Canopy',
     'Photon and the Titan return from Volume I']) {
     expect(reference.replace('Game and guides ©', '©'), phrase).toContain(phrase.replace('© ', '').replace(/^2026/, '2026'));
   }

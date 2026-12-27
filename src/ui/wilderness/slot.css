@@ -1,0 +1,82 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-register-book {
+  --nq-register-title: Georgia, 'Times New Roman', serif;
+  --nq-register-gold: #ffdb93;
+  color: #fff2d9;
+  background: repeating-linear-gradient(125deg, #baf9df08 0 1px, transparent 1px 6px), #102e30;
+  padding: clamp(.65em, 1.7vw, 1.4em);
+  border: 4px double #bf985c;
+  border-radius: 8px;
+  line-height: 1.4;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  & *, & *::before { box-sizing: border-box; min-width: 0; }
+  & header, & .nq-register-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75em; }
+  & header { justify-content: space-between; }
+  & h2, & h3 { margin: 0; font: bold 1.85em/1.15 var(--nq-register-title); color: var(--nq-register-gold); }
+  & p { margin: .4em 0; color: inherit; }
+  & .nq-register-identity { color: var(--nq-register-gold); font-weight: 650; }
+  & .nq-register-access { color: #c7f1dd; }
+  & .nq-register-status { background: #071e21; padding: .65em; border-left: 4px solid #e8bf72; }
+  & .nq-register-status:empty { display: none; }
+  & .nq-register-spread {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
+    gap: .8em;
+    margin: .9em 0;
+  }
+  & .nq-register-sheet {
+    padding: .95em 1.1em;
+    border-radius: 5px 10px 10px 5px;
+    border-left: 6px solid #8b5631;
+    box-shadow: inset 0 0 0 2px #d7b57f, inset 0 0 0 3px #a37a42;
+    color: #352411;
+    background: linear-gradient(95deg, #e5c58a, #f8e9c5 6%, #f3ddb1);
+  }
+  & :is(h2, header) + .nq-register-sheet { margin-top: .9em; }
+  & .nq-register-sheet .nq-register-sheet { background: #f9ebcd; margin: .65em 0; }
+  & h3 { font-size: 1.35em; color: #15443d; margin-bottom: .2em; }
+  & strong, & .nq-register-gate { color: #692a16; font-weight: 650; }
+  & .nq-register-caption { margin: .25em 0 .45em; }
+  & dl { margin: 0; }
+  & dt { padding-top: .45em; border-top: 1px solid #ba955a; font: bold 1.05em/1.3 var(--nq-register-title); color: #15443d; }
+  & dd { margin: .1em 0 .55em; }
+  & summary { cursor: pointer; min-height: 44px; padding-block: .65em; font-weight: 650; color: #16443e; }
+  & ul { margin-block: 0; padding-left: 1.2em; }
+  & li { padding: .25em 0; }
+  & .nq-register-controls { margin-top: .85em; }
+  & button {
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    padding: .55em .85em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #fff2d9;
+    background: #184740;
+    border: 2px solid #edbd6d;
+    border-radius: 5px;
+    font: bold 1em/1.3 var(--nq-register-title);
+  }
+  & button.nq-register-back { background: #f7e8c5; color: #173f3d; }
+  & button.nq-register-confirm { background: #692a16; }
+  & .nq-register-sheet button { margin: .35em .7em .35em 0; border-color: #15443d; }
+  & :is(button, summary):hover { text-decoration: underline; text-underline-offset: .2em; }
+  & :focus-visible { outline: 3px solid #fff8dd; outline-offset: 3px; }
+  & .nq-register-sheet :focus-visible { outline-color: #071d25; }
+}
+
+/* Keep the player's text scale. Give long words the width of the page
+   when the register is inside a second, narrow reading window. */
+@container frame (width < 24em) {
+  .nq-game .nq-guest-reader:has(.nq-register-book) {
+    width: calc(100% - 10px);
+    --pad: 8px;
+    & :is(h2, h3) { font-size: 1em; }
+    & .nq-register-book { padding: 6px; }
+    & .nq-register-sheet { padding: .45em .3em; border-left-width: 3px; }
+    & .nq-register-book button { padding-inline: .32em; }
+    & .nq-register-book ul { padding-left: .7em; }
+  }
+}

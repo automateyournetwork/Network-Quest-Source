@@ -28,12 +28,12 @@ export const cityRoomName = (roomId: string) => world.rooms.find(room => room.id
 export const cityRoomScene = (roomId: string) => world.rooms.find(room => room.id === roomId)?.scene ?? '';
 
 export const levelTwoRecap: readonly string[] = Object.freeze([
-  'Level 1 took the apprentice through the Underworld to find where a physical link had failed and repair it, permanently or with a borrowed bypass. You do not need to have played it.',
-  'The repair earned a strip of old tape stamped NQ. It is the letter that opens the Iron Threshold.',
-  'You now stand at Threshold Customs, the gate to Iron City. Inspect the receiving instrument and feed the strip into a whole frame to begin Level 2.',
+  'Deep in the Underworld, the apprentice found a broken link. A permanent repair or a borrowed bypass brought back the signal.',
+  'Through the Iron Threshold came two letters stamped on a strip of tape. NQ.',
+  'At Threshold Customs, check the receiving instrument. Can you carry those two letters through Iron City in a single frame?',
 ]);
 export const directJumpNote = 'You can start Level 2 directly, with no Level 1 purchase or completion. Rooms C01 to C03 are free to play and your progress saves like any adventure. The rest of the city is open for sightseeing until you own Level 2.';
-export const laterLevelOneNote = 'If you play Level 1 later, your Level 2 progress is kept, Level 1 begins fresh, and when you cross the Iron Threshold you continue the same Level 2 run. Nothing is lost.';
+export const laterLevelOneNote = 'If you play Level 1 later, your Level 2 progress is kept. Cross the Iron Threshold to continue the same Level 2 run. Nothing is lost.';
 export const playLevelOneNote = 'Your Level 2 progress is kept. Level 1 begins fresh. When you later cross the Iron Threshold you continue your same Level 2 run. Nothing is lost.';
 
 /** Spec 005 T513. A real campaign: a pristine Level 1 half, a city run at C01 and no Level 1 handover.

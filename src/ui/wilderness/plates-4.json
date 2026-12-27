@@ -1,0 +1,590 @@
+[
+  {
+    "id": "relay-cutaway",
+    "deck": "T011",
+    "case": "NW04.order.fth",
+    "needs": "spec007:O04",
+    "window": "X1 loan station",
+    "title": "Three repairs, bottom to top",
+    "lead": "One sample that fits, read from the lowest layer up.",
+    "from": {
+      "rxBad": "case/expected/events/0/rxDbm",
+      "marginBad": "case/expected/events/0/marginDb",
+      "rxGood": "case/expected/events/22/rxDbm",
+      "marginGood": "case/expected/events/22/marginDb",
+      "vlanA": "case/expected/events/52/rows/0/1/0",
+      "vlanB": "case/expected/events/52/rows/0/1/1",
+      "svi": "case/expected/events/66/rows/1/0",
+      "sviIp": "case/expected/events/66/rows/1/1",
+      "sviState": "case/expected/events/66/rows/1/2",
+      "helper": "case/expected/events/96/target",
+      "giaddr": "case/expected/events/98/giaddr",
+      "pool": "case/expected/events/99/prefix",
+      "offer": "case/expected/events/99/offer",
+      "leaseAt": "case/expected/events/104/row/requestedAtS",
+      "leaseEnd": "case/expected/events/104/row/expiresAtS"
+    },
+    "values": {
+      "rxBad": -15,
+      "marginBad": -1,
+      "rxGood": -12,
+      "marginGood": 2,
+      "vlanA": 10,
+      "vlanB": 40,
+      "svi": "Vlan40",
+      "sviIp": "10.40.0.1",
+      "sviState": "up",
+      "helper": "192.0.2.9",
+      "giaddr": "10.40.0.1",
+      "pool": "10.40.0.0/24",
+      "offer": "10.40.0.31",
+      "leaseAt": 180,
+      "leaseEnd": 3780
+    },
+    "notes": [
+      {"text": "Bottom layer, the fibre. The fibre meter first reads {rxBad} dBm, a margin of {marginBad} dB: below what the receiver needs. After the repair it reads {rxGood} dBm, a margin of {marginGood} dB.", "tags": [{"at": [30, 74], "text": "{rxBad} → {rxGood} dBm"}]},
+      {"text": "Middle layer, the trunk. Both ends of the trunk must carry VLANs {vlanA} and {vlanB} and forward them. Until VLAN {vlanB} is allowed on the far end, the old client’s ARP stops there.", "tags": [{"at": [50, 60], "text": "VLANs {vlanA}, {vlanB}"}]},
+      {"text": "Top layer, routing. {svi} is {sviState}, with gateway {sviIp}. A new client’s DISCOVER is a broadcast, and a router drops it unless the interface has a helper address.", "tags": [{"at": [28, 10], "text": "{svi} {sviState}"}]},
+      {"text": "The helper address on {svi} is {helper}. The gateway relays the DISCOVER to {helper} and writes its own address, {giaddr}, in it as the relay address.", "tags": [{"at": [78, 24], "text": "helper"}]},
+      {"text": "The server picks the pool {pool} from that relay address and offers {offer}. The lease is requested at {leaseAt} s and ends at {leaseEnd:n} s.", "tags": [{"at": [46, 34], "text": "offer {offer}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[8, 90], [8, 10]]}
+    ]
+  },
+  {
+    "id": "map-tribunal",
+    "deck": "T012",
+    "case": "NW05.pass",
+    "needs": "spec007:O05",
+    "window": "The Tribunal rules in your favour",
+    "title": "One offer wins, one match forwards",
+    "lead": "Three questions in order: which offer is kept, which match is installed, what the router rewrites.",
+    "from": {
+      "s24": "profiles/hall/tables/candidates/s24/prefix",
+      "dStatic": "profiles/hall/tables/distance/static",
+      "nhStatic": "profiles/hall/tables/candidates/s24/nextHop",
+      "dEbgp": "profiles/hall/tables/distance/ebgp",
+      "nhBgp": "profiles/hall/tables/candidates/b24/nextHop",
+      "dOspf": "profiles/hall/tables/distance/ospf",
+      "ospfCost": "profiles/hall/tables/candidates/o24/metric",
+      "nhOspf": "profiles/hall/tables/candidates/o24/nextHop",
+      "left": "profiles/hall/tables/candidates/left/prefix",
+      "costLeft": "profiles/hall/tables/candidates/left/metric",
+      "nhLeft": "profiles/hall/tables/candidates/left/nextHop",
+      "nhRight": "profiles/hall/tables/candidates/right/nextHop",
+      "srcLetter": "case/expected/events/5/source",
+      "srcPartner": "case/expected/events/61/source",
+      "dst": "case/expected/events/5/destination",
+      "ifLeft": "case/expected/events/9/interface",
+      "ifRight": "case/expected/events/65/interface",
+      "ttlIn": "case/expected/events/5/ttl",
+      "ttlOut": "case/expected/events/10/ttl",
+      "sumIn": "case/expected/events/5/checksumHex",
+      "sumOut": "case/expected/events/10/checksumHex",
+      "nextMac": "case/expected/events/14/dst"
+    },
+    "values": {
+      "s24": "198.51.100.0/24",
+      "dStatic": 1,
+      "nhStatic": "203.0.113.6",
+      "dEbgp": 20,
+      "nhBgp": "203.0.113.14",
+      "dOspf": 110,
+      "ospfCost": 30,
+      "nhOspf": "203.0.113.10",
+      "left": "198.51.100.0/25",
+      "costLeft": 20,
+      "nhLeft": "203.0.113.10",
+      "nhRight": "203.0.113.26",
+      "srcLetter": "192.0.2.31",
+      "srcPartner": "192.0.2.32",
+      "dst": "198.51.100.7",
+      "ifLeft": "Gi0/1",
+      "ifRight": "Gi0/3",
+      "ttlIn": 62,
+      "ttlOut": 61,
+      "sumIn": "9074",
+      "sumOut": "9174",
+      "nextMac": "02:00:00:05:00:0a"
+    },
+    "notes": [
+      {"text": "Offers. The prefix {s24} is offered by three sources: static, distance {dStatic}, via {nhStatic}; eBGP, distance {dEbgp}, via {nhBgp}; OSPF, distance {dOspf} and cost {ospfCost}, via {nhOspf}. The lowest distance wins, so the static route is the one kept.", "tags": [{"at": [17, 62], "text": "static"}]},
+      {"text": "Installed matches. Two OSPF routes for {left} tie at cost {costLeft}, one via {nhLeft} and one via {nhRight}. Both stay installed, and the forwarding table (FIB) shares traffic between them, one flow always on the same member.", "tags": [{"at": [50, 62], "text": "tie"}]},
+      {"text": "The letter from {srcLetter} to {dst} matches {left}, the longest prefix, not {s24}. It takes the member via {nhLeft}, out {ifLeft}.", "tags": [{"at": [33, 88], "text": "out {ifLeft}"}]},
+      {"text": "The partner from {srcPartner} to {dst} takes the other member, via {nhRight}, out {ifRight}.", "tags": [{"at": [67, 88], "text": "out {ifRight}"}]},
+      {"text": "Rewrite. The destination {dst} is untouched. The TTL falls from {ttlIn} to {ttlOut}, so the header checksum changes from {sumIn} to {sumOut}, and a new frame is addressed to the next hop’s MAC {nextMac}.", "tags": [{"at": [83, 62], "text": "TTL {ttlIn} → {ttlOut}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[22, 74], [38, 74]]},
+      {"kind": "arrow", "points": [[62, 74], [78, 74]]}
+    ]
+  },
+  {
+    "id": "sixteenth-pad",
+    "deck": "T014",
+    "case": "NW07.path.hops",
+    "needs": "spec007:O07",
+    "window": "The Village Sixteen Hops Away",
+    "title": "The short road wins, not the fast one",
+    "lead": "B hears about one network from two neighbours.",
+    "from": {
+      "offerA": "case/initial/offers/0/metric",
+      "mbpsA": "case/initial/offers/0/Mbps",
+      "offerC": "case/initial/offers/1/metric",
+      "mbpsC": "case/initial/offers/1/Mbps",
+      "unit": "profiles/links/unitCost",
+      "viaA": "case/expected/events/0/metric",
+      "nextA": "case/expected/events/0/via",
+      "viaC": "case/expected/events/1/metric",
+      "nextC": "case/expected/events/1/via",
+      "infinity": "profiles/links/infinity",
+      "every": "profiles/links/periodicSeconds",
+      "timeout": "profiles/links/timeoutSeconds"
+    },
+    "values": {
+      "offerA": 3,
+      "mbpsA": 10000,
+      "offerC": 1,
+      "mbpsC": 10,
+      "unit": 1,
+      "viaA": 4,
+      "nextA": "198.51.100.1",
+      "viaC": 2,
+      "nextC": "203.0.113.2",
+      "infinity": 16,
+      "every": 30,
+      "timeout": 180
+    },
+    "notes": [
+      {"text": "A offers the network at a metric of {offerA}, over a link of {mbpsA:n} Mbps. C offers it at {offerC}, over a link of {mbpsC:n} Mbps.", "tags": [{"at": [30, 38], "text": "A · {offerA}"}, {"at": [76, 68], "text": "C · {offerC}"}]},
+      {"text": "RIP adds {unit} for the hop to each neighbour. Through A, B’s metric is {viaA}. Through C it is {viaC}.", "tags": [{"at": [22, 52], "text": "via A · {viaA}"}, {"at": [44, 78], "text": "via C · {viaC}"}]},
+      {"text": "RIP compares hop counts and never reads link speed. B drops the route via {nextA} and keeps the one via {nextC}, though that link is the slow one.", "tags": [{"at": [16, 68], "text": "B keeps C"}]},
+      {"text": "A metric of {infinity} means unreachable. Each neighbour repeats its table every {every} seconds, and a route not heard for {timeout} seconds is dead.", "tags": [{"at": [64, 34], "text": "{infinity}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[24, 78], [60, 60]]},
+      {"kind": "arrow", "points": [[10, 78], [5, 56], [12, 42], [22, 32], [30, 27]], "dashed": true}
+    ]
+  },
+  {
+    "id": "equal-threads",
+    "deck": "T015",
+    "case": "NW09.spf.both",
+    "needs": "spec007:O09",
+    "window": "The Spider’s Perfect Web",
+    "title": "Two equal roads after the silk breaks",
+    "lead": "The shortest road from A to D, before and after one thread snaps.",
+    "from": {
+      "AC": "profiles/web/topology/links/AC",
+      "CB": "profiles/web/topology/links/CB",
+      "BD": "profiles/web/topology/links/BD",
+      "before": "case/expected/events/15/costs/D",
+      "atBreak": "case/expected/events/16/atS",
+      "CE": "profiles/web/topology/links/CE",
+      "DE": "profiles/web/topology/links/DE",
+      "AB": "profiles/web/topology/links/AB",
+      "costD": "case/expected/events/24/costs/D",
+      "hopC": "case/expected/events/24/firstHops/D/0",
+      "hopB": "case/expected/events/24/firstHops/D/1"
+    },
+    "values": {
+      "AC": 5,
+      "CB": 3,
+      "BD": 1,
+      "before": 9,
+      "atBreak": 20,
+      "CE": 2,
+      "DE": 4,
+      "AB": 10,
+      "costD": 11,
+      "hopC": "C",
+      "hopB": "B"
+    },
+    "notes": [
+      {"text": "The five pavilions are the routers A, C, E, B and D. A is at the left.", "tags": [{"at": [14, 60], "text": "A"}, {"at": [37, 8], "text": "C"}, {"at": [82, 8], "text": "E"}, {"at": [37, 93], "text": "B"}, {"at": [80, 93], "text": "D"}]},
+      {"text": "Before the break, the cheapest road from A to D is A–C–B–D: {AC} + {CB} + {BD} = {before}.", "tags": [{"at": [14, 36], "text": "A to D · {before}"}]},
+      {"text": "At {atBreak} s the link between C and B goes down, so that road is gone.", "tags": [{"at": [37, 52], "text": "snapped"}]},
+      {"text": "A–C–E–D now costs {AC} + {CE} + {DE} = {costD}.", "tags": [{"at": [60, 14], "text": "{costD}"}]},
+      {"text": "A–B–D costs {AB} + {BD} = {costD}.", "tags": [{"at": [58, 84], "text": "{costD}"}]},
+      {"text": "The two roads tie at {costD}, so A keeps both. The first hops to D are {hopC} and {hopB}.", "tags": [{"at": [14, 72], "text": "{hopC} and {hopB}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[14, 46], [37, 24], [82, 24], [80, 70]]},
+      {"kind": "arrow", "points": [[14, 46], [37, 78], [72, 78]]},
+      {"kind": "line", "points": [[37, 31], [37, 71]], "dashed": true}
+    ]
+  },
+  {
+    "id": "shelter-detour",
+    "deck": "T016",
+    "case": "NW11.pass.cross",
+    "needs": "spec007:O11",
+    "window": "The Mountain Pass Collapse",
+    "exampleAccord": "Link-State",
+    "title": "Link-State Accord example · Who may stand ready?",
+    "lead": "Eddie compares each neighbour’s reported distance with our lowest total distance since the route last settled. Only a lower report passes.",
+    "from": {
+      "fd": "case/expected/events/0/fd",
+      "rdX": "case/expected/events/0/rows/0/rd",
+      "linkX": "case/expected/events/0/rows/0/link",
+      "cdX": "case/expected/events/0/rows/0/cd",
+      "rdY": "case/expected/events/0/rows/1/rd",
+      "linkY": "case/expected/events/0/rows/1/link",
+      "cdY": "case/expected/events/0/rows/1/cd",
+      "rdZ": "case/expected/events/0/rows/2/rd",
+      "linkZ": "case/expected/events/0/rows/2/link",
+      "cdZ": "case/expected/events/0/rows/2/cd",
+      "variance": "case/expected/events/1/variance",
+      "window": "case/expected/events/1/window",
+      "best": "case/expected/events/1/best"
+    },
+    "values": {
+      "fd": 30,
+      "rdX": 20,
+      "linkX": 10,
+      "cdX": 30,
+      "rdY": 25,
+      "linkY": 15,
+      "cdY": 40,
+      "rdZ": 35,
+      "linkZ": 10,
+      "cdZ": 45,
+      "variance": 2,
+      "window": 60,
+      "best": 30
+    },
+    "notes": [
+      {"text": "Via X the neighbour reports {rdX} and the link adds {linkX}, a total of {cdX}. This is the lowest total since the route settled, so our feasible distance is {fd}.", "tags": [{"at": [21, 27], "text": "X · {cdX}"}]},
+      {"text": "Via Y the neighbour reports {rdY} and the link adds {linkY}, a total of {cdY}. Its report is below {fd}, so Y passes the check: a feasible backup.", "tags": [{"at": [50, 20], "text": "Y · {cdY}"}]},
+      {"text": "Via Z the neighbour reports {rdZ} and the link adds {linkZ}, a total of {cdZ}. Its report is not below {fd}, so Z fails the check.", "tags": [{"at": [80, 29], "text": "Z · {cdZ}"}]},
+      {"text": "With variance {variance}, a feasible route within {window} (the best total, {best}, times the variance) can share the load. X and Y fit. Z is left out because it fails the check, not because of its total."},
+      {"text": "If X is lost, Y takes over at once at {cdY}. It needed no query to the neighbours, because it was already feasible.", "tags": [{"at": [50, 62], "text": "Y takes over"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[48, 76], [49, 58], [49, 44]]},
+      {"kind": "line", "points": [[45, 77], [36, 70], [25, 60], [21, 50]], "dashed": true}
+    ]
+  },
+  {
+    "id": "next-hop",
+    "deck": "T018",
+    "case": "NW13.reach.self",
+    "needs": "spec007:O13",
+    "window": "International Relations",
+    "title": "A next hop must be reachable",
+    "lead": "In this example, the border router uses next-hop-self to make the next hop reachable.",
+    "from": {
+      "prefix": "case/initial/update/prefix",
+      "outerHop": "case/initial/update/nextHop",
+      "as1": "case/initial/update/asPath/0",
+      "as2": "case/initial/update/asPath/1",
+      "connected": "case/initial/iRoutes/0/prefix",
+      "via": "case/initial/iRoutes/0/via",
+      "selfHop": "case/expected/events/3/nextHop"
+    },
+    "values": {
+      "prefix": "198.51.100.0/24",
+      "outerHop": "192.0.2.2",
+      "as1": 64497,
+      "as2": 64498,
+      "connected": "203.0.113.0/30",
+      "via": "connected",
+      "selfHop": "203.0.113.1"
+    },
+    "notes": [
+      {"text": "Border router A hears {prefix} from outside, with next hop {outerHop} and AS path {as1} {as2}. Its own AS is not in the path, so the route is accepted.", "tags": [{"at": [26, 30], "text": "{outerHop}"}, {"at": [22, 76], "text": "A"}]},
+      {"text": "A passes the route to inland router I over iBGP with the next hop unchanged: {outerHop}.", "tags": [{"at": [42, 86], "text": "iBGP"}, {"at": [80, 52], "text": "I"}]},
+      {"text": "I knows one route of its own, {connected}, which is {via}. Nothing matches {outerHop}, so the next hop cannot be resolved and the route is not used.", "tags": [{"at": [74, 40], "text": "no route"}]},
+      {"text": "With next-hop-self, A puts its own address, {selfHop}, in the update.", "tags": [{"at": [23, 58], "text": "next-hop-self"}]},
+      {"text": "I resolves {selfHop} through {connected}. The route to {prefix} is now installed and usable.", "tags": [{"at": [78, 70], "text": "{selfHop}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[20, 30], [22, 56]]},
+      {"kind": "arrow", "points": [[30, 88], [66, 89]]},
+      {"kind": "line", "points": [[72, 52], [40, 34], [24, 24]], "dashed": true}
+    ]
+  },
+  {
+    "id": "tenant-bindings",
+    "deck": "T019",
+    "case": "NW15.library.link-rose",
+    "needs": "spec007:O15",
+    "window": "The Two Villages With the Same Address",
+    "exampleAccord": "Link-State",
+    "title": "Link-State Accord example · Rose’s round trip",
+    "lead": "Two villages use the same inside address. Each table keeps its own record.",
+    "from": {
+      "inHost": "case/expected/events/4/packet/src/0",
+      "inPort": "case/expected/events/4/packet/src/1",
+      "server": "case/expected/events/4/packet/dst/0",
+      "serverPort": "case/expected/events/4/packet/dst/1",
+      "acl": "case/expected/events/6/acl/list",
+      "leak": "case/expected/events/7/fib/prefix",
+      "stacks": "case/expected/events/7/fib/link",
+      "globalRed": "case/expected/events/11/sourceTranslation/insideGlobal/0",
+      "globalPort": "case/expected/events/11/sourceTranslation/insideGlobal/1",
+      "globalBlue": "case/expected/events/23/sourceTranslation/insideGlobal/0",
+      "rosePrefix": "case/expected/events/33/fib/prefix",
+      "rose": "case/expected/events/33/fib/link",
+      "bell": "case/expected/events/45/fib/link"
+    },
+    "values": {
+      "inHost": "10.1.1.10",
+      "inPort": 51000,
+      "server": "192.0.2.50",
+      "serverPort": 41015,
+      "acl": "RosePass",
+      "leak": "192.0.2.50/32",
+      "stacks": "Stacks",
+      "globalRed": "203.0.113.20",
+      "globalPort": 1024,
+      "globalBlue": "203.0.113.21",
+      "rosePrefix": "10.1.1.0/24",
+      "rose": "Rose",
+      "bell": "Bell"
+    },
+    "notes": [
+      {"text": "Rose’s host {inHost}, port {inPort}, sends UDP to {server}, port {serverPort}. The list {acl} permits that one flow.", "tags": [{"at": [20, 52], "text": "{acl}"}]},
+      {"text": "The RED table has no road of its own to {server}. A route leaked in from the shared table, {leak}, sends it out over {stacks}.", "tags": [{"at": [50, 24], "text": "{leak}"}]},
+      {"text": "Going out, the Ministry records the translation in RED’s own list: {inHost}, port {inPort} becomes {globalRed}, port {globalPort}. Bell’s host, with the same address and port, is given {globalBlue} instead.", "tags": [{"at": [28, 80], "text": "{globalRed}"}, {"at": [26, 93], "text": "{globalBlue}"}]},
+      {"text": "The reply from {server}, port {serverPort}, comes back to {globalRed}, port {globalPort}, and arrives on {stacks}. The record belongs to RED, so the Ministry turns it back into {inHost}, port {inPort}, and looks it up in the RED table.", "tags": [{"at": [72, 80], "text": "{globalRed}"}]},
+      {"text": "RED holds {rosePrefix} as a connected route on {rose}, so the reply leaves on {rose}. Bell’s own reply takes {bell} and the BLUE table.", "tags": [{"at": [26, 12], "text": "{rosePrefix}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[24, 44], [40, 52]]},
+      {"kind": "arrow", "points": [[46, 58], [80, 58]]}
+    ]
+  },
+  {
+    "id": "listener-branch",
+    "deck": "T020",
+    "case": "NW16.concert.whole",
+    "needs": "spec007:O16",
+    "window": "The Concert Nobody Asked For",
+    "title": "Right interface first, then the listener’s copy",
+    "lead": "Two separate questions: did the copy arrive the right way, and which ports receive it.",
+    "from": {
+      "rp": "profiles/concert/topology/RP",
+      "source": "profiles/concert/topology/source",
+      "group": "profiles/concert/tables/group",
+      "alias": "profiles/concert/tables/alias",
+      "t1": "case/expected/events/2/ms",
+      "west": "case/expected/events/2/arrival",
+      "grove": "case/expected/events/2/outgoing/0",
+      "t2": "case/expected/events/4/ms",
+      "east": "case/expected/events/4/arrival",
+      "t3": "case/expected/events/5/ms",
+      "north": "case/expected/events/7/arrival",
+      "t4": "case/expected/events/9/ms",
+      "mac": "case/expected/events/0/macs/239.1.1.1",
+      "perMac": "case/expected/events/0/groupsPerMac",
+      "audience": "case/expected/events/3/ports/0",
+      "router": "case/expected/events/3/ports/1"
+    },
+    "values": {
+      "rp": "192.0.2.16",
+      "source": "198.51.100.16",
+      "group": "239.1.1.1",
+      "alias": "239.129.1.1",
+      "t1": 11,
+      "west": "west",
+      "grove": "grove",
+      "t2": 12,
+      "east": "east",
+      "t3": 13,
+      "north": "north",
+      "t4": 14,
+      "mac": "01:00:5e:01:01:01",
+      "perMac": 32,
+      "audience": "audience",
+      "router": "router"
+    },
+    "notes": [
+      {"text": "Lyre’s way back to the rendezvous point {rp} is through its {west} interface. At {t1} ms a copy for {group} arrives on {west}. That is the interface required, so it is accepted and forwarded toward the {grove}.", "tags": [{"at": [17, 53], "text": "{west}"}]},
+      {"text": "At {t2} ms a copy arrives on {east}. Lyre requires {west}, so it drops the copy.", "tags": [{"at": [82, 58], "text": "{east}"}]},
+      {"text": "At {t3} ms Lyre joins toward the source {source}. For that source the required interface is {north}, and the copy that arrives on {north} is accepted and forwarded.", "tags": [{"at": [50, 14], "text": "{north}"}]},
+      {"text": "At {t4} ms a copy arrives on {west} again. Lyre now requires {north}, so it drops the copy.", "tags": [{"at": [17, 68], "text": "{west}"}]},
+      {"text": "The switch gives {group} and {alias} the same MAC, {mac}, because {perMac} groups share each MAC. Only the {audience} port joined {group}, so the copy goes to the {audience} and {router} ports.", "tags": [{"at": [50, 78], "text": "{audience}, {router}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[24, 50], [44, 46]]},
+      {"kind": "arrow", "points": [[50, 24], [50, 34]]},
+      {"kind": "line", "points": [[80, 50], [58, 46]], "dashed": true},
+      {"kind": "arrow", "points": [[50, 56], [50, 70]]}
+    ]
+  },
+  {
+    "id": "label-transfer",
+    "deck": "T021",
+    "case": "NW18.express.through",
+    "needs": "spec007:O18",
+    "window": "Push, Swap, Pop",
+    "title": "Two labels, popped one at a time",
+    "lead": "The RED village’s letter crosses the express line.",
+    "from": {
+      "egress": "case/expected/events/2/via",
+      "service": "case/expected/events/2/serviceLabel",
+      "tl1": "case/expected/events/3/stack/0/0",
+      "tl2": "case/expected/events/4/stack/0/0",
+      "implicit": "case/expected/events/5/advertised",
+      "port": "case/expected/events/7/port",
+      "ipTtlIn": "case/expected/events/2/ipTtl",
+      "ipTtlOut": "case/expected/events/7/ipTtl"
+    },
+    "values": {
+      "egress": "192.0.2.18",
+      "service": 401,
+      "tl1": 160,
+      "tl2": 240,
+      "implicit": 3,
+      "port": "E-red",
+      "ipTtlIn": 63,
+      "ipTtlOut": 60
+    },
+    "notes": [
+      {"text": "At W the route to the RED village goes via {egress}, with service label {service}. W pushes {service}, then pushes the transport label {tl1} on top of it.", "tags": [{"at": [15, 50], "text": "push {tl1}"}]},
+      {"text": "Pine swaps only the top label: {tl1} becomes {tl2}. The label {service} below it is not touched, and Pine does no IP lookup.", "tags": [{"at": [42, 38], "text": "{tl1} → {tl2}"}]},
+      {"text": "Ridge pops {tl2}. Its next hop asked for label {implicit}, which means no transport label. Only {service} remains.", "tags": [{"at": [54, 28], "text": "pop {tl2}"}]},
+      {"text": "At E the label {service} selects the RED table and the port {port}, and is popped. The IP packet arrives with TTL {ipTtlOut}, after {ipTtlIn} at W.", "tags": [{"at": [84, 44], "text": "{port}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[8, 82], [94, 82]]}
+    ]
+  },
+  {
+    "id": "local-questions",
+    "deck": "T023",
+    "case": "NW21.seal.scheduled",
+    "needs": "spec007:O21",
+    "window": "Compare Neighbours",
+    "title": "Two ways to ask a neighbour",
+    "lead": "The Seal and Nadia each ask who owns a nearby address on the same link.",
+    "from": {
+      "ipv4Peer": "case/initial/ipv4Peer",
+      "arpMac": "case/expected/events/10/entry/mac",
+      "target": "case/expected/events/12/target",
+      "low24": "case/expected/events/12/low24Hex",
+      "group": "case/expected/events/12/group",
+      "mac": "case/expected/events/12/mac",
+      "state": "case/expected/events/15/entry/state",
+      "ndMac": "case/expected/events/15/entry/mac",
+      "until": "case/expected/events/15/reachableUntilMs"
+    },
+    "values": {
+      "ipv4Peer": "192.0.2.34",
+      "arpMac": "02:00:00:00:21:34",
+      "target": "2001:db8:21::abcd:1234",
+      "low24": "cd1234",
+      "group": "ff02::1:ffcd:1234",
+      "mac": "33:33:ff:cd:12:34",
+      "state": "REACHABLE",
+      "ndMac": "02:00:00:00:21:34",
+      "until": 31240
+    },
+    "notes": [
+      {"text": "The Seal needs the owner of {ipv4Peer}, an address of IP version four on this link. It asks everyone on the link at once with an ARP broadcast. The owner answers directly: {ipv4Peer} is at {arpMac}.", "tags": [{"at": [22, 36], "text": "{ipv4Peer}"}]},
+      {"text": "Nadia needs the owner of {target}, an address of IP version six. She does not broadcast. The last three bytes of that address, {low24}, give the multicast group {group}.", "tags": [{"at": [68, 22], "text": "{group}"}]},
+      {"text": "That group maps to the MAC {mac}, so only a neighbour listening to it has to look at the question.", "tags": [{"at": [44, 66], "text": "{mac}"}]},
+      {"text": "The owner answers with a unicast neighbour advertisement. Nadia’s table now lists {target} at {ndMac}, {state}, until {until:n} ms.", "tags": [{"at": [78, 88], "text": "{state}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[30, 76], [56, 76]]},
+      {"kind": "arrow", "points": [[56, 82], [30, 82]]}
+    ]
+  },
+  {
+    "id": "return-binding",
+    "deck": "T024",
+    "case": "NW23.bridge.both",
+    "needs": "spec007:O23",
+    "window": "Friendship bridge",
+    "title": "One binding, one way back",
+    "lead": "A client that speaks only IP version six talks, through the bridge, to a server that speaks only version four.",
+    "from": {
+      "client6": "case/expected/events/0/packet/src/0",
+      "clientPort": "case/expected/events/0/packet/src/1",
+      "dst6": "case/expected/events/0/packet/dst/0",
+      "serverPort": "case/expected/events/0/packet/dst/1",
+      "server4": "case/expected/events/3/packet/dst/0",
+      "out4": "case/expected/events/1/row/outside/0",
+      "outPort": "case/expected/events/1/row/outside/1",
+      "prefix": "profiles/bridge/topology/prefix",
+      "life": "profiles/bridge/tables/lifetimeMs",
+      "at": "case/expected/events/5/atMs",
+      "hop": "case/expected/events/9/packet/hopLimitOrTTL"
+    },
+    "values": {
+      "client6": "2001:db8:23:1::10",
+      "clientPort": 50023,
+      "dst6": "2001:db8:23:64::c633:6407",
+      "serverPort": 50230,
+      "server4": "198.51.100.7",
+      "out4": "192.0.2.64",
+      "outPort": 40023,
+      "prefix": "2001:db8:23:64::/96",
+      "life": 300000,
+      "at": 1000,
+      "hop": 63
+    },
+    "notes": [
+      {"text": "The client {client6}, port {clientPort}, sends UDP to {dst6}, port {serverPort}. The end of that address is the server’s own version-four address, written inside the bridge’s prefix {prefix}.", "tags": [{"at": [14, 32], "text": "client"}]},
+      {"text": "The bridge records a binding: inside {client6}, port {clientPort} is outside {out4}, port {outPort}. It also records one session for this conversation, which lasts {life:n} ms.", "tags": [{"at": [50, 30], "text": "binding"}]},
+      {"text": "The version-four packet leaves from {out4}, port {outPort}, to {server4}, port {serverPort}.", "tags": [{"at": [80, 22], "text": "{server4}"}]},
+      {"text": "At {at:n} ms the reply comes back to {out4}, port {outPort}. That matches the binding, and {server4} is the address the session expects.", "tags": [{"at": [62, 76], "text": "back to {outPort}"}]},
+      {"text": "The bridge restores the client: the reply goes to {client6}, port {clientPort}, from {dst6}, port {serverPort}, with hop limit {hop}.", "tags": [{"at": [14, 70], "text": "{clientPort}"}]}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[24, 58], [76, 58]]},
+      {"kind": "arrow", "points": [[76, 66], [24, 66]]}
+    ]
+  },
+  {
+    "id": "trace-candles",
+    "deck": "T025",
+    "case": "NW24.trace4.echo",
+    "needs": "spec007:O24",
+    "window": "Count Downula",
+    "title": "Time Exceeded on the way, Echo Reply at the end",
+    "lead": "Three probes, each sent with a larger hop limit.",
+    "from": {
+      "l1": "case/expected/events/20/rows/0/limit",
+      "h1": "case/expected/events/20/rows/0/response",
+      "te": "case/expected/events/20/rows/0/typeCode/0",
+      "tc": "case/expected/events/20/rows/0/typeCode/1",
+      "r1": "case/expected/events/20/rows/0/rttMs",
+      "l2": "case/expected/events/20/rows/1/limit",
+      "h2": "case/expected/events/20/rows/1/response",
+      "r2": "case/expected/events/20/rows/1/rttMs",
+      "l3": "case/expected/events/20/rows/2/limit",
+      "h3": "case/expected/events/20/rows/2/response",
+      "er": "case/expected/events/20/rows/2/typeCode/0",
+      "ec": "case/expected/events/20/rows/2/typeCode/1",
+      "r3": "case/expected/events/20/rows/2/rttMs"
+    },
+    "values": {
+      "l1": 1,
+      "h1": "192.0.2.1",
+      "te": 11,
+      "tc": 0,
+      "r1": 2,
+      "l2": 2,
+      "h2": "203.0.113.5",
+      "r2": 5,
+      "l3": 3,
+      "h3": "198.51.100.7",
+      "er": 0,
+      "ec": 0,
+      "r3": 7
+    },
+    "notes": [
+      {"text": "Probe {l1} is sent with a hop limit of {l1}. It runs out at the first router, which answers Time Exceeded (type {te}, code {tc}) from {h1} after {r1} ms.", "tags": [{"at": [24, 36], "text": "{h1} · {r1} ms"}]},
+      {"text": "Probe {l2} runs out one router further on. The report comes from {h2}, again type {te}, code {tc}, after {r2} ms.", "tags": [{"at": [56, 48], "text": "{h2} · {r2} ms"}]},
+      {"text": "Probe {l3} reaches the destination. Its answer is an Echo Reply (type {er}, code {ec}) from {h3}, after {r3} ms.", "tags": [{"at": [76, 26], "text": "{h3} · {r3} ms"}]},
+      {"text": "A Time Exceeded names a router where a probe died. Only the Echo Reply comes from the destination, so it alone ends the trace."}
+    ],
+    "shapes": [
+      {"kind": "arrow", "points": [[16, 62], [86, 57]]}
+    ]
+  }
+]

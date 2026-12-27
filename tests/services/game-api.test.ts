@@ -93,7 +93,46 @@ describe('GameApi contract transport (synthetic)', () => {
     { sku: 'NQ-BUNDLE-EP01-EP02', name: 'Both levels', episodes: [1, 2], unitAmount: 1078, listAmount: 1198, savingsAmount: 120,
       savingsPercent: 10, owned: false, offered: !owned }] });
 
-  it('reads the commerce catalog and starts a checkout for each SKU on its own route', async () => {
+  const wildernessOffer = { sku: 'NQ-EP03', name: 'Level 3 · The Endless Wilderness', episodes: [3], unitAmount: 999,
+    owned: false, offered: true };
+  const wildernessCatalog = () => {
+    const old = catalogBody();
+    return { ...old, entitlements: { ...old.entitlements, episode3: false }, offers: [...old.offers, wildernessOffer] };
+  };
+  it('reads the sixth offer independently and starts the exact signed-in Level 3 checkout', async () => {
+    const url = 'https://checkout.stripe.com/c/pay/cs_test_fixture';
+    const catalog = wildernessCatalog();
+    const { api, fetch } = rig([json(account()), json(catalog), json({ status: 'checkout', url }), json({
+      ...catalog, entitlements: { ...catalog.entitlements, episode3: true },
+      offers: [...catalogBody().offers, { ...wildernessOffer, owned: true, offered: false }],
+    })]);
+    expect(await api.startCheckout('NQ-EP03')).toMatchObject({ kind: 'session-required' });
+    await api.getSession();
+    expect(await api.getCommerceCatalog()).toMatchObject({ ok: true, data: catalog });
+    expect(new Headers(fetch.mock.calls[1]![1]!.headers).get('X-Quest-Levels')).toBe('3');
+    expect(await api.startCheckout('NQ-EP03')).toMatchObject({ ok: true, data: { status: 'checkout', url } });
+    expect(fetch.mock.calls[2]![0]).toBe(origin + apiBase + '/commerce/episode-3/checkout');
+    expect(fetch.mock.calls[2]![1]).toMatchObject({ method: 'POST', body: '' });
+    expect(new Headers(fetch.mock.calls[2]![1]!.headers).get('X-CSRF-Token')).toBe(csrf);
+    expect(await api.getCommerceCatalog()).toMatchObject({ ok: true, data: {
+      entitlements: { episode1: false, episode2: false, episode3: true } } });
+  });
+  it('rejects contradictory or incomplete Level 3 catalogs and changes to the two-level bundle', async () => {
+    const old = catalogBody(), next = wildernessCatalog();
+    for (const body of [
+      { ...next, entitlements: old.entitlements }, { ...next, offers: old.offers },
+      { ...next, entitlements: { ...next.entitlements, episode3: true } },
+      { ...next, offers: [...next.offers.slice(1), wildernessOffer] },
+      { ...next, offers: next.offers.map(row => row.sku === 'NQ-BUNDLE-EP01-EP02' ? { ...row, episodes: [1, 3] } : row) },
+      ...[{ episodes: [2] }, { episodes: [1, 3] }, { unitAmount: 998 }, { savingsAmount: 100 }, { owned: true }].map(patch =>
+        ({ ...next, offers: [...old.offers, { ...wildernessOffer, ...patch }] })),
+    ]) {
+      const { api } = rig([json(account()), json(body)]);
+      await api.getSession();
+      expect(await api.getCommerceCatalog()).toMatchObject({ ok: false, kind: 'invalid-response' });
+    }
+  });
+  it('reads the earlier commerce catalog and starts a checkout for each SKU on its own route', async () => {
     const url = 'https://checkout.stripe.com/c/pay/cs_test_fixture';
     const { api, fetch } = rig([json(account()), json(catalogBody()), json({ status: 'checkout', url }), json({ status: 'checkout', url }), json({ status: 'owned' }), json({ status: 'checkout', url }), json({ status: 'checkout', url })]);
     expect(await api.getCommerceCatalog()).toMatchObject({ kind: 'session-required' });
@@ -477,3 +516,46 @@ describe('GameApi contract transport (synthetic)', () => {
 });
 
 function guestForResponse() { return { state: 'guest', csrfToken: csrf }; }
+
+describe('GameApi · three-realm slot capability and decisions', () => {
+  const v3 = { ...summary, episodeId: 'spec007', roomId: 'spec007:W09', saveSchemaVersion: 3, contentVersion: '3.0.0' };
+  const slot = (writes: string | null, wilderness: string | null = null) => new Response('{"summary":' + JSON.stringify(v3) + ',"snapshot":{"saveSchemaVersion":3}}', { status: 200,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ETag: '"save-9"', ...(writes ? { 'X-Campaign-Writes': writes } : {}), ...(wilderness ? { 'X-Wilderness-Writes': wilderness } : {}) } });
+
+  it('supports the Level 3 writer only when the service also says so, and never for the issued two', async () => {
+    for (const [header, extra, campaign, wilderness] of [[null, null, false, false], ['2', null, true, false], ['2', '1', true, true], [null, '1', false, false], ['3', '1', false, false]] as const) {
+      const { api } = rig([json(account()), slot(header, extra)]);
+      await api.getSession();
+      expect(api.supportsWildernessSlot).toBe(false);
+      const read = await api.getSave();
+      expect(read).toMatchObject({ ok: true });
+      expect(api.supportsCampaignWrites).toBe(campaign);
+      expect(api.supportsWildernessSlot).toBe(wilderness);
+    }
+  });
+
+  it('reads a decision overlay and posts one operation with its idempotency key, CSRF and no other route', async () => {
+    const { api, fetch } = rig([json(account()), json({ changes: [], revision: 9 }), json({ operationId: uuid, action: 'spec007:EW-B1' })]);
+    await api.getSession();
+    expect(await api.getWildernessDecisions()).toMatchObject({ ok: true, data: { revision: 9 } });
+    expect(await api.wildernessOperation('choice', uuid, '{"confirmed":true}')).toMatchObject({ ok: true });
+    expect(fetch.mock.calls.map(call => String(call[0]).slice(origin.length + apiBase.length))).toEqual(['/session', '/wilderness/decisions', '/wilderness/choice']);
+    const post = new Headers(fetch.mock.calls[2]![1]!.headers);
+    expect(post.get('Idempotency-Key')).toBe(uuid);
+    expect(post.get('X-CSRF-Token')).toBe(csrf);
+    // Neither an unknown route nor a malformed key can be sent.
+    expect(await api.wildernessOperation('choice', 'not-a-key', '{}')).toMatchObject({ ok: false, kind: 'invalid-request' });
+    expect(await api.wildernessOperation('save' as never, uuid, '{}')).toMatchObject({ ok: false, kind: 'invalid-request' });
+  });
+
+  it('still refuses an oversized body that is neither a v2 nor a v3 campaign', async () => {
+    const { api } = rig([json(account())]);
+    await api.getSession();
+    const big = (version: number) => new TextEncoder().encode(JSON.stringify({ saveSchemaVersion: version, pad: 'x'.repeat(262200) }));
+    const make = (version: number) => api.prepareSaveWrite({ bodyBytes: big(version), requestId: uuid, mode: 'manual', confirmAdventureReplacement: false,
+      precondition: { header: 'If-None-Match', value: '*' } });
+    expect(make(1)).toMatchObject({ ok: false, kind: 'invalid-request' });
+    expect(make(2)).toMatchObject({ ok: true });
+    expect(make(3)).toMatchObject({ ok: true });
+  });
+});

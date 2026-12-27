@@ -57,6 +57,30 @@ final class CityRuns
         return true;
     }
 
+    /** A signed decision or replay can precede the next manual save. Allow
+     * the saved current run to have a successor or a later signature. Its
+     * existing decisions and every older run must still match exactly. */
+    public static function coversSnapshot(stdClass $snapshot, stdClass $known, int $capturedEpoch): bool
+    {
+        $runs = [...$known->archivedRuns, $known->activeRun];
+        $claimed = CityRuns::claimed($snapshot);
+        $retired = count($claimed->archivedRuns);
+        $epoch = $retired;
+        foreach ([...$claimed->archivedRuns, $claimed->activeRun] as $i=>$saved) {
+            $record = $runs[$i] ?? null;
+            if (!$record || strcasecmp($saved->runId, $record->runId) !== 0) return false;
+            foreach ($saved->choices as $fork=>$signature) {
+                if ($signature === null) {
+                    if ($i < $retired && $record->choices->{$fork} !== null) return false;
+                    continue;
+                }
+                $epoch++;
+                if (!CampaignChoicePolicy::sameSignature($signature, $record->choices->{$fork}, $fork === 'IC-B2')) return false;
+            }
+        }
+        return $capturedEpoch === $epoch;
+    }
+
     public static function append(PDO $db, string $account, string $adventure, int $generation, stdClass $run): void
     {
         $encode = static fn ($s) => $s === null ? null : json_encode($s, JSON_THROW_ON_ERROR);

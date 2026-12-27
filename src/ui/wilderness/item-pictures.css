@@ -1,0 +1,58 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* 72 to 144 pixels on screen, from one 288 pixel file. */
+.nq-item-picture { display: block; width: 84px; height: 84px; object-fit: contain; user-select: none; }
+
+/* Only a row that has a picture changes its shape. */
+.nq-tool-list summary:has(> .nq-item-picture) {
+  position: relative;
+  min-height: 80px;
+  padding-block-start: 1.1em;
+  padding-inline-start: 88px;
+}
+.nq-tool-list summary > .nq-item-picture {
+  position: absolute;
+  inset: 4px auto auto 6px;
+  width: 72px;
+  height: 72px;
+}
+.nq-tool-list > details[open] > summary:has(> .nq-item-picture) { min-height: 152px; padding-inline-start: 160px; }
+.nq-tool-list > details[open] > summary > .nq-item-picture { width: 144px; height: 144px; }
+
+.nq-new-items {
+  margin-block: -.2em .7em;
+  padding: 4px .8em;
+  border: 1px solid #deb473;
+  border-radius: 7px;
+  background: #0a2226;
+  animation: nq-new-items-in .3s ease-out;
+}
+.nq-new-items[data-still] { animation: none; }
+@keyframes nq-new-items-in { from { opacity: 0; } }
+.nq-new-items-shown { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2em; }
+.nq-new-items p.nq-new-items-title { margin: 0; font: bold 1.1em/1.3 Georgia, 'Times New Roman', serif; color: #ffd790; }
+.nq-new-items-list { display: flex; flex-wrap: wrap; gap: 0 1.2em; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.nq-new-item { display: flex; align-items: center; gap: .5em; min-width: 0; max-width: 100%; color: #fff1cd; }
+.nq-new-item .nq-item-picture { flex: none; width: 84px; height: 84px; }
+.nq-new-items-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A narrow frame, or large type in it, keeps room for the words. */
+@container frame (width < 26em) {
+  .nq-new-item .nq-item-picture { width: 64px; height: 64px; }
+  .nq-tool-list > details[open] > summary:has(> .nq-item-picture) { min-height: 80px; padding-inline-start: 88px; }
+  .nq-tool-list > details[open] > summary > .nq-item-picture { width: 72px; height: 72px; }
+}
+/* Too narrow for both. Set the picture above whole words. */
+@container frame (width < 15em) {
+  .nq-new-item { flex-direction: column; align-items: flex-start; gap: 0; }
+  .nq-new-item .nq-item-picture { width: 48px; height: 48px; }
+  .nq-tool-list summary:has(> .nq-item-picture),
+  .nq-tool-list > details[open] > summary:has(> .nq-item-picture) { padding: .5em .3em; }
+  .nq-tool-list summary > .nq-item-picture,
+  .nq-tool-list > details[open] > summary > .nq-item-picture { position: static; }
+}

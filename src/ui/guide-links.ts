@@ -1,16 +1,36 @@
 // Copyright 2026 John Capobianco and Network Quest contributors.
 // Code: Apache-2.0. Original writing: CC BY 4.0.
 import { books, roomAddress } from '../manual/room-address';
-import { containWindowTab } from './accessibility';
+import { wildernessLinks } from './wilderness/guides';
+import { containWindowTab, readingSpace } from './accessibility';
 
 type Address = NonNullable<ReturnType<typeof roomAddress>>;
+
+/** Every shelf puts the same controls, account help and room link in reach. */
+export function guideDestinations(address: Address, here: boolean) {
+  const book = books[address.volume];
+  const city = address.volume === 'iron-city', wild = address.volume === 'wilderness';
+  const cover = wild ? 'Pathfinder’s field guide' : city && !here ? 'Iron City field guide' : 'Field guide & maps';
+  const links: (readonly [string, string])[] = here
+    ? [['Open this room in the field guide', address.url], [cover, book.url]]
+    : [[cover, book.url], ['Atlas · ' + address.code, address.url]];
+  links.push(['Walk, Look, Talk & Use', book.url + '#controls'],
+    ['Access & saving', book.url + (city || wild ? '#saving' : '#access')]);
+  if (wild) links.push(...wildernessLinks);
+  else links.push(
+    city ? ['A letter from the Switchmaster', book.url + '#first-steps'] : ['Canopy and Layers 3–7', book.url + '#dispatches'],
+    [(city ? 'Switchmaster’s' : 'Titan’s') + ' foldout field sheet (PDF)', book.sheet],
+    [city && !here ? 'Iron City FAQ (spoilers)' : 'ASCII walkthrough (spoilers)', address.faq],
+  );
+  return links;
+}
 
 export function createGuideLinks(doc: Document, initialRoom: string | null = null) {
   const element = doc.createElement('nav');
   element.className = 'nq-guide-links';
   element.setAttribute('aria-label', 'Guide links');
   const note = doc.createElement('p');
-  note.textContent = 'Links open in a new tab. Return here to keep playing.';
+  note.append(readingSpace(doc), 'Links open in a new tab. Return here to keep playing.');
 
   // Firefox can stop with only the first line of a large link in view.
   // Scroll just the owning window, leaving the notebook behind it in place.
@@ -27,12 +47,12 @@ export function createGuideLinks(doc: Document, initialRoom: string | null = nul
   });
 
   function leaf(address: Address, here: boolean) {
-    const book = books[address.volume];
     const city = address.volume === 'iron-city';
     const page = doc.createElement('section');
     page.dataset['volume'] = address.volume;
     const title = doc.createElement(here ? 'h3' : 'h2');
-    title.textContent = city ? 'Volume II · The Iron City' : 'Volume I · The Underworld';
+    title.textContent = address.volume === 'wilderness' ? 'Volume III · The Endless Wilderness'
+      : city ? 'Volume II · The Iron City' : 'Volume I · The Underworld';
     page.append(title);
     function add(label: string, path: string) {
       const link = doc.createElement('a');
@@ -40,36 +60,40 @@ export function createGuideLinks(doc: Document, initialRoom: string | null = nul
       link.href = import.meta.env.BASE_URL + path;
       link.target = '_blank';
       link.rel = 'noopener';
-      page.append(link);
+      page.append(readingSpace(doc), link);
     }
     if (here) {
       const marker = doc.createElement('span');
       marker.textContent = address.code;
+      // Keep the separator in the heading's text node. A standalone
+      // whitespace node between grid items disappears from Firefox's tree.
+      title.textContent += ' ';
       title.append(marker);
-      add('Open this room in the field guide', address.url);
     }
-    add(city && !here ? 'Iron City field guide' : 'Field guide & maps', book.url);
-    if (!city) {
-      add('Access & saving', 'manual/#access');
-      add('Canopy and Layers 3–7', 'manual/#dispatches');
-    }
-    if (here) add((city ? 'Switchmaster’s' : 'Titan’s') + ' foldout field sheet (PDF)', book.sheet);
-    else add('Atlas · ' + address.code, address.url);
-    add(city && !here ? 'Iron City FAQ (spoilers)' : 'ASCII walkthrough (spoilers)', address.faq);
+    for (const [label, path] of guideDestinations(address, here)) add(label, path);
     const lookup = doc.createElement('p');
     const code = doc.createElement('strong');
     code.textContent = address.heading;
     lookup.append('In the FAQ, find “', code, here ? '” for this room.' : '”.');
-    page.append(lookup);
+    page.append(readingSpace(doc), lookup);
     return page;
   }
 
-  // Before Continue there is no active room. Show the published starting
-  // pages even if an account has a later save, or a previous game just ended.
+  // The title always starts at the first room, even with a later save.
+  const starts = [roomAddress('spec001:R01')!, roomAddress('spec002:C01')!, roomAddress('spec007:W01')!];
   function setRoom(id: string | null) {
-    const room = id && roomAddress(id);
-    if (room) element.replaceChildren(note, leaf(room, true));
-    else element.replaceChildren(note, leaf(roomAddress('spec001:R01')!, false), leaf(roomAddress('spec002:C01')!, false));
+    const room = id ? roomAddress(id) : undefined;
+    const otherBooks = starts.filter(start => start.volume !== room?.volume).map(start => leaf(start, false));
+    element.replaceChildren(note);
+    if (!room) {
+      element.append(...otherBooks);
+    } else {
+      const others = doc.createElement('details');
+      const label = doc.createElement('summary');
+      label.textContent = 'Other field guides';
+      others.append(label, ...otherBooks);
+      element.append(leaf(room, true), others);
+    }
   }
   setRoom(initialRoom);
   return { element, setRoom };

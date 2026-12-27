@@ -1,6 +1,6 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import validateCampaignSchema from '../../services/campaign-schema.generated.js';
-import { SaveValidator, type SaveContentPolicy } from '../../services/save-validator';
+import { decodeUniqueSave, SaveValidator, type SaveContentPolicy } from '../../services/save-validator';
 import releasedPolicy from './spec001-1.0.0.json' with { type: 'json' };
 import { campaignChoiceIssue } from '../../services/campaign-choice-policy';
 import { freezeMigration, type SaveReadResult } from '../save-migrations';
@@ -8,6 +8,7 @@ import type { CampaignState, GameState, RuntimeState, SafeState, SaveSnapshotV1 
 import { ironThresholdHandover } from '../repair-handover';
 import { initialCityRun } from '../navigation';
 import { createSpec001SaveReader } from './spec001';
+import { cityMigrationIssue, wildernessDispatch } from './wilderness.ts';
 
 /** The initial city run is keyed by the adventure's UUID in the city-run namespace.
  * Restoring another v1 revision of that adventure must produce the same first run.
@@ -135,4 +136,55 @@ export function createCampaignSaveReader() {
 export function underworldForRestore(source: UnderworldRestoreSource) {
   if ('underworld' in source) return { snapshot: source.underworld, ironCity: source.snapshot.episodes.spec002 };
   return { snapshot: 'snapshot' in source ? source.snapshot : source, ironCity: undefined };
+}
+
+/** The only v3 image a v1 or v2 read can establish. No W01 visit, origin,
+ * direct Wilderness marker, awards or server-owned choices are implied. */
+function unstartedWilderness(source: CampaignState) {
+  const spec007 = freezeMigration({
+    earlierEpisodeId: source.episodeId, collection: { itemIds: [], recruits: [], compendiumIds: [] },
+    activeRun: null, archivedRuns: [],
+  } as const);
+  // All earlier records are already frozen by the historical reader.
+  return Object.freeze({ ...source, saveSchemaVersion: 3, contentVersion: '3.0.0',
+    episodes: Object.freeze({ ...source.episodes, spec007 }) } as const);
+}
+
+type EarlierCampaign = Extract<CampaignReadResult, { status: 'ready' }>;
+type MigrationBlock = 'duplicate-key' | NonNullable<ReturnType<typeof cityMigrationIssue>>['migrationBlock'];
+export type UnstartedWildernessCampaign = ReturnType<typeof unstartedWilderness>;
+export type WildernessCampaignReadResult =
+  | (Exclude<CampaignReadResult, EarlierCampaign> & { readonly migrationBlock?: MigrationBlock })
+  | {
+    readonly status: 'ready'; readonly migrated: true;
+    readonly originalBytes: readonly number[]; readonly explanations: readonly string[];
+    readonly earlier: EarlierCampaign; readonly snapshot: UnstartedWildernessCampaign;
+    readonly dispatch: ReturnType<typeof wildernessDispatch>;
+    readonly canReplace: false; readonly canAutosave: false;
+  };
+
+/** Read a complete historical image in memory. Keep the existing v2 client
+ * on its own reader. Native v3 requires separate semantic admission before
+ * restore, and a snapshot cannot authenticate its own choice records. */
+export function createWildernessCampaignReader() {
+  const historical = createCampaignSaveReader();
+  return {
+    read(input: Uint8Array, signal?: AbortSignal): WildernessCampaignReadResult {
+      const earlier = historical.read(input, signal);
+      if (earlier.status !== 'ready') return Object.freeze(earlier);
+      const preserved = { originalBytes: earlier.originalBytes, canReplace: false, canAutosave: false } as const;
+      if (signal?.aborted) return Object.freeze({ ...preserved, status: 'interrupted' } as const);
+      // Only v1 can pass the earlier decoder with duplicate member names. Use
+      // its exact bytes, before JSON projection discards the competing value.
+      if (earlier.migrated && !decodeUniqueSave(new Uint8Array(earlier.originalBytes)).ok) {
+        return Object.freeze({ ...preserved, status: 'migration-failed', migrationBlock: 'duplicate-key',
+          code: 'json', path: '' } as const);
+      }
+      const ledger = earlier.snapshot.episodes.spec002;
+      const issue = cityMigrationIssue(ledger);
+      if (issue) return Object.freeze({ ...preserved, ...issue, status: 'migration-failed', code: 'reference' } as const);
+      return Object.freeze({ ...preserved, status: 'ready', migrated: true, earlier, explanations: earlier.explanations,
+        snapshot: unstartedWilderness(earlier.snapshot), dispatch: freezeMigration(wildernessDispatch(ledger)) } as const);
+    },
+  };
 }

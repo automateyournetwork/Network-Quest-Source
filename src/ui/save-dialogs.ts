@@ -53,6 +53,8 @@ export function createSaveDialogsController(options: {
   readonly store: SaveCoordinatorStore; readonly currentCity?: () => CityLedger | undefined;
   readonly changed: () => void; readonly invalidateGameplay: () => void;
   readonly restore: (review: SaveSlotReview, view: SaveCoordinatorView) => boolean;
+  /** Level 3 only: its save status and the register that holds its account actions. */
+  readonly expedition?: { readonly status: () => string; readonly review: () => void };
 }) {
   const { api, account, coordinator, store } = options;
   let panel: Panel = 'none', message = '', epoch = 0, disposed = false, loading = false, loginActive = false;
@@ -116,7 +118,7 @@ export function createSaveDialogsController(options: {
     changed(); return true;
   };
   const bootstrap = async () => {
-    if (!api || disposed) { message = 'Account saving requires HTTPS. You can play as a guest in this tab.'; changed(); return; }
+    if (!api || disposed) { message = 'Account saving requires HTTPS.'; changed(); return; }
     if (store.getState().runtime.persistence.pendingRequest) { panel = 'recovery'; message = 'Resolve the pending save first. A session check cannot discard its unknown outcome.'; changed(); return; }
     const operation = ++epoch; loading = true; changed();
     const result = await api.getSession();
@@ -145,7 +147,7 @@ export function createSaveDialogsController(options: {
     message = result.current ? '' : 'That operation committed, but the server now has a later save. Review the current server save.'; changed();
   };
   const write = async (replacement: boolean) => {
-    if (!validReview() || !reviewed || !coordinator) { staleReview(); return; }
+    if (store.getState().runtime.wilderness || !validReview() || !reviewed || !coordinator) { staleReview(); return; }
     const { review, view } = reviewed, operation = epoch;
     if (review.read && review.read.status !== 'ready') return;
     if (store.getState().runtime.cityArrivalPending) {
@@ -181,12 +183,17 @@ export function createSaveDialogsController(options: {
       panel = 'blocked'; message = 'This earlier snapshot needs the confirmed city decision and its original reading. Keep playing in a tab that has that decision, or review the slot again after saving it there.'; changed(); return;
     }
     if (!validReview() || reviewed?.review.read?.status !== 'ready') { staleReview(); return; }
-    if (store.getState().runtime.game) { panel = 'confirm-load'; message = reviewed.review.read.explanations.join(' '); changed(); } else load();
+    if (store.getState().runtime.game || store.getState().runtime.wilderness) { panel = 'confirm-load'; message = reviewed.review.read.explanations.join(' '); changed(); } else load();
   };
   const reviewSlot = async (intent: 'save' | 'continue' | 'review') => {
     if (disposed) return;
     if (!coordinator || !coordinator.captureView()) { panel = 'signin'; message = 'Sign in to review your account save. Current guest progress remains in this tab.'; changed(); return; }
     if (store.getState().runtime.persistence.pendingRequest) { panel = 'recovery'; message = 'A previous save outcome is still unknown. Retry that operation before reading or writing another save.'; changed(); return; }
+    if (store.getState().runtime.wilderness && intent !== 'continue') {
+      // The expedition and the earlier levels are saved together from the Expedition register.
+      if (options.expedition) { panel = 'none'; message = ''; options.expedition.review(); changed(); return; }
+      message = 'This expedition stays in this tab. Your account slot is unchanged.'; changed(); return;
+    }
     const operation = epoch, view = coordinator.captureView()!, city = currentCity();
     reviewed = null;
     const result = await coordinator.readSlot();
@@ -281,7 +288,7 @@ export function createSaveDialogsController(options: {
       const cleanRestore = loaded && runtime.game && coordinator?.isCurrentView(loaded.view)
         && runtime.persistence.accountBacked && !runtime.persistence.pendingRequest
         && runtime.persistence.dirtyGeneration === loaded.generation && runtime.persistence.knownSlot?.etag === loaded.etag;
-      const status = service?.kind === 'saving' ? 'Saving…' : service?.kind === 'saved' ? `Saved at ${service.acknowledgement.committedAt}`
+      const status = runtime.wilderness ? (options.expedition?.status() ?? 'This tab only') : service?.kind === 'saving' ? 'Saving…' : service?.kind === 'saved' ? `Saved at ${service.acknowledgement.committedAt}`
         : service?.kind === 'conflict' ? 'Save conflict — review the server save.' : service?.kind === 'failed' ? failureMessage(service.error, service.pending)
         : service?.kind === 'blocked' ? 'Saved data needs attention. Writes are blocked.'
         : cleanRestore ? 'Save loaded' : runtime.game ? 'Unsaved changes' : '';
@@ -343,7 +350,7 @@ export function createSaveDialogsPanel(host: HTMLElement, act: (action: SaveDial
       local.textContent = view.localProgress ? `Adventure in this tab · ${view.localProgress}` : '';
       saved.textContent = view.slotProgress ? `Saved adventure · ${view.slotProgress}` : '';
       if (view.campaignInMemory && ['adopt', 'choice', 'confirm-replace'].includes(shown)) {
-        explanation.textContent += !view.campaignWrites ? ' The account service needs the campaign update to save this city run.' : ' Confirming saves both realms and binds this adventure’s city choices to this account.';
+        explanation.textContent += !view.campaignWrites ? ' The account service needs the campaign update to save this city run.' : ' Confirming saves the whole adventure and binds its city choices to this account.';
       }
       const outcome = view.summary?.saveSchemaVersion === 1 ? ` Outcome: ${view.summary.outcome ?? 'in progress'}.` : '';
       summary.textContent = view.summary ? `Chapter: ${view.summary.episodeId}. Room: ${view.summary.roomId}. Saved: ${view.summary.savedAt}.${outcome} Revision: ${view.summary.revision}. ${view.relationship}` : '';

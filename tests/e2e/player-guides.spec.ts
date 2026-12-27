@@ -390,15 +390,22 @@ test('retaking a missing plate from the keyboard keeps a doubled continuous book
   }
 });
 
+async function combinedEdition(page: Page) {
+  await page.locator('.atlas-room-name').waitFor();
+  return await page.locator('.masthead a.volume-link[href="../wilderness/"]').count() === 1;
+}
+
 test('wide atlas signs fit at doubled type even when the chart height is limited', async ({ page }) => {
   await page.goto('manual/iron-city/#atlas/C09');
+  const combined = await combinedEdition(page);
   const chart = page.getByRole('group', { name: 'Select a room on the route map' });
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   for (const height of [1080, 720, 440]) {
     await page.setViewportSize({ width: 1920, height });
     await expectReadableSigns(chart, 12);
     await expect(chart.getByRole('button', { name: /^C06 / })).toHaveAccessibleDescription(/Tagbridge/);
-    await expect(chart.getByRole('button', { name: /^C12 / })).toHaveAccessibleDescription(/Future realm/);
+    await expect(chart.getByRole('button', { name: /^C12 / })).toHaveAccessibleDescription(
+      combined ? /W01 needs a signed service ruling and a filed handover.*IC-E3 seals it in both directions/ : /Future realm/);
   }
 });
 
@@ -406,6 +413,7 @@ test('the Iron City atlas pairs twelve places with the street list and the measu
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('manual/iron-city/?shelf=two#atlas');
+  const combined = await combinedEdition(page);
   const map = page.getByRole('group', { name: 'Select a room on the route map' });
   const selection = page.getByLabel('Room index');
   const lens = page.getByLabel('Locate on the room plate');
@@ -437,6 +445,8 @@ test('the Iron City atlas pairs twelve places with the street list and the measu
         await image.decode();
         return image.naturalWidth;
       })).toBe(width);
+      const folder = combined && code === 'C12' ? 'guides/combined/iron-city/' : 'guides/iron-city/';
+      await expect(picture).toHaveAttribute('src', new RegExp('/' + folder + code + '-' + (width === 320 ? 'thumbnail' : 'plate') + '\\.webp$'));
     }
     const last = await lens.locator('option').last().innerText();
     await lens.selectOption({ label: last });
@@ -453,7 +463,22 @@ test('the Iron City atlas pairs twelve places with the street list and the measu
   await page.goBack();
   await expect(selection).toHaveValue('spec002:C12');
   await expect(marker).not.toBeChecked();
-  await expect(page.locator('.atlas-streets')).toContainText(city.boundary.notice);
+  for (const place of ['.city-walk-key', '.atlas-room', '.atlas-streets']) {
+    if (combined) {
+      await expect(page.locator(place)).toContainText(/W01 needs a signed service ruling and a filed handover.*IC-E3 seals it in both directions/);
+      await expect(page.locator(place)).not.toContainText(city.boundary.notice);
+    } else await expect(page.locator(place)).toContainText(city.boundary.notice);
+  }
+  await expect(lens.locator('option', {hasText:combined ? 'Level 3 routes' : 'Future realm'})).toHaveCount(1);
+  const onward = page.locator('.atlas-exits a[href="../../manual/wilderness/#atlas/W01"]');
+  await expect(onward).toHaveCount(combined ? 1 : 0);
+  if (combined) {
+    await expect(page.locator('.atlas-room')).toContainText(/Send to the gateway.*File the handover.*Check Wilderness routes/);
+    await onward.press('Enter');
+    await expect(page.getByLabel('Room index')).toHaveValue('spec007:W01');
+    await page.goBack();
+    await expect(selection).toHaveValue('spec002:C12');
+  }
   await page.getByRole('button', { name: 'Street list' }).press('Enter');
   await expect(page.locator('.atlas-streets h3')).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
@@ -496,13 +521,14 @@ test('Retry clears the doubled room heading on direct arrival, a street and both
 });
 
 test('the Iron City foldout opens beside the selected atlas plate and leaves its bookmark intact', async ({ page, context, baseURL }) => {
-  const url = new URL('guides/iron-city-field-sheet.pdf', baseURL).href;
   const bookmark = new URL('manual/iron-city/?shelf=two#atlas/C09', baseURL).href;
   const writes: string[] = [];
   context.on('request', request => { if (request.method() !== 'GET') writes.push(request.url()); });
   await page.setViewportSize({ width: 320, height: 700 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(bookmark);
+  const path = await combinedEdition(page) ? 'guides/combined/iron-city-field-sheet.pdf' : 'guides/iron-city-field-sheet.pdf';
+  const url = new URL(path, baseURL).href;
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   const sheet = page.getByRole('link', { name: 'Switchmaster’s foldout field sheet (PDF)', exact: true });
   await expect(sheet).toHaveAttribute('href', new URL(url).pathname);
@@ -524,7 +550,7 @@ test('the Iron City foldout opens beside the selected atlas plate and leaves its
   expect(opened.ok()).toBe(true);
   expect(opened.headers()['content-type']).toContain('application/pdf');
   const file = await context.request.get(url);
-  expect((await file.body()).equals(await readFile('public/guides/iron-city-field-sheet.pdf'))).toBe(true);
+  expect((await file.body()).equals(await readFile('public/' + path))).toBe(true);
   for (const child of context.pages()) if (child !== page) await child.close();
   await expect(page).toHaveURL(bookmark);
   await expect(sheet).toBeFocused();
@@ -923,7 +949,7 @@ test('the two manuals distinguish a dispatch, a verdict and a new run by keyboar
   };
   await page.goto('manual/#saving');
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-  await read('saving', /Honest Shutdown.*Continue.*repair again/, /one account slot.*both realms.*autosave off/i,
+  await read('saving', /Honest Shutdown.*Continue.*repair again/, /one account slot.*all three levels.*autosave off/i,
     /Back to preparation.*Escape.*manual save.*guest.*this tab/i, /Restore Save cannot reopen.*Replay Iron City from C01/);
   await follow('#volumes');
   await read('volumes', /original Threshold endings/, /\[IC01\].*\[REPLAY\]/);
@@ -945,8 +971,28 @@ test('the two manuals distinguish a dispatch, a verdict and a new run by keyboar
     /Earlier Iron City runs.*signed outcomes/, /guest replay.*account.*older save.*manual save.*\[REPLAY\]/i);
   await row('Retire this run and replay from C01', /O01–O08.*reset.*repeat the lessons.*without a charter.*current proof/i);
   await follow('#saving');
-  await read('saving', /Autosave is off by default.*same slot/, /Restore Save.*current city run and its signatures/);
+  await read('saving', /A save keeps your place across all three levels/, /Autosave is off by default.*same slot/, /Restore Save.*current city run and its signatures/);
   await page.goBack();
   await expect(book.locator('#heading-replay')).toBeFocused();
   expect(writes).toEqual([]);
 });
+
+for (const [width, height] of [[320, 640], [390, 844], [1440, 900]] as const) {
+  test('all three field guides share one masthead and its section links open the named pages at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const labels = ['Volume I · Underworld', 'Volume II · Iron City', 'Volume III · Wilderness',
+      'Access & saving', 'Canopy and Layers 3–7', 'ASCII walkthrough (spoilers)', 'Open game'];
+    for (const path of ['manual/', 'manual/iron-city/', 'manual/wilderness/']) {
+      await page.goto(path);
+      const nav = page.getByRole('navigation', { name: 'Player resources' });
+      await expect(nav.getByRole('link')).toHaveText(labels);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await expect(nav.getByRole('link', { name: 'Open game' })).toHaveAttribute('id', 'open-game');
+      await nav.getByRole('link', { name: 'Access & saving' }).click();
+      await expect(page.locator(path === 'manual/' ? '#heading-access' : '#heading-saving')).toBeVisible();
+      await nav.getByRole('link', { name: 'Canopy and Layers 3–7' }).click();
+      await expect(page).toHaveURL(/\/manual\/#dispatches$/);
+      await expect(page.locator('#heading-dispatches')).toBeVisible();
+    }
+  });
+}

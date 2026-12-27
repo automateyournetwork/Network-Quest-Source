@@ -41,7 +41,7 @@ export const dispatches: ManualChapter = {
   render(subheading = 'h2') {
     const article = document.createElement('div');
     article.className = 'nq-dispatches';
-    article.innerHTML = `<p class="dispatch-intro">The first dispatch comes from the Iron City, where your next adventure begins. Choose Start Level 2 at the title or finish a working repair and cross the Iron Threshold. The five letters that follow are previews of Layers 3–7. Those realms aren’t playable yet.</p>
+    article.innerHTML = `<p class="dispatch-intro">The first dispatch comes from the Iron City, where your next adventure begins. Choose Start Level 2 at the title or finish a working repair and cross the Iron Threshold. At the Wilderness Postern, a gateway receipt tells you the letter made it across the local link. Who carries it beyond the gate? File the handover at C12 and check Wilderness routes, or choose Start Level 3 for a separate journey. The last four letters preview Layers 4–7.</p>
       <section class="dispatch-city">
         <${subheading}><span>Level 2 · Data Link</span>The Iron City</${subheading}>
         <p>The Switchmaster sends a sketch of three bridges. Read the lamps, follow the path and check for a reply. Try each observation in turn. This exercise leaves your adventure unchanged.</p>
@@ -58,7 +58,7 @@ export const dispatches: ManualChapter = {
     for (const [index, letter] of letters.entries()) {
       const section = document.createElement('section');
       section.className = 'dispatch-letter';
-      section.innerHTML = `<${subheading}><span>Layer ${index + 3} · ${letter.layer} preview</span>${letter.realm}</${subheading}>
+      section.innerHTML = `<${subheading}><span>Layer ${index + 3} · ${letter.layer}${index ? ' preview' : ' · Level 3'}</span>${letter.realm}</${subheading}>
         <div><p>${letter.story}</p><p>${letter.question}</p></div>`;
       article.append(section);
     }

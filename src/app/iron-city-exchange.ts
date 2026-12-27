@@ -1,7 +1,7 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { stationSound, stationTracks } from '../presentation/city-sounds';
 import { cityExits } from '../state/city-walk';
-import { cityRoomName, cityRoomScene, scenicNeighbors } from './level-two-access';
+import { cityRoomName, cityRoomScene, playLevelOneNote, scenicNeighbors } from './level-two-access';
 import customs from '../../content/spec002/rooms/C01.json';
 import foundry from '../../content/spec002/rooms/C02.json';
 import room from '../../content/spec002/rooms/C03.json';
@@ -10,7 +10,7 @@ export { mountAddressExchange };
 import type { CityObservation } from '../state/exchange-journal';
 import { recordedFields } from '../ui/exchange-notebook';
 import { choiceLabel } from '../ui/campaign-progress';
-import { createThresholdReturn } from '../ui/recovery';
+import { createThresholdReturn, createUnderworldDoor } from '../ui/recovery';
 import { residents } from '../state/city-companions';
 import { mountCityCompendium } from '../ui/city-compendium';
 import type { PlateContext } from '../ui/city-plate-readings';
@@ -20,6 +20,9 @@ import { cityEpilogue } from '../state/city-epilogue';
 import { printEpilogue } from '../ui/city-epilogue';
 import { serviceOrders, shutdownOrder, type ReviewService } from '../ui/span-instrument';
 import { mountIronStation } from '../ui/iron-station';
+import { mountCityFrame } from '../ui/city-frame';
+import { gameStage } from '../ui/game-frame';
+import type { ContentRegistry } from '../content/registry';
 import { clearReviewSwitch, createDispatchBoard, showCityOrder } from '../ui/canopy-dispatch';
 import type { CrewJob } from '../state/canopy';
 import { mountCustomsFoundry } from './iron-city-customs';
@@ -91,10 +94,12 @@ export interface CityAccessPort {
   mountOffer?(host: HTMLElement): void;
 }
 export function mountIronCityOpening(host: HTMLElement, visit: ReturnType<typeof createGuestCityVisit>, roomChanged?: (id: string) => void,
-  returnToThreshold?: Parameters<typeof createThresholdReturn>[1], mountStarted?: () => void, access?: CityAccessPort) {
+  returnToThreshold?: Parameters<typeof createThresholdReturn>[1], mountStarted?: () => void, access?: CityAccessPort, toUnderworld?: () => boolean, registry?: ContentRegistry,
+  expedition?: (opener: HTMLElement) => void) {
 
   const doc = host.ownerDocument;
   const scene = doc.createElement('section'), controls = doc.createElement('div');
+  controls.className = 'city-journey';
   host.replaceChildren(scene, controls);
   const view = { mode: 'illustrated' };
   let generation = 0;
@@ -106,6 +111,7 @@ export function mountIronCityOpening(host: HTMLElement, visit: ReturnType<typeof
   let scenicRoomId: string | null = access && !access.canPlay(visit.roomId) ? visit.roomId : null;
   function render() {
     mountStarted?.();
+    scene.toggleAttribute('data-wilderness-postern', !!expedition && (scenicRoomId ?? visit.roomId) === 'spec002:C12');
     if (scenicRoomId) mountScenic(scenicRoomId); else mountRoom();
     roomChanged?.(scenicRoomId ?? visit.roomId);
   }
@@ -150,7 +156,11 @@ export function mountIronCityOpening(host: HTMLElement, visit: ReturnType<typeof
     if (shownResume && returnToThreshold) exits.append(createThresholdReturn(doc, returnToThreshold, true));
     const offerHost = doc.createElement('div'); offerHost.hidden = owned;
     region.append(title, description, sound, exits, message, offerHost);
-    scene.replaceChildren(region);
+    // A visitor keeps the same caption and scenery frame, with only the
+    // travel and ownership actions of the existing sightseeing view.
+    const stage = gameStage(doc);
+    stage.append(region);
+    scene.replaceChildren(stage);
     controls.replaceChildren();
     if (!owned) access?.mountOffer?.(offerHost);
     disposeRoom = () => {};
@@ -183,6 +193,7 @@ export function mountIronCityOpening(host: HTMLElement, visit: ReturnType<typeof
     const shutdown = ' · O08 · Shutdown debrief. Keep the messenger isolated.';
     const postern = visit.postern();
     const travel = {
+      wildernessConnected: !!expedition,
       epilogue:roomId === 'spec002:C11' || roomId === 'spec002:C12'
         ? cityEpilogue(visit.ledger.activeRun,visit.archivedRuns.length+1,visit.handover) : null,
       get run() {
@@ -228,13 +239,31 @@ export function mountIronCityOpening(host: HTMLElement, visit: ReturnType<typeof
       orders, makeBoard, connectPlates: read => { plates.canopy = read; },
     }) : roomId === room.id
       ? mountAddressExchange(scene, exchange, () => walk(foundry.id), notebook, assistance, travel, instruments.clerk, () => visit.stampExchange(instruments.clerk), instruments.delivery)
-      : ![customs.id, foundry.id].includes(roomId) ? mountIronStation(scene, travel, visit.station(), orders, reviewService)
+      : ![customs.id, foundry.id].includes(roomId) ? mountIronStation(scene, travel, visit.station(), orders, reviewService, !!expedition)
       : mountCustomsFoundry(scene, roomId === foundry.id ? foundry : customs, ticket, {
           to: walk, stamped: visit.stamped, travel, view, handover: visit.handover, earlier: travel.run.journal.evidence,
         });
-    mountCityCompendium(scene, book, view, plates);
+    const compendium = mountCityCompendium(scene, book, view, plates);
     controls.replaceChildren();
+    // After a signed verdict the continuation must stay outside the inert room.
+    if (scene.inert) host.append(controls);
+    const roomDispose = disposeRoom;
+    const frame = mountCityFrame(scene, controls, book, compendium, roomId, registry);
+    disposeRoom = () => { frame.dispose(); roomDispose(); };
     if (roomId === customs.id && returnToThreshold) controls.append(createThresholdReturn(doc, returnToThreshold));
+    else if (roomId === customs.id && toUnderworld) controls.append(createUnderworldDoor(doc, playLevelOneNote, toUnderworld));
+    if (roomId === 'spec002:C12' && expedition && !visit.awaitingDebrief) {
+      const desk = doc.createElement('button');
+      desk.type = 'button';
+      desk.textContent = 'Check Wilderness routes';
+      desk.dataset['wildernessRoutes'] = '';
+      desk.setAttribute('aria-haspopup', 'dialog');
+      desk.onkeydown = preventHeldActivation;
+      desk.onclick = () => {
+        if (mounted === generation && desk.isConnected && !desk.closest('[hidden],[inert]') && !host.querySelector('dialog[open]')) expedition(desk);
+      };
+      controls.append(desk);
+    }
     if (roomId === customs.id && visit.handover) {
       const receipt = doc.createElement('p');
       const { route, outcome } = visit.handover;

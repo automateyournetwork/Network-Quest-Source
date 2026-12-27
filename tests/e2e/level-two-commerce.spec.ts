@@ -36,6 +36,8 @@ test('a visitor tours C04-C12 without changing the adventure, then Level 2 unloc
   await expect(scenic(page)).toHaveCount(0);
   await button(page, 'Walk to The Seal’s Quay').click();
   await expect(scenic(page)).toBeVisible();
+  await expect(page.locator('.city-pointer')).toHaveCount(0);
+  await expect(page.locator('.nq-media-caption')).toContainText('Who has this IPv4 address?');
   await expect(page.getByRole('heading', { name: 'The Seal’s Quay', exact: true })).toBeFocused();
   // The buyer owns Level 1, so only Level 2 is for sale. The tax note and the bundle explanation are shown.
   await expect(scenic(page)).toContainText('US$5.79');
@@ -52,6 +54,7 @@ test('a visitor tours C04-C12 without changing the adventure, then Level 2 unloc
     await button(page, 'Walk to ' + name).click();
     await expect(page.getByRole('heading', { name, exact: true })).toBeFocused();
     await expect(scenic(page)).toBeVisible();
+    await expect(page.locator('.city-pointer')).toHaveCount(0);
   };
   const toured = new Set(names);
   // Depth-first by the page's own buttons: from each room, walk to any unseen paid room, then back.
@@ -71,6 +74,7 @@ test('a visitor tours C04-C12 without changing the adventure, then Level 2 unloc
   // Walk home to the last playable room through the preview's own control.
   await button(page, 'Return to Brass Address Exchange').click();
   await expect(scenic(page)).toHaveCount(0);
+  await expect(page.locator('.city-pointer').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Brass Address Exchange', exact: true })).toBeFocused();
   const saved = (await city.save()).episodes.spec002.activeRun;
   expect(saved.roomId).toBe('spec002:C03');
@@ -113,7 +117,7 @@ test('a Level 1 owner is offered Level 2 alone, and a bundle owner has everythin
   await expect(scenic(page)).toContainText('Owned: Level 1.');
   await expect(button(page, 'Unlock Level 2 (Level 1 owner price) · US$5.79')).toBeVisible();
   await expect(button(page, 'Unlock Level 1 · US$4.99')).toHaveCount(0);
-  await expect(button(page, 'Unlock both levels · US$10.78')).toHaveCount(0);
+  await expect(button(page, 'Unlock Levels 1 and 2 · US$10.78')).toHaveCount(0);
   state.own2 = true;
   await button(page, 'Check purchase').click();
   await expect(scenic(page)).toHaveCount(0);
@@ -137,7 +141,7 @@ test('with no Level 2 and no Level 1, a saved paid room shows the scenic view an
   const preview = scenic(page);
   await expect(preview).toBeVisible();
   await expect(page.getByRole('region', { name: 'Level 1 visitor preview' })).toHaveCount(0);
-  for (const label of ['Unlock Level 1 · US$4.99', 'Unlock Level 2 · US$6.99', 'Unlock both levels · US$10.78']) {
+  for (const label of ['Unlock Level 1 · US$4.99', 'Unlock Level 2 · US$6.99', 'Unlock Levels 1 and 2 · US$10.78']) {
     await expect(button(page, label)).toBeVisible();
   }
   await expect(preview).toContainText('Save US$1.20, 10% off');
@@ -240,4 +244,41 @@ test('a story-progression city run never shows Play Level 1', async ({ city, pag
   await button(page, 'Continue').click();
   await expect(page.getByRole('heading', { name: 'Threshold Customs', exact: true })).toBeFocused();
   await expect(page.getByRole('button', { name: 'Play Level 1 · The Underworld' })).toHaveCount(0);
+});
+
+test('a direct start walks to the Underworld through a door in Customs, with no menu, keeping the Level 2 run', async ({ city, page }) => {
+  test.setTimeout(90_000);
+  await city.open({ ...directSlot(1), commerce: commerce({ own1: true, own2: false, posts: [] }) });
+  await button(page, 'Continue').click();
+  await expect(page.getByRole('heading', { name: 'Threshold Customs', exact: true })).toBeFocused();
+  const door = page.getByRole('button', { name: 'Walk to the Underworld · Level 1' });
+  await expect(door).toHaveAttribute('aria-expanded', 'false');
+  await door.press('Enter');
+  await expect(button(page, 'Begin Level 1')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(door).toBeFocused();
+  await expect(door).toHaveAttribute('aria-expanded', 'false');
+  expect(city.writes).toEqual([]);
+  await door.click();
+  await expect(page.getByRole('group', { name: 'Walk to the Underworld' })).toContainText('Your Level 2 progress is kept. Level 1 begins fresh.');
+  // Declining changes nothing.
+  await page.getByRole('button', { name: 'Stay in Iron City' }).click();
+  await expect(door).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Threshold Customs', exact: true })).toBeVisible();
+  await door.click();
+  await page.getByRole('button', { name: 'Begin Level 1' }).click();
+  await expect(page.getByRole('heading', { name: 'Threshold Customs', exact: true })).toHaveCount(0);
+  const saved = await city.save();
+  expect(saved.entry).toBeUndefined(); expect(saved.episodeId).toBe('spec001');
+  expect(saved.episodes.spec001.roomId).toBe('spec001:R01');
+  expect(saved.episodes.spec002.activeRun.runId).toBe(JSON.parse(city.raw).episodes.spec002.activeRun.runId);
+});
+
+test('a city run that crossed from the Underworld has no Underworld door, only its balcony return', async ({ city, page }) => {
+  test.setTimeout(60_000);
+  await city.open({ room: 1, completed: 0, edition: 'web-preview', title: true, commerce: commerce({ own1: true, own2: false, posts: [] }) });
+  await button(page, 'Continue').click();
+  await expect(page.getByRole('heading', { name: 'Threshold Customs', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Walk to the Underworld · Level 1' })).toHaveCount(0);
+  await expect(button(page, 'Walk back to the Iron Threshold')).toBeVisible();
 });

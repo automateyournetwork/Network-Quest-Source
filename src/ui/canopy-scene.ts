@@ -4,6 +4,7 @@ import {
   PlaneGeometry, Scene, Sprite, SpriteMaterial, Vector3, WebGLRenderer,
 } from 'three';
 import { mountCanopyArt, type PaintingStatus } from './canopy-art';
+import { ironWalk } from './iron-walk';
 import { fitIronProps, loadIronProps } from './iron-props';
 import { createRoomResource } from '../presentation/three-room';
 import { leafOrder, type CanopyReading, type Leaf } from '../state/canopy-reading';
@@ -121,7 +122,7 @@ export async function openCanopy(host: HTMLElement, owner: AbortSignal, onLost: 
     return value.gltf;
   }
   try {
-    const [{ scene: room }, { scene: apprentice }, { scene: photon }, tree, props] = await Promise.all([
+    const [{ scene: room }, walker, scout, tree, props] = await Promise.all([
       load('spec002:C09', 'public/assets/spec002/rooms/C09/canopy.glb', 'room-architecture'),
       load('spec001:CH01', 'public/assets/models/CH01.glb', 'character-placement'),
       load('spec001:CH03', 'public/assets/models/CH03.glb', 'character-placement'),
@@ -129,6 +130,7 @@ export async function openCanopy(host: HTMLElement, owner: AbortSignal, onLost: 
       loadIronProps('C09', load),
     ]);
     signal.throwIfAborted();
+    const apprentice = walker.scene, photon = scout.scene;
     const { item, shot, show } = registerCanopy(room);
     const scene = new Scene();
     const keyLight = new DirectionalLight(0xffd89e, 2.7);
@@ -190,6 +192,8 @@ export async function openCanopy(host: HTMLElement, owner: AbortSignal, onLost: 
       for (const [i, sign] of signs.entries()) place(sign, item('station_' + 'ABC'[i]));
     }
 
+    const travel = ironWalk(canvas, walker, scout, tailoring, shadow, () => renderer.render(scene, shot), onLost, signal, 'C09');
+    release.push(travel.dispose);
     let previous = '';
     return {
       dispose,
@@ -206,16 +210,8 @@ export async function openCanopy(host: HTMLElement, owner: AbortSignal, onLost: 
         setCanopyProps(fittings, item, view, pin);
         const mark = item('walk_' + location).position;
         const facing = location === 'B' || location === 'A' ? 1 : -1;
-        apprentice.position.copy(mark);
-        apprentice.rotation.y = .36 * facing;
-        tailoring.position.copy(mark);
-        tailoring.rotation.y = apprentice.rotation.y;
-        photon.position.copy(item('photon_' + location).position);
-        photon.rotation.y = location === 'A' || location === 'C' ? .37 : -.37;
-        shadow.boots.position.copy(mark);
-        shadow.boots.position.y += .025;
-        shadow.wings.position.copy(photon.position);
-        shadow.wings.position.y = mark.y + .025;
+        travel.place(mark, item('photon_' + location).position, .36 * facing,
+          location === 'A' || location === 'C' ? .37 : -.37, low, location);
         witness.show(view, low);
         previous = key;
       },

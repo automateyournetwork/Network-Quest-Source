@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Network Quest Spec001 package manifest",
+  "title": "Network Quest package manifest",
   "$defs": {
     "sha256": {
       "type": "string",
@@ -44,7 +44,7 @@
         "migrations": {
           "type": "array",
           "minItems": 1,
-          "maxItems": 8,
+          "maxItems": 9,
           "items": { "$ref": "#/$defs/sha256" }
         }
       }
@@ -54,7 +54,7 @@
     },
     "releaseVersion": {
       "type": "string",
-      "pattern": "^(?:spec001-1\\.0\\.0|spec002-2\\.0\\.0)-[0-9a-f]{12}-[0-9a-f]{12}$"
+      "pattern": "^(?:spec001-1\\.0\\.0|spec002-2\\.0\\.0|spec007-3\\.0\\.0)-[0-9a-f]{12}-[0-9a-f]{12}$"
     },
     "codeRevision": {
       "type": "string",
@@ -69,10 +69,14 @@
       "additionalProperties": false,
       "required": ["id", "name", "realms"],
       "properties": {
-        "id": { "const": "network-quest-underworld-iron-city" },
+        "id": { "type": "string" },
         "name": { "type": "string", "minLength": 1 },
-        "realms": { "const": ["spec001", "spec002"] }
-      }
+        "realms": { "type": "array" }
+      },
+      "oneOf": [
+        { "properties": { "id": { "const": "network-quest-underworld-iron-city" }, "realms": { "const": ["spec001", "spec002"] } } },
+        { "properties": { "id": { "const": "network-quest-underworld-iron-city-wilderness" }, "realms": { "const": ["spec001", "spec002", "spec007"] } } }
+      ]
     },
     "contentVersion": {
       "const": "1.0.0"
@@ -145,30 +149,33 @@
           "const": 1
         },
         "campaignCurrent": {
-          "const": 5
+          "enum": [5, 6]
         }
       }
     },
     "source": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "repository",
-        "mediaRevision",
-        "index"
-      ],
-      "properties": {
-        "repository": {
-          "const": "https://github.com/automateyournetwork/Network-Quest-Source"
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": ["repository", "mediaRevision", "index"],
+          "properties": {
+            "repository": { "const": "https://github.com/automateyournetwork/Network-Quest-Source" },
+            "mediaRevision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "index": { "const": "assets-src/source-index.json" }
+          }
         },
-        "mediaRevision": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$"
-        },
-        "index": {
-          "const": "assets-src/source-index.json"
+        {
+          "additionalProperties": false,
+          "required": ["repository", "earlierRelease", "index", "status"],
+          "properties": {
+            "repository": { "const": "https://github.com/automateyournetwork/Network-Quest-Source" },
+            "earlierRelease": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "index": { "const": "credits/media.html#field-guides" },
+            "status": { "const": "source-included" }
+          }
         }
-      }
+      ]
     },
     "hashes": {
       "type": "object",
@@ -223,11 +230,13 @@
         "campaignMigrations": {
           "type": "array",
           "minItems": 3,
-          "maxItems": 3,
+          "maxItems": 4,
           "items": {
             "$ref": "#/$defs/sha256"
           }
         },
+        "wildernessPolicy": { "$ref": "#/$defs/sha256" },
+        "wildernessSchema": { "$ref": "#/$defs/sha256" },
         "campaignPolicy": {
           "$ref": "#/$defs/sha256"
         },
@@ -351,6 +360,7 @@
             }
           }
         },
+        "illustrations": { "$ref": "#/properties/inventory/properties/atlas" },
         "atlas": {
           "type": "array",
           "minItems": 1,

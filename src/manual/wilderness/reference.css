@@ -1,0 +1,37 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* Load after reader.css, chapters.css and the shared reference.css. */
+.wilderness-reference :is(h2, h3) {
+  scroll-margin-top: 1rem;
+}
+.wilderness-reference > p > a[target="_blank"], .wilderness-reference dt > a {
+  overflow-wrap: anywhere;
+}
+/* The third volume has the longest list. Give it the width of the page. */
+.wilderness-reference .field-index > section:last-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48rem) {
+  .wilderness-reference .field-index > section:last-child ul {
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .wilderness-reference .field-index li {
+    break-inside: avoid;
+  }
+}
+
+@media print {
+  .wilderness-reference > ul {
+    break-inside: avoid;
+  }
+  .wilderness-reference :is(h2, h3), .wilderness-reference dt {
+    break-after: avoid;
+  }
+  .wilderness-reference dl > div {
+    break-inside: avoid;
+  }
+  .wilderness-reference > p {
+    orphans: 3;
+    widows: 3;
+  }
+}

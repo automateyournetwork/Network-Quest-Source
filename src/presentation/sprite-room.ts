@@ -181,7 +181,7 @@ export function createSpriteRoom(host: HTMLElement, registry: ContentRegistry, g
         for (const sprite of sprites) {
           while (allies[allyIndex] && allies[allyIndex]!.depth > sprite.depth) allies[allyIndex++]!.draw();
           let clip = sprite.subject.clips[sprite.clip]!;
-          let elapsed = (clock-sprite.started)*stageData.fps/1000;
+          let elapsed = sprite === hero && sprite.clip === 'walk' ? walk.progress * clip.end : (clock-sprite.started)*stageData.fps/1000;
           if (sprite.clip !== 'rest' && sprite.clip !== 'idle' && elapsed >= clip.end) {
             sprite.clip = 'idle'; sprite.started = clock; clip = sprite.subject.clips['idle']!; elapsed = 0;
           }
@@ -203,7 +203,7 @@ export function createSpriteRoom(host: HTMLElement, registry: ContentRegistry, g
       }
       function react(kind: 'walk'|'reaction', target?: string) {
         if (!alive || paused) return;
-        if (kind === 'walk') walk.begin(target, !motion);
+        if (kind === 'walk' && !walk.begin(target, !motion)) return;
         if (!motion) { draw(); return; }
         if (last !== null) { const now = win.performance.now(); clock += now-last; last = now; }
         for (const sprite of sprites) if (sprite.subject.clips[kind]) { sprite.clip = kind; sprite.started=clock; }

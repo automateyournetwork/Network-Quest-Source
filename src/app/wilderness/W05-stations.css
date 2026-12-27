@@ -1,0 +1,121 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-hall-press {
+  position: absolute;
+  right: 2%;
+  width: 31%;
+  top: 87%;
+  transform: translateY(-50%);
+}
+.nq-game .nq-hall[data-at=press] .nq-hall-press button {
+  color: #1a1610;
+  background: #fff1c4;
+  box-shadow: inset 0 0 0 2px #183231, 0 0 1.2em #ffcc67;
+}
+.nq-hall-reference header { pointer-events: none; }
+.nq-game .nq-hall-reference .nq-guest-target { justify-content: center; text-align: center; }
+.nq-hall-render {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.nq-hall-placed { background: #081d30; min-block-size: 100%; }
+.nq-hall-placed .nq-hall-witnesses button::after { display: none; }
+@container hall (width >= 52em) {
+  /* Scene adapters project walk anchors onto --hall-x and --hall-y, in percentages.
+     Targets share the same rectangle as the canvas and stay in the Scene list. */
+  .nq-hall-placed :is(.nq-hall-witnesses, .nq-hall-desk, .nq-hall-press) {
+    display: contents;
+  }
+  .nq-hall-placed .nq-hall-desk > span { display: none; }
+  .nq-hall-placed [data-station=rib] { --hall-x: 18%; }
+  .nq-hall-placed [data-station=fib] { --hall-x: 50%; }
+  .nq-hall-placed [data-station=rack] { --hall-x: 82%; }
+  .nq-hall-placed [data-station=press] { --hall-x: 70%; --hall-y: 88%; }
+  .nq-hall-placed [data-station=desk] { --hall-x: 30%; --hall-y: 88%; }
+  .nq-game .nq-hall-placed .nq-guest-target {
+    position: absolute;
+    left: var(--hall-x);
+    top: var(--hall-y, 66%);
+    transform: translate(-50%, -50%);
+    max-inline-size: 30%;
+    font-size: 1em;
+    padding: .35em .6em;
+  }
+  .nq-hall-placed header { top: 1%; padding: .27em .8em; }
+  .nq-hall-placed h2 { font-size: 1em; }
+}
+@container hall (width < 52em) {
+  .nq-hall-press {
+    position: relative;
+    inset: auto;
+    width: auto;
+    transform: none;
+    margin-top: .75em;
+  }
+  .nq-hall-placed .nq-hall-render { position: relative; aspect-ratio: 2 / 1; }
+  .nq-hall-placed header { margin-block-start: .75em; }
+  .nq-hall-reference .nq-hall-witnesses button[data-compact] span { display: inline; }
+  .nq-hall-reference .nq-hall-witnesses button[data-compact]::before { display: none; }
+  .nq-hall-reference .nq-hall-witnesses { display: flex; }
+}
+.nq-hall-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35em 1.25em;
+  padding: .6em .8em;
+  background: #0b222b;
+  border: 1px solid #ab8753;
+  border-radius: .3em;
+}
+.nq-hall-tables [data-marker=return]::before {
+  width: 1.05em;
+  height: .85em;
+  background: #ffe4ad;
+  border: 0;
+  clip-path: polygon(0 50%, 42% 8%, 42% 37%, 78% 37%, 78% 0, 100% 0, 100% 63%, 42% 63%, 42% 92%);
+}
+.nq-hall-ledger { margin-block: .7em; }
+.nq-hall-ledger caption { margin-block-start: .6em; }
+.nq-hall-ledger [role=img] { user-select: text; overflow-wrap: normal; }
+.nq-hall-practice h3 {
+  color: #f4d49c;
+  margin: 1em 0 .2em;
+  font: bold 1.13em/1.25 Georgia, serif;
+}
+.nq-game .nq-hall-practice button[data-station-id] {
+  font-family: Georgia, serif;
+  font-weight: bold;
+  border-radius: .25em;
+  box-shadow: inset 0 0 0 2px #092f34, 0 2px 0 #8a5032;
+}
+.nq-game .nq-hall-practice button[data-station-id]:is(:hover,:focus-visible) {
+  color: #221608;
+  background: #ffe9b7;
+}
+.nq-hall-practice > details > summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding-block: .6em;
+  color: #b0f2e1;
+}
+.nq-hall-outcomes {
+  border-inline-start: 3px solid #e3bc70;
+  padding: .5em 1em .5em 2.5em;
+  background: #0b222b;
+  font-variant-numeric: tabular-nums;
+}
+.nq-hall-outcomes p { margin: .25em 0; color: #a7eddd; }
+.nq-hall-outcomes li + li { border-top: 1px solid #806745; margin-top: .5em; padding-top: .5em; }
+.nq-hall-practice :is(summary, button, input) { scroll-margin-block: 1em; }
+.nq-hall-practice .nq-packet-console { margin-block-start: .8em; }
+@container frame (width < 55em) {
+  .nq-game .nq-guest-reader:has(.nq-hall-practice) .nq-guest-reader-bar { position: static; }
+  .nq-hall-ledger :is(table, tbody, tr, th, td) { display: block; width: auto; }
+  .nq-hall-ledger thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .nq-hall-ledger caption { display: block; }
+  .nq-hall-ledger tbody th { background: #194649; }
+  .nq-hall-ledger .nq-hall-column::before { content: attr(data-column) ' · '; color: #ace0d0; }
+  .nq-hall-ledger tbody tr { margin-block-end: .75em; }
+}

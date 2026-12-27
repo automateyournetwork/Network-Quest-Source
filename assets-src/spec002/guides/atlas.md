@@ -27,7 +27,24 @@ The [producer](render-atlas.mjs) reopens the original cameras in muted, backgrou
 
 - `camera.anchors` contains the scene’s named empties, including travel and companion marks. The horizontal field stays at 20 m. At 64 pixels per metre the old 1200 × 540 survey spans the middle 576 rows, with 72 additional pixels above and below. For a same-camera viewport `w × h`, a full-plate point maps to `(x*w/1280, h/2 + (y-360)*w/1280)` before adding the viewport’s origin. A thumbnail divides both plate coordinates by four. Never stretch one axis.
 - A prop’s `xy` is its fitted pivot after the source offset. For a pointer use `point`, a visible sample near the centre of the measured bounds. `bounds` is inclusive. `labels[].rect` and the held witness `rect` instead give left, top, width and height. `pixels` counts contributions to the 1280 × 720 scene before the permanent type and edge vignette. The test removes that object alone and requires a change of at least eight in one RGB channel. Overlapping parts, shadows and hidden surfaces make those counts unsuitable as button sizes or silhouettes.
-- `doors` follows the walking routes. Six late-city exits have a named socket. A null socket means the passage has a command in play and no registered scene point. Keep a passage list. `exchangeDoors` describes five switch ports, `stations` and `observation.ends` describe three bridges and six cable ends. `future` is a notice at the Postern. It offers no passage. Preserve the text in `alt`, `context` and `labels`. A thumbnail works as a locator. Its small signs need text alongside them.
+- `doors` follows the walking routes. Six late-city exits have a named socket. A null socket means the passage has a command in play and no registered scene point. Keep a passage list. `exchangeDoors` describes five switch ports, `stations` and `observation.ends` describe three bridges and six cable ends. The two-volume edition keeps its original `future` notice. See the combined edition below for the W01 crossing. Preserve the text in `alt`, `context` and `labels`. A thumbnail works as a locator. Its small signs need text alongside them.
+
+## Combined edition
+
+The three-volume reader uses the [Postern supplement](../../spec007/guides/city-postern.json). Its C12 sample illustrates a service ruling. W01 requires a signed service ruling and a filed handover. IC-E3 seals the road in both directions. The two older volumes retain their own files and review history.
+
+For a combined proof run the following in a checkout with the pinned tools. Compare all the ordinary files as above. The extra exposure uses the same fitted camera. Its lettering drives the measured sign positions in the reader. Refresh the bench register if the ordinary atlas register changes. The [verification note](../../../docs/evidence/spec007/owner-conditions/OC-E.md) records the comparisons.
+
+```sh
+parent="$(mktemp -d)"
+uv run --offline assets-src/spec007/guides/render-city-sheet.py "$parent/sheet.pdf"
+cmp public/guides/combined/iron-city-field-sheet.pdf "$parent/sheet.pdf"
+node assets-src/spec002/guides/render-atlas.mjs "$parent/atlas" --combined
+for file in public/guides/combined/iron-city/C12-*.webp src/manual/iron-city/postern-signs.json assets-src/spec007/guides/city-postern.json
+do
+  cmp "$file" "$parent/atlas/$file" || exit 1
+done
+```
 
 ## The illustrated moment
 

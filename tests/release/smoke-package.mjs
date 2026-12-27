@@ -4,14 +4,14 @@
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { mkdtemp, mkdir, rm, realpath, writeFile, readFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chromium } from 'playwright';
-import { validateManifest } from '../../tools/package-release.mjs';
+import { chromium, firefox } from 'playwright';
+import { validateManifest, verifyInventory } from '../../tools/package-release.mjs';
 
 const pkg = await realpath(process.argv[2]);
 const gamePath = process.argv[3] ?? '/arcade/play/network-quest/';
@@ -22,6 +22,7 @@ const manifest = JSON.parse(await readFile(path.join(game, 'release.json'), 'utf
 validateManifest(manifest);
 assert.equal(manifest.gamePath, gamePath);
 const commercial = manifest.web?.edition === 'commercial-web';
+const threeVolumes = manifest.campaign?.realms.includes('spec007');
 const php = process.env.NQ_PHP_BIN ?? 'php';
 const tmp = await realpath(await mkdtemp(path.join(os.tmpdir(), 'nq-release-smoke-')));
 const rootList = JSON.stringify([publicRoot]);
@@ -37,6 +38,91 @@ async function stopPhp() {
     server.kill(); await done;
   }
   server = undefined;
+}
+
+async function guideResponses(home) {
+  const count = await verifyInventory(game, manifest);
+  const types = { html: 'text/html', txt: 'text/plain', pdf: 'application/pdf', png: 'image/png', webp: 'image/webp' };
+  const rows = Object.values(manifest.inventory).flat();
+  for (const row of rows) {
+    const reply = await fetch(home + row.path, { redirect: 'error' });
+    assert.equal(reply.status, 200, row.path);
+    const bytes = Buffer.from(await reply.arrayBuffer());
+    assert.equal(bytes.length, row.bytes, row.path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.sha256, row.path);
+    const extension = row.path.split('.').at(-1);
+    if (types[extension]) assert.equal(reply.headers.get('content-type')?.split(';')[0], types[extension], row.path);
+    if (extension === 'glb') assert.equal(bytes.subarray(0, 4).toString('ascii'), 'glTF', row.path);
+    if (extension === 'pdf') assert.equal(bytes.subarray(0, 5).toString('ascii'), '%PDF-', row.path);
+    if (row.path === 'guides/wilderness/faq.txt') {
+      assert.deepEqual([...bytes.toString().matchAll(/^\[(WS\d\d)\] /gm)].map(match => match[1]), ['WS01', 'WS02', 'WS03', 'WS04', 'WS05', 'WS06']);
+    }
+  }
+  assert.equal(count, 144);
+  return count;
+}
+
+async function readBooks(engine, home) {
+  const browser = await engine.launch(engine === chromium ? { headless: true, args: ['--mute-audio'] }
+    : { headless: true, firefoxUserPrefs: { 'media.volume_scale': '0.0', 'media.autoplay.default': 5 } });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.setDefaultTimeout(10_000);
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => { if (!response.ok()) errors.push(response.status() + ' ' + response.url()); });
+    await page.route('**/*', route => {
+      const request = route.request();
+      if (request.method() === 'GET' && request.url().startsWith(home) && !request.url().startsWith(home + 'api/')) return route.continue();
+      errors.push(request.method() + ' ' + request.url());
+      return route.abort();
+    });
+    let bookmarks = 0;
+    for (const [id, dir, letter, rooms] of [
+      ['spec001', 'manual/', 'R', 12], ['spec002', 'manual/iron-city/', 'C', 12], ['spec007', 'manual/wilderness/', 'W', 24],
+    ]) {
+      const volume = home + dir;
+      await page.goto(volume);
+      await page.locator('#title-heading').waitFor();
+      await page.locator('.frontispiece img').evaluate(image => image.decode());
+      assert.equal(await page.locator('.masthead nav a').count(), 7);
+      await page.goto(volume + '#controls');
+      await page.locator('#heading-controls').waitFor();
+      await page.goto(volume + '#bench');
+      await page.locator('#heading-bench').waitFor();
+      for (let i = 1; i <= rooms; i++) {
+        const room = letter + String(i).padStart(2, '0');
+        await page.goto(volume + '#atlas/' + room);
+        const plate = letter === 'R' ? 'rooms/' + room + '.webp' : (letter === 'C' ?
+          (room === 'C12' ? 'combined/' : '') + 'iron-city/' : 'wilderness/') + room + '-plate.webp';
+        // Firefox can still be retiring the previous request immediately
+        // after a hash change. Await the new picture and selection together.
+        const selector = '#book img[src$="/guides/' + plate + '"]';
+        await page.waitForFunction(({ value, selector }) => {
+          const image = document.querySelector(selector);
+          return image?.complete && image.naturalWidth > 0 && [...document.querySelectorAll('select')].some(s => s.value === value);
+        }, { value: id + ':' + room, selector });
+        await page.locator(selector).first().evaluate(image => image.decode());
+        bookmarks++;
+      }
+      if (letter === 'C') {
+        await page.locator('.atlas-exits a[href$="wilderness/#atlas/W01"]').press('Enter');
+        await page.waitForURL(home + 'manual/wilderness/#atlas/W01');
+        await page.locator('#book a[href$="iron-city/#atlas/C12"]').first().press('Enter');
+        await page.waitForURL(volume + '#atlas/C12');
+      }
+      await page.goto(volume + '#colophon');
+      const link = page.getByRole('link', { name: 'Sources for all three field guides', exact: true });
+      assert.equal(await link.evaluate(anchor => anchor.href), home + manifest.source.index);
+      const earlier = page.getByRole('link', { name: 'Published source for the two-realm edition', exact: true });
+      assert.equal(await earlier.getAttribute('href'), manifest.source.repository + '/tree/' + manifest.source.earlierRelease);
+    }
+    await page.goto(home + manifest.source.index);
+    await page.locator('#field-guides').waitFor();
+    assert.equal(await page.locator('.book-credit').count(), 3);
+    assert.deepEqual(errors, []);
+    return { version: browser.version(), bookmarks };
+  } finally { await browser.close(); }
 }
 try {
   const dirs = commercial ? ['game', 'ledger', 'archive', 'ledger-archive', 'restored'] : ['game', 'ledger'];
@@ -166,13 +252,20 @@ try {
     for (const prefix of ['/', gamePath]) assert.equal((await fetch(local + prefix + name)).status, 404, name);
   }
   const listing = execFileSync(process.execPath, ['tools/fetch-sources.mjs', '--list'], { cwd: pkg, env, encoding: 'utf8' });
-  const index = JSON.parse(await readFile(path.join(pkg, manifest.source.index), 'utf8'));
+  const index = JSON.parse(await readFile(path.join(pkg, 'assets-src/source-index.json'), 'utf8'));
   assert.equal(listing.trim().split('\n').length, index.files.length);
+  const library = threeVolumes ? { responses: await guideResponses(local + gamePath),
+    chromium: await readBooks(chromium, local + gamePath), firefox: await readBooks(firefox, local + gamePath) } : undefined;
   browser = await chromium.launch({ headless: true, args: ['--mute-audio'] });
   const page = await browser.newPage();
   await page.goto(local + gamePath);
   if (commercial && manifest.campaign) {
-    await page.getByText('One save holds both levels. Sign in with the same account to continue.', {exact: true}).waitFor();
+    if (threeVolumes) {
+      await page.getByText(/^One account save holds your progress\./).waitFor();
+      await page.getByRole('button', {name: 'Start Level 3 · The Endless Wilderness', exact: true}).waitFor();
+    } else {
+      await page.getByText('One save holds both levels. Sign in with the same account to continue.', {exact: true}).waitFor();
+    }
     await page.getByRole('button', {name: 'Start Level 2 · Iron City', exact: true}).waitFor();
     assert.equal(await page.getByText(/progress saved before the web launch has been reset/i).count(), 0);
   } else if (commercial) {
@@ -183,7 +276,7 @@ try {
   console.log(JSON.stringify({ release: manifest.releaseVersion, client: manifest.hashes.client, chromium: browser.version(),
     staticGame: 'New Adventure to The Arrival Lift', sourceEntries: index.files.length, gameMigrations: versions.map(v => v.version),
     unconfigured: 503, uninitialized: 503, oneMigration: 503, configuredGuest: session.status, unauthenticatedSave: 401,
-    privatePathsAbsent: 10 }));
+    privatePathsAbsent: 10, library }));
 } finally {
   try { if (browser) await browser.close(); }
   finally { await stopPhp(); await rm(tmp, { recursive: true, force: true }); }

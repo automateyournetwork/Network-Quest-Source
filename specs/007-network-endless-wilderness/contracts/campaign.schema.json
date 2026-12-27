@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://network-quest.invalid/specs/007-network-endless-wilderness/contracts/campaign.schema.json",
+  "$comment": "Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0",
+  "title": "Network Quest campaign save v3",
+  "description": "One safe snapshot. Register the frozen v1 and v2 resources locally. The server owns the account, slot, revision, operation receipts and binding choices. A shape check cannot authenticate a choice, a dispatch, a proof or an entitlement.",
+  "type": "object", "additionalProperties": false,
+  "required": ["saveSchemaVersion", "contentVersion", "adventureId", "episodeId", "player", "notebook", "episodes", "outcomeHistory"],
+  "properties": {
+    "saveSchemaVersion": { "const": 3 },
+    "contentVersion": { "const": "3.0.0" },
+    "adventureId": { "$ref": "#/$defs/uuid" },
+    "episodeId": { "enum": ["spec001", "spec002", "spec007"] },
+    "entry": { "const": "direct", "description": "The v2 direct city marker still belongs to the earlier projection. Starting Level 1 removes it." },
+    "player": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/properties/player" },
+    "notebook": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/properties/notebook" },
+    "episodes": {
+      "type": "object", "additionalProperties": false, "required": ["spec001", "spec002", "spec007"],
+      "properties": {
+        "spec001": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/properties/episodes/properties/spec001" },
+        "spec002": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/properties/episodes/properties/spec002" },
+        "spec007": { "$ref": "#/$defs/wilderness" }
+      }
+    },
+    "outcomeHistory": {
+      "type": "array", "description": "In occurrence order. A Wilderness event references exactly one EW-B2 operation in its original segment.",
+      "items": { "oneOf": [
+        { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/properties/outcomeHistory/items" },
+        {
+          "type": "object", "additionalProperties": false, "required": ["episodeId", "runId", "segmentId", "operationId"],
+          "properties": {
+            "episodeId": { "const": "spec007" }, "runId": { "$ref": "#/$defs/uuid" },
+            "segmentId": { "$ref": "#/$defs/uuid" }, "operationId": { "$ref": "#/$defs/uuid" }
+          }
+        }
+      ] }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "episodeId": { "const": "spec007" } } },
+      "then": { "properties": { "episodes": { "type": "object", "properties": {
+        "spec007": { "type": "object", "properties": { "activeRun": { "type": "object" } } }
+      } } } },
+      "else": { "properties": { "episodes": { "type": "object", "properties": {
+        "spec007": { "type": "object", "properties": { "entry": false } }
+      } } } }
+    },
+    {
+      "if": { "properties": { "episodeId": { "const": "spec001" } } },
+      "then": { "properties": {
+        "entry": false,
+        "episodes": { "type": "object", "properties": { "spec007": { "$ref": "#/$defs/earlierUnderworld" } } }
+      } }
+    },
+    {
+      "if": { "anyOf": [{ "properties": { "entry": true }, "required": ["entry"] }, { "properties": { "episodeId": { "const": "spec002" } } }] },
+      "then": { "properties": { "episodes": { "type": "object", "properties": {
+        "spec007": { "type": "object", "properties": { "earlierEpisodeId": { "const": "spec002" }, "entry": false } }
+      } } } }
+    }
+  ],
+  "$defs": {
+    "uuid": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/$defs/uuid" },
+    "ids": { "type": "array", "items": { "$ref": "#/$defs/uuid" }, "uniqueItems": true },
+    "attempt": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/$defs/attempt" },
+    "counter": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/$defs/counter" },
+    "room": { "type": "string", "pattern": "^spec007:W(0[1-9]|1[0-9]|2[0-4])$" },
+    "objective": { "type": "string", "pattern": "^spec007:O(0[1-9]|1[0-9]|2[0-4])$" },
+    "name": { "type": "string", "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$" },
+    "stepId": { "type": "string", "maxLength": 145, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}(#(0|[1-9][0-9]{0,15}))?$" },
+    "qualified": { "type": "string", "maxLength": 128, "pattern": "^spec007:[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "earlierUnderworld": { "type": "object", "properties": { "earlierEpisodeId": { "const": "spec001" } } },
+    "wilderness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["earlierEpisodeId", "collection", "activeRun", "archivedRuns"],
+      "properties": {
+        "earlierEpisodeId": { "enum": ["spec001", "spec002"], "description": "Selects the suspended v2 location while in the Wilderness. Otherwise equals episodeId." },
+        "entry": { "const": "direct", "description": "Level 3 direct start while both earlier halves are pristine. Its historical origin survives removal of this marker." },
+        "collection": { "$ref": "#/$defs/collection" },
+        "activeRun": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/run" }] },
+        "archivedRuns": { "type": "array", "description": "Oldest retired first. A whole run retires only after its first accord.",
+          "items": { "$ref": "#/$defs/run", "type": "object",
+            "if": { "properties": { "archivedSegments": { "type": "array", "maxItems": 0 } } },
+            "then": { "properties": { "activeSegment": { "$ref": "#/$defs/signedSegment" } } }
+          }
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "entry": true }, "required": ["entry"] }, "then": { "$ref": "#/$defs/earlierUnderworld", "properties": {
+          "activeRun": { "type": "object", "properties": { "origin": { "type": "object", "properties": { "kind": { "const": "direct" } } } } }
+        } } },
+        { "if": { "properties": { "activeRun": { "type": "null" } } }, "then": { "properties": {
+          "collection": { "const": { "itemIds": [], "recruits": [], "compendiumIds": [] } }, "archivedRuns": { "type": "array", "maxItems": 0 }
+        } } },
+        {
+          "if": { "properties": { "archivedRuns": { "type": "array", "minItems": 1 } } },
+          "then": { "properties": { "activeRun": { "type": "object", "properties": { "replay": { "type": "object" } } } } },
+          "else": { "properties": { "activeRun": { "type": ["object", "null"], "properties": { "replay": { "type": "null" } } } } }
+        }
+      ]
+    },
+    "collection": {
+      "type": "object", "additionalProperties": false, "required": ["itemIds", "recruits", "compendiumIds"],
+      "description": "The permanent Wilderness portion of the shared collection. Earlier items and progress remain in their original records.",
+      "properties": {
+        "itemIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/qualified", "type": "string", "pattern": "^spec007:item-" } },
+        "recruits": { "type": "array", "items": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/$defs/recruit" } },
+        "compendiumIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/qualified", "type": "string", "pattern": "^spec007:COMPENDIUM-" } }
+      }
+    },
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "origin", "replay", "safeState", "roomId", "safePositionId", "activeSegment", "archivedSegments"],
+      "properties": {
+        "runId": { "$ref": "#/$defs/uuid" },
+        "origin": { "$ref": "#/$defs/origin" },
+        "replay": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/replay" }] },
+        "safeState": { "$ref": "../../002-data-link-iron-city/contracts/save-v2.schema.json#/$defs/safeState" },
+        "roomId": { "$ref": "#/$defs/room" },
+        "safePositionId": { "type": "string", "pattern": "^spec007:W(0[1-9]|1[0-9]|2[0-4])\\.entry$" },
+        "activeSegment": { "$ref": "#/$defs/segment" },
+        "archivedSegments": {
+          "type": "array", "description": "Oldest retired first. Retirement of the initial segment requires EW-B1. Further segments may still be unsigned after a return.",
+          "if": { "minItems": 1 },
+          "then": { "contains": { "$ref": "#/$defs/signedSegment", "type": "object", "properties": { "return": { "type": "null" } } }, "maxContains": 1 },
+          "items": { "$ref": "#/$defs/segment" }
+        }
+      },
+      "if": { "properties": { "archivedSegments": { "type": "array", "minItems": 1 } } },
+      "then": { "properties": { "activeSegment": { "type": "object", "properties": { "return": { "type": "object" } } } } },
+      "else": { "properties": { "activeSegment": { "type": "object", "properties": { "return": { "type": "null" } } } } }
+    },
+    "origin": {
+      "description": "Immutable context at admission. IDs reference this adventure's city records. An example under IC-E3 never asserts a receipt.",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["kind"], "properties": { "kind": { "const": "direct" } } },
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "sourceRunId", "verdictId", "leadId"],
+          "properties": {
+            "kind": { "enum": ["IC-E1", "IC-E2"] }, "sourceRunId": { "$ref": "#/$defs/uuid" },
+            "verdictId": { "$ref": "#/$defs/uuid" }, "leadId": { "$ref": "#/$defs/uuid" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "shutdownRunId", "shutdownVerdictId", "sourceRunId", "verdictId", "letter", "leadId"],
+          "properties": {
+            "kind": { "const": "dead-letter" }, "shutdownRunId": { "$ref": "#/$defs/uuid" }, "shutdownVerdictId": { "$ref": "#/$defs/uuid" },
+            "sourceRunId": { "$ref": "#/$defs/uuid" }, "verdictId": { "$ref": "#/$defs/uuid" },
+            "letter": { "enum": ["copy", "example"] }, "leadId": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/uuid" }] }
+          },
+          "if": { "properties": { "letter": { "const": "copy" } } },
+          "then": { "properties": { "leadId": { "type": "string" } } },
+          "else": { "properties": { "leadId": { "type": "null" } } }
+        }
+      ]
+    },
+    "replay": {
+      "type": "object", "additionalProperties": false, "required": ["operationId", "warningVersion", "fromRunId", "fromSegmentId", "dispatch"],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/uuid" }, "warningVersion": { "const": 1 },
+        "fromRunId": { "$ref": "#/$defs/uuid" }, "fromSegmentId": { "$ref": "#/$defs/uuid" },
+        "dispatch": { "enum": ["eligible", "historical"] }
+      }
+    },
+    "return": {
+      "type": "object", "additionalProperties": false, "required": ["operationId", "warningVersion", "fromSegmentId"],
+      "properties": { "operationId": { "$ref": "#/$defs/uuid" }, "warningVersion": { "const": 1 }, "fromSegmentId": { "$ref": "#/$defs/uuid" } }
+    },
+    "signedSegment": {
+      "type": "object", "properties": { "choices": { "type": "object", "properties": { "spec007:EW-B1": { "type": "object" } } } }
+    },
+    "segment": {
+      "type": "object", "additionalProperties": false, "required": ["segmentId", "return", "journal", "proofs", "choices"],
+      "properties": {
+        "segmentId": { "$ref": "#/$defs/uuid" },
+        "return": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/return" }] },
+        "journal": { "$ref": "#/$defs/journal" },
+        "proofs": {
+          "description": "Current terminal evidence IDs in this segment, including only the eligible earlier rows retained through a W09 return. O24 derives from EW-B2.",
+          "type": "object", "propertyNames": { "type": "string", "pattern": "^spec007:(O(0[1-9]|1[0-9]|2[0-3])|X[1-8])$" },
+          "additionalProperties": { "$ref": "#/$defs/uuid" },
+          "dependentRequired": { "spec007:O03": ["spec007:X2"], "spec007:O04": ["spec007:X1"] }
+        },
+        "choices": {
+          "type": "object", "additionalProperties": false, "required": ["spec007:EW-B1", "spec007:EW-B2"],
+          "properties": {
+            "spec007:EW-B1": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/accord" }] },
+            "spec007:EW-B2": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/verdict" }] }
+          },
+          "if": { "properties": { "spec007:EW-B1": { "type": "null" } } },
+          "then": { "properties": { "spec007:EW-B2": { "type": "null" } } }
+        }
+      }
+    },
+    "accord": {
+      "type": "object", "additionalProperties": false, "required": ["operationId", "warningVersion", "option", "proofId"],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/uuid" }, "warningVersion": { "const": 1 },
+        "option": { "enum": ["Link-State", "DUAL"] }, "proofId": { "$ref": "#/$defs/uuid", "description": "Fresh O09 at signature." }
+      }
+    },
+    "verdict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["operationId", "warningVersion", "option", "accordOperationId", "assignmentId", "proofIds", "ticketIds", "hearing"],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/uuid" }, "warningVersion": { "const": 1 },
+        "option": { "enum": ["spec007:EW-E1", "spec007:EW-E2", "spec007:EW-E3", "spec007:EW-E4"] },
+        "accordOperationId": { "$ref": "#/$defs/uuid" }, "assignmentId": { "$ref": "#/$defs/uuid" },
+        "proofIds": { "$ref": "#/$defs/ids", "type": "array", "minItems": 23, "maxItems": 23, "description": "At signature, exactly O01 through O23 in order. Validate each actual ID and source." },
+        "ticketIds": {
+          "type": "object", "additionalProperties": false, "required": ["spec007:X1", "spec007:X2"],
+          "properties": { "spec007:X1": { "$ref": "#/$defs/uuid" }, "spec007:X2": { "$ref": "#/$defs/uuid" }, "spec007:X6": { "$ref": "#/$defs/uuid" } }
+        },
+        "hearing": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "trackedId": { "$ref": "#/$defs/uuid" }, "convergenceId": { "$ref": "#/$defs/uuid" },
+            "ipv4Id": { "$ref": "#/$defs/uuid" }, "ipv6Id": { "$ref": "#/$defs/uuid" },
+            "translationId": { "$ref": "#/$defs/uuid" }, "reportId": { "$ref": "#/$defs/uuid" }
+          }
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "option": { "const": "spec007:EW-E1" } } },
+          "then": { "properties": { "hearing": { "type": "object", "properties": { "trackedId": true, "ipv4Id": true }, "required": ["trackedId", "ipv4Id"], "maxProperties": 2 } } } },
+        { "if": { "properties": { "option": { "const": "spec007:EW-E2" } } },
+          "then": { "properties": { "hearing": { "type": "object", "properties": { "convergenceId": true, "ipv4Id": true }, "required": ["convergenceId", "ipv4Id"], "maxProperties": 2 } } } },
+        { "if": { "properties": { "option": { "const": "spec007:EW-E3" } } },
+          "then": { "properties": {
+            "ticketIds": { "type": "object", "properties": { "spec007:X6": true }, "required": ["spec007:X6"] },
+            "hearing": { "type": "object", "properties": { "convergenceId": true, "ipv4Id": true, "ipv6Id": true, "translationId": true }, "required": ["convergenceId", "ipv4Id", "ipv6Id", "translationId"], "maxProperties": 4 }
+          } },
+          "else": { "properties": { "ticketIds": { "type": "object", "maxProperties": 2 } } } },
+        { "if": { "properties": { "option": { "const": "spec007:EW-E4" } } },
+          "then": { "properties": { "hearing": { "type": "object", "properties": { "reportId": true }, "required": ["reportId"], "maxProperties": 1 } } } }
+      ]
+    },
+    "journal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mapRoomIds", "discoveryIds", "completedQuestIds", "personalNotes", "hypotheses", "assistance", "evidence"],
+      "properties": {
+        "mapRoomIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/room" } },
+        "discoveryIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/qualified", "type": "string", "pattern": "^spec007:DISCOVERY-" } },
+        "completedQuestIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^spec007:SQ(0[1-9]|1[0-6])$" } },
+        "personalNotes": { "$ref": "../../001-physical-layer-underworld/contracts/save.schema.json#/properties/notebook/properties/personalNotes" },
+        "hypotheses": { "type": "array", "items": { "$ref": "#/$defs/hypothesis" } },
+        "assistance": { "type": "array", "items": { "$ref": "#/$defs/assistance" } },
+        "evidence": { "type": "array", "description": "In observation order. Each row belongs to the enclosing adventure, run and segment.", "items": { "$ref": "#/$defs/evidence" } }
+      }
+    },
+    "hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "roomId", "text", "attempt", "configurationRevision", "assessment"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" }, "roomId": { "$ref": "#/$defs/room" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "attempt": { "$ref": "#/$defs/attempt" }, "configurationRevision": { "$ref": "#/$defs/counter" },
+        "assessment": { "anyOf": [
+          { "type": "null" },
+          { "type": "object", "additionalProperties": false, "required": ["evidenceId", "interpretation"],
+            "properties": { "evidenceId": { "$ref": "#/$defs/uuid" }, "interpretation": { "enum": ["supports", "contradicts"] } } }
+        ] }
+      }
+    },
+    "assistance": {
+      "type": "object", "additionalProperties": false, "required": ["roomId", "objectiveId", "stage", "attempt", "level"],
+      "properties": {
+        "roomId": { "$ref": "#/$defs/room" }, "objectiveId": { "$ref": "#/$defs/objective" },
+        "stage": { "$ref": "#/$defs/name" }, "attempt": { "$ref": "#/$defs/attempt" }, "level": { "enum": ["method", "worked", "answer"] }
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "subjectId", "roomId", "sourceRoomId", "route", "modelId", "modelVersion", "profileId", "profileVersion",
+        "fixtureHash", "scope", "configuration", "configurationRevision", "attempt", "layer", "observer", "family", "vrf", "atMs",
+        "stepId", "kind", "basisIds", "fields", "staleReason"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "subjectId": { "type": "string", "pattern": "^spec007:(O(0[1-9]|1[0-9]|2[0-4])|X[1-8]|lead-great-crossing)$" },
+        "roomId": { "$ref": "#/$defs/room" },
+        "sourceRoomId": { "anyOf": [{ "$ref": "#/$defs/room" }, { "enum": ["spec001:R03", "spec001:R06", "spec001:R11", "spec002:C03", "spec002:C05", "spec002:C06"] }] },
+        "route": { "enum": ["field", "loan", "visit"] },
+        "modelId": { "type": "string", "pattern": "^spec007:NW(0[1-9]|1[0-9]|2[0-4])$" }, "modelVersion": { "const": 1 },
+        "profileId": { "$ref": "#/$defs/qualified" }, "profileVersion": { "const": 1 },
+        "fixtureHash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the registered immutable input, without any expected answer." },
+        "scope": { "enum": ["core", "station"] },
+        "configuration": { "$ref": "#/$defs/name" },
+        "configurationRevision": { "$ref": "#/$defs/counter" }, "attempt": { "$ref": "#/$defs/attempt" },
+        "layer": { "enum": [1, 2, 3] }, "observer": { "$ref": "#/$defs/name" }, "family": { "enum": ["ipv4", "ipv6", "link"] },
+        "vrf": { "anyOf": [{ "$ref": "#/$defs/name" }, { "type": "null" }] },
+        "atMs": { "$ref": "#/$defs/counter", "description": "Virtual trace time only." },
+        "stepId": { "$ref": "#/$defs/stepId" },
+        "kind": { "enum": ["observed", "failed", "retry", "proof"] },
+        "basisIds": { "$ref": "#/$defs/ids", "description": "Earlier observations used by this step, in inspection order." },
+        "fields": {
+          "type": "object", "propertyNames": { "$ref": "#/$defs/name" }, "minProperties": 1,
+          "description": "A flat extract. The versioned policy checks the exact keys, units and values for this step.",
+          "additionalProperties": { "anyOf": [
+            { "$ref": "#/$defs/reading" }, { "type": "array", "items": { "$ref": "#/$defs/reading" } }
+          ] }
+        },
+        "staleReason": { "enum": [null, "retry", "configuration", "superseded", "relocation"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "route": { "const": "visit" } } },
+          "then": { "properties": { "sourceRoomId": { "type": "string", "pattern": "^spec00[12]:" } } },
+          "else": { "properties": { "sourceRoomId": { "$ref": "#/$defs/room" } } } },
+        { "if": { "properties": { "route": { "enum": ["loan", "visit"] } } },
+          "then": { "properties": { "subjectId": { "type": "string", "pattern": "^spec007:X[12358]$" } } } },
+        { "if": { "properties": { "kind": { "const": "proof" }, "scope": { "const": "station" } } },
+          "then": { "properties": { "subjectId": { "type": "string", "pattern": "^spec007:X[3-8]$" } } } },
+        { "if": { "properties": { "kind": { "const": "proof" } } },
+          "then": { "properties": { "subjectId": { "type": "string", "pattern": "^spec007:(O(0[1-9]|1[0-9]|2[0-3])|X[1-8])$" } } } },
+        { "if": { "properties": { "family": { "const": "link" } } },
+          "then": { "properties": { "layer": { "enum": [1, 2] }, "vrf": { "type": "null" } } },
+          "else": { "properties": { "vrf": { "type": "string" } } } }
+      ]
+    },
+    "reading": { "type": ["boolean", "number", "string", "null"], "maxLength": 512, "minimum": -9007199254740991, "maximum": 9007199254740991 }
+  }
+}

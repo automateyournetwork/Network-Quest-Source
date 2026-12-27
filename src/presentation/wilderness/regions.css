@@ -1,0 +1,78 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* A plate over the middle of the room. Only the plate itself takes a press,
+   which closes it. It keeps clear of the caption strip and never changes the
+   size of the scene. */
+.nq-region-card {
+  position: absolute;
+  inset: 8px 12px var(--guest-speech, 4.5em);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  animation: nq-region-in .32s ease-out;
+}
+.nq-region-card[data-leaving] { opacity: 0; transition: opacity .3s ease-in; }
+.nq-region-card[data-still] { animation: none; transition: none; }
+.nq-region-card[data-still][data-leaving] { opacity: 1; }
+@keyframes nq-region-in { from { opacity: 0; transform: translateY(.6em); } }
+.nq-region-plate {
+  container: region / inline-size;
+  box-sizing: border-box;
+  width: min(33em, 100%);
+  pointer-events: auto;
+  max-height: 100%;
+  overflow: hidden;
+  text-align: center;
+  color: var(--ink-3);
+  background: var(--ink-0);
+  border: 3px solid #d0a469;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 3px #061a1d, 0 12px 36px #000c;
+}
+.nq-region-plate img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 3;
+  background: var(--ink-0);
+  border-bottom: 3px solid #d0a469;
+}
+.nq-region-plate p { margin: 0; font-family: Georgia, 'Times New Roman', serif; line-height: 1.2; }
+.nq-region-number { padding-top: .55em; letter-spacing: .12em; }
+/* The longest word still fits a 320 px screen at the largest text size. */
+.nq-region-name { padding: .1em .4em .5em; font-size: min(1.85em, 11.5cqi); font-weight: bold; }
+.nq-region-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A short, narrow stage keeps the words and gives up the picture. */
+@container stage (height < 17em) {
+  .nq-region-plate img { display: none; }
+  .nq-region-number { padding-top: .2em; }
+  .nq-region-name { padding-bottom: .2em; }
+}
+/* With width to spare, a short stage sets the picture beside the words. */
+@container stage (height < 17em) and (width >= 30em) {
+  .nq-region-plate {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .nq-region-plate img {
+    display: block;
+    grid-row: 1 / -1;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    border-right: 3px solid #d0a469;
+  }
+  .nq-region-plate p { grid-column: 2; }
+  .nq-region-number { grid-row: 2; }
+  .nq-region-name { grid-row: 3; font-size: 1.4em; }
+}

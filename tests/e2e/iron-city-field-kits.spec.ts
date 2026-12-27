@@ -1,5 +1,6 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { resolve, sep } from 'node:path';
+import { staticBuild } from './support/candidate-root';
 import type { Page } from '@playwright/test';
 import type { CampaignState, SaveSnapshotV1 } from '../../src/state/types';
 import deck from '../fixtures/spec002/cross-realm.json' with { type: 'json' };
@@ -32,7 +33,7 @@ const trunk = ['Frame Foundry', exchange, 'District Dyers', 'Tagbridge'];
 // disposable profile owns the only identity. No injected adventure or receipt.
 async function builtGame(j: OutcomeJourney) {
   await j.local.enableCampaignWrites();
-  const build = resolve('dist');
+  const build = staticBuild;
   const writes: string[] = [];
   await j.context.route('**/*', request => {
     const raw = request.request(), url = raw.url();
@@ -255,7 +256,7 @@ function fieldTrip(j: OutcomeJourney, handover: string) {
     const optical = id === 'X2';
     const { l1Rooms, l2Room } = plan(id, mode);
     const { tick } = sample(id, mode);
-    await press('Field notebook');
+    await press('Notebook');
     const record = panel.locator('details').filter({ hasText: optical
       ? mode === 'guest-loan' ? 'Prism Vault loan' : 'Local ferry bench'
       : mode === 'guest-loan' ? ' · loan' : ' · bench'

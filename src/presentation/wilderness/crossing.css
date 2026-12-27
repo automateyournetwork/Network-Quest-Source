@@ -1,0 +1,46 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* The Great Crossing, a labeled future boundary. Text first: the drawing is
+   decoration and nothing here hides a word. */
+.nq-game .nq-ending-boundary .nq-crossing, .nq-game .nq-crossing {
+  margin-block: .6em 0;
+  padding: .6em .2em 0;
+  overflow-wrap: anywhere;
+  & h3 { margin: 0 0 .3em; font-size: 1.1em; }
+  & h4 { margin: 0 0 .2em; font-size: 1em; color: #ffdfaa; }
+  & p { margin: .25em 0; font-weight: normal; }
+  & .nq-crossing-badge { display: inline-block; padding: .15em .6em; color: #231635; background: #ffdc98; border: 2px dashed #231635; border-radius: .3em; font-weight: bold; }
+  & .nq-crossing-promise { font-size: .95em; }
+  & .nq-crossing-art { margin-block: .5em; }
+  & .nq-crossing-art[hidden] { display: none; }
+  & .nq-crossing-art svg { display: block; inline-size: 100%; max-block-size: 7em; border-radius: .35em; background: #0c2535; }
+  & .rope { stroke: #cd9456; stroke-width: 2; fill: none; }
+  & .pocket rect { fill: #5b3a2a; stroke: #ffe3a8; stroke-width: 2; }
+  & .pocket text { fill: #fff0d0; font: bold 18px sans-serif; }
+  & .pocket.gap rect { fill: none; stroke-dasharray: 5 5; stroke: #c98d5f; }
+  & .pocket.twice rect { fill: #3d5d42; }
+  & .nq-crossing-beats { display: grid; gap: .8em; margin: .4em 0; padding: 0; list-style: none; }
+  & .nq-crossing-beat { min-inline-size: 0; padding: .1em .2em; }
+  & .nq-crossing-beat[hidden] { display: none; }
+  & .nq-crossing-beat:focus-visible { outline: 3px solid #ffe29e; outline-offset: 3px; }
+  & .nq-crossing-log { display: flex; flex-wrap: wrap; gap: .4em; margin: .4em 0; padding: 0; list-style: none; }
+  & .nq-crossing-log li { padding: .1em .6em; border: 1px solid #ffd692; border-radius: .3em; }
+  & .nq-crossing-blank { inline-size: 80%; block-size: 1.6em; margin: .4em 0; border-block-end: 2px dashed #ffd692; }
+  & .nq-crossing-count { margin: .5em 0 .3em; color: #ffdfaa; }
+  & .nq-crossing-controls, & .nq-crossing-sound { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em; }
+  & .nq-crossing-sound p { margin: 0; flex: 1 1 10em; }
+  & button {
+    min-block-size: 44px; min-inline-size: 44px; touch-action: manipulation; margin: 0;
+    color: #fff1ce; background: #183042; border: 1px solid #ffd692; font-weight: bold;
+  }
+  & button[hidden] { display: none; }
+  & .nq-crossing-next { color: #231635; background: #ffdc98; }
+  & button:focus-visible { outline: 3px solid #fff8d5; outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nq-game .nq-crossing[data-calm=false] {
+    & .nq-crossing-beat { animation: nq-crossing-in .6s ease-out; }
+    & .pocket.got { animation: nq-crossing-sway 4s ease-in-out infinite alternate; }
+  }
+}
+@keyframes nq-crossing-in { from { opacity: 0; transform: translateY(.4em); } }
+@keyframes nq-crossing-sway { to { opacity: .75; } }

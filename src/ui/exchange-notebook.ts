@@ -1,6 +1,6 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { canAssessBellHypothesis, type BellReceipt } from '../state/notebook';
-import type { ExchangeNotebook } from '../state/exchange-journal';
+import type { CityObservation, ExchangeNotebook } from '../state/exchange-journal';
 
 const local = (id: string) => id.replace(/^spec002:/, '');
 type Context = BellReceipt['context'];
@@ -17,9 +17,41 @@ const fieldNames: Readonly<Record<string, string>> = {
   before: 'Register before', after: 'Register after', prediction: 'Predicted egress', predictedEgress: 'Predicted egress',
   observedEgress: 'Observed egress', source: 'Source MAC', destination: 'Destination MAC', ingressPortId: 'Ingress port',
   bench: 'Bench connection', carrier: 'Carrier up', passed: 'Passed', suppliedFcsHex: 'Supplied FCS', computedFcsHex: 'Calculated FCS',
+  runId: 'City run', dispatchId: 'Dispatch reference', charter: 'Crew order', verdictId: 'Ruling reference',
+  hallReceipt: 'Hall receipt', gatewayMac: 'Gateway MAC', remoteIp: 'Remote IP', nextHop: 'Next hop',
+  ingress: 'Ingress', vlan: 'VLAN', lastHop: 'Last port', route: 'Path through the city', frame: 'Frame bytes',
+  nextObserver: 'Next observer', status: 'Status',
 };
 export function recordedFields(fields: Readonly<Record<string, unknown>>) {
   return Object.entries(fields).map(([key, value]) => [fieldNames[key] ?? key, formatReading(value)] as const);
+}
+
+/** Present the observation before its identifiers. The receipt proves only the
+ * city hop, even on a later visit from the Wilderness. Keep every saved field. */
+export function posternEvidence(doc: Document, record: CityObservation) {
+  const slip = doc.createElement('section');
+  slip.className = 'city-receipt';
+  const heading = doc.createElement('h4');
+  heading.textContent = 'C12 · Local gateway receipt · ' + (record.stale ? 'Earlier reading' : 'Current');
+  const status = doc.createElement('p');
+  status.textContent = formatReading(record.fields['status']);
+  const readings = doc.createElement('dl');
+  const detail = doc.createElement('details'), summary = doc.createElement('summary');
+  const references = doc.createElement('dl');
+  summary.textContent = 'Frame bytes and filing references';
+  detail.append(summary, references);
+  const technical = ['frame', 'runId', 'verdictId', 'dispatchId', 'hallReceipt'];
+  for (const [key, value] of Object.entries(record.fields)) {
+    if (key === 'status') continue;
+    const term = doc.createElement('dt'), answer = doc.createElement('dd');
+    term.textContent = fieldNames[key] ?? key;
+    answer.textContent = key === 'charter' && typeof value === 'string' ? value.replaceAll('-', ' ') : formatReading(value);
+    if (key === 'frame') answer.className = 'city-frame-bytes';
+    (technical.includes(key) ? references : readings).append(term, answer);
+  }
+  slip.append(heading, status, readings);
+  if (references.childElementCount) slip.append(detail);
+  return slip;
 }
 
 export function createBellNotebookView(doc: Document, notes: ExchangeNotebook) {

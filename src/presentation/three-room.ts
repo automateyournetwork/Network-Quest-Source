@@ -9,7 +9,7 @@ import type { ResourceSpec } from './resource-pool';
 import { mountEquipmentInspections } from './equipment-closeups';
 import { acquireFitting, fittings, mountFittings } from './model-detail';
 import { lightRoom } from './room-light';
-import { createRoomWalk } from './room-walk';
+import { createRoomWalk, floorWalkSeconds } from './room-walk';
 import { createRoomParty } from './room-party';
 import { createGrayboxPointer } from './introduction-graybox';
 import { fitVerbLabels, selectedSceneVerb, updateVerbMarkers } from './verb-markers';
@@ -234,7 +234,10 @@ export function createThreeRoom(host: HTMLElement, media: RoomMedia, gameBase: s
       updateChoices();
       const find = (event: PointerEvent) => {
         const element = event.target instanceof window.Element ? event.target as Element : null;
-        if (layered && event.pointerType === 'touch' && element && stage.contains(element) && !element.closest('.nq-verb-label')) {
+        // A visible Walk marker names one destination. Equipment beside
+        // Entry or Prep can be inside the 44 px touch search on a phone.
+        const directWalk = selectedSceneVerb(currentView) === 'verb:walk' && element?.closest('.nq-graybox-pin[data-verb-target]');
+        if (layered && event.pointerType === 'touch' && element && stage.contains(element) && !directWalk && !element.closest('.nq-verb-label')) {
           const candidates = currentView.objects.filter(object => {
             const box = pinNodes.get(object.id)?.getBoundingClientRect();
             return box && Math.abs(event.clientX - box.left - box.width / 2) < 22 && Math.abs(event.clientY - box.top - box.height / 2) < 22;
@@ -274,7 +277,7 @@ export function createThreeRoom(host: HTMLElement, media: RoomMedia, gameBase: s
       const player = composition.models.find(m => m.semanticId === 'spec001:CH01')!;
       const hero = actors.find(actor => actor.id === player.assetId)!;
       const stops = composition.anchors.filter(a => composition.walkStops?.includes(a.objectId));
-      const walk = createRoomWalk(player.position, new Map(stops.map(a => [a.objectId, a.position])));
+      const walk = createRoomWalk(player.position, new Map(stops.map(a => [a.objectId, a.position])), hero.root.rotation.y);
       const shadowOffset = heroShadow?.position.clone().sub(hero.root.position);
       const decodedLayerBytes = [...resources.values()].reduce((sum, r) => sum + (r.kind === 'image' ? r.width * r.height * 4 : 0), 0);
       const samples: number[] = [];
@@ -286,6 +289,7 @@ export function createThreeRoom(host: HTMLElement, media: RoomMedia, gameBase: s
         if (!request.settings.reducedMotion) party?.animate(elapsed);
         walk.advance(elapsed);
         hero.root.position.copy(walk.position);
+        hero.root.rotation.y = walk.heading;
         if (heroShadow && shadowOffset) heroShadow.position.copy(walk.position).add(shadowOffset);
         const contained = host.dataset['contained'] === 'true';
         const width = Math.max(1, Math.round(stage.getBoundingClientRect().width)), height = contained ? Math.max(1, Math.round(host.clientHeight)) : Math.round(Math.max(230, Math.min(640, width * 9 / 16)));
@@ -324,13 +328,19 @@ export function createThreeRoom(host: HTMLElement, media: RoomMedia, gameBase: s
       const schedule = () => { if (alive && attached && !paused && !frame) frame = window.requestAnimationFrame(draw); };
       const react = (kind: 'walk' | 'reaction', target?: string) => {
         if (!alive || paused) return;
-        if (kind === 'walk') walk.begin(target, request.settings.reducedMotion);
+        if (kind === 'walk' && !walk.begin(target, request.settings.reducedMotion)) return;
         if (request.settings.reducedMotion) { schedule(); return; }
         for (const actor of actors) {
-        const clip = kind === 'walk' && actor.id.endsWith('CH03') ? 'fly' : kind;
-        if (actor.clips.some(c => c.name === clip)) play(actor, clip, true);
-      }
-      root.dataset['reaction'] = kind; schedule(); };
+          const clip = kind === 'walk' && actor.id.endsWith('CH03') ? 'fly' : kind;
+          if (!actor.clips.some(c => c.name === clip)) continue;
+          play(actor, clip, true);
+          if (clip === 'walk') {
+            actor.current?.setDuration(floorWalkSeconds);
+            actor.remaining = floorWalkSeconds;
+          }
+        }
+        root.dataset['reaction'] = kind; schedule();
+      };
       const playAbility = (assetId: string) => {
         if (!alive || request.signal.aborted || request.settings.reducedMotion) return;
         const actor = actors.find(a => a.id === assetId && a.clips.some(c => c.name === 'ability'));

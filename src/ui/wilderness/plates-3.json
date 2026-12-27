@@ -1,0 +1,151 @@
+[
+  {
+    "id": "two-envelopes",
+    "deck": "T008",
+    "case": "NW01.two-frames",
+    "needs": "spec007:O01",
+    "window": "Outer Postern",
+    "after": ".nq-log-inspection > details",
+    "title": "Follow the NQ strip",
+    "lead": "The letter goes on. Each link gets an envelope of its own.",
+    "from": {
+      "text": "evidence/udp/text",
+      "payload": "case/expected/events/0/payloadHex",
+      "udp": "case/expected/events/0/udpLength",
+      "total": "case/expected/events/0/totalLength",
+      "bytesIn": "case/expected/events/0/frameBytes/0",
+      "bytesOut": "case/expected/events/0/frameBytes/1",
+      "sumIn": "case/expected/events/0/checksums/0",
+      "sumOut": "case/expected/events/0/checksums/1",
+      "fcsIn": "case/expected/events/0/fcs/0",
+      "fcsOut": "case/expected/events/0/fcs/1"
+    },
+    "values": {
+      "text": "NQ",
+      "payload": "4e 51",
+      "udp": 10,
+      "total": 30,
+      "bytesIn": 64,
+      "bytesOut": 64,
+      "sumIn": "8e74",
+      "sumOut": "8f74",
+      "fcsIn": "b2 b9 48 2d",
+      "fcsOut": "32 1b 53 eb"
+    },
+    "notes": [
+      { "text": "The arriving Ethernet frame holds {bytesIn} bytes. Its frame check sequence (FCS) is {fcsIn}. Gary takes this envelope off.", "tags": [{ "at": [23, 24], "text": "In · {bytesIn} bytes" }] },
+      { "text": "The {text} strip crosses unchanged. Its bytes are still {payload}, in the same {udp}-byte UDP message.", "tags": [{ "at": [50, 50], "text": "{text} · {payload}" }] },
+      { "text": "The IP packet still measures {total} bytes. Gary lowers its TTL, so the IP header checksum changes from {sumIn} to {sumOut}.", "tags": [{ "at": [50, 82], "text": "Checksum {sumIn} → {sumOut}" }] },
+      { "text": "Gary seals a new {bytesOut}-byte frame for the next link. Its FCS is {fcsOut}.", "tags": [{ "at": [77, 24], "text": "Out · {bytesOut} bytes" }] }
+    ],
+    "shapes": [
+      { "kind": "arrow", "points": [[33, 62], [67, 62]] }
+    ]
+  },
+  {
+    "id": "farm-boundaries",
+    "deck": "T009",
+    "case": "NW02.plan.classic",
+    "needs": "spec007:O02",
+    "window": "The dispute is settled",
+    "title": "One valley, drawn to scale",
+    "lead": "This is one survey that fits. Your own fences may stand elsewhere. Each extra bit in a prefix halves the plot.",
+    "from": {
+      "valley": "profiles/fences/topology/parents/0",
+      "badgers": "case/expected/events/0/rows/Badgers/prefix",
+      "badgersRoom": "case/expected/events/0/rows/Badgers/capacity",
+      "herons": "case/expected/events/0/rows/Herons/prefix",
+      "heronsRoom": "case/expected/events/0/rows/Herons/capacity",
+      "voles": "case/expected/events/0/rows/Voles/prefix",
+      "volesRoom": "case/expected/events/0/rows/Voles/capacity",
+      "wrens": "case/expected/events/0/rows/Wrens/prefix",
+      "wrensRoom": "case/expected/events/0/rows/Wrens/capacity",
+      "bridge": "case/expected/events/0/rows/Bridge/prefix",
+      "bridgeRoom": "case/expected/events/0/rows/Bridge/capacity",
+      "spareA": "case/expected/events/0/unused/0",
+      "spareB": "case/expected/events/0/unused/1"
+    },
+    "values": {
+      "valley": "10.20.0.0/24",
+      "badgers": "10.20.0.0/25",
+      "badgersRoom": 126,
+      "herons": "10.20.0.128/26",
+      "heronsRoom": 62,
+      "voles": "10.20.0.192/27",
+      "volesRoom": 30,
+      "wrens": "10.20.0.224/28",
+      "wrensRoom": 14,
+      "bridge": "10.20.0.240/30",
+      "bridgeRoom": 2,
+      "spareA": "10.20.0.244/30",
+      "spareB": "10.20.0.248/29"
+    },
+    "notes": [
+      { "text": "Badgers · {badgers} has room for {badgersRoom} homes.", "tags": [{ "at": [25, 50], "text": "Badgers · {badgers}" }] },
+      { "text": "Herons · {herons} has room for {heronsRoom}.", "tags": [{ "at": [75, 25], "text": "Herons · {herons}" }] },
+      { "text": "Voles · {voles} has room for {volesRoom}.", "tags": [{ "at": [62.5, 75], "text": "Voles" }] },
+      { "text": "Wrens · {wrens} has room for {wrensRoom}.", "tags": [{ "at": [87.5, 62.5], "text": "Wrens" }] },
+      { "text": "Bridge · {bridge} has room for its {bridgeRoom} ends.", "tags": [{ "at": [81.25, 81.25] }] },
+      { "text": "Fallow land · {spareA} and {spareB} stay free.", "tags": [{ "at": [81.25, 93.75] }, { "at": [93.75, 87.5] }] }
+    ],
+    "shapes": [
+      { "kind": "block", "prefix": "{badgers}", "within": "{valley}" },
+      { "kind": "block", "prefix": "{herons}", "within": "{valley}" },
+      { "kind": "block", "prefix": "{voles}", "within": "{valley}" },
+      { "kind": "block", "prefix": "{wrens}", "within": "{valley}" },
+      { "kind": "block", "prefix": "{bridge}", "within": "{valley}" },
+      { "kind": "block", "prefix": "{spareA}", "within": "{valley}", "dashed": true },
+      { "kind": "block", "prefix": "{spareB}", "within": "{valley}", "dashed": true }
+    ]
+  },
+  {
+    "id": "gate-move",
+    "deck": "T010",
+    "case": "NW03.move.live",
+    "needs": "spec007:O03",
+    "window": "The Seal and the Sleeping Hippo",
+    "after": "table",
+    "title": "One port moves, one address stays",
+    "lead": "The takeover at {at:n} ms, seen in both books.",
+    "from": {
+      "at": "case/expected/events/7/atMs",
+      "from": "case/expected/events/7/before/port",
+      "to": "case/expected/events/7/after/port",
+      "vlan": "case/expected/events/7/after/vlan",
+      "mac": "case/expected/events/7/after/mac",
+      "switch": "case/expected/events/7/observer",
+      "old": "case/initial/active",
+      "new": "case/expected/events/3/router",
+      "hostA": "case/expected/events/9/rows/0/host",
+      "hostB": "case/expected/events/9/rows/1/host",
+      "ip": "case/expected/events/9/rows/0/ip",
+      "hostMac": "case/expected/events/9/rows/0/mac",
+      "requests": "case/expected/events/9/requests",
+      "changes": "case/expected/events/9/mappingChanges"
+    },
+    "values": {
+      "at": 10000,
+      "from": "p1",
+      "to": "p2",
+      "vlan": 30,
+      "mac": "0000.0c07.ac1e",
+      "switch": "Brass",
+      "old": "Henry",
+      "new": "Harriet",
+      "hostA": "Seal",
+      "hostB": "Lantern",
+      "ip": "10.30.0.1",
+      "hostMac": "0000.0c07.ac1e",
+      "requests": 0,
+      "changes": 0
+    },
+    "notes": [
+      { "text": "While {old} keeps the gate, {switch} finds the virtual MAC {mac} on port {from}.", "tags": [{ "at": [20, 14], "text": "{old} · {from}" }] },
+      { "text": "{old} sleeps. {new}’s gratuitous ARP reply arrives with that same source MAC, and {switch} moves its VLAN {vlan} entry to {to}.", "tags": [{ "at": [80, 14], "text": "{new} · {to}" }, { "at": [26, 83], "text": "{switch} · {to}" }] },
+      { "text": "{hostA} and {hostB} still map {ip} to {hostMac}. They sent {requests} requests and made {changes} changes.", "tags": [{ "at": [68, 83], "text": "{ip} → {hostMac}" }] }
+    ],
+    "shapes": [
+      { "kind": "arrow", "points": [[32, 36], [68, 36]] }
+    ]
+  }
+]

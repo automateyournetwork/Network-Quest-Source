@@ -1,0 +1,223 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* A warning gets its own track, above the illustration and Nearby shelf. */
+.nq-guest-stage:has(> .nq-scenery-state:not(:empty)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: max-content minmax(min-content, 1fr) max-content;
+}
+@container stage (width >= 48em) and (height >= 36em) {
+  .nq-postern:is([data-scenery=loading],[data-scenery=fallback]) .nq-postern-setting {
+    top: auto;
+    bottom: calc(1.5% + 3.5em);
+  }
+}
+.nq-scenery-state {
+  position: relative;
+  margin: 0 auto;
+  color: #fff0cd;
+  background: #102e34;
+  border: 1px solid #e7b46e;
+  width: fit-content;
+  max-width: 100%;
+  padding: .25em .55em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.nq-scenery-state:empty { display: none; }
+.nq-game .nq-scenery-state > button {
+  min-height: 44px;
+  color: #17252b;
+  background: #ffda84;
+  border: 2px solid #fff2cc;
+  font-weight: bold;
+}
+.nq-scenery-state > button:focus-visible { outline: 3px solid #fff7d9; outline-offset: 2px; }
+.nq-guest-stage > .nq-scenery:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: .4em;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  min-height: 100%;
+  padding: 0;
+  justify-content: start;
+  flex-wrap: nowrap;
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  background: #12292c;
+}
+.nq-guest-stage .nq-scenery > .nq-scenery-art {
+  display: block;
+  position: relative;
+  inset: auto;
+  order: 1;
+  flex: none;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  aspect-ratio: 1200 / 552;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(#365a69, #ffcd83 34%, #37594b 61%, #583431);
+}
+.nq-guest-stage .nq-scenery > .nq-scenery-art > svg { display: none; }
+.nq-scenery-art > canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.nq-scenery-row {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr));
+  gap: .55em;
+  padding: .45em .55em .8em;
+}
+.nq-game .nq-guest-stage .nq-scenery-row > button[data-stop] {
+  position: static;
+  transform: none;
+  min-height: 44px;
+  min-width: 44px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: .27em .47em;
+  color: #ffefc6;
+  background: linear-gradient(#1a4b4e, #061e29);
+  border: 1px solid #ffcc79;
+  border-radius: 3px 8px;
+  box-shadow: inset 0 0 0 2px #091820, 0 2px 4px #140b18;
+  font: bold .95em/1.13 Georgia, serif;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-align: center;
+}
+.nq-game .nq-guest-stage .nq-scenery-row > button[data-stop] span { display: inline; }
+.nq-game .nq-guest-stage .nq-scenery-row > button[data-stop]::before,
+.nq-game .nq-guest-stage .nq-scenery-row > button[data-stop]::after { display: none; }
+.nq-game .nq-guest-stage .nq-scenery-row > [data-stop]:is(:hover, :focus-visible, [data-next=true]) {
+  color: #28180e;
+  background: linear-gradient(#fff0b4, #edac56);
+  box-shadow: inset 0 0 0 2px #9d501c, 0 2px 4px #140b18;
+}
+.nq-game .nq-guest-stage .nq-scenery-row > button[data-stop]:focus-visible {
+  outline: 3px solid #fff3ba;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #102832;
+}
+.nq-game .nq-scenery-row [data-here],
+.nq-game[data-hotspots=true] .nq-guest-stage .nq-scenery-row [data-stop] {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+.nq-scenery > :is(.nq-postern-setting,.nq-gate-actions,.nq-bridge-places) { display: none; }
+.nq-scenery.nq-postern > header .nq-postern-belt:not(:has(button:not([hidden]))) { display: none; }
+.nq-game .nq-guest-stage .nq-scenery > :is(header:not(.nq-postern > header),.nq-valley-sign),
+.nq-game .nq-guest-stage .nq-scenery > header > .nq-postern-title {
+  position: relative;
+  order: -1;
+  inset: auto;
+  width: fit-content;
+  max-width: 96%;
+  transform: none;
+  margin: .3em auto 0;
+  padding: .35em .85em;
+  background: linear-gradient(#174347, #0b262a);
+  color: #fff2cf;
+  border: 1px solid #f8ca7e;
+  border-radius: 2px 8px;
+  box-shadow: 0 2px 4px #0009, inset 0 0 0 2px #061b1d;
+  text-align: center;
+  z-index: 2;
+}
+@container stage (width >= 57em) and (height >= 27em) {
+  .nq-guest-stage > .nq-scenery:not([hidden]) { height: 100%; display: block; }
+  .nq-guest-stage .nq-scenery > .nq-scenery-art {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .nq-scenery-row { display: contents; }
+  .nq-game .nq-nearby .nq-nearby-hit { position: static; }
+  .nq-nearby-hit::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    width: var(--hit-width);
+    height: var(--hit-height);
+    left: var(--hit-x);
+    top: var(--hit-y);
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .nq-nearby-hit:is(:hover,:focus-visible)::after,
+  .nq-game[data-hotspots=true] .nq-nearby-hit::after {
+    border-radius: .25em;
+    box-shadow: 0 0 0 2px #ffeabb, 0 0 0 4px #11272c;
+  }
+  .nq-game .nq-guest-stage .nq-scenery-row > button[data-stop] {
+    position: absolute;
+    left: var(--stop-x);
+    top: var(--stop-y);
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: var(--label-width, 16%);
+    z-index: 1;
+  }
+  .nq-game .nq-guest-stage .nq-scenery-row > button[data-stop]::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+    pointer-events: auto;
+    left: calc(50% + var(--hit-x));
+    top: calc(50% + var(--hit-y));
+    transform: translate(-50%, -50%);
+    width: var(--hit-width);
+    height: var(--hit-height);
+    background: transparent;
+    clip-path: none;
+    cursor: pointer;
+  }
+  .nq-game .nq-guest-stage .nq-scenery-row > button[data-stop]::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: -7px auto auto calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    transform: rotate(45deg);
+    background: #ffde86;
+    border: 1px solid #10182a;
+  }
+  .nq-game .nq-guest-stage .nq-scenery > :is(header:not(.nq-postern > header),.nq-valley-sign),
+  .nq-game .nq-guest-stage .nq-scenery > header > .nq-postern-title {
+    position: absolute;
+    inset: .43em auto auto 50%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+  .nq-scenery.nq-postern > header .nq-postern-belt {
+    position: absolute;
+    z-index: 2;
+    inset: .55em .7em auto;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .nq-scenery.nq-postern > header .nq-postern-belt button { pointer-events: auto; }
+}
+/* On a tiny or enlarged frame the lead action comes first, as in the illustrated
+ * rooms. The picture follows it. A loading or fallback notice follows the room. */
+@container stage (width < 18em) or ((width < 56em) and (height < 27em)) {
+  .nq-guest-stage .nq-scenery > .nq-scenery-row { order: 0; }
+  .nq-scenery-state { order: 1; align-self: start; }
+  .nq-scenery-state ~ .nq-nearby { order: 2; }
+}

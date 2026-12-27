@@ -17,10 +17,13 @@ final class SyntheticStripeHttp implements ClientInterface
         'price_LocalCityUpgrade'=>['NQ-EP02-UPGRADE',579,'nq_ep02_upgrade_usd','CityUpgrade'],
         'price_LocalUnderworldUpgrade'=>['NQ-EP01-UPGRADE',379,'nq_ep01_upgrade_usd','UnderworldUpgrade'],
         'price_LocalBundle'=>['NQ-BUNDLE-EP01-EP02',1078,'nq_bundle_ep01_ep02_usd','Bundle'],
+        'price_LocalWilderness'=>['NQ-EP03',999,'nq_ep03_usd','Wilderness'],
     ];
     public array $requests = [];
     public array $checkoutRequests = [];
     public array $priceChanges = [];
+    public array $charges = [];
+    public ?\Closure $afterCreate = null;
     public bool $live = false;
 
     public function setTimeout($seconds): void {}
@@ -47,6 +50,9 @@ final class SyntheticStripeHttp implements ClientInterface
             }
             $this->checkoutRequests[] = $params;
             $order = $params['client_reference_id'];
+            if ($this->afterCreate !== null) ($this->afterCreate)();
+        } elseif ($method === 'get' && str_starts_with($path,'/v1/charges/')) {
+            $result = $this->charges[basename($path)] ?? throw new \LogicException('Unexpected synthetic charge');
         } elseif ($method === 'get' && str_starts_with($path,'/v1/checkout/sessions/'.$prefix)) {
             $session = substr($path,strlen('/v1/checkout/sessions/'.$prefix));
             $tag = substr($session,0,-32);

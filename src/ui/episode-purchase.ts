@@ -5,6 +5,7 @@ import { guestPrices, offerRows, ownedSummary, ownershipMessage, refundNote, tax
 
 interface View {
   host: HTMLElement;
+  menu: boolean;
   account: HTMLElement;
   refunds: HTMLElement;
   list: HTMLUListElement;
@@ -16,13 +17,12 @@ interface View {
   fallback: HTMLAnchorElement;
 }
 
-/** One verified account catalog shared by the Underworld and Iron City visitor views. */
+/** One verified account catalog shared by all three levels and the title. */
 export function createWebPurchase(win: Window, refreshAccess: () => void) {
   const doc = win.document;
   const views = new Set<View>();
   let api: GameApi | null = null, disposed = false, busy = false, read = 0, intent = 0;
-  let episode1 = false, episode2 = false, catalog: CommerceCatalog | null = null, message = '';
-  let signIn: ((provider: 'google' | 'github') => void) | undefined;
+  let episode1 = false, episode2 = false, episode3 = false, catalog: CommerceCatalog | null = null, message = '';
   let canAccessAccount: (background: boolean) => boolean = () => true;
   let confirmedToken: string | null = null, rejectedToken: string | null = null;
   let linkUrl: string | null = null;
@@ -41,7 +41,7 @@ export function createWebPurchase(win: Window, refreshAccess: () => void) {
     view.check.hidden = !authenticated;
     view.status.textContent = !session ? 'Account checkout is unavailable on this connection.'
       : rejectedToken ? 'Could not verify this session. Sign in again to check your purchase.'
-      : !authenticated ? 'Sign in to see your offers or restore purchases.' : message;
+      : !authenticated ? 'Sign in to see your offers or restore purchases.' : message || 'Checking purchases…';
     if (authenticated && linkUrl) { view.fallback.href = linkUrl; view.fallback.hidden = false; }
     else { view.fallback.hidden = true; view.fallback.removeAttribute('href'); }
     view.refunds.textContent = refundNote(catalog?.supportContact ?? 'ptcapo@gmail.com');
@@ -49,7 +49,8 @@ export function createWebPurchase(win: Window, refreshAccess: () => void) {
     const owned = authenticated ? ownedSummary(catalog) : '';
     const descriptions = session?.state === 'guest' ? guestPrices : [
       ...(owned ? [owned] : []),
-      ...rows.map(row => `${row.name} · web edition · ${row.price} once, plus applicable tax. ` + row.detail),
+      ...rows.map(row => view.menu ? `${row.name} · ${row.price}` + (row.detail ? '. ' + row.detail : '')
+        : `${row.name} · web edition · ${row.price} once, plus applicable tax. ` + row.detail),
     ];
     view.list.hidden = descriptions.length === 0;
     view.list.replaceChildren(...descriptions.map(textContent => Object.assign(doc.createElement('li'), { textContent })));
@@ -79,9 +80,9 @@ export function createWebPurchase(win: Window, refreshAccess: () => void) {
     }
   }
   function retireCheckout() { intent++; busy = false; linkUrl = null; }
-  function apply(one: boolean, two: boolean) {
-    if (episode1 === one && episode2 === two) return;
-    episode1 = one; episode2 = two;
+  function apply(one: boolean, two: boolean, three = false) {
+    if (episode1 === one && episode2 === two && episode3 === three) return;
+    episode1 = one; episode2 = two; episode3 = three;
     retireCheckout();
     refreshAccess();
   }
@@ -105,9 +106,9 @@ export function createWebPurchase(win: Window, refreshAccess: () => void) {
     if (!current()) return;
     if (result.ok) {
       catalog = result.data;
-      const { episode1: one, episode2: two } = catalog.entitlements;
-      confirmedToken = token; message = ownershipMessage(one, two);
-      apply(one, two);
+      const { episode1: one, episode2: two, episode3: three } = catalog.entitlements;
+      confirmedToken = token; message = ownershipMessage(one, two, three);
+      apply(one, two, three === true);
     } else {
       if (needsSignIn(result)) return;
       // Older deployments can verify Level 1 access. Never infer a purchase price from that read.
@@ -162,18 +163,20 @@ export function createWebPurchase(win: Window, refreshAccess: () => void) {
     render(); void refresh();
   }
   function mountOffer(host: HTMLElement, client: GameApi | null, start: (provider: 'google' | 'github') => void,
-    accessAllowed: (background: boolean) => boolean) {
-    api = client; signIn = start; canAccessAccount = accessAllowed;
+    accessAllowed: (background: boolean) => boolean, layout: 'menu' | 'visit' = 'visit') {
+    const menu = layout === 'menu';
+    api = client; canAccessAccount = accessAllowed;
     const details = doc.createElement('div'), account = doc.createElement('bdi'), intro = doc.createElement('p');
     const list = doc.createElement('ul'), tax = doc.createElement('p'), refunds = doc.createElement('p');
     const controls = doc.createElement('div'), actions = doc.createElement('div'), status = doc.createElement('p');
     const fallback = doc.createElement('a');
     const providers = {
-      google: button('Sign in with Google', () => signIn?.('google')),
-      github: button('Sign in with GitHub', () => signIn?.('github')),
+      google: button('Sign in with Google', () => start('google')),
+      github: button('Sign in with GitHub', () => start('github')),
     };
     const check = button('Check purchase', () => { void refresh(false); });
-    intro.append('Unlock conversations, tools, investigations and endings for ', account, '.');
+    intro.append(menu ? 'One-time web purchases unlock the remaining investigations and endings for '
+      : 'Unlock conversations, tools, investigations and endings for ', account, '.');
     tax.textContent = taxNote;
     status.setAttribute('role', 'status');
     fallback.textContent = 'Open secure checkout in a new tab';
@@ -181,17 +184,20 @@ export function createWebPurchase(win: Window, refreshAccess: () => void) {
     controls.className = 'nq-visit-account'; actions.className = 'nq-visit-actions';
     actions.append(providers.google, providers.github, check);
     controls.append(actions, fallback, status);
-    details.append(intro, list, tax, refunds);
+    details.append(intro, list, tax);
+    if (!menu) details.append(refunds);
     host.append(details, controls);
-    const view: View = { host, account, refunds, list, actions, providers, purchases: new Map(), check, status, fallback };
+    if (menu) host.append(refunds);
+    const view: View = { host, menu, account, refunds, list, actions, providers, purchases: new Map(), check, status, fallback };
     for (const previous of views) if (!previous.host.isConnected) views.delete(previous);
     views.add(view); renderView(view);
+    return () => { views.delete(view); fallback.removeAttribute('href'); };
   }
   const focus = () => { void refresh(); };
   win.addEventListener('focus', focus);
   const confirmed = () => api?.session?.state === 'authenticated' && confirmedToken === api.session.csrfToken;
   const options: EpisodePreviewOptions = { edition: 'web-preview', ownsEpisode: () => episode1 && confirmed(),
-    ownsLevelTwo: () => episode2 && confirmed(), mountOffer, sessionChanged };
+    ownsLevelTwo: () => episode2 && confirmed(), ownsLevelThree: () => episode3 && confirmed(), mountOffer, sessionChanged };
   return { options, dispose() {
     disposed = true; read++; win.removeEventListener('focus', focus); retireCheckout();
     for (const view of views) view.fallback.removeAttribute('href');

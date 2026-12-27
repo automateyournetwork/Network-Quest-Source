@@ -66,7 +66,8 @@ main { max-width: 90rem; margin: .25rem auto; padding: 0; }
 .nq-adventure-host > .nq-shell > .nq-shell-controls { margin-inline-end: .75rem; }
 
 /* The live adventure is one bounded screen. Reading is composed into windows. */
-main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
+main:has(> .nq-game),
+main:has(> .nq-expedition > .nq-game) { max-width: none; margin: 0; padding: 0; }
 .nq-game { --ink:#f5e7cc; --muted:#c8c0ae; --gold:#d9b56e; box-sizing:border-box; position:relative; isolation:isolate; color:var(--ink); background:#101b22; font:1rem/1.45 system-ui,sans-serif; width:min(100vw,1600px); height:100dvh; max-height:1100px; margin:auto; border:6px ridge #9b8054; overflow:hidden; display:flex; flex-direction:column; }
 .nq-game *, .nq-game *::before, .nq-game *::after { box-sizing:border-box; }
 .nq-game button, .nq-game select { color:var(--ink); background:#25383e; border:1px solid #a28e69; border-radius:2px; min-height:44px; min-width:44px; padding:.45em .7em; font:inherit; cursor:pointer; }
@@ -84,8 +85,13 @@ main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
 .nq-game-location { flex:1; min-width:0; color:#d7ccaf; font-family:Georgia,serif; text-align:center; }
 .nq-game-chrome button { font-size:.85em; }
 .nq-adventure-host { flex:1; min-height:0; }
+.nq-city-arrival { box-sizing:border-box; max-width:34em; max-height:100%; overflow:auto; margin:auto; padding:1.5em; overflow-wrap:anywhere; }
+.nq-city-arrival h1 { margin:0; color:#f0cb83; font:1.5em/1.2 Georgia,serif; }
+.nq-chapter-intro [role=status]:empty { margin:0; }
 .nq-adventure-host > .nq-framed-shell { font:inherit; padding:0; margin:0; max-width:none; height:100%; display:flex; flex-direction:column; background:#14242c; color:var(--ink); }
-.nq-room-heading { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+.nq-room-heading, .nq-travel-note { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+/* The announcement follows the full-height game. Its static position would add a scrollable pixel. */
+.nq-travel-note { top:0; left:0; }
 .nq-game-stage { position:relative; flex:1; min-height:0; background:#101e29; overflow:hidden; }
 .nq-workshop-decoration {
   position: absolute; top: 0; left: 0; width: 180px; height: 120px; transform-origin: top left;
@@ -169,7 +175,8 @@ main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
   .nq-window-bar h2 { min-width:0; }
 }
 .nq-game-toolbar button svg { width:24px; height:24px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; margin-right:.4em; vertical-align:middle; }
-.nq-game .nq-window-active > .nq-shell-status { position:static; clear:both; transform:none; width:100%; max-width:100%; max-height:none; overflow:visible; margin:.6em 0; }
+.nq-game .nq-window-active > .nq-shell-status,
+.nq-game .nq-window-active .nq-shell-scene li > .nq-shell-status { position:static; clear:both; transform:none; width:100%; max-width:100%; max-height:none; overflow:visible; margin:.6em 0; }
 .nq-game [aria-label=Notebook] > button[aria-keyshortcuts=Escape], .nq-game [aria-label=Inventory] > button[aria-keyshortcuts=Escape] { margin-bottom:1em; }
 @media (max-width:480px) { .nq-game-toolbar button svg { width:20px; height:20px; margin-right:.15em; } }
 .nq-game:not([data-hotspots=true]) .nq-graybox-pin { opacity:0; }
@@ -200,10 +207,12 @@ main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
 /* Wrapped panel controls must not stick on top of each other at enlarged text. */
 @media (max-width:800px) { .nq-game .nq-panel-game { position:static; } }
 
-/* The title shows the two opening leaves. In play, the brass tab
+/* The title shows the three opening leaves. In play, the brass tab
    identifies the room behind the guide, even on a different map stop. */
 .city-book-tabs:not([hidden]) { display:contents; }
 .nq-game [aria-label="Player guides"] {
+  /* A notebook may use dark ink on paper. This inner dialog has a dark frame. */
+  --subhead:#ffd790; --accent:#b3e8d5; --trim:#ba925c;
   width:min(31em,calc(100% - 28px)); max-height:calc(100dvh - 40px);
   padding:clamp(10px,2vw,1em); overflow:auto; overscroll-behavior:contain;
   color:#fff0cb; background:linear-gradient(135deg,#204447,#0d282b 76%);
@@ -218,16 +227,31 @@ main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
 .nq-game [aria-label="Player guides"] h2:focus-visible { outline:2px solid #efb66e; outline-offset:2px; }
 .nq-game [aria-label="Player guides"] .nq-window-bar button { margin-left:auto; }
 .nq-game .nq-guide-links { display:grid; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
-.nq-game .nq-title-window .nq-guide-links { grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr)); }
 .nq-game .nq-guide-links > p { grid-column:1/-1; margin:.55em 0; color:#fff0cb; }
+/* A parchment page uses dark ink even when its enclosing Game, Guides
+   or Notebook dialog supplies light accent colors for the brass frame. */
 .nq-game .nq-guide-links section {
+  --subhead:#612d16; --accent:#113e3e;
   padding:0 .85em .55em; color:#39241c; border:1px solid #a4763d;
   background:linear-gradient(90deg,#c19762,#f9e6bb 6%,#fff0cb 88%,#e3c38b);
   box-shadow:0 3px 0 #8d643b,0 5px 0 #351e14; font:1em/1.4 Georgia,serif;
 }
-.nq-game .nq-guide-links :is(h2,h3) {
+.nq-game .nq-guide-links section :is(h2,h3) {
   display:flex; align-items:center; flex-wrap:wrap; gap:.3em; margin:0; padding:.55em 0;
   color:#612d16; font:bold 1.1em/1.25 Georgia,serif; border-bottom:3px double #93633c;
+}
+.nq-game .nq-guide-links section h3 {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; text-wrap:balance;
+}
+.nq-game .nq-guide-links:has(h3) section { container:guide-page / inline-size; }
+/* Count the available space at the player's text size. Leave long words
+   the full line and put the room code underneath on a narrow page. */
+@container guide-page (max-width:12em) {
+  .nq-game nav.nq-guide-links section[data-volume] :is(h2,h3) {
+    font-size:clamp(1em,15cqi,1.17em); text-align:center; text-wrap:wrap;
+  }
+  .nq-game .nq-guide-links section h3 { grid-template-columns:minmax(0,1fr); }
+  .nq-game .nq-guide-links h3 span { margin-inline:auto; }
 }
 .nq-guide-links h3 span {
   margin-left:auto; color:#fff0cb; background:#0d282b; border:2px ridge #efb66e;
@@ -237,7 +261,14 @@ main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
   display:flex; align-items:center; min-height:45px; padding:.3em .25em; color:#113e3e;
   text-underline-offset:.18em; font-weight:bold; border-bottom:1px solid #a37e53;
 }
-.nq-game .nq-guide-links a:is(:hover,:focus-visible) { color:#fff0cb; background:#0d282b; outline-color:#efb66e; }
+.nq-game .nq-guide-links section a:is(:hover,:focus-visible) {
+  --accent:#fff0cb; color:#fff0cb; background:#0d282b; outline-color:#612d16;
+}
+.nq-game .nq-guide-links summary {
+  cursor:pointer; min-height:44px; padding:.7em 0; color:#b3e8d5; font-weight:bold;
+}
+.nq-game .nq-guide-links details { margin-block-start:.6em; }
+.nq-game .nq-guide-links details section + section { margin-block-start:.65em; }
 .nq-game .nq-guide-links section p { margin:.6em 0 0; color:#39241c; }
 .nq-guide-links strong { color:#612d16; }
 .nq-guide-links strong, .nq-guide-links h3 span { font-family:ui-monospace,monospace; }
@@ -245,6 +276,6 @@ main:has(> .nq-game) { max-width: none; margin: 0; padding: 0; }
   .nq-game .nq-title-window, .nq-game .nq-frame-window[aria-label="Game menu"] { padding-inline:8px; }
   .nq-game .nq-guide-links section { padding-inline:10px; }
   .nq-game .nq-guide-links a { padding-inline:4px; }
-  .nq-game .nq-guide-links :is(h2,h3) { font-size:1em; }
+  .nq-game .nq-guide-links section :is(h2,h3) { font-size:1em; }
   .nq-game [aria-label="Player guides"] h2 { font-size:1.15em; }
 }

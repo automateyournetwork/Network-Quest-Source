@@ -1,0 +1,6029 @@
+{
+  "formatVersion": 1,
+  "saveSchemaVersion": 3,
+  "contentVersion": "3.0.0",
+  "episodeId": "spec007",
+  "provenance": {
+    "generator": "tools/generate-save-content-policy.ts",
+    "inputs": {
+      "content/spec002/canopy-outages.json": "901896bb9ca9d2a7a6fb48e590586d7c4184d9e37994196bb140dc401e838758",
+      "content/spec002/canopy-tree.json": "8f143c52e83ea6a7a6e5ea83ecf9e274b3b94a78b72495e451d4a4a655e6b5da",
+      "content/spec002/rooms/C11.json": "9d050fa8bce1d35e8e00d61a244fcc5b93d106e528f30c477a0cddcb53a44436",
+      "content/spec002/rooms/C12.json": "b8bf283459b6e55638987b5702c67edf9343f43dbfb95dfd58fa2ecce7a9b1d8",
+      "content/spec002/topologies.json": "e95cfc80da250240b8154c16802c128ec5e9906111fe1edc379a96dd89b9382f",
+      "content/spec007/catalog.json": "233d4c2308f0b9543a642bdb7399fff72d8c50ed651e8c26ba9dc1145d55f2fc",
+      "content/spec007/field-hints.json": "00fb0e9a419f355905b94adc8f07070a7030e82a12d22cbf87f103d99cc26adc",
+      "content/spec007/hints.json": "61812fcf863e747558293b259d50df3c2cc1dd73d4088228b66da0c2e58d56ec",
+      "content/spec007/production.json": "1c364d370f9d72428a410b255148ad94fe1a21357b3baa3eb3d75305f9f2b29a",
+      "specs/001-physical-layer-underworld/contracts/save.schema.json": "5323dfc5986f5a70ff7d331e3a756f434d6993ce19aecdfa04745156096fb710",
+      "specs/002-data-link-iron-city/contracts/save-v2.schema.json": "5d0da9a10ab021f8e1032c757b78b423e74ef3f238d905655c3937789571b97d",
+      "specs/007-network-endless-wilderness/contracts/campaign.schema.json": "afc393ce3fc938a507a25f30c1cb7d36b6aee844a301507005e959729cf0be6e",
+      "specs/007-network-endless-wilderness/contracts/models.json": "98e6736062a64dc037c84fc356b42ab0323904edde20be1a64e97c919b99ebb7",
+      "specs/007-network-endless-wilderness/contracts/scenario.schema.json": "45ab4eff62ac43553ae38dd6cf664b01a0d5830603b64648204a152ebe71378a",
+      "src/app/wilderness/hall-scene.ts": "9e556a05628fb169cf7f452ff1e157863f527256654143ae144d1df2cfe2f728",
+      "src/app/wilderness/hall-trial.ts": "2ebe3db44294db6e46f41a17e77c99c827b95f1171f3f09ae8d8ef0e9282f816",
+      "src/app/wilderness/hints.ts": "7e9c55fc26bc623aaaf6bdea241c7b6fd22c8b8be2082219e243e62477e74f22",
+      "src/app/wilderness/postern-scene.ts": "87b068bd361a851d29b7e4d1dca68c3ac9d740273ba715d2660953ff9c755529",
+      "src/app/wilderness/postern-trial.ts": "fd26e7569608b272c79088d1835e194e0756e054ced8c94a28cdac47218aed66",
+      "src/app/wilderness/valley-scene.ts": "380c983d8d22e21a531480ceb17ade37aaa50afdc54740f34cb512cfccd5b13c",
+      "src/content/wilderness-catalog.ts": "f427af13d33a85750c20f5728aa317dbbccccfad7776e00f647d61fecfb5a3d7",
+      "src/content/wilderness-scenario.ts": "b2433c7cfb211a23bdcd46fa12d233db58e3a043394fb90dfc0db93b3f21dc7d",
+      "src/domain/network/adjacency.ts": "e63e09380aed80f03bfa8581ac0370ae0dbde0d682313267e1751a6043eebdd7",
+      "src/domain/network/fences.ts": "150f87fa8b14e6c938d1d8f489d121b6c79107e0806241a4993e25ec03e36978",
+      "src/domain/network/fib.ts": "8593086690baa83ec2eb90758f8fdba0ce5f70c6c0a5fbd1f39c3a1875900055",
+      "src/domain/network/forwarding.ts": "3e05008c609fa02bbe4c3b61cb16244323421dc0b0daed6c06ac63619c590f82",
+      "src/domain/network/frame.ts": "0ddbe5a0ef2246c43ca6284f27db6243f5963ba4f0bbd43db7611a400f13b00c",
+      "src/domain/network/ipv4-header.ts": "cb2dba7bb283202d3524d60ecd7517953c7640b7d2cade75f8c1a66261bf9204",
+      "src/domain/network/ipv4.ts": "d5cf2efa2e68014fb043c1a2a57106cf09f9c96ab11ffd7731ff1328f490f861",
+      "src/domain/network/ipv6.ts": "51a771a9feeb6ffb365489bef9245210e9bd7dd0cd9d1d482829476bdf89f2ee",
+      "src/domain/network/rib.ts": "e5537a7c84abb5d7f891ffbe6a79ddc5f750b157ea848ae06d95ca15152e358e",
+      "src/domain/network/transcript.ts": "f6407ec0c23c7cf3d6a8f24ece49dbb9095a479a090358c2f297eb91d213e872",
+      "src/services/campaign-policy.generated.json": "cc79384427995e6cca93111080b6a070b69c2c173327fe5c5fd421e6f13f0c93",
+      "src/services/wilderness-policy.ts": "26c2b290afd91aea2c9422bf9fe024ad2acb4da33babeb84a3b573d58d35cfc7",
+      "src/state/canopy-reading.ts": "334904615d75fbc5ba7fb0f717081cd9922f190add0b1a4e9fbf83dbdedb1a23",
+      "src/state/hall-briefing.ts": "76e5aed3b4b8cab7f795629ee9edf5698ed300a62da1f8be9d8339599ba8bc57",
+      "src/state/hall-gateway.ts": "352e761fcba709bbd53a2a9198afbc19d21f829cc2b4c0e7a6ab94566eaabb60",
+      "src/state/navigation.ts": "da0235ea32e2b7a598dc0bd37bade863021a9b91c78366eea0220327a51652ba",
+      "src/state/wilderness/hints.ts": "8dedcdf9e960ccaa5b53609be3af09d8c309b324ff11a34d9921d50706b62746",
+      "tools/generate-save-content-policy.ts": "3980b1160a1c6b1b3865bd566c9da7678271c4c0a2084e2f43bbd53c21787b29",
+      "tools/wilderness-observations.ts": "d4672268936c34531a068bbbedeee4dc94244bbbda12191d45f6ba000375385c",
+      "tools/wilderness-profiles.ts": "9b66a73e7b9802be95652130b3f416b26017d4e2224e10d17613f01d1b7a9eed",
+      "tools/wilderness-save-policy.ts": "ffbd8230db3caf34af2fa8d8d14212a99417f58b83168162ecbae4604dbf2db9"
+    }
+  },
+  "entry": {
+    "direct": {
+      "earlierEpisodeId": "spec001",
+      "roomId": "spec001:R01",
+      "cityShell": {
+        "safeState": "stable-exploration",
+        "roomId": "spec002:C01",
+        "safePositionId": "spec002:C01.entry",
+        "attempt": 1,
+        "configurationRevision": 0,
+        "flags": {},
+        "completedObjectiveIds": [],
+        "completedQuestIds": [],
+        "achievementIds": [],
+        "dialogueEffectIds": [],
+        "issuedInventory": [],
+        "recruits": [],
+        "choices": {
+          "IC-B1": null,
+          "IC-B2": null
+        },
+        "journal": {
+          "personalNotes": "",
+          "factIds": [],
+          "mapRoomIds": [],
+          "hypotheses": [],
+          "evidence": [],
+          "assistance": []
+        }
+      }
+    },
+    "service": {
+      "objectiveId": "spec002:O08",
+      "services": {
+        "IC-E1": {
+          "charter": "span-works",
+          "repairs": {
+            "spare-jack": {
+              "tick": 8,
+              "fields": {
+                "charter": "span-works",
+                "ingress": "C4",
+                "vlan": 10,
+                "gatewayMac": "02:00:00:00:10:01",
+                "nextHop": "192.0.2.1",
+                "remoteIp": "198.51.100.7",
+                "lastHop": "A3",
+                "route": [
+                  "C4 → C1",
+                  "A2 → A3"
+                ],
+                "frame": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b2 b9 48 2d",
+                "nextObserver": null,
+                "status": "Gateway received locally; onward route unknown."
+              }
+            },
+            "port-reassignment": {
+              "tick": 8,
+              "fields": {
+                "charter": "span-works",
+                "ingress": "C3",
+                "vlan": 10,
+                "gatewayMac": "02:00:00:00:10:01",
+                "nextHop": "192.0.2.1",
+                "remoteIp": "198.51.100.7",
+                "lastHop": "A3",
+                "route": [
+                  "C3 → C1",
+                  "A2 → A3"
+                ],
+                "frame": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b2 b9 48 2d",
+                "nextObserver": null,
+                "status": "Gateway received locally; onward route unknown."
+              }
+            }
+          }
+        },
+        "IC-E2": {
+          "charter": "courier-escort",
+          "repairs": {
+            "spare-jack": {
+              "tick": 9,
+              "fields": {
+                "charter": "courier-escort",
+                "ingress": "C4",
+                "vlan": 10,
+                "gatewayMac": "02:00:00:00:10:01",
+                "nextHop": "192.0.2.1",
+                "remoteIp": "198.51.100.7",
+                "lastHop": "A3",
+                "route": [
+                  "C4 → C2",
+                  "B2 → B1",
+                  "A1 → A3"
+                ],
+                "frame": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b2 b9 48 2d",
+                "nextObserver": null,
+                "status": "Gateway received locally; onward route unknown."
+              }
+            },
+            "port-reassignment": {
+              "tick": 9,
+              "fields": {
+                "charter": "courier-escort",
+                "ingress": "C3",
+                "vlan": 10,
+                "gatewayMac": "02:00:00:00:10:01",
+                "nextHop": "192.0.2.1",
+                "remoteIp": "198.51.100.7",
+                "lastHop": "A3",
+                "route": [
+                  "C3 → C2",
+                  "B2 → B1",
+                  "A1 → A3"
+                ],
+                "frame": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b2 b9 48 2d",
+                "nextObserver": null,
+                "status": "Gateway received locally; onward route unknown."
+              }
+            }
+          }
+        }
+      },
+      "lead": {
+        "roomId": "spec002:C12",
+        "profileId": "spec002:C12-postern-v1",
+        "caseId": "spec002:postern-letter",
+        "observerId": "spec002:alder-gateway",
+        "stepId": "gateway-received",
+        "result": "local-receipt",
+        "stale": false,
+        "staleReason": null
+      },
+      "referenceFields": [
+        "runId",
+        "dispatchId",
+        "verdictId",
+        "hallReceipt"
+      ]
+    },
+    "archive": {
+      "shutdown": "IC-E3",
+      "survivingLead": "copy",
+      "absentLead": "example"
+    }
+  },
+  "rooms": {
+    "spec007:W01": {
+      "ruleId": "spec007:NW01",
+      "objectiveId": "spec007:O01",
+      "safePositionId": "spec007:W01.entry",
+      "neighbors": [
+        "spec007:W02",
+        "spec007:W03"
+      ],
+      "requires": [],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "register",
+        "seal",
+        "arrival",
+        "departure",
+        "endpoints",
+        "ttl"
+      ]
+    },
+    "spec007:W02": {
+      "ruleId": "spec007:NW02",
+      "objectiveId": "spec007:O02",
+      "safePositionId": "spec007:W02.entry",
+      "neighbors": [
+        "spec007:W01",
+        "spec007:W03"
+      ],
+      "requires": [],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "fences",
+        "quilt",
+        "bridge",
+        "cottage-Badgers",
+        "cottage-Herons",
+        "cottage-Voles",
+        "cottage-Wrens"
+      ]
+    },
+    "spec007:W03": {
+      "ruleId": "spec007:NW03",
+      "objectiveId": "spec007:O03",
+      "safePositionId": "spec007:W03.entry",
+      "neighbors": [
+        "spec007:W01",
+        "spec007:W02",
+        "spec007:W04"
+      ],
+      "requires": [],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "virtual-gateway"
+      ]
+    },
+    "spec007:W04": {
+      "ruleId": "spec007:NW04",
+      "objectiveId": "spec007:O04",
+      "safePositionId": "spec007:W04.entry",
+      "neighbors": [
+        "spec007:W03",
+        "spec007:W05"
+      ],
+      "requires": [],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "bridge-lease"
+      ]
+    },
+    "spec007:W05": {
+      "ruleId": "spec007:NW05",
+      "objectiveId": "spec007:O05",
+      "safePositionId": "spec007:W05.entry",
+      "neighbors": [
+        "spec007:W04",
+        "spec007:W06",
+        "spec007:W07"
+      ],
+      "requires": [
+        "spec007:O04"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "ada",
+        "eels",
+        "adjacency",
+        "pair-1",
+        "outer-2",
+        "away-3",
+        "pair-4",
+        "pair-5",
+        "pair-6",
+        "courier-1",
+        "release-1",
+        "practice-1"
+      ]
+    },
+    "spec007:W06": {
+      "ruleId": "spec007:NW06",
+      "objectiveId": "spec007:O06",
+      "safePositionId": "spec007:W06.entry",
+      "neighbors": [
+        "spec007:W05",
+        "spec007:W08"
+      ],
+      "requires": [
+        "spec007:O04"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "tracked-road"
+      ]
+    },
+    "spec007:W07": {
+      "ruleId": "spec007:NW07",
+      "objectiveId": "spec007:O07",
+      "safePositionId": "spec007:W07.entry",
+      "neighbors": [
+        "spec007:W05",
+        "spec007:W08"
+      ],
+      "requires": [
+        "spec007:O04"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "sixteenth-pad"
+      ]
+    },
+    "spec007:W08": {
+      "ruleId": "spec007:NW08",
+      "objectiveId": "spec007:O08",
+      "safePositionId": "spec007:W08.entry",
+      "neighbors": [
+        "spec007:W06",
+        "spec007:W07",
+        "spec007:W09"
+      ],
+      "requires": [
+        "spec007:O04"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "ballroom-masks"
+      ]
+    },
+    "spec007:W09": {
+      "ruleId": "spec007:NW09",
+      "objectiveId": "spec007:O09",
+      "safePositionId": "spec007:W09.entry",
+      "neighbors": [
+        "spec007:W08",
+        "spec007:W10",
+        "spec007:W11"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration",
+        "safe-preparation"
+      ],
+      "stages": [
+        "two-trees"
+      ]
+    },
+    "spec007:W10": {
+      "ruleId": "spec007:NW10",
+      "objectiveId": "spec007:O10",
+      "safePositionId": "spec007:W10.entry",
+      "neighbors": [
+        "spec007:W09",
+        "spec007:W12"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "council-ballot"
+      ]
+    },
+    "spec007:W11": {
+      "ruleId": "spec007:NW11",
+      "objectiveId": "spec007:O11",
+      "safePositionId": "spec007:W11.entry",
+      "neighbors": [
+        "spec007:W09",
+        "spec007:W12"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "feasible-pass"
+      ]
+    },
+    "spec007:W12": {
+      "ruleId": "spec007:NW12",
+      "objectiveId": "spec007:O12",
+      "safePositionId": "spec007:W12.entry",
+      "neighbors": [
+        "spec007:W10",
+        "spec007:W11",
+        "spec007:W13"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "temple-exit"
+      ]
+    },
+    "spec007:W13": {
+      "ruleId": "spec007:NW13",
+      "objectiveId": "spec007:O13",
+      "safePositionId": "spec007:W13.entry",
+      "neighbors": [
+        "spec007:W12",
+        "spec007:W14",
+        "spec007:W15"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "bazaar-passport"
+      ]
+    },
+    "spec007:W14": {
+      "ruleId": "spec007:NW14",
+      "objectiveId": "spec007:O14",
+      "safePositionId": "spec007:W14.entry",
+      "neighbors": [
+        "spec007:W13",
+        "spec007:W16"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "parliament-offers"
+      ]
+    },
+    "spec007:W15": {
+      "ruleId": "spec007:NW15",
+      "objectiveId": "spec007:O15",
+      "safePositionId": "spec007:W15.entry",
+      "neighbors": [
+        "spec007:W13",
+        "spec007:W16",
+        "spec007:W17"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "library-replies"
+      ]
+    },
+    "spec007:W16": {
+      "ruleId": "spec007:NW16",
+      "objectiveId": "spec007:O16",
+      "safePositionId": "spec007:W16.entry",
+      "neighbors": [
+        "spec007:W14",
+        "spec007:W15"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "concert-trees"
+      ]
+    },
+    "spec007:W17": {
+      "ruleId": "spec007:NW17",
+      "objectiveId": "spec007:O17",
+      "safePositionId": "spec007:W17.entry",
+      "neighbors": [
+        "spec007:W15",
+        "spec007:W18",
+        "spec007:W19"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "mountain-tunnel"
+      ]
+    },
+    "spec007:W18": {
+      "ruleId": "spec007:NW18",
+      "objectiveId": "spec007:O18",
+      "safePositionId": "spec007:W18.entry",
+      "neighbors": [
+        "spec007:W17",
+        "spec007:W24"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "express-labels"
+      ]
+    },
+    "spec007:W19": {
+      "ruleId": "spec007:NW19",
+      "objectiveId": "spec007:O19",
+      "safePositionId": "spec007:W19.entry",
+      "neighbors": [
+        "spec007:W17",
+        "spec007:W20"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08",
+        "spec007:O17"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "rune-seals"
+      ]
+    },
+    "spec007:W20": {
+      "ruleId": "spec007:NW20",
+      "objectiveId": "spec007:O20",
+      "safePositionId": "spec007:W20.entry",
+      "neighbors": [
+        "spec007:W19",
+        "spec007:W21",
+        "spec007:W22"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08",
+        "spec007:O17"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "ferry-scope"
+      ]
+    },
+    "spec007:W21": {
+      "ruleId": "spec007:NW21",
+      "objectiveId": "spec007:O21",
+      "safePositionId": "spec007:W21.entry",
+      "neighbors": [
+        "spec007:W20",
+        "spec007:W22"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08",
+        "spec007:O17"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "lantern-call"
+      ]
+    },
+    "spec007:W22": {
+      "ruleId": "spec007:NW22",
+      "objectiveId": "spec007:O22",
+      "safePositionId": "spec007:W22.entry",
+      "neighbors": [
+        "spec007:W20",
+        "spec007:W21",
+        "spec007:W23"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08",
+        "spec007:O17"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "citadel-routes"
+      ]
+    },
+    "spec007:W23": {
+      "ruleId": "spec007:NW23",
+      "objectiveId": "spec007:O23",
+      "safePositionId": "spec007:W23.entry",
+      "neighbors": [
+        "spec007:W22",
+        "spec007:W24"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08",
+        "spec007:O17"
+      ],
+      "safeStates": [
+        "stable-exploration"
+      ],
+      "stages": [
+        "translator-binding"
+      ]
+    },
+    "spec007:W24": {
+      "ruleId": "spec007:NW24",
+      "objectiveId": "spec007:O24",
+      "safePositionId": "spec007:W24.entry",
+      "neighbors": [
+        "spec007:W23",
+        "spec007:W18"
+      ],
+      "requires": [
+        "spec007:O04",
+        "spec007:O08",
+        "spec007:O17",
+        "spec007:O18",
+        "spec007:O23"
+      ],
+      "safeStates": [
+        "stable-exploration",
+        "safe-preparation",
+        "safe-continue"
+      ],
+      "stages": [
+        "last-hearing"
+      ]
+    }
+  },
+  "discoveries": {
+    "spec007:DISCOVERY-the-missing-sixteen": {
+      "roomId": "spec007:W01",
+      "compendiumId": "spec007:COMPENDIUM-gary-the-gateway"
+    },
+    "spec007:DISCOVERY-five-on-the-glass": {
+      "roomId": "spec007:W01",
+      "compendiumId": "spec007:COMPENDIUM-adjacent-annie"
+    },
+    "spec007:DISCOVERY-house-number-zero": {
+      "roomId": "spec007:W02",
+      "compendiumId": "spec007:COMPENDIUM-maskwell"
+    },
+    "spec007:DISCOVERY-the-claw-at-the-end": {
+      "roomId": "spec007:W03",
+      "compendiumId": "spec007:COMPENDIUM-victor-the-vrrp-vulture"
+    },
+    "spec007:DISCOVERY-a-very-particular-tenant": {
+      "roomId": "spec007:W04",
+      "compendiumId": "spec007:COMPENDIUM-hector-the-helpful-heron"
+    },
+    "spec007:DISCOVERY-rent-by-the-second": {
+      "roomId": "spec007:W04",
+      "compendiumId": "spec007:COMPENDIUM-hector-the-helpful-heron"
+    },
+    "spec007:DISCOVERY-everywhere-on-one-page": {
+      "roomId": "spec007:W05",
+      "compendiumId": "spec007:COMPENDIUM-longshot"
+    },
+    "spec007:DISCOVERY-room-for-two-more": {
+      "roomId": "spec007:W05",
+      "compendiumId": "spec007:COMPENDIUM-the-identical-eels"
+    },
+    "spec007:DISCOVERY-two-different-heartbeats": {
+      "roomId": "spec007:W06",
+      "compendiumId": "spec007:COMPENDIUM-biff-the-hummingbird"
+    },
+    "spec007:DISCOVERY-the-last-paper-boat": {
+      "roomId": "spec007:W06",
+      "compendiumId": "spec007:COMPENDIUM-the-black-hole"
+    },
+    "spec007:DISCOVERY-the-price-of-bad-news": {
+      "roomId": "spec007:W07",
+      "compendiumId": "spec007:COMPENDIUM-ripley"
+    },
+    "spec007:DISCOVERY-an-empty-arrow": {
+      "roomId": "spec007:W08",
+      "compendiumId": "spec007:COMPENDIUM-prince-ripley-ii"
+    },
+    "spec007:DISCOVERY-the-quiet-perch": {
+      "roomId": "spec007:W09",
+      "compendiumId": "spec007:COMPENDIUM-professor-osprey"
+    },
+    "spec007:DISCOVERY-too-big-on-paper": {
+      "roomId": "spec007:W09",
+      "compendiumId": "spec007:COMPENDIUM-dijkstra-the-spider"
+    },
+    "spec007:DISCOVERY-an-easel-left-blank": {
+      "roomId": "spec007:W10",
+      "compendiumId": "spec007:COMPENDIUM-dora-the-dr-dragon"
+    },
+    "spec007:DISCOVERY-the-old-low-water-mark": {
+      "roomId": "spec007:W11",
+      "compendiumId": "spec007:COMPENDIUM-felix-the-feasible-fox"
+    },
+    "spec007:DISCOVERY-a-perfectly-good-nap": {
+      "roomId": "spec007:W11",
+      "compendiumId": "spec007:COMPENDIUM-eddie-the-eigrp-kangaroo"
+    },
+    "spec007:DISCOVERY-three-cuts-four-cuts": {
+      "roomId": "spec007:W12",
+      "compendiumId": "spec007:COMPENDIUM-isidora-the-ibis"
+    },
+    "spec007:DISCOVERY-one-second-too-few": {
+      "roomId": "spec007:W13",
+      "compendiumId": "spec007:COMPENDIUM-baron-von-bgp"
+    },
+    "spec007:DISCOVERY-nothing-in-the-cup": {
+      "roomId": "spec007:W13",
+      "compendiumId": "spec007:COMPENDIUM-porter-the-pigeon"
+    },
+    "spec007:DISCOVERY-the-unlisted-shore": {
+      "roomId": "spec007:W14",
+      "compendiumId": "spec007:COMPENDIUM-lord-local-preference"
+    },
+    "spec007:DISCOVERY-the-back-of-the-mirror": {
+      "roomId": "spec007:W14",
+      "compendiumId": "spec007:COMPENDIUM-the-confederated-crabs"
+    },
+    "spec007:DISCOVERY-a-number-without-a-port": {
+      "roomId": "spec007:W15",
+      "compendiumId": "spec007:COMPENDIUM-natalie-the-newt"
+    },
+    "spec007:DISCOVERY-thirty-two-songs-one-pedal": {
+      "roomId": "spec007:W16",
+      "compendiumId": "spec007:COMPENDIUM-pimothy-the-pim-penguin"
+    },
+    "spec007:DISCOVERY-the-inner-label": {
+      "roomId": "spec007:W17",
+      "compendiumId": "spec007:COMPENDIUM-gregory-the-gre-mole"
+    },
+    "spec007:DISCOVERY-a-telegram-in-the-margin": {
+      "roomId": "spec007:W17",
+      "compendiumId": "spec007:COMPENDIUM-gregory-the-gre-mole"
+    },
+    "spec007:DISCOVERY-the-label-never-printed": {
+      "roomId": "spec007:W18",
+      "compendiumId": "spec007:COMPENDIUM-montgomery-the-mpls-platypus"
+    },
+    "spec007:DISCOVERY-an-important-little-i": {
+      "roomId": "spec007:W18",
+      "compendiumId": "spec007:COMPENDIUM-vex"
+    },
+    "spec007:DISCOVERY-a-tie-at-twilight": {
+      "roomId": "spec007:W19",
+      "compendiumId": "spec007:COMPENDIUM-colonel-colon"
+    },
+    "spec007:DISCOVERY-which-reflection-is-nearest-": {
+      "roomId": "spec007:W20",
+      "compendiumId": "spec007:COMPENDIUM-andi"
+    },
+    "spec007:DISCOVERY-more-than-one-listener": {
+      "roomId": "spec007:W21",
+      "compendiumId": "spec007:COMPENDIUM-nadia-the-narwhal"
+    },
+    "spec007:DISCOVERY-a-lamp-on-borrowed-time": {
+      "roomId": "spec007:W21",
+      "compendiumId": "spec007:COMPENDIUM-raymond-the-ra-anglerfish"
+    },
+    "spec007:DISCOVERY-a-surprisingly-small-name": {
+      "roomId": "spec007:W22",
+      "compendiumId": "spec007:COMPENDIUM-professor-osprey"
+    },
+    "spec007:DISCOVERY-the-smaller-outline": {
+      "roomId": "spec007:W22",
+      "compendiumId": "spec007:COMPENDIUM-echo-the-bat"
+    },
+    "spec007:DISCOVERY-already-fluent": {
+      "roomId": "spec007:W23",
+      "compendiumId": "spec007:COMPENDIUM-janus-the-jaguar"
+    },
+    "spec007:DISCOVERY-a-knot-without-a-sound": {
+      "roomId": "spec007:W24",
+      "compendiumId": "spec007:COMPENDIUM-count-downula"
+    }
+  },
+  "quests": {
+    "spec007:SQ01": "spec007:W04",
+    "spec007:SQ02": "spec007:W01",
+    "spec007:SQ03": "spec007:W02",
+    "spec007:SQ04": "spec007:W02",
+    "spec007:SQ05": "spec007:W05",
+    "spec007:SQ06": "spec007:W05",
+    "spec007:SQ07": "spec007:W06",
+    "spec007:SQ08": "spec007:W08",
+    "spec007:SQ09": "spec007:W10",
+    "spec007:SQ10": "spec007:W10",
+    "spec007:SQ11": "spec007:W11",
+    "spec007:SQ12": "spec007:W12",
+    "spec007:SQ13": "spec007:W14",
+    "spec007:SQ14": "spec007:W14",
+    "spec007:SQ15": "spec007:W15",
+    "spec007:SQ16": "spec007:W17"
+  },
+  "assistanceLevels": [
+    "method",
+    "worked",
+    "answer"
+  ],
+  "stageOrigins": {
+    "courier-1": [
+      "IC-E2"
+    ],
+    "release-1": [
+      "IC-E2"
+    ],
+    "pair-1": [
+      "IC-E1",
+      "direct",
+      "dead-letter"
+    ]
+  },
+  "collection": {
+    "itemIds": [
+      "spec007:item-great-atlas",
+      "spec007:item-pathfinders-compass",
+      "spec007:item-professor-ribbits-ledger",
+      "spec007:item-fibbers-running-shoes",
+      "spec007:item-arp-seals-stamp",
+      "spec007:item-nadias-glowing-lantern",
+      "spec007:item-chisel-of-configuration",
+      "spec007:item-mask-of-many-sizes",
+      "spec007:item-crown-of-redundancy",
+      "spec007:item-sixteen-hop-charm",
+      "spec007:item-dijkstras-silver-thread",
+      "spec007:item-amulet-of-area-zero",
+      "spec007:item-twin-compass-of-dual",
+      "spec007:item-sacred-tlv-tablet",
+      "spec007:item-diplomatic-passport",
+      "spec007:item-ambassadors-treaty",
+      "spec007:item-cloak-of-translation",
+      "spec007:item-book-of-forbidden-addresses",
+      "spec007:item-multidimensional-key",
+      "spec007:item-flute-of-selective-delivery",
+      "spec007:item-gregorys-golden-shovel",
+      "spec007:item-armoured-scales",
+      "spec007:item-enchanted-luggage-label",
+      "spec007:item-necklace-of-segments",
+      "spec007:item-crystal-hexadecimal-decoder",
+      "spec007:item-compass-of-two-worlds",
+      "spec007:item-count-downulas-candle",
+      "spec007:item-echos-tuning-fork",
+      "spec007:item-enchanted-measuring-tape",
+      "spec007:item-quartermasters-invitation",
+      "spec007:item-spectacles-of-broadcast-domains",
+      "spec007:item-cloak-of-overlay-vision",
+      "spec007:item-ancient-serial-compass"
+    ],
+    "rewards": {
+      "spec007:item-crown-of-redundancy": "spec007:X2",
+      "spec007:item-spectacles-of-broadcast-domains": "spec007:X3",
+      "spec007:item-cloak-of-overlay-vision": "spec007:X4",
+      "spec007:item-flute-of-selective-delivery": "spec007:X5",
+      "spec007:item-enchanted-measuring-tape": "spec007:X6",
+      "spec007:item-ancient-serial-compass": "spec007:X8",
+      "spec007:item-quartermasters-invitation": "spec007:O24"
+    },
+    "invitation": "spec007:item-quartermasters-invitation",
+    "compendium": {
+      "spec007:COMPENDIUM-atlas-the-antlered-moose": {
+        "characterId": "spec007:CHAR-atlas-the-antlered-moose",
+        "roomIds": [
+          "spec007:W01",
+          "spec007:W09",
+          "spec007:W13",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-the-lost": {
+        "characterId": "spec007:CHAR-the-lost",
+        "roomIds": [
+          "spec007:W01",
+          "spec007:W06",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-the-black-hole": {
+        "characterId": "spec007:CHAR-the-black-hole",
+        "roomIds": [
+          "spec007:W06",
+          "spec007:W10",
+          "spec007:W11",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-border-guardian-phoenix": {
+        "characterId": "spec007:CHAR-border-guardian-phoenix",
+        "roomIds": [
+          "spec007:W13",
+          "spec007:W14",
+          "spec007:W23",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-nadia-the-narwhal": {
+        "characterId": "spec007:CHAR-nadia-the-narwhal",
+        "roomIds": [
+          "spec007:W21",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-count-downula": {
+        "characterId": "spec007:CHAR-count-downula",
+        "roomIds": [
+          "spec007:W01",
+          "spec007:W07",
+          "spec007:W22",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-echo-the-bat": {
+        "characterId": "spec007:CHAR-echo-the-bat",
+        "roomIds": [
+          "spec007:W05",
+          "spec007:W17",
+          "spec007:W22",
+          "spec007:W23",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-gary-the-gateway": {
+        "characterId": "spec007:CHAR-gary-the-gateway",
+        "roomIds": [
+          "spec007:W01"
+        ]
+      },
+      "spec007:COMPENDIUM-professor-ribbit": {
+        "characterId": "spec007:CHAR-professor-ribbit",
+        "roomIds": [
+          "spec007:W05"
+        ]
+      },
+      "spec007:COMPENDIUM-fibber": {
+        "characterId": "spec007:CHAR-fibber",
+        "roomIds": [
+          "spec007:W05"
+        ]
+      },
+      "spec007:COMPENDIUM-adjacent-annie": {
+        "characterId": "spec007:CHAR-adjacent-annie",
+        "roomIds": [
+          "spec007:W05",
+          "spec007:W01"
+        ]
+      },
+      "spec007:COMPENDIUM-lady-ada": {
+        "characterId": "spec007:CHAR-lady-ada",
+        "roomIds": [
+          "spec007:W05"
+        ]
+      },
+      "spec007:COMPENDIUM-longshot": {
+        "characterId": "spec007:CHAR-longshot",
+        "roomIds": [
+          "spec007:W05"
+        ]
+      },
+      "spec007:COMPENDIUM-maskwell": {
+        "characterId": "spec007:CHAR-maskwell",
+        "roomIds": [
+          "spec007:W02"
+        ]
+      },
+      "spec007:COMPENDIUM-henry": {
+        "characterId": "spec007:CHAR-henry",
+        "roomIds": [
+          "spec007:W03"
+        ]
+      },
+      "spec007:COMPENDIUM-harriet": {
+        "characterId": "spec007:CHAR-harriet",
+        "roomIds": [
+          "spec007:W03"
+        ]
+      },
+      "spec007:COMPENDIUM-victor-the-vrrp-vulture": {
+        "characterId": "spec007:CHAR-victor-the-vrrp-vulture",
+        "roomIds": [
+          "spec007:W03"
+        ]
+      },
+      "spec007:COMPENDIUM-barry-the-backhoe-beaver": {
+        "characterId": "spec007:CHAR-barry-the-backhoe-beaver",
+        "roomIds": [
+          "spec007:W04"
+        ]
+      },
+      "spec007:COMPENDIUM-deputy-dai-the-bloodhound": {
+        "characterId": "spec007:CHAR-deputy-dai-the-bloodhound",
+        "roomIds": [
+          "spec007:W04"
+        ]
+      },
+      "spec007:COMPENDIUM-hector-the-helpful-heron": {
+        "characterId": "spec007:CHAR-hector-the-helpful-heron",
+        "roomIds": [
+          "spec007:W04"
+        ]
+      },
+      "spec007:COMPENDIUM-sir-static": {
+        "characterId": "spec007:CHAR-sir-static",
+        "roomIds": [
+          "spec007:W06",
+          "spec007:W22",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-biff-the-hummingbird": {
+        "characterId": "spec007:CHAR-biff-the-hummingbird",
+        "roomIds": [
+          "spec007:W06",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-ripley": {
+        "characterId": "spec007:CHAR-ripley",
+        "roomIds": [
+          "spec007:W07"
+        ]
+      },
+      "spec007:COMPENDIUM-prince-ripley-ii": {
+        "characterId": "spec007:CHAR-prince-ripley-ii",
+        "roomIds": [
+          "spec007:W08"
+        ]
+      },
+      "spec007:COMPENDIUM-professor-osprey": {
+        "characterId": "spec007:CHAR-professor-osprey",
+        "roomIds": [
+          "spec007:W09",
+          "spec007:W22"
+        ]
+      },
+      "spec007:COMPENDIUM-dijkstra-the-spider": {
+        "characterId": "spec007:CHAR-dijkstra-the-spider",
+        "roomIds": [
+          "spec007:W09",
+          "spec007:W22",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-dora-the-dr-dragon": {
+        "characterId": "spec007:CHAR-dora-the-dr-dragon",
+        "roomIds": [
+          "spec007:W10"
+        ]
+      },
+      "spec007:COMPENDIUM-abraham-the-abr-ram": {
+        "characterId": "spec007:CHAR-abraham-the-abr-ram",
+        "roomIds": [
+          "spec007:W10"
+        ]
+      },
+      "spec007:COMPENDIUM-zero-the-white-stag": {
+        "characterId": "spec007:CHAR-zero-the-white-stag",
+        "roomIds": [
+          "spec007:W10"
+        ]
+      },
+      "spec007:COMPENDIUM-eddie-the-eigrp-kangaroo": {
+        "characterId": "spec007:CHAR-eddie-the-eigrp-kangaroo",
+        "roomIds": [
+          "spec007:W11",
+          "spec007:W22",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-felix-the-feasible-fox": {
+        "characterId": "spec007:CHAR-felix-the-feasible-fox",
+        "roomIds": [
+          "spec007:W11"
+        ]
+      },
+      "spec007:COMPENDIUM-sia-the-frozen-sloth": {
+        "characterId": "spec007:CHAR-sia-the-frozen-sloth",
+        "roomIds": [
+          "spec007:W11"
+        ]
+      },
+      "spec007:COMPENDIUM-isidora-the-ibis": {
+        "characterId": "spec007:CHAR-isidora-the-ibis",
+        "roomIds": [
+          "spec007:W12"
+        ]
+      },
+      "spec007:COMPENDIUM-the-double-crowned-sphinx": {
+        "characterId": "spec007:CHAR-the-double-crowned-sphinx",
+        "roomIds": [
+          "spec007:W12"
+        ]
+      },
+      "spec007:COMPENDIUM-baron-von-bgp": {
+        "characterId": "spec007:CHAR-baron-von-bgp",
+        "roomIds": [
+          "spec007:W13"
+        ]
+      },
+      "spec007:COMPENDIUM-porter-the-pigeon": {
+        "characterId": "spec007:CHAR-porter-the-pigeon",
+        "roomIds": [
+          "spec007:W13"
+        ]
+      },
+      "spec007:COMPENDIUM-lord-local-preference": {
+        "characterId": "spec007:CHAR-lord-local-preference",
+        "roomIds": [
+          "spec007:W14"
+        ]
+      },
+      "spec007:COMPENDIUM-natalie-the-newt": {
+        "characterId": "spec007:CHAR-natalie-the-newt",
+        "roomIds": [
+          "spec007:W15",
+          "spec007:W23"
+        ]
+      },
+      "spec007:COMPENDIUM-veronica-the-vrf-rabbit": {
+        "characterId": "spec007:CHAR-veronica-the-vrf-rabbit",
+        "roomIds": [
+          "spec007:W15",
+          "spec007:W18"
+        ]
+      },
+      "spec007:COMPENDIUM-pimothy-the-pim-penguin": {
+        "characterId": "spec007:CHAR-pimothy-the-pim-penguin",
+        "roomIds": [
+          "spec007:W16"
+        ]
+      },
+      "spec007:COMPENDIUM-rupert-the-rp-red-panda": {
+        "characterId": "spec007:CHAR-rupert-the-rp-red-panda",
+        "roomIds": [
+          "spec007:W16"
+        ]
+      },
+      "spec007:COMPENDIUM-gregory-the-gre-mole": {
+        "characterId": "spec007:CHAR-gregory-the-gre-mole",
+        "roomIds": [
+          "spec007:W17"
+        ]
+      },
+      "spec007:COMPENDIUM-ipsum-the-ipsec-pangolin": {
+        "characterId": "spec007:CHAR-ipsum-the-ipsec-pangolin",
+        "roomIds": [
+          "spec007:W17"
+        ]
+      },
+      "spec007:COMPENDIUM-montgomery-the-mpls-platypus": {
+        "characterId": "spec007:CHAR-montgomery-the-mpls-platypus",
+        "roomIds": [
+          "spec007:W18"
+        ]
+      },
+      "spec007:COMPENDIUM-hexadecimal-hector-the-sixteen-horned-stag": {
+        "characterId": "spec007:CHAR-hexadecimal-hector-the-sixteen-horned-stag",
+        "roomIds": [
+          "spec007:W19"
+        ]
+      },
+      "spec007:COMPENDIUM-colonel-colon": {
+        "characterId": "spec007:CHAR-colonel-colon",
+        "roomIds": [
+          "spec007:W19"
+        ]
+      },
+      "spec007:COMPENDIUM-effie-eighty": {
+        "characterId": "spec007:CHAR-effie-eighty",
+        "roomIds": [
+          "spec007:W20"
+        ]
+      },
+      "spec007:COMPENDIUM-raymond-the-ra-anglerfish": {
+        "characterId": "spec007:CHAR-raymond-the-ra-anglerfish",
+        "roomIds": [
+          "spec007:W21"
+        ]
+      },
+      "spec007:COMPENDIUM-slaac-the-self-dressing-sloth": {
+        "characterId": "spec007:CHAR-slaac-the-self-dressing-sloth",
+        "roomIds": [
+          "spec007:W21"
+        ]
+      },
+      "spec007:COMPENDIUM-janus-the-jaguar": {
+        "characterId": "spec007:CHAR-janus-the-jaguar",
+        "roomIds": [
+          "spec007:W23"
+        ]
+      },
+      "spec007:COMPENDIUM-the-quartermaster": {
+        "characterId": "spec007:CHAR-the-quartermaster",
+        "roomIds": [
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-metrick": {
+        "characterId": "spec007:CHAR-metrick",
+        "roomIds": [
+          "spec007:W05"
+        ]
+      },
+      "spec007:COMPENDIUM-recursey": {
+        "characterId": "spec007:CHAR-recursey",
+        "roomIds": [
+          "spec007:W05"
+        ]
+      },
+      "spec007:COMPENDIUM-the-identical-eels": {
+        "characterId": "spec007:CHAR-the-identical-eels",
+        "roomIds": [
+          "spec007:W05"
+        ]
+      },
+      "spec007:COMPENDIUM-sir-vector": {
+        "characterId": "spec007:CHAR-sir-vector",
+        "roomIds": [
+          "spec007:W03"
+        ]
+      },
+      "spec007:COMPENDIUM-dot-the-flamingo": {
+        "characterId": "spec007:CHAR-dot-the-flamingo",
+        "roomIds": [
+          "spec007:W03"
+        ]
+      },
+      "spec007:COMPENDIUM-rudy": {
+        "characterId": "spec007:CHAR-rudy",
+        "roomIds": [
+          "spec007:W03"
+        ]
+      },
+      "spec007:COMPENDIUM-the-glbp-llamas": {
+        "characterId": "spec007:CHAR-the-glbp-llamas",
+        "roomIds": [
+          "spec007:W03"
+        ]
+      },
+      "spec007:COMPENDIUM-private-penny": {
+        "characterId": "spec007:CHAR-private-penny",
+        "roomIds": [
+          "spec007:W02"
+        ]
+      },
+      "spec007:COMPENDIUM-slash": {
+        "characterId": "spec007:CHAR-slash",
+        "roomIds": [
+          "spec007:W02"
+        ]
+      },
+      "spec007:COMPENDIUM-summy": {
+        "characterId": "spec007:CHAR-summy",
+        "roomIds": [
+          "spec007:W08"
+        ]
+      },
+      "spec007:COMPENDIUM-bruno": {
+        "characterId": "spec007:CHAR-bruno",
+        "roomIds": [
+          "spec007:W10"
+        ]
+      },
+      "spec007:COMPENDIUM-the-totally-stubby-squirrel": {
+        "characterId": "spec007:CHAR-the-totally-stubby-squirrel",
+        "roomIds": [
+          "spec007:W10"
+        ]
+      },
+      "spec007:COMPENDIUM-nessa": {
+        "characterId": "spec007:CHAR-nessa",
+        "roomIds": [
+          "spec007:W10"
+        ]
+      },
+      "spec007:COMPENDIUM-query-the-quokka": {
+        "characterId": "spec007:CHAR-query-the-quokka",
+        "roomIds": [
+          "spec007:W11"
+        ]
+      },
+      "spec007:COMPENDIUM-preston": {
+        "characterId": "spec007:CHAR-preston",
+        "roomIds": [
+          "spec007:W14"
+        ]
+      },
+      "spec007:COMPENDIUM-the-confederated-crabs": {
+        "characterId": "spec007:CHAR-the-confederated-crabs",
+        "roomIds": [
+          "spec007:W14"
+        ]
+      },
+      "spec007:COMPENDIUM-rita-the-raven": {
+        "characterId": "spec007:CHAR-rita-the-raven",
+        "roomIds": [
+          "spec007:W15"
+        ]
+      },
+      "spec007:COMPENDIUM-polly": {
+        "characterId": "spec007:CHAR-polly",
+        "roomIds": [
+          "spec007:W15"
+        ]
+      },
+      "spec007:COMPENDIUM-maple-the-route-mapping-marten": {
+        "characterId": "spec007:CHAR-maple-the-route-mapping-marten",
+        "roomIds": [
+          "spec007:W15"
+        ]
+      },
+      "spec007:COMPENDIUM-lizzie": {
+        "characterId": "spec007:CHAR-lizzie",
+        "roomIds": [
+          "spec007:W17"
+        ]
+      },
+      "spec007:COMPENDIUM-sid-the-caterpillar": {
+        "characterId": "spec007:CHAR-sid-the-caterpillar",
+        "roomIds": [
+          "spec007:W18",
+          "spec007:W23"
+        ]
+      },
+      "spec007:COMPENDIUM-andi": {
+        "characterId": "spec007:CHAR-andi",
+        "roomIds": [
+          "spec007:W20"
+        ]
+      },
+      "spec007:COMPENDIUM-nil": {
+        "characterId": "spec007:CHAR-nil",
+        "roomIds": [
+          "spec007:W20"
+        ]
+      },
+      "spec007:COMPENDIUM-the-last-courier": {
+        "characterId": "spec007:CHAR-the-last-courier",
+        "roomIds": [
+          "spec007:W05",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-the-badgers": {
+        "characterId": "spec007:CHAR-the-badgers",
+        "roomIds": [
+          "spec007:W02"
+        ]
+      },
+      "spec007:COMPENDIUM-the-herons": {
+        "characterId": "spec007:CHAR-the-herons",
+        "roomIds": [
+          "spec007:W02"
+        ]
+      },
+      "spec007:COMPENDIUM-the-voles": {
+        "characterId": "spec007:CHAR-the-voles",
+        "roomIds": [
+          "spec007:W02"
+        ]
+      },
+      "spec007:COMPENDIUM-the-wrens": {
+        "characterId": "spec007:CHAR-the-wrens",
+        "roomIds": [
+          "spec007:W02"
+        ]
+      },
+      "spec007:COMPENDIUM-vex": {
+        "characterId": "spec007:CHAR-vex",
+        "roomIds": [
+          "spec007:W18"
+        ]
+      },
+      "spec007:COMPENDIUM-evan": {
+        "characterId": "spec007:CHAR-evan",
+        "roomIds": [
+          "spec007:W18"
+        ]
+      },
+      "spec007:COMPENDIUM-perry": {
+        "characterId": "spec007:CHAR-perry",
+        "roomIds": [
+          "spec007:W18"
+        ]
+      },
+      "spec007:COMPENDIUM-bridget": {
+        "characterId": "spec007:CHAR-bridget",
+        "roomIds": [
+          "spec007:W18"
+        ]
+      },
+      "spec007:COMPENDIUM-max-the-mammoth": {
+        "characterId": "spec007:CHAR-max-the-mammoth",
+        "roomIds": [
+          "spec007:W23"
+        ]
+      },
+      "spec007:COMPENDIUM-mister-mss": {
+        "characterId": "spec007:CHAR-mister-mss",
+        "roomIds": [
+          "spec007:W23"
+        ]
+      },
+      "spec007:COMPENDIUM-the-apprentice": {
+        "characterId": "spec001:CH01",
+        "roomIds": [
+          "spec007:W01",
+          "spec007:W02",
+          "spec007:W03",
+          "spec007:W04",
+          "spec007:W05",
+          "spec007:W06",
+          "spec007:W07",
+          "spec007:W08",
+          "spec007:W09",
+          "spec007:W10",
+          "spec007:W11",
+          "spec007:W12",
+          "spec007:W13",
+          "spec007:W14",
+          "spec007:W15",
+          "spec007:W16",
+          "spec007:W17",
+          "spec007:W18",
+          "spec007:W19",
+          "spec007:W20",
+          "spec007:W21",
+          "spec007:W22",
+          "spec007:W23",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-the-titan": {
+        "characterId": "spec001:CH02",
+        "roomIds": [
+          "spec007:W04"
+        ]
+      },
+      "spec007:COMPENDIUM-photon-the-firefly": {
+        "characterId": "spec001:CH03",
+        "roomIds": [
+          "spec007:W01",
+          "spec007:W04",
+          "spec007:W05",
+          "spec007:W09",
+          "spec007:W21",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-the-arp-seal": {
+        "characterId": "spec002:CHAR-arp-seal",
+        "roomIds": [
+          "spec007:W01",
+          "spec007:W03",
+          "spec007:W04",
+          "spec007:W05",
+          "spec007:W21",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-switchmaster": {
+        "characterId": "spec002:CHAR-switchmaster",
+        "roomIds": [
+          "spec007:W03",
+          "spec007:W04"
+        ]
+      },
+      "spec007:COMPENDIUM-root-bailiff": {
+        "characterId": "spec002:CHAR-root-bailiff",
+        "roomIds": [
+          "spec007:W06",
+          "spec007:W24"
+        ]
+      },
+      "spec007:COMPENDIUM-wilderness-postmistress": {
+        "characterId": "spec002:CHAR-wilderness-postmistress",
+        "roomIds": [
+          "spec007:W01",
+          "spec007:W24"
+        ]
+      }
+    },
+    "recruits": {
+      "spec007:CHAR-atlas-the-antlered-moose": {
+        "availableAt": "spec007:W01",
+        "compendiumId": "spec007:COMPENDIUM-atlas-the-antlered-moose",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      },
+      "spec002:CHAR-arp-seal": {
+        "availableAt": "spec007:W01",
+        "compendiumId": "spec007:COMPENDIUM-the-arp-seal",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      },
+      "spec001:CH03": {
+        "availableAt": "spec007:W01",
+        "compendiumId": "spec007:COMPENDIUM-photon-the-firefly",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      },
+      "spec007:CHAR-nadia-the-narwhal": {
+        "availableAt": "spec007:O21",
+        "compendiumId": "spec007:COMPENDIUM-nadia-the-narwhal",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      },
+      "spec007:CHAR-count-downula": {
+        "availableAt": "spec007:W07",
+        "compendiumId": "spec007:COMPENDIUM-count-downula",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      },
+      "spec007:CHAR-echo-the-bat": {
+        "availableAt": "spec007:W05",
+        "compendiumId": "spec007:COMPENDIUM-echo-the-bat",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      },
+      "spec007:CHAR-the-black-hole": {
+        "availableAt": "spec007:O06",
+        "compendiumId": "spec007:COMPENDIUM-the-black-hole",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      },
+      "spec007:CHAR-border-guardian-phoenix": {
+        "availableAt": "spec007:O14",
+        "compendiumId": "spec007:COMPENDIUM-border-guardian-phoenix",
+        "maxLevel": 1,
+        "abilityIds": [],
+        "progressFlags": []
+      }
+    },
+    "partyLimit": 2
+  },
+  "choices": {
+    "accordId": "spec007:EW-B1",
+    "verdictId": "spec007:EW-B2",
+    "warningVersion": 1,
+    "accordProof": "spec007:O09",
+    "objectives": [
+      "spec007:O01",
+      "spec007:O02",
+      "spec007:O03",
+      "spec007:O04",
+      "spec007:O05",
+      "spec007:O06",
+      "spec007:O07",
+      "spec007:O08",
+      "spec007:O09",
+      "spec007:O10",
+      "spec007:O11",
+      "spec007:O12",
+      "spec007:O13",
+      "spec007:O14",
+      "spec007:O15",
+      "spec007:O16",
+      "spec007:O17",
+      "spec007:O18",
+      "spec007:O19",
+      "spec007:O20",
+      "spec007:O21",
+      "spec007:O22",
+      "spec007:O23"
+    ],
+    "verdictObjective": "spec007:O24",
+    "lead": "spec007:lead-great-crossing",
+    "prerequisites": {
+      "spec007:O03": [
+        "spec007:X2"
+      ],
+      "spec007:O04": [
+        "spec007:X1"
+      ]
+    },
+    "accords": {
+      "Link-State": {
+        "assignment": {
+          "subjectId": "spec007:O10",
+          "stepId": "abr-summary"
+        },
+        "verdictIds": [
+          "spec007:EW-E1",
+          "spec007:EW-E2",
+          "spec007:EW-E3",
+          "spec007:EW-E4"
+        ]
+      },
+      "DUAL": {
+        "assignment": {
+          "subjectId": "spec007:O11",
+          "stepId": "stub-summary"
+        },
+        "verdictIds": [
+          "spec007:EW-E1",
+          "spec007:EW-E2",
+          "spec007:EW-E3",
+          "spec007:EW-E4"
+        ]
+      }
+    },
+    "verdicts": {
+      "spec007:EW-E1": {
+        "ticketIds": [
+          "spec007:X1",
+          "spec007:X2"
+        ],
+        "families": [
+          "ipv4"
+        ],
+        "hearing": {
+          "trackedId": {
+            "subjectId": "spec007:O24",
+            "stepId": "static"
+          },
+          "ipv4Id": {
+            "subjectId": "spec007:O24",
+            "stepId": "letter4"
+          }
+        },
+        "hearingOrder": [
+          "trackedId",
+          "ipv4Id"
+        ]
+      },
+      "spec007:EW-E2": {
+        "ticketIds": [
+          "spec007:X1",
+          "spec007:X2"
+        ],
+        "families": [
+          "ipv4"
+        ],
+        "hearing": {
+          "convergenceId": {
+            "subjectId": "spec007:O24",
+            "stepId": "dynamic"
+          },
+          "ipv4Id": {
+            "subjectId": "spec007:O24",
+            "stepId": "letter4"
+          }
+        },
+        "hearingOrder": [
+          "convergenceId",
+          "ipv4Id"
+        ]
+      },
+      "spec007:EW-E3": {
+        "ticketIds": [
+          "spec007:X1",
+          "spec007:X2",
+          "spec007:X6"
+        ],
+        "families": [
+          "ipv4",
+          "ipv6"
+        ],
+        "hearing": {
+          "convergenceId": {
+            "subjectId": "spec007:O24",
+            "stepId": "dynamic"
+          },
+          "ipv4Id": {
+            "subjectId": "spec007:O24",
+            "stepId": "letter4"
+          },
+          "ipv6Id": {
+            "subjectId": "spec007:O24",
+            "stepId": "letter6"
+          },
+          "translationId": {
+            "subjectId": "spec007:O24",
+            "stepId": "bound"
+          }
+        },
+        "hearingOrder": [
+          "convergenceId",
+          "ipv4Id",
+          "ipv6Id",
+          "translationId"
+        ]
+      },
+      "spec007:EW-E4": {
+        "ticketIds": [
+          "spec007:X1",
+          "spec007:X2"
+        ],
+        "families": [],
+        "hearing": {
+          "reportId": {
+            "subjectId": "spec007:O24",
+            "stepId": "report"
+          }
+        },
+        "hearingOrder": [
+          "reportId"
+        ]
+      }
+    }
+  },
+  "history": {
+    "return": {
+      "roomId": "spec007:W09",
+      "retained": [
+        "spec007:O01",
+        "spec007:O02",
+        "spec007:O03",
+        "spec007:O04",
+        "spec007:O05",
+        "spec007:O06",
+        "spec007:O07",
+        "spec007:O08",
+        "spec007:X1",
+        "spec007:X2",
+        "spec007:X3",
+        "spec007:X8"
+      ],
+      "warningVersion": 1
+    },
+    "replay": {
+      "roomId": "spec007:W01",
+      "retained": [],
+      "warningVersion": 1,
+      "dispatch": [
+        "eligible",
+        "historical"
+      ]
+    }
+  },
+  "profiles": {
+    "spec007:postern-v1": {
+      "source": "G1",
+      "key": "postern",
+      "fixtureHash": "82af3ea825f2bd1caf7196dc7e11a67dda34fc7a8ff707f43d73becc5e955595",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW01"
+      ]
+    },
+    "spec007:fences-v1": {
+      "source": "G1",
+      "key": "fences",
+      "fixtureHash": "a2340fb872fea3a3c4ec50c07d1d52fae5a5084dfb2454be64746098c5b0e73b",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW02"
+      ]
+    },
+    "spec007:NW03-gate-v1": {
+      "source": "T010",
+      "key": "gate",
+      "fixtureHash": "86c64b85310b8c840883c7a184cce3e4d718942f9a52856109c2bd801b59e1ae",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW03"
+      ]
+    },
+    "spec007:NW04-rift-v1": {
+      "source": "T011",
+      "key": "rift",
+      "fixtureHash": "8507d622186d68f95438c5fefffccbbb1acb8c57bc0d7f7d151811fbb6941186",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW04"
+      ]
+    },
+    "spec007:hall-v1": {
+      "source": "G1",
+      "key": "hall",
+      "fixtureHash": "e2952e371b0826546b0f6807f7cdb6ea22db95c7174157a19bdb7bedd530b74f",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW05"
+      ]
+    },
+    "spec007:NW06-road-v1": {
+      "source": "T013",
+      "key": "road",
+      "fixtureHash": "e87642a911b44834685e54cfcc2575a5aaa5fbb0146d5c423919c774acf21273",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW06"
+      ]
+    },
+    "spec007:NW07-creek-v1": {
+      "source": "T014",
+      "key": "creek",
+      "fixtureHash": "453ea9a5b8d8b2fa2518045228a8c93d989b582e6a4adc2eedfcba8a8a2cb54c",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW07"
+      ]
+    },
+    "spec007:NW08-villages-v1": {
+      "source": "T014",
+      "key": "villages",
+      "fixtureHash": "e7b5d6e94b16e9c975495f14e811afc34052da9df1a4ba130c3a58c442e6c72e",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW08"
+      ]
+    },
+    "spec007:NW09-web-v1": {
+      "source": "T015",
+      "key": "web",
+      "fixtureHash": "995ec3df810274f3a8354ffadde5e2073b6947b0193c48efb8c872af27d858fc",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW09"
+      ]
+    },
+    "spec007:NW10-council-v1": {
+      "source": "T015",
+      "key": "council",
+      "fixtureHash": "cca7cb364de3a736e0cf985e2f32d397362a017138fd3851dce2c5dd269aa021",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW10"
+      ]
+    },
+    "spec007:NW11-pass-v1": {
+      "source": "T016",
+      "key": "pass",
+      "fixtureHash": "0ed944fc36e58f098539f4b605ca3961a3c298f5da009ac906c997808ecf5c59",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW11"
+      ]
+    },
+    "spec007:NW12-temples-v1": {
+      "source": "T017",
+      "key": "temples",
+      "fixtureHash": "d78a42f0218176d5b20accf0a0616fd678932de930f339318a6d3b305af15c61",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW12"
+      ]
+    },
+    "spec007:NW13-gates-v1": {
+      "source": "T018",
+      "key": "gates",
+      "fixtureHash": "6ec24bcf94e1a7214890954dcc91824f6c373da2dd53edb86ac60f7367436bb5",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW13"
+      ]
+    },
+    "spec007:NW14-council-v1": {
+      "source": "T018",
+      "key": "council",
+      "fixtureHash": "b0e798bd4f06d58236d29401729128381c75ff87fea7cd2eaa701db9266da34d",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW14"
+      ]
+    },
+    "spec007:NW15-Ministry-v1": {
+      "source": "T019",
+      "key": "Ministry",
+      "fixtureHash": "b05e1f3f809fc08cdb07fd50e4ffef5d8df76dfe2d0d05dfd2283ffe732d6256",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW15"
+      ]
+    },
+    "spec007:NW16-concert-v1": {
+      "source": "T020",
+      "key": "concert",
+      "fixtureHash": "4345035d52ac6b4457be1df2ce1d80d2f73c564e786bfedab8165499cae1fd81",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW16"
+      ]
+    },
+    "spec007:NW17-passage-v1": {
+      "source": "T021",
+      "key": "passage",
+      "fixtureHash": "f85a246cdf3dea17a60af939336e535b0d42e867ef3538d876a3a23c41d089a7",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW17"
+      ]
+    },
+    "spec007:NW18-express-v1": {
+      "source": "T021",
+      "key": "express",
+      "fixtureHash": "ddbd2e17109c876314986d3834e6733e0995b57e6df619726980f96f1c4d4112",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW18"
+      ]
+    },
+    "spec007:NW19-gates-v1": {
+      "source": "T022",
+      "key": "gates",
+      "fixtureHash": "c2497f26d7ed26343b99ec90993c47929fb1a98a7b4f119d8076157a76f1e904",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW19"
+      ]
+    },
+    "spec007:NW20-island-v1": {
+      "source": "T022",
+      "key": "island",
+      "fixtureHash": "9cd569633e6d54aa92e8a04ae4be09913989944a6e1e3eab45b4eca4e18f9569",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW20"
+      ]
+    },
+    "spec007:NW21-lanterns-v1": {
+      "source": "T023",
+      "key": "lanterns",
+      "fixtureHash": "82b3b7573680fe34b86d43d52e4cc288054d8589755766a62cf6016020da33a3",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW21"
+      ]
+    },
+    "spec007:NW22-adj-v1": {
+      "source": "T024",
+      "key": "adj",
+      "fixtureHash": "64281fdd2c665eff76bc8498ba96e627cf1b9608a43f23e93a03e1d3cddc7554",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW22"
+      ]
+    },
+    "spec007:NW23-bridge-v1": {
+      "source": "T024",
+      "key": "bridge",
+      "fixtureHash": "13b353cf2631ea2e4ddf3abef03a16e351a4563f9a08336cca344671a9d7ea50",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW23"
+      ]
+    },
+    "spec007:NW24-harbor-v1": {
+      "source": "T027",
+      "key": "harbor",
+      "fixtureHash": "15e312b525ccef30d54d349ed22250452229a7baab18e363aa6df7e36d6e2ba1",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW24"
+      ]
+    },
+    "spec007:ticket-X1-v1": {
+      "source": "T026",
+      "key": "X1",
+      "fixtureHash": "6ae55eceef7a6d96dcbdf9fe5f0ee7f2df6abb13902976a0aa177f36e8eb0c57",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW04"
+      ]
+    },
+    "spec007:ticket-X2-v1": {
+      "source": "T026",
+      "key": "X2",
+      "fixtureHash": "6439ee759c8a62027baed9824998f78b40d81244fe5c770e86d0ec8c0e93729e",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW03"
+      ]
+    },
+    "spec007:ticket-X3-v1": {
+      "source": "T026",
+      "key": "X3",
+      "fixtureHash": "5fafad17c370bd5fe283c3abed8bf4f00e4e6a89c65fd94826b5e38540d75f82",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW03"
+      ]
+    },
+    "spec007:ticket-X4-v1": {
+      "source": "T026",
+      "key": "X4",
+      "fixtureHash": "5d0252af30003731faae2e0374949ce1e11fccdc53c8905e6c9a383b2f7c7548",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW18",
+        "spec007:NW15"
+      ]
+    },
+    "spec007:ticket-X5-v1": {
+      "source": "T026",
+      "key": "X5",
+      "fixtureHash": "6528215b2595d18a3a34f57e3143248e15c62c304c881f9869126dc494d06360",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW16"
+      ]
+    },
+    "spec007:ticket-X6-v1": {
+      "source": "T026",
+      "key": "X6",
+      "fixtureHash": "d129b632a6194814459c35c9b2615d0147e4ce79d1de599bf51df831a6dd2b79",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW17",
+        "spec007:NW23"
+      ]
+    },
+    "spec007:ticket-X7-v1": {
+      "source": "T026",
+      "key": "X7",
+      "fixtureHash": "a2195c6095b1afcf06ee7ed2b33df4fd5705d2df9651852da3a71ec106bafb23",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW24"
+      ]
+    },
+    "spec007:ticket-X8-v1": {
+      "source": "T026",
+      "key": "X8",
+      "fixtureHash": "d73bdcc5d1281f2380352f3eea4574033610986bf69cd71f0a67825e406e0c55",
+      "profileVersion": 1,
+      "modelIds": [
+        "spec007:NW06"
+      ]
+    }
+  },
+  "valley": {
+    "parents": [
+      "10.20.0.0/24"
+    ],
+    "links": [
+      {
+        "name": "Badgers",
+        "kind": "lan",
+        "need": 100
+      },
+      {
+        "name": "Herons",
+        "kind": "lan",
+        "need": 50
+      },
+      {
+        "name": "Voles",
+        "kind": "lan",
+        "need": 25
+      },
+      {
+        "name": "Wrens",
+        "kind": "lan",
+        "need": 10
+      },
+      {
+        "name": "Bridge",
+        "kind": "point-to-point",
+        "need": 2
+      }
+    ],
+    "fieldKeys": [
+      "Badgers",
+      "Herons",
+      "Voles",
+      "Wrens",
+      "Bridge",
+      "unused",
+      "cottage",
+      "broadcast",
+      "pair",
+      "pairBroadcast"
+    ],
+    "bridgeTrialLength": 31,
+    "pairBroadcast": null
+  },
+  "steps": {
+    "spec007:O01": {
+      "register": [
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Messenger",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "sender": "192.0.2.31",
+            "gateway": "192.0.2.1",
+            "letter": "supplied"
+          },
+          "origins": [
+            "direct"
+          ]
+        },
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Messenger",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "sender": "192.0.2.31",
+            "gateway": "192.0.2.1",
+            "letter": "original"
+          },
+          "origins": [
+            "IC-E1"
+          ]
+        },
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Messenger",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "sender": "192.0.2.31",
+            "gateway": "192.0.2.1",
+            "letter": "original"
+          },
+          "origins": [
+            "IC-E2"
+          ]
+        },
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Messenger",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "sender": "192.0.2.31",
+            "gateway": "192.0.2.1",
+            "letter": "copy"
+          },
+          "origins": [
+            "dead-letter"
+          ]
+        },
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Messenger",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "sender": "192.0.2.31",
+            "gateway": "192.0.2.1",
+            "letter": "example"
+          },
+          "origins": [
+            "dead-letter"
+          ]
+        }
+      ],
+      "seal.refused": [
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Seal",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "remote": "198.51.100.7"
+          }
+        }
+      ],
+      "postern-{attempt}#16": [
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Gary",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "nextHop": "203.0.113.2",
+            "mac": "02:00:00:00:30:02"
+          },
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "postern-{attempt}#18": [
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Gary",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "failed",
+          "basis": [],
+          "fields": {
+            "ttlPredicted": 64,
+            "ttlMeasured": 63
+          }
+        },
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Gary",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:O01",
+              "stepId": "register"
+            },
+            {
+              "subjectId": "spec007:O01",
+              "stepId": "seal.refused"
+            },
+            {
+              "subjectId": "spec007:O01",
+              "stepId": "postern-{attempt}#16"
+            }
+          ],
+          "fields": {
+            "arrivingDestinationMac": "02:00:00:00:10:01",
+            "departingSourceMac": "02:00:00:00:30:01",
+            "departingDestinationMac": "02:00:00:00:30:02",
+            "source": "192.0.2.31",
+            "destination": "198.51.100.7",
+            "ttl": 63
+          },
+          "macs": [
+            "arrivingDestinationMac",
+            "departingSourceMac",
+            "departingDestinationMac"
+          ]
+        }
+      ],
+      "retest": [
+        {
+          "roomId": "spec007:W01",
+          "sourceRoomId": "spec007:W01",
+          "route": "field",
+          "modelId": "spec007:NW01",
+          "modelVersion": 1,
+          "profileId": "spec007:postern-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:outer-postern",
+          "scope": "core",
+          "observer": "Gary",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "retry",
+          "basis": [],
+          "fields": {
+            "previousAttempt": "{previousAttempt}"
+          },
+          "fieldRule": "retry"
+        }
+      ]
+    },
+    "spec007:O02": {
+      "field-02": [
+        {
+          "roomId": "spec007:W02",
+          "sourceRoomId": "spec007:W02",
+          "route": "field",
+          "modelId": "spec007:NW02",
+          "modelVersion": 1,
+          "profileId": "spec007:fences-v1",
+          "profileVersion": 1,
+          "configuration": "spec007:great-land-dispute",
+          "scope": "core",
+          "observer": "Maskwell",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "valley",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {},
+          "fieldRule": "valley"
+        }
+      ]
+    },
+    "spec007:O05": {
+      "courier.prepared": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "destination": "198.51.100.7",
+            "prefix": "198.51.100.0/25",
+            "nextHop": "203.0.113.10",
+            "src": "02:00:00:05:00:09",
+            "dst": "02:00:00:05:00:0a"
+          },
+          "origins": [
+            "IC-E2"
+          ],
+          "prefixes": [
+            "prefix"
+          ],
+          "macs": [
+            "src",
+            "dst"
+          ]
+        }
+      ],
+      "hall-base-{attempt}-1#15": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 1,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "source": "192.0.2.31",
+            "destination": "198.51.100.7",
+            "prefix": "198.51.100.0/25",
+            "nextHop": "203.0.113.10",
+            "mac": "02:00:00:05:00:0a",
+            "port": "Gi0/1",
+            "ttl": 61
+          },
+          "prefixes": [
+            "prefix"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "hall-base-{attempt}-2#15": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 2,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "source": "192.0.2.31",
+            "destination": "198.51.100.200",
+            "prefix": "198.51.100.0/24",
+            "nextHop": "203.0.113.6",
+            "mac": "02:00:00:05:00:06",
+            "port": "Gi0/0",
+            "ttl": 61
+          },
+          "prefixes": [
+            "prefix"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "hall-base-{attempt}-3#15": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 3,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "source": "203.0.113.26",
+            "destination": "192.0.2.99",
+            "prefix": "0.0.0.0/0",
+            "nextHop": "203.0.113.14",
+            "mac": "02:00:00:05:00:0e",
+            "port": "Gi0/2",
+            "ttl": 61
+          },
+          "prefixes": [
+            "prefix"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "hall-base-{attempt}-4#15": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 4,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "source": "192.0.2.31",
+            "destination": "198.51.100.7",
+            "prefix": "198.51.100.0/25",
+            "nextHop": "203.0.113.10",
+            "mac": "02:00:00:05:00:0a",
+            "port": "Gi0/1",
+            "ttl": 61
+          },
+          "prefixes": [
+            "prefix"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "hall-base-{attempt}-5#15": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 5,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "source": "192.0.2.32",
+            "destination": "198.51.100.7",
+            "prefix": "198.51.100.0/25",
+            "nextHop": "203.0.113.26",
+            "mac": "02:00:00:05:00:1a",
+            "port": "Gi0/3",
+            "ttl": 61
+          },
+          "prefixes": [
+            "prefix"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "hall-base-{attempt}-6#15": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 6,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "source": "192.0.2.32",
+            "destination": "198.51.100.7",
+            "prefix": "198.51.100.0/25",
+            "nextHop": "203.0.113.26",
+            "mac": "02:00:00:05:00:1a",
+            "port": "Gi0/3",
+            "ttl": 61
+          },
+          "prefixes": [
+            "prefix"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "tribunal": [
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 6,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-1#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-2#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-3#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-4#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-5#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-6#15"
+            }
+          ],
+          "fields": {
+            "source": "static",
+            "equalPaths": [
+              "left",
+              "right"
+            ],
+            "connected": "203.0.113.4/30"
+          },
+          "sets": [
+            "equalPaths"
+          ],
+          "prefixes": [
+            "connected"
+          ],
+          "origins": [
+            "IC-E1",
+            "direct",
+            "dead-letter"
+          ]
+        },
+        {
+          "roomId": "spec007:W05",
+          "sourceRoomId": "spec007:W05",
+          "route": "field",
+          "modelId": "spec007:NW05",
+          "modelVersion": 1,
+          "profileId": "spec007:hall-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "R5",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "HALL",
+          "atMs": 6,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "courier.prepared"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-1#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-2#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-3#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-4#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-5#15"
+            },
+            {
+              "subjectId": "spec007:O05",
+              "stepId": "hall-base-{attempt}-6#15"
+            }
+          ],
+          "fields": {
+            "source": "static",
+            "equalPaths": [
+              "left",
+              "right"
+            ],
+            "connected": "203.0.113.4/30"
+          },
+          "sets": [
+            "equalPaths"
+          ],
+          "prefixes": [
+            "connected"
+          ],
+          "origins": [
+            "IC-E2"
+          ]
+        }
+      ]
+    },
+    "spec007:X2": {
+      "gratuitous-reply": [
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec002:C03",
+          "route": "visit",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X2-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "switch",
+          "layer": 2,
+          "family": "link",
+          "vrf": null,
+          "atMs": 10000,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "group": 30,
+            "mac": "0000.0c07.ac1e",
+            "ports": [
+              "p1",
+              "p2"
+            ]
+          },
+          "macs": [
+            "mac"
+          ]
+        },
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec007:W03",
+          "route": "loan",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X2-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "switch",
+          "layer": 2,
+          "family": "link",
+          "vrf": null,
+          "atMs": 10000,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "group": 30,
+            "mac": "0000.0c07.ac1e",
+            "ports": [
+              "p1",
+              "p2"
+            ]
+          },
+          "macs": [
+            "mac"
+          ]
+        }
+      ],
+      "gateway-takeover": [
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec007:W03",
+          "route": "field",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X2-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "host31",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 10000,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:X2",
+              "stepId": "gratuitous-reply"
+            }
+          ],
+          "fields": {
+            "before": "0000.0c07.ac1e",
+            "after": "0000.0c07.ac1e",
+            "active": "Harriet"
+          },
+          "macs": [
+            "before",
+            "after"
+          ]
+        }
+      ]
+    },
+    "spec007:X1": {
+      "span": [
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec001:R11",
+          "route": "visit",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X1-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-04",
+          "layer": 1,
+          "family": "link",
+          "vrf": null,
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "carrier": true
+          }
+        },
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec007:W04",
+          "route": "loan",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X1-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-04",
+          "layer": 1,
+          "family": "link",
+          "vrf": null,
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "carrier": true
+          }
+        }
+      ],
+      "meter": [
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec001:R06",
+          "route": "visit",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X1-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "optics",
+          "layer": 1,
+          "family": "link",
+          "vrf": null,
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "receiveDbm": -12,
+            "reserveDb": 2
+          }
+        },
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec007:W04",
+          "route": "loan",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X1-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "optics",
+          "layer": 1,
+          "family": "link",
+          "vrf": null,
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "receiveDbm": -12,
+            "reserveDb": 2
+          }
+        }
+      ],
+      "trunk": [
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec002:C06",
+          "route": "visit",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X1-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "switch",
+          "layer": 2,
+          "family": "link",
+          "vrf": null,
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "vlan": 40,
+            "allowed": true,
+            "macLearned": true,
+            "gatewayARP": true
+          }
+        },
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec007:W04",
+          "route": "loan",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X1-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "switch",
+          "layer": 2,
+          "family": "link",
+          "vrf": null,
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "vlan": 40,
+            "allowed": true,
+            "macLearned": true,
+            "gatewayARP": true
+          }
+        }
+      ],
+      "lease": [
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec007:W04",
+          "route": "field",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X1-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "relay",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:X1",
+              "stepId": "span"
+            },
+            {
+              "subjectId": "spec007:X1",
+              "stepId": "meter"
+            },
+            {
+              "subjectId": "spec007:X1",
+              "stepId": "trunk"
+            }
+          ],
+          "fields": {
+            "sviUp": true,
+            "connected": "10.40.0.0/24",
+            "peer": "Full",
+            "giaddr": "10.40.0.1",
+            "exchange": [
+              "Discover",
+              "Offer",
+              "Request",
+              "ACK"
+            ],
+            "binding": "10.40.0.31"
+          },
+          "prefixes": [
+            "connected"
+          ]
+        }
+      ]
+    },
+    "spec007:X3": {
+      "islands": [
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec002:C05",
+          "route": "visit",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X3-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-03",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "vlan": 30,
+            "arp": "resolved",
+            "ttl": 64
+          }
+        },
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec002:C05",
+          "route": "visit",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X3-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-03",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "vlan": 31,
+            "arp": "resolved",
+            "ttl": 63,
+            "peer": "10.31.0.32",
+            "gateways": [
+              "10.30.0.1",
+              "10.31.0.1"
+            ],
+            "replyTtl": 63
+          }
+        },
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec007:W03",
+          "route": "loan",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X3-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-03",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "vlan": 30,
+            "arp": "resolved",
+            "ttl": 64
+          }
+        },
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec007:W03",
+          "route": "loan",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X3-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-03",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "vlan": 31,
+            "arp": "resolved",
+            "ttl": 63,
+            "peer": "10.31.0.32",
+            "gateways": [
+              "10.30.0.1",
+              "10.31.0.1"
+            ],
+            "replyTtl": 63
+          }
+        }
+      ]
+    },
+    "spec007:X8": {
+      "ppp": [
+        {
+          "roomId": "spec007:W06",
+          "sourceRoomId": "spec001:R03",
+          "route": "visit",
+          "modelId": "spec007:NW06",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X8-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-06",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "lcp": "opened",
+            "ipcp": "203.0.113.30",
+            "pppoeMtu": 1492
+          }
+        },
+        {
+          "roomId": "spec007:W06",
+          "sourceRoomId": "spec007:W06",
+          "route": "loan",
+          "modelId": "spec007:NW06",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X8-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-06",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "lcp": "opened",
+            "ipcp": "203.0.113.30",
+            "pppoeMtu": 1492
+          }
+        }
+      ]
+    },
+    "spec007:X5": {
+      "membership": [
+        {
+          "roomId": "spec007:W16",
+          "sourceRoomId": "spec002:C03",
+          "route": "visit",
+          "modelId": "spec007:NW16",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X5-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-16",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "atExpiry": [
+              "router"
+            ],
+            "renewed": [
+              "audience",
+              "router"
+            ]
+          },
+          "sets": [
+            "renewed"
+          ]
+        },
+        {
+          "roomId": "spec007:W16",
+          "sourceRoomId": "spec007:W16",
+          "route": "loan",
+          "modelId": "spec007:NW16",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X5-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-16",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "atExpiry": [
+              "router"
+            ],
+            "renewed": [
+              "audience",
+              "router"
+            ]
+          },
+          "sets": [
+            "renewed"
+          ]
+        }
+      ]
+    },
+    "spec007:O03": {
+      "field-03": [
+        {
+          "roomId": "spec007:W03",
+          "sourceRoomId": "spec007:W03",
+          "route": "field",
+          "modelId": "spec007:NW03",
+          "modelVersion": 1,
+          "profileId": "spec007:NW03-gate-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-03",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:X2",
+              "stepId": "gateway-takeover"
+            }
+          ],
+          "fields": {
+            "before": "Henry",
+            "after": "Harriet",
+            "preempt": "Henry",
+            "virtualMac": "0000.0c07.ac1e"
+          },
+          "macs": [
+            "virtualMac"
+          ]
+        }
+      ]
+    },
+    "spec007:O04": {
+      "field-04": [
+        {
+          "roomId": "spec007:W04",
+          "sourceRoomId": "spec007:W04",
+          "route": "field",
+          "modelId": "spec007:NW04",
+          "modelVersion": 1,
+          "profileId": "spec007:NW04-rift-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-04",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:X1",
+              "stepId": "lease"
+            }
+          ],
+          "fields": {
+            "repairs": [
+              "fiber",
+              "trunk",
+              "helper"
+            ],
+            "freshLease": "10.40.0.31",
+            "previousLease": "10.40.0.30"
+          },
+          "sets": [
+            "repairs"
+          ]
+        }
+      ]
+    },
+    "spec007:O06": {
+      "field-06": [
+        {
+          "roomId": "spec007:W06",
+          "sourceRoomId": "spec007:W06",
+          "route": "field",
+          "modelId": "spec007:NW06",
+          "modelVersion": 1,
+          "profileId": "spec007:NW06-road-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-06",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.2",
+            "probe": "198.51.100.254",
+            "failed": "primary-only",
+            "local": "up",
+            "backup": "203.0.113.18",
+            "recoveryMs": 3120,
+            "summary": "Null0",
+            "spareRoad": true
+          },
+          "origins": [
+            "IC-E1"
+          ]
+        },
+        {
+          "roomId": "spec007:W06",
+          "sourceRoomId": "spec007:W06",
+          "route": "field",
+          "modelId": "spec007:NW06",
+          "modelVersion": 1,
+          "profileId": "spec007:NW06-road-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-06",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.2",
+            "probe": "198.51.100.254",
+            "failed": "primary-only",
+            "local": "up",
+            "backup": "203.0.113.18",
+            "recoveryMs": 3120,
+            "summary": "Null0",
+            "spareRoad": false
+          },
+          "origins": [
+            "direct",
+            "dead-letter",
+            "IC-E2"
+          ]
+        }
+      ]
+    },
+    "spec007:O07": {
+      "field-07": [
+        {
+          "roomId": "spec007:W07",
+          "sourceRoomId": "spec007:W07",
+          "route": "field",
+          "modelId": "spec007:NW07",
+          "modelVersion": 1,
+          "profileId": "spec007:NW07-creek-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-07",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "breaking": "r1.CB",
+            "lastFinite": 15,
+            "infinity": 16,
+            "reachable": false
+          }
+        }
+      ]
+    },
+    "spec007:O08": {
+      "field-08": [
+        {
+          "roomId": "spec007:W08",
+          "sourceRoomId": "spec007:W08",
+          "route": "field",
+          "modelId": "spec007:NW08",
+          "modelVersion": 1,
+          "profileId": "spec007:NW08-villages-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-08",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "diagnosis": "authentication-mismatch",
+            "version": 2,
+            "summary": "none",
+            "routes": [
+              "172.16.2.0/24",
+              "172.16.1.0/24"
+            ]
+          },
+          "prefixes": [
+            "routes"
+          ],
+          "sets": [
+            "routes"
+          ]
+        }
+      ]
+    },
+    "spec007:O09": {
+      "field-09": [
+        {
+          "roomId": "spec007:W09",
+          "sourceRoomId": "spec007:W09",
+          "route": "field",
+          "modelId": "spec007:NW09",
+          "modelVersion": 1,
+          "profileId": "spec007:NW09-web-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-09",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "area": 0,
+            "neighbor": "Full",
+            "beforeCost": 9,
+            "afterCost": 11,
+            "before": [
+              "ACBD"
+            ],
+            "after": [
+              "ABD",
+              "ACED"
+            ]
+          },
+          "sets": [
+            "before",
+            "after"
+          ]
+        }
+      ]
+    },
+    "spec007:O10": {
+      "abr-summary": [
+        {
+          "roomId": "spec007:W10",
+          "sourceRoomId": "spec007:W10",
+          "route": "field",
+          "modelId": "spec007:NW10",
+          "modelVersion": 1,
+          "profileId": "spec007:NW10-council-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-10",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "from": 1,
+            "to": 0,
+            "summary": "10.20.0.0/16",
+            "gap": "Null0"
+          },
+          "accord": "Link-State",
+          "prefixes": [
+            "summary"
+          ]
+        }
+      ],
+      "field-10": [
+        {
+          "roomId": "spec007:W10",
+          "sourceRoomId": "spec007:W10",
+          "route": "field",
+          "modelId": "spec007:NW10",
+          "modelVersion": 1,
+          "profileId": "spec007:NW10-council-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-10",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:O10",
+              "stepId": "abr-summary"
+            }
+          ],
+          "fields": {
+            "dr": [
+              "R3",
+              "R3",
+              "R2",
+              "Bruno"
+            ],
+            "bdr": [
+              "R2",
+              "R2",
+              "Bruno",
+              "R1"
+            ],
+            "area": "stub",
+            "routes": [
+              "local-router",
+              "local-lan",
+              "remote-network",
+              "stub-exit"
+            ]
+          },
+          "accord": "Link-State",
+          "sets": [
+            "routes"
+          ]
+        },
+        {
+          "roomId": "spec007:W10",
+          "sourceRoomId": "spec007:W10",
+          "route": "field",
+          "modelId": "spec007:NW10",
+          "modelVersion": 1,
+          "profileId": "spec007:NW10-council-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-10",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "dr": [
+              "R3",
+              "R3",
+              "R2",
+              "Bruno"
+            ],
+            "bdr": [
+              "R2",
+              "R2",
+              "Bruno",
+              "R1"
+            ],
+            "area": "stub",
+            "routes": [
+              "local-router",
+              "local-lan",
+              "remote-network",
+              "stub-exit"
+            ]
+          },
+          "accord": "DUAL",
+          "sets": [
+            "routes"
+          ]
+        }
+      ]
+    },
+    "spec007:O11": {
+      "stub-summary": [
+        {
+          "roomId": "spec007:W11",
+          "sourceRoomId": "spec007:W11",
+          "route": "field",
+          "modelId": "spec007:NW11",
+          "modelVersion": 1,
+          "profileId": "spec007:NW11-pass-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-11",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "spokes": [
+              "East",
+              "West"
+            ],
+            "summary": "10.20.0.0/16",
+            "gap": "Null0",
+            "queriesToStubs": []
+          },
+          "accord": "DUAL",
+          "sets": [
+            "spokes"
+          ],
+          "prefixes": [
+            "summary"
+          ]
+        }
+      ],
+      "field-11": [
+        {
+          "roomId": "spec007:W11",
+          "sourceRoomId": "spec007:W11",
+          "route": "field",
+          "modelId": "spec007:NW11",
+          "modelVersion": 1,
+          "profileId": "spec007:NW11-pass-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-11",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "fd": 30,
+            "feasible": "Y",
+            "excluded": "Z",
+            "variance2": [
+              "X",
+              "Y"
+            ],
+            "afterLoss": "Y",
+            "queries": []
+          },
+          "accord": "Link-State",
+          "sets": [
+            "variance2"
+          ]
+        },
+        {
+          "roomId": "spec007:W11",
+          "sourceRoomId": "spec007:W11",
+          "route": "field",
+          "modelId": "spec007:NW11",
+          "modelVersion": 1,
+          "profileId": "spec007:NW11-pass-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-11",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:O11",
+              "stepId": "stub-summary"
+            }
+          ],
+          "fields": {
+            "fd": 30,
+            "feasible": "Y",
+            "excluded": "Z",
+            "variance2": [
+              "X",
+              "Y"
+            ],
+            "afterLoss": "Y",
+            "queries": []
+          },
+          "accord": "DUAL",
+          "sets": [
+            "variance2"
+          ]
+        }
+      ]
+    },
+    "spec007:O15": {
+      "field-15": [
+        {
+          "roomId": "spec007:W15",
+          "sourceRoomId": "spec007:W15",
+          "route": "field",
+          "modelId": "spec007:NW15",
+          "modelVersion": 1,
+          "profileId": "spec007:NW15-Ministry-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-15",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "redistribute": "OSPF",
+            "replies": [
+              "RED",
+              "BLUE"
+            ],
+            "acl": "permit-first",
+            "returnBy": [
+              "protocol",
+              "insideGlobal",
+              "outsideGlobal"
+            ],
+            "asymmetric": [
+              false,
+              true
+            ],
+            "tag": 77
+          },
+          "accord": "Link-State",
+          "sets": [
+            "replies",
+            "returnBy"
+          ]
+        },
+        {
+          "roomId": "spec007:W15",
+          "sourceRoomId": "spec007:W15",
+          "route": "field",
+          "modelId": "spec007:NW15",
+          "modelVersion": 1,
+          "profileId": "spec007:NW15-Ministry-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-15",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "redistribute": "EIGRP",
+            "replies": [
+              "RED",
+              "BLUE"
+            ],
+            "acl": "permit-first",
+            "returnBy": [
+              "protocol",
+              "insideGlobal",
+              "outsideGlobal"
+            ],
+            "asymmetric": [
+              false,
+              true
+            ],
+            "tag": 88
+          },
+          "accord": "DUAL",
+          "sets": [
+            "replies",
+            "returnBy"
+          ]
+        }
+      ]
+    },
+    "spec007:O22": {
+      "field-22": [
+        {
+          "roomId": "spec007:W22",
+          "sourceRoomId": "spec007:W22",
+          "route": "field",
+          "modelId": "spec007:NW22",
+          "modelVersion": 1,
+          "profileId": "spec007:NW22-adj-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-22",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "defaultVia": "fe80::2",
+            "port": "Gi0/1",
+            "ospfv3Peer": "Full",
+            "routerId": "192.0.2.21",
+            "linkLocal": "fe80::a",
+            "backbone": "OSPFv3",
+            "after": [
+              "ABD",
+              "ACED"
+            ],
+            "tooBig": [
+              2,
+              0
+            ]
+          },
+          "accord": "Link-State",
+          "sets": [
+            "after"
+          ],
+          "ipv6": [
+            "defaultVia",
+            "linkLocal"
+          ],
+          "peerRouterId": "192.0.2.22"
+        },
+        {
+          "roomId": "spec007:W22",
+          "sourceRoomId": "spec007:W22",
+          "route": "field",
+          "modelId": "spec007:NW22",
+          "modelVersion": 1,
+          "profileId": "spec007:NW22-adj-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-22",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "defaultVia": "fe80::2",
+            "port": "Gi0/1",
+            "ospfv3Peer": "Full",
+            "routerId": "192.0.2.21",
+            "linkLocal": "fe80::a",
+            "backbone": "EIGRP for IPv6",
+            "after": [
+              "Y"
+            ],
+            "tooBig": [
+              2,
+              0
+            ]
+          },
+          "accord": "DUAL",
+          "sets": [
+            "after"
+          ],
+          "ipv6": [
+            "defaultVia",
+            "linkLocal"
+          ],
+          "peerRouterId": "192.0.2.22"
+        }
+      ]
+    },
+    "spec007:O12": {
+      "field-12": [
+        {
+          "roomId": "spec007:W12",
+          "sourceRoomId": "spec007:W12",
+          "route": "field",
+          "modelId": "spec007:NW12",
+          "modelVersion": 1,
+          "profileId": "spec007:NW12-temples-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-12",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "net": "49.0001.1921.6800.1001.00",
+            "l1": [
+              "Reed",
+              "Gate"
+            ],
+            "l2": [
+              "Gate",
+              "East",
+              "West"
+            ],
+            "attached": [
+              true,
+              true,
+              false
+            ],
+            "frame": "802.3-LLC",
+            "ipHeader": false
+          },
+          "sets": [
+            "l1",
+            "l2"
+          ]
+        }
+      ]
+    },
+    "spec007:O13": {
+      "field-13": [
+        {
+          "roomId": "spec007:W13",
+          "sourceRoomId": "spec007:W13",
+          "route": "field",
+          "modelId": "spec007:NW13",
+          "modelVersion": 1,
+          "profileId": "spec007:NW13-gates-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-13",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "remoteAs": 64496,
+            "state": "Established",
+            "nextHop": "self",
+            "loop": "reject"
+          }
+        },
+        {
+          "roomId": "spec007:W13",
+          "sourceRoomId": "spec007:W13",
+          "route": "field",
+          "modelId": "spec007:NW13",
+          "modelVersion": 1,
+          "profileId": "spec007:NW13-gates-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-13",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "remoteAs": 64496,
+            "state": "Established",
+            "nextHop": "igp",
+            "loop": "reject"
+          }
+        }
+      ]
+    },
+    "spec007:O14": {
+      "field-14": [
+        {
+          "roomId": "spec007:W14",
+          "sourceRoomId": "spec007:W14",
+          "route": "field",
+          "modelId": "spec007:NW14",
+          "modelVersion": 1,
+          "profileId": "spec007:NW14-council-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-14",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "selected": "Q",
+            "decisive": "localPref",
+            "origins": [
+              "Valid",
+              "Invalid",
+              "Invalid",
+              "NotFound"
+            ]
+          }
+        }
+      ]
+    },
+    "spec007:O16": {
+      "field-16": [
+        {
+          "roomId": "spec007:W16",
+          "sourceRoomId": "spec007:W16",
+          "route": "field",
+          "modelId": "spec007:NW16",
+          "modelVersion": 1,
+          "profileId": "spec007:NW16-concert-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-16",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "mac": "01:00:5e:01:01:01",
+            "aliases": 32,
+            "shared": "192.0.2.16",
+            "source": "198.51.100.16",
+            "rpf": "north",
+            "egress": [
+              "audience",
+              "router"
+            ]
+          },
+          "sets": [
+            "egress"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ]
+    },
+    "spec007:O17": {
+      "field-17": [
+        {
+          "roomId": "spec007:W17",
+          "sourceRoomId": "spec007:W17",
+          "route": "field",
+          "modelId": "spec007:NW17",
+          "modelVersion": 1,
+          "profileId": "spec007:NW17-passage-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-17",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "gre": "up",
+            "innerMtu": 1476,
+            "confidentiality": false,
+            "portalProtocol": 41
+          }
+        }
+      ]
+    },
+    "spec007:O18": {
+      "field-18": [
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:101",
+              "64496:102"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:101",
+              "64496:112"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:101",
+              "64496:102",
+              "64496:112"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:111",
+              "64496:102"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:111",
+              "64496:112"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:111",
+              "64496:102",
+              "64496:112"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:101",
+              "64496:111",
+              "64496:102"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:101",
+              "64496:111",
+              "64496:112"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:NW18-express-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "steps": [
+              "push",
+              "swap",
+              "PHP",
+              "service-pop"
+            ],
+            "imports": [
+              "64496:101",
+              "64496:111",
+              "64496:102",
+              "64496:112"
+            ],
+            "arrivals": [
+              "RED",
+              "BLUE"
+            ],
+            "vxlanOverhead": 50,
+            "underlayMtu": 1550
+          },
+          "sets": [
+            "imports",
+            "arrivals"
+          ]
+        }
+      ]
+    },
+    "spec007:X4": {
+      "tenant": [
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X4-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "vlan": 50,
+            "eastVni": 10050,
+            "westVni": 10050,
+            "underlay": true,
+            "tenant": true
+          }
+        },
+        {
+          "roomId": "spec007:W18",
+          "sourceRoomId": "spec007:W18",
+          "route": "field",
+          "modelId": "spec007:NW18",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X4-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-18",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "vlan": 50,
+            "eastVni": 10051,
+            "westVni": 10051,
+            "underlay": true,
+            "tenant": true
+          }
+        }
+      ]
+    },
+    "spec007:O19": {
+      "field-19": [
+        {
+          "roomId": "spec007:W19",
+          "sourceRoomId": "spec007:W19",
+          "route": "field",
+          "modelId": "spec007:NW19",
+          "modelVersion": 1,
+          "profileId": "spec007:NW19-gates-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-19",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "iid": "0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a"
+          }
+        }
+      ]
+    },
+    "spec007:O20": {
+      "field-20": [
+        {
+          "roomId": "spec007:W20",
+          "sourceRoomId": "spec007:W20",
+          "route": "field",
+          "modelId": "spec007:NW20",
+          "modelVersion": 1,
+          "profileId": "spec007:NW20-island-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-20",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "routed": "2001:db8:20:1::e1",
+            "neighbor": "fe80::e1",
+            "site": "fd4b:7e23:91ac:1::e1",
+            "port": "eth0"
+          },
+          "ipv6": [
+            "routed",
+            "neighbor",
+            "site"
+          ]
+        },
+        {
+          "roomId": "spec007:W20",
+          "sourceRoomId": "spec007:W20",
+          "route": "field",
+          "modelId": "spec007:NW20",
+          "modelVersion": 1,
+          "profileId": "spec007:NW20-island-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-20",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "routed": "2001:db8:20:1::e1",
+            "neighbor": "fe80::e1",
+            "site": "fd4b:7e23:91ac:1::e2",
+            "port": "eth0"
+          },
+          "ipv6": [
+            "routed",
+            "neighbor",
+            "site"
+          ]
+        },
+        {
+          "roomId": "spec007:W20",
+          "sourceRoomId": "spec007:W20",
+          "route": "field",
+          "modelId": "spec007:NW20",
+          "modelVersion": 1,
+          "profileId": "spec007:NW20-island-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-20",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "routed": "2001:db8:20:1::e2",
+            "neighbor": "fe80::e1",
+            "site": "fd4b:7e23:91ac:1::e1",
+            "port": "eth0"
+          },
+          "ipv6": [
+            "routed",
+            "neighbor",
+            "site"
+          ]
+        },
+        {
+          "roomId": "spec007:W20",
+          "sourceRoomId": "spec007:W20",
+          "route": "field",
+          "modelId": "spec007:NW20",
+          "modelVersion": 1,
+          "profileId": "spec007:NW20-island-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-20",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "routed": "2001:db8:20:1::e2",
+            "neighbor": "fe80::e1",
+            "site": "fd4b:7e23:91ac:1::e2",
+            "port": "eth0"
+          },
+          "ipv6": [
+            "routed",
+            "neighbor",
+            "site"
+          ]
+        }
+      ]
+    },
+    "spec007:O21": {
+      "field-21": [
+        {
+          "roomId": "spec007:W21",
+          "sourceRoomId": "spec007:W21",
+          "route": "field",
+          "modelId": "spec007:NW21",
+          "modelVersion": 1,
+          "profileId": "spec007:NW21-lanterns-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-21",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "group": "ff02::1:ffcd:1234",
+            "mac": "33:33:ff:cd:12:34",
+            "reply": "unicast-NA",
+            "dad": "clear",
+            "slaac": "2001:db8:21::10",
+            "dhcpv6": "other",
+            "defaultRouter": "fe80::1"
+          },
+          "ipv6": [
+            "group",
+            "slaac",
+            "defaultRouter"
+          ],
+          "macs": [
+            "mac"
+          ]
+        }
+      ]
+    },
+    "spec007:O23": {
+      "translated": [
+        {
+          "roomId": "spec007:W23",
+          "sourceRoomId": "spec007:W23",
+          "route": "field",
+          "modelId": "spec007:NW23",
+          "modelVersion": 1,
+          "profileId": "spec007:NW23-bridge-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-23",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "binding": "b23",
+            "session": "s23",
+            "src": [
+              "192.0.2.64",
+              40023
+            ],
+            "dst": [
+              "198.51.100.7",
+              50230
+            ]
+          }
+        }
+      ],
+      "field-23": [
+        {
+          "roomId": "spec007:W23",
+          "sourceRoomId": "spec007:W23",
+          "route": "field",
+          "modelId": "spec007:NW23",
+          "modelVersion": 1,
+          "profileId": "spec007:NW23-bridge-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-23",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:O23",
+              "stepId": "translated"
+            }
+          ],
+          "fields": {
+            "synth": "2001:db8:23:64::c633:6407",
+            "binding": "b23",
+            "session": "s23",
+            "request": [
+              "2001:db8:23:1::10",
+              50023
+            ],
+            "replyAtMs": 1000,
+            "receivedBy": [
+              "2001:db8:23:1::10",
+              50023
+            ],
+            "native": "direct"
+          },
+          "ipv6": [
+            "synth",
+            "request",
+            "receivedBy"
+          ]
+        }
+      ]
+    },
+    "spec007:X6": {
+      "tunnel-v4": [
+        {
+          "roomId": "spec007:W17",
+          "sourceRoomId": "spec007:W17",
+          "route": "field",
+          "modelId": "spec007:NW17",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X6-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-17",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "icmp": [
+              3,
+              4,
+              1476
+            ],
+            "filtered": true,
+            "mtu": 1476,
+            "outBytes": [
+              1280,
+              1476
+            ],
+            "backBytes": [
+              1280,
+              1476
+            ]
+          }
+        },
+        {
+          "roomId": "spec007:W17",
+          "sourceRoomId": "spec007:W17",
+          "route": "field",
+          "modelId": "spec007:NW17",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X6-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-17",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "icmp": [
+              3,
+              4,
+              1476
+            ],
+            "filtered": true,
+            "mtu": 1476,
+            "outBytes": [
+              1280,
+              1476
+            ],
+            "backBytes": [
+              1280,
+              1476
+            ],
+            "source": "MSS",
+            "udpBytes": 1500,
+            "udpReceived": false,
+            "lead": "layer4-question"
+          }
+        },
+        {
+          "roomId": "spec007:W17",
+          "sourceRoomId": "spec007:W17",
+          "route": "field",
+          "modelId": "spec007:NW17",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X6-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-17",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "icmp": [
+              3,
+              4,
+              1476
+            ],
+            "filtered": true,
+            "mtu": 1476,
+            "outBytes": [
+              1280,
+              1476
+            ],
+            "backBytes": [
+              1280,
+              1476
+            ]
+          }
+        },
+        {
+          "roomId": "spec007:W17",
+          "sourceRoomId": "spec007:W17",
+          "route": "field",
+          "modelId": "spec007:NW17",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X6-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-17",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "icmp": [
+              3,
+              4,
+              1476
+            ],
+            "filtered": true,
+            "mtu": 1476,
+            "outBytes": [
+              1280,
+              1476
+            ],
+            "backBytes": [
+              1280,
+              1476
+            ],
+            "source": "MSS",
+            "udpBytes": 1500,
+            "udpReceived": false,
+            "lead": "layer4-question"
+          }
+        }
+      ],
+      "tunnel-v6": [
+        {
+          "roomId": "spec007:W23",
+          "sourceRoomId": "spec007:W23",
+          "route": "field",
+          "modelId": "spec007:NW23",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X6-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-23",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:X6",
+              "stepId": "tunnel-v4"
+            }
+          ],
+          "fields": {
+            "icmp": [
+              2,
+              0,
+              1476
+            ],
+            "mtu": 1476,
+            "outBytes": [
+              1280,
+              1476
+            ],
+            "backBytes": [
+              1280,
+              1476
+            ]
+          }
+        },
+        {
+          "roomId": "spec007:W23",
+          "sourceRoomId": "spec007:W23",
+          "route": "field",
+          "modelId": "spec007:NW23",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X6-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-23",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "default",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [
+            {
+              "subjectId": "spec007:X6",
+              "stepId": "tunnel-v4"
+            }
+          ],
+          "fields": {
+            "icmp": [
+              2,
+              0,
+              1476
+            ],
+            "mtu": 1476,
+            "outBytes": [
+              1280,
+              1476
+            ],
+            "backBytes": [
+              1280,
+              1476
+            ]
+          }
+        }
+      ]
+    },
+    "spec007:X7": {
+      "service": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X7-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "echoReply": true,
+            "service": "denied",
+            "line": 20,
+            "lead": "layer4-question"
+          }
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:ticket-X7-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "station",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 0,
+          "kind": "proof",
+          "basis": [],
+          "fields": {
+            "echoReply": true,
+            "service": "absent-listener",
+            "line": null,
+            "lead": "layer4-question"
+          }
+        }
+      ]
+    },
+    "spec007:O24": {
+      "static": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.18",
+            "timeoutMs": 350,
+            "backup": "203.0.113.2",
+            "distance": 10,
+            "prefix": "198.51.100.0/24",
+            "leak": "filtered"
+          },
+          "prefixes": [
+            "prefix"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.18",
+            "timeoutMs": 350,
+            "backup": "203.0.113.2",
+            "distance": 10,
+            "prefix": "198.51.100.0/25",
+            "leak": "filtered"
+          },
+          "prefixes": [
+            "prefix"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.18",
+            "timeoutMs": 350,
+            "backup": "203.0.113.2",
+            "distance": 10,
+            "prefix": "198.51.100.0/25",
+            "leak": "unfiltered"
+          },
+          "prefixes": [
+            "prefix"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.18",
+            "timeoutMs": 350,
+            "backup": "203.0.113.2",
+            "distance": 10,
+            "prefix": "198.51.100.7/32",
+            "leak": "filtered"
+          },
+          "prefixes": [
+            "prefix"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.18",
+            "timeoutMs": 350,
+            "backup": "203.0.113.2",
+            "distance": 10,
+            "prefix": "198.51.100.7/32",
+            "leak": "unfiltered"
+          },
+          "prefixes": [
+            "prefix"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "primary": "203.0.113.18",
+            "timeoutMs": 350,
+            "backup": "203.0.113.2",
+            "distance": 25,
+            "prefix": "198.51.100.0/25",
+            "leak": "filtered"
+          },
+          "prefixes": [
+            "prefix"
+          ]
+        }
+      ],
+      "dynamic": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "lost": "GX",
+            "bfdMs": 300,
+            "igp": "OSPFv2",
+            "via": "L",
+            "method": "SPF",
+            "installed": 16,
+            "bgp": "198.51.100.0/24",
+            "leak": "filtered"
+          },
+          "accord": "Link-State",
+          "prefixes": [
+            "bgp"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "lost": "GX",
+            "bfdMs": 300,
+            "igp": "EIGRP",
+            "via": "L",
+            "method": "feasible-successor",
+            "installed": 40,
+            "bgp": "198.51.100.0/24",
+            "leak": "filtered"
+          },
+          "accord": "DUAL",
+          "prefixes": [
+            "bgp"
+          ]
+        }
+      ],
+      "letter6": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "M",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "Atlas",
+          "atMs": 467,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "dynamic"
+            }
+          ],
+          "fields": {
+            "source": "2001:db8:1::31",
+            "destination": "2001:db8:24::7",
+            "forward": [
+              "M",
+              "G",
+              "L",
+              "H"
+            ],
+            "reply": [
+              "H",
+              "L",
+              "R",
+              "G",
+              "M"
+            ],
+            "igp": "OSPFv3",
+            "via": "L",
+            "bfdMs": 300
+          },
+          "accord": "Link-State",
+          "ipv6": [
+            "source",
+            "destination"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "M",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "Atlas",
+          "atMs": 467,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "dynamic"
+            }
+          ],
+          "fields": {
+            "source": "2001:db8:1::31",
+            "destination": "2001:db8:24::7",
+            "forward": [
+              "M",
+              "G",
+              "L",
+              "H"
+            ],
+            "reply": [
+              "H",
+              "L",
+              "R",
+              "G",
+              "M"
+            ],
+            "igp": "EIGRP for IPv6",
+            "via": "L",
+            "bfdMs": 300
+          },
+          "accord": "DUAL",
+          "ipv6": [
+            "source",
+            "destination"
+          ]
+        }
+      ],
+      "static-letter6": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "M",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "Atlas",
+          "atMs": 467,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "static"
+            }
+          ],
+          "fields": {
+            "source": "2001:db8:1::31",
+            "destination": "2001:db8:24::7",
+            "forward": [
+              "M",
+              "G",
+              "L",
+              "H"
+            ],
+            "reply": [
+              "H",
+              "L",
+              "R",
+              "G",
+              "M"
+            ],
+            "igp": "OSPFv3",
+            "via": "L",
+            "bfdMs": 300
+          },
+          "accord": "Link-State",
+          "ipv6": [
+            "source",
+            "destination"
+          ],
+          "verdict": "spec007:EW-E1"
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "M",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "Atlas",
+          "atMs": 467,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "static"
+            }
+          ],
+          "fields": {
+            "source": "2001:db8:1::31",
+            "destination": "2001:db8:24::7",
+            "forward": [
+              "M",
+              "G",
+              "L",
+              "H"
+            ],
+            "reply": [
+              "H",
+              "L",
+              "R",
+              "G",
+              "M"
+            ],
+            "igp": "EIGRP for IPv6",
+            "via": "L",
+            "bfdMs": 300
+          },
+          "accord": "DUAL",
+          "ipv6": [
+            "source",
+            "destination"
+          ],
+          "verdict": "spec007:EW-E1"
+        }
+      ],
+      "letter4": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "M",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 467,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "static"
+            }
+          ],
+          "fields": {
+            "source": "192.0.2.31",
+            "destination": "198.51.100.7",
+            "forward": [
+              "M",
+              "G",
+              "L",
+              "H"
+            ],
+            "reply": [
+              "H",
+              "L",
+              "R",
+              "G",
+              "M"
+            ],
+            "summary": "192.0.2.0/24",
+            "remainder": "Null0"
+          },
+          "prefixes": [
+            "summary"
+          ]
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "M",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 467,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "dynamic"
+            }
+          ],
+          "fields": {
+            "source": "192.0.2.31",
+            "destination": "198.51.100.7",
+            "forward": [
+              "M",
+              "G",
+              "L",
+              "H"
+            ],
+            "reply": [
+              "H",
+              "L",
+              "R",
+              "G",
+              "M"
+            ],
+            "summary": "192.0.2.0/24",
+            "remainder": "Null0"
+          },
+          "prefixes": [
+            "summary"
+          ]
+        }
+      ],
+      "bound": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W23",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "translator",
+          "layer": 3,
+          "family": "ipv6",
+          "vrf": "Atlas",
+          "atMs": 4,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O23",
+              "stepId": "field-23"
+            }
+          ],
+          "fields": {
+            "inside": [
+              "2001:db8:23::31",
+              41111
+            ],
+            "outside": [
+              "192.0.2.160",
+              50111
+            ],
+            "remote": [
+              "198.51.100.7",
+              40001
+            ],
+            "reply": [
+              "2001:db8:23::31",
+              41111
+            ]
+          },
+          "ipv6": [
+            "inside",
+            "reply"
+          ]
+        }
+      ],
+      "return-gap": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "M",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 472,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "outward": [
+              "M",
+              "G",
+              "L",
+              "H"
+            ],
+            "summaryAtL": null,
+            "replyAtM": false,
+            "elapsedMs": 12
+          }
+        }
+      ],
+      "report": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 480,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "return-gap"
+            }
+          ],
+          "fields": {
+            "to": "Atlas",
+            "condition": "unverified-return",
+            "finding": "missing-return-summary",
+            "retest": "restore-summary-and-recheck-both-ways",
+            "certify": false
+          }
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 480,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "leak"
+            }
+          ],
+          "fields": {
+            "to": "Atlas",
+            "condition": "unsafe-forwarding",
+            "finding": "unfiltered-leak",
+            "retest": "filter-leak-and-recheck-both-ways",
+            "certify": false
+          }
+        }
+      ],
+      "leak": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "G",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 360,
+          "kind": "observed",
+          "basis": [],
+          "fields": {
+            "prefix": "198.51.100.0/25",
+            "origin": 64510,
+            "validation": "Invalid",
+            "selected": "P"
+          },
+          "prefixes": [
+            "prefix"
+          ]
+        }
+      ]
+    },
+    "spec007:lead-great-crossing": {
+      "bundles": [
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 480,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "static"
+            },
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "letter4"
+            }
+          ],
+          "fields": {
+            "protocol": [
+              6,
+              17
+            ],
+            "nextHeader": [],
+            "received": [
+              1,
+              3,
+              4,
+              3
+            ],
+            "missing": [
+              2
+            ]
+          },
+          "verdict": "spec007:EW-E1"
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 480,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "dynamic"
+            },
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "letter4"
+            }
+          ],
+          "fields": {
+            "protocol": [
+              6,
+              17
+            ],
+            "nextHeader": [],
+            "received": [
+              1,
+              3,
+              4,
+              3
+            ],
+            "missing": [
+              2
+            ]
+          },
+          "verdict": "spec007:EW-E2"
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 480,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "dynamic"
+            },
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "letter4"
+            },
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "letter6"
+            },
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "bound"
+            }
+          ],
+          "fields": {
+            "protocol": [
+              6,
+              17
+            ],
+            "nextHeader": [
+              17,
+              60
+            ],
+            "received": [
+              1,
+              3,
+              4,
+              3
+            ],
+            "missing": [
+              2
+            ]
+          },
+          "verdict": "spec007:EW-E3"
+        },
+        {
+          "roomId": "spec007:W24",
+          "sourceRoomId": "spec007:W24",
+          "route": "field",
+          "modelId": "spec007:NW24",
+          "modelVersion": 1,
+          "profileId": "spec007:NW24-harbor-v1",
+          "profileVersion": 1,
+          "configuration": "base",
+          "scope": "core",
+          "observer": "field-24",
+          "layer": 3,
+          "family": "ipv4",
+          "vrf": "Atlas",
+          "atMs": 480,
+          "kind": "observed",
+          "basis": [
+            {
+              "subjectId": "spec007:O24",
+              "stepId": "report"
+            }
+          ],
+          "fields": {
+            "protocol": [],
+            "nextHeader": [],
+            "received": [
+              1,
+              3,
+              4,
+              3
+            ],
+            "missing": [
+              2
+            ]
+          },
+          "verdict": "spec007:EW-E4"
+        }
+      ]
+    }
+  }
+}

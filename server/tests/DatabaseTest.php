@@ -171,19 +171,19 @@ final class DatabaseTest extends TestCase
         $this->database->migrate();
         $this->database->migrate();
         self::assertSame(count(Database::WEB_MIGRATIONS),$this->database->webSchemaVersion());
-        self::assertSame(8,$this->database->webSchemaVersion());
+        self::assertSame(9,$this->database->webSchemaVersion());
         self::assertSame($before,$pdo->query('SELECT * FROM web_orders ORDER BY id')->fetchAll());
         self::assertSame([['event_id'=>'evt_a','order_id'=>str_repeat('c',32)]],$pdo->query('SELECT * FROM web_payment_events')->fetchAll());
         self::assertSame([['id'=>'dp_a','order_id'=>str_repeat('c',32),'state'=>'won','event_time'=>7]],$pdo->query('SELECT * FROM web_disputes')->fetchAll());
         self::assertSame([], $pdo->query('PRAGMA foreign_key_check')->fetchAll());
         self::assertSame('ok', $pdo->query('PRAGMA integrity_check')->fetchColumn());
         self::assertSame([], $pdo->query("SELECT name FROM sqlite_master WHERE name LIKE '%hold' OR name LIKE '%_next'")->fetchAll());
-        foreach (['NQ-EP02','NQ-BUNDLE-EP01-EP02','NQ-EP01-UPGRADE'] as $index=>$sku) {
+        foreach (['NQ-EP02','NQ-BUNDLE-EP01-EP02','NQ-EP01-UPGRADE','NQ-EP03'] as $index=>$sku) {
             $pdo->prepare("INSERT INTO web_orders(id,account_id,sku,provider_mode,price_id,created_at,status) VALUES(?,?,?,'test','price_N',?,'pending')")
                 ->execute([str_repeat((string)$index,32),self::A,$sku,self::NOW]);
         }
         try {
-            $pdo->prepare("INSERT INTO web_orders(id,account_id,sku,provider_mode,price_id,created_at,status) VALUES(?,?,'NQ-EP03','test','price_N',?,'pending')")
+            $pdo->prepare("INSERT INTO web_orders(id,account_id,sku,provider_mode,price_id,created_at,status) VALUES(?,?,'NQ-EP04','test','price_N',?,'pending')")
                 ->execute([str_repeat('9',32),self::A,self::NOW]);
             self::fail('An unknown SKU must be rejected by the table.');
         } catch (PDOException) { self::assertTrue(true); }
@@ -197,6 +197,58 @@ final class DatabaseTest extends TestCase
         $pdo->prepare('DELETE FROM accounts WHERE id=?')->execute([self::A]);
         self::assertSame(0,(int)$pdo->query('SELECT count(*) FROM web_payment_events')->fetchColumn());
         self::assertSame(0,(int)$pdo->query('SELECT count(*) FROM web_disputes')->fetchColumn());
+    }
+
+    public function testWildernessWebMigrationRollsBackAtomicallyThenPreservesTheTwoLevelStore(): void
+    {
+        $this->database = $this->open();
+        $files = Database::MIGRATIONS + [3=>'003_campaign_parts.sql',4=>'004_city_choices.sql',5=>'005_city_observation_freshness.sql'];
+        $this->database->migrate(array_map(static fn(string $file) => file_get_contents(__DIR__.'/../migrations/'.$file),$files));
+        $pdo = $this->database->connection();
+        foreach (array_slice(Database::WEB_MIGRATIONS,0,8,true) as $version=>$file) {
+            $sql = file_get_contents(__DIR__.'/../migrations/'.$file);
+            $pdo->exec($sql);
+            $pdo->prepare('INSERT INTO web_commerce_migrations(version,checksum) VALUES(?,?)')->execute([$version,hash('sha256',$sql)]);
+        }
+        $pdo->exec('PRAGMA user_version=1');
+        $this->account($pdo);
+        $this->save($pdo);
+        $this->receipt($pdo);
+        $insert = $pdo->prepare("INSERT INTO web_orders(id,account_id,sku,provider_mode,price_id,created_at,status,session_id,
+            payment_intent,launch_generation,catalog_verified,tax_code,amount_total,charge_id,needs_refund)
+            VALUES(?,?,?,'live','price_Synthetic',?,?,?, ?,1,1,'txcd_12345678',?,?,?)");
+        foreach ([['NQ-EP01','pending',null],['NQ-EP02','refunded',699],['NQ-BUNDLE-EP01-EP02','paid',1078],
+            ['NQ-EP01-UPGRADE','paid',379],['NQ-EP02-UPGRADE','expired',null]] as $i=>[$sku,$state,$amount]) {
+            $id = str_repeat((string)$i,32);
+            $insert->execute([$id,self::A,$sku,self::NOW,$state,'cs_live_Synthetic'.$i,$amount === null ? null : 'pi_Synthetic'.$i,
+                $amount,$amount === null ? null : 'ch_Synthetic'.$i,(int)($i === 3)]);
+            $pdo->prepare('INSERT INTO web_payment_events VALUES(?,?)')->execute(['evt_Synthetic'.$i,$id]);
+            if ($i === 3) $pdo->prepare("INSERT INTO web_disputes VALUES('dp_Synthetic',?,'open',123)")->execute([$id]);
+        }
+        $snapshot = static function() use ($pdo): array {
+            $rows = [$pdo->query('PRAGMA user_version')->fetchColumn()];
+            foreach (['schema_migrations','accounts','saves','write_receipts','web_orders','web_payment_events','web_disputes'] as $table) {
+                $rows[$table] = $pdo->query("SELECT * FROM $table ORDER BY 1")->fetchAll();
+            }
+            return $rows;
+        };
+        $before = $snapshot();
+        $pdo->exec("CREATE TRIGGER interrupt_upgrade BEFORE INSERT ON web_commerce_migrations WHEN NEW.version=9
+            BEGIN SELECT RAISE(ABORT,'simulated ledger failure'); END");
+        $this->rejected(fn() => $this->database->migrateWeb());
+        self::assertSame(8,$this->database->webSchemaVersion());
+        self::assertSame($before,$snapshot());
+        $pdo->exec('DROP TRIGGER interrupt_upgrade');
+        $this->database->migrateWeb();
+        $this->database->migrateWeb();
+        self::assertSame(9,$this->database->webSchemaVersion());
+        self::assertSame($before,$snapshot());
+        self::assertSame([],$pdo->query('PRAGMA foreign_key_check')->fetchAll());
+        self::assertSame('ok',$pdo->query('PRAGMA integrity_check')->fetchColumn());
+        $new = [str_repeat('a',32),self::A,'NQ-EP03',self::NOW,'paid','cs_live_Synthetic6','pi_Synthetic6',999,'ch_Synthetic6',0];
+        $this->rejected(fn() => $insert->execute(array_replace($new,[7=>998])));
+        $insert->execute($new);
+        self::assertSame(6,$pdo->query('SELECT COUNT(*) FROM web_orders')->fetchColumn());
     }
 
     public function testIdentityUniquenessCaseSensitivityAndNoEmailMergeStorage(): void

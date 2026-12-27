@@ -1,0 +1,303 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* At large reading sizes a landscape phone can be shorter than its header,
+   one target, a line of speech and one row of commands. Allow vertical page
+   scrolling in that case. The rail already scrolls through extra rows. */
+.nq-game:has(> .nq-guest-reader) { min-height: 16em; }
+/* Once the short header can carry both title and save status on one line
+   even at double text, the rail can stay in the viewport. */
+@media (orientation: landscape) and (min-width: 38.5rem) and (max-height: 540px) {
+  .nq-game:has(> .nq-guest-reader) { min-height: 11.25em; }
+  @container frame (19em <= width < 40em) {
+    /* The caption shares the scene height. A two-line title can use some
+       of the former caption space without clipping the last commands. */
+    .nq-game[data-playing=true]:has(> .nq-guest-reader) .nq-game-stage + .nq-game-toolbar {
+      max-height: max(76px, calc(100% - max(25dvh, 3.75em)));
+    }
+  }
+}
+.nq-game:has(> .nq-guest-reader) .nq-game-toolbar {
+  max-height: max(76px, calc(100% - max(25dvh, 7.5em)));
+}
+/* Keep two rows of commands and the start of the next on narrow frames.
+   At enlarged text sizes a wrapped chapter plaque can fill the whole room.
+   Put the picture and first stop ahead of it in the same scrolling pane. */
+@container frame (width < 21em) {
+  .nq-game:has(> .nq-guest-reader) .nq-game-toolbar {
+    max-height: max(116px, calc(100% - max(45dvh, 11.5em)));
+  }
+  .nq-game .nq-guest-stage .nq-scenery > .nq-scenery-art {
+    order: -3;
+    max-width: 69cqh;
+    align-self: center;
+  }
+  .nq-game .nq-guest-stage .nq-scenery > .nq-scenery-row {
+    order: -2;
+    padding-block-start: 0;
+  }
+  .nq-guest-stage > :is(.nq-room-text, .nq-hall, .nq-gatehouse, .nq-road):not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .nq-guest-stage .nq-room-text > table { order: -1; }
+  .nq-guest-stage > .nq-hall { padding-block-start: 0; }
+  .nq-guest-stage .nq-hall-render[data-mode=ready] {
+    order: -2;
+    max-width: 77cqh;
+    align-self: center;
+    width: 100%;
+  }
+  .nq-guest-stage .nq-hall:has(.nq-hall-render:is([data-mode=fallback], [data-mode=low])) {
+    --hall-height: min(46.67cqw, 36cqh);
+    background-size: min(100%, 77cqh) var(--hall-height), auto;
+    padding-block-start: var(--hall-height);
+  }
+  .nq-guest-stage .nq-hall-render:is([data-mode=fallback], [data-mode=low]) { margin-block-start: .35em; }
+  .nq-guest-stage .nq-hall-desk { order: -1; margin-top: .35em; }
+  .nq-game .nq-guest-stage .nq-hall .nq-guest-target { padding: .27em .4em; }
+  .nq-guest-stage .w21-stage:has(canvas) { max-width: 83cqh; margin-inline: auto; }
+  .nq-guest-stage .nq-postern:not(.nq-scenery) > .nq-postern-setting {
+    order: -3;
+    align-items: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 8px 7px 0;
+    gap: 7px;
+  }
+  .nq-guest-stage .nq-postern-setting button::after { display: none; }
+  .nq-guest-stage .nq-postern-belt .nq-guest-target { order: -1; }
+  .nq-guest-stage :is(.nq-gate-art, .nq-road-art) { order: -3; }
+  .nq-guest-stage .nq-postern:not(.nq-scenery) > header .nq-postern-belt,
+  .nq-guest-stage .nq-gatehouse:not(.nq-scenery) > .nq-gate-actions,
+  .nq-guest-stage .nq-road:not(.nq-scenery) > .nq-road-actions { order: -2; }
+  .nq-guest-stage .nq-valley:not(.nq-scenery) .nq-valley-sign { order: 2; }
+}
+/* On a shorter single-column screen the Gate and Road illustrations
+   alone can be taller than the pane. Show the first action above them. */
+@container stage (width < 19em) and (height < 9em) {
+  .nq-guest-stage :is(.nq-gate-art, .nq-road-art) { order: -1; }
+}
+/* On a very shallow stage, pair the picture with the first stop. The
+   remaining stops and mission text share the same scrolling pane. */
+@container stage (height < 8em) and (width >= 19em) {
+  .nq-game .nq-guest-stage .nq-scenery > .nq-scenery-art {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: min(82cqh, 21%);
+    max-width: none;
+  }
+  .nq-game .nq-guest-stage .nq-scenery > .nq-scenery-row {
+    order: -2;
+    padding-block-start: 0;
+    padding-inline-start: calc(min(82cqh, 21%) + .4em);
+  }
+}
+@media (max-height: 540px) {
+  .nq-game:has(> .nq-guest-reader) .nq-frame-window.nq-window-active {
+    position: fixed;
+    max-height: calc(100dvh - 28px);
+  }
+}
+.nq-guest-stage {
+  position: absolute;
+  inset: 0 0 var(--guest-speech, 4.5em);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 7px;
+  scrollbar-color: #c49c60 #081f24;
+}
+.nq-game[data-hotspots=true] .nq-guest-stage .nq-guest-target {
+  box-shadow: 0 0 0 3px #ffdf9a, 0 0 14px #ffd378;
+  text-decoration: underline;
+}
+.nq-game .nq-guest-reader {
+  --pad: clamp(10px, 2vw, 24px);
+  width: min(62em, calc(100% - 1em));
+  max-width: calc(100% - 10px);
+  max-height: calc(100dvh - 1em);
+  margin: auto;
+  padding: 0 var(--pad) var(--pad);
+  color: #fff1cd;
+  font: inherit;
+  border: 3px solid #d0a469;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at top, #194143, #102e30 50%, #091e24);
+  box-shadow: inset 0 0 0 3px #061a1d, inset 0 0 0 4px #b48450, 0 12px 36px #000c;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-color: #c49c60 #081f24;
+  scroll-padding-block: 5em 1em;
+}
+.nq-guest-reader::backdrop { background: #020e15ae; }
+.nq-guest-reader-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35em;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding-block: .65em;
+  margin-block-end: .7em;
+  border-bottom: 1px solid #d8aa65;
+  background: #102e30;
+}
+.nq-guest-reader-bar h2 {
+  flex: 1 1 12em;
+  margin: 0;
+  font: bold 1.5em/1.2 Georgia, 'Times New Roman', serif;
+  color: #ffd790;
+}
+.nq-game .nq-guest-reader-bar button {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #163f40;
+  border-color: #deb473;
+}
+.nq-game .nq-guest-reader-bar button:hover { background: #276361; }
+.nq-game .nq-guest-reader-bar h2:focus-visible { outline-offset: 2px; }
+.nq-game .nq-guest-reader :is(button, input, select) { max-inline-size: 100%; }
+.nq-game :is(.nq-accord-warning, .nq-harbor-warning) button {
+  /* Leave room for the three-pixel outline and its offset when tabbing. */
+  scroll-margin-block: 10px;
+}
+.nq-guest-door {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65em;
+}
+.nq-guest-door :is(p, label) { flex-basis: 100%; margin: 0; }
+.nq-game .nq-guest-door :is(select, button) {
+  min-height: 44px;
+  color: #fff1cd;
+  background: #163f40;
+  border: 1px solid #deb473;
+}
+.nq-game .nq-guest-door button:hover { background: #276361; }
+@container frame (width < 26em) {
+  .nq-guest-reader:has(.nq-guest-door) h2 { font-size: 1.125em; }
+}
+@container frame (width < 42em) {
+  .nq-game .nq-guest-reader { scroll-padding-block: 1em; }
+  .nq-guest-reader-bar { position: static; }
+}
+.nq-guest-address, .nq-guest-reader .nq-packet-console .nq-log-address {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: normal;
+  vertical-align: top;
+}
+/* Compare like boxes in fitCaption. Inline clientHeight is zero in Firefox. */
+.nq-guest-line { display: block; }
+/* The guest scenes fill the width, including the space beside a shallow
+   plate. Keep speech below the controls instead of using a tall side strip. */
+@container stage (aspect-ratio > 3 / 1) {
+  .nq-game .nq-game-stage:has(> .nq-guest-expand) > .nq-shell-status {
+    --strip-height: 24%;
+    inset: auto auto 8px 50%;
+    transform: translateX(-50%);
+    max-width: min(63em, calc(100% - 24px));
+  }
+}
+.nq-game .nq-game-stage > .nq-guest-expand { bottom: 8px; right: 6px; }
+.nq-game .nq-game-stage:has(> .nq-guest-expand:not([hidden])) > .nq-shell-status {
+  left: 6px;
+  transform: none;
+  max-width: min(63em, calc(100% - 3.7em - 14px));
+}
+@container stage (width >= 48em) {
+  .nq-game .nq-game-stage:has(> .nq-guest-expand:not([hidden])) > .nq-shell-status {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(63em, calc(100% - 8em));
+  }
+}
+.nq-game .nq-game-stage:has(> .nq-guest-expand:not([hidden])) > .nq-shell-status .nq-guest-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--guest-rows);
+  overflow: hidden;
+}
+
+/* A line below a very short landscape room can leave too little height
+   for one wrapped station. Give speech and Read their own column, keeping
+   the full height of the scene available for walking and keyboard focus. */
+@container stage (width >= 19em) and (height < 8em) {
+  .nq-game[data-playing=true] .nq-game-stage:has(> .nq-guest-expand) {
+    & > .nq-shell-presentation { right: 30%; }
+    & .nq-guest-stage, & .nq-region-card { bottom: 0; }
+    & > .nq-shell-status, & > .nq-guest-expand {
+      width: calc(30% - 12px);
+      text-align: center;
+    }
+    & > .nq-shell-status {
+      inset: 4px 6px auto auto;
+      max-width: none;
+      transform: none;
+      line-height: 1.1;
+      padding: 2px 6px;
+      overflow-wrap: anywhere;
+      /* Reserve 44px for Read and three gutters, then fit whole lines. */
+      max-height: calc(1lh + 6px);
+      max-height: calc(max(1lh, round(down, 100% - 63px, 1lh)) + 6px);
+    }
+    /* Let fitCaption remeasure every available line after rotation.
+       Otherwise the previous line clamp can keep the old short height. */
+    &:has(> .nq-guest-expand:not([hidden])) > .nq-shell-status { height: 100%; }
+    & > .nq-guest-expand {
+      bottom: 4px;
+      height: 44px;
+      min-height: 44px;
+      padding-block: 0;
+      justify-content: center;
+    }
+  }
+
+  /* The Hall and Lanterns have their own renderers. Give their first
+     stations the same place beside the picture as the other rooms. */
+  .nq-game .nq-guest-stage {
+    & > :is(.nq-hall, .w21-room, .nq-room-text, .nq-gatehouse, .nq-road):not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      padding: 0 7px;
+    }
+    & .nq-hall-render[data-mode=ready], & .w21-room .w21-stage:has(canvas) {
+      position: absolute;
+      inset: 6px auto auto 0;
+      width: 21%;
+    }
+    & .nq-hall-desk, & .w21-map {
+      order: -1;
+      margin: 0;
+      padding: 6px 0;
+    }
+    & .nq-hall, & .nq-hall:has(.nq-hall-render:is([data-mode=fallback], [data-mode=low])) {
+      /* Match the Hall's 1200 by 560 still even beside a tall list. */
+      background-size: 21% 9.8cqw, auto;
+      background-position: left top 6px;
+    }
+    & .nq-hall-desk, & .w21-room:has(canvas) .w21-map {
+      margin-inline-start: 22%;
+    }
+    & > :not(.nq-scenery):has(.nq-guest-target) { width: 100%; }
+    & > :not(.nq-scenery) .nq-guest-target {
+      line-height: 1.13;
+      padding: .14em .25em;
+    }
+    & .nq-room-text > table { order: -1; }
+
+    /* Keep the lead action ahead of the illustrated fallback plates. */
+    & .nq-postern:not(.nq-scenery) .nq-postern-belt,
+    & .nq-gatehouse:not(.nq-scenery) .nq-gate-actions,
+    & .nq-road:not(.nq-scenery) .nq-road-actions { order: -4; }
+    & .nq-postern-belt .nq-guest-target { order: -1; flex-basis: 100%; }
+    & .nq-valley:not(.nq-scenery) > button { order: -3; }
+  }
+}
+
+/* Tool dialogs share the frame finish. Field exercises retain a wider bench. */
+.nq-game .nq-guest-reader.nq-expedition-tool {
+  width: min(52em, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  font-size: 1em;
+}
+.nq-expedition-tool::backdrop { background: #071018b8; }
+.nq-expedition-tool .nq-credits a { color: #b3e8d5; }

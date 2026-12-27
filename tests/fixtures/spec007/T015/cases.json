@@ -1,0 +1,3831 @@
+{
+  "schemaVersion": 1,
+  "task": "T015",
+  "sources": [
+    {
+      "id": "neighbors",
+      "edition": "RFC 2328, April 1998",
+      "section": "8.2, 10.1–10.6 and Appendix A.1. Reception, neighbor events, adjacency decisions, Hello and DD checks, IP protocol 89.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc2328.html#page-61"
+    },
+    {
+      "id": "spf",
+      "edition": "RFC 2328, April 1998",
+      "section": "9, 12.2, 16.1, 16.1.1 and 16.8. Positive output cost, LSDB, shortest paths, next hops and ECMP.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc2328.html#page-161"
+    },
+    {
+      "id": "election",
+      "edition": "RFC 2328, April 1998",
+      "section": "9.2–9.5, 10.2, 10.4. WaitTimer, DR and BDR election, declarations, adjacency and inactivity.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc2328.html#page-75"
+    },
+    {
+      "id": "areas",
+      "edition": "RFC 2328, April 1998",
+      "section": "3.1–3.6, 12.4.1–12.4.4 and 12.4.3.1. LSA origin, ranges, stub default and suppression.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc2328.html#page-135"
+    },
+    {
+      "id": "external",
+      "edition": "RFC 2328, April 1998",
+      "section": "16.4 and 16.4.1. ASBR selection, zero forwarding address and path metrics.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc2328.html#page-173"
+    },
+    {
+      "id": "nssa",
+      "edition": "RFC 3101, January 2003",
+      "section": "2.0, 2.3–2.5, 2.7 and 3.1–3.2. NSSA defaults, P-bit, translator and eligible exports.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc3101.html#section-2.3"
+    },
+    {
+      "id": "aggregate",
+      "edition": "RFC 4632, August 2006",
+      "section": "5.1–5.2. Longest match and aggregate discard.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc4632.html#section-5.1"
+    },
+    {
+      "id": "xe",
+      "edition": "Cisco IOS XE 17, Catalyst 9000 OSPF Configuration Guide, 2026-07-17",
+      "section": "Configure OSPF interfaces and Parameters that optimize OSPF. Hello and dead defaults and automatic cost.",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/ospf/ospf-configuration-guide/ospf.html"
+    },
+    {
+      "id": "rid",
+      "edition": "Cisco IOS 23862, 2012-04-24",
+      "section": "Router ID. Process selection, manual value, loopback and interface precedence.",
+      "reference": "https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/23862-duplicate-router-id-ospf.html"
+    },
+    {
+      "id": "stub",
+      "edition": "Cisco 13703, 2024-11-26",
+      "section": "Define a Stub Area and Define a Totally Stub Area. ABR no-summary profile.",
+      "reference": "https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13703-8.html"
+    },
+    {
+      "id": "seed",
+      "edition": "Cisco 8606, 2024-11-22",
+      "section": "OSPF redistribution metric note, including the BGP exception.",
+      "reference": "https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8606-redist.html"
+    },
+    {
+      "id": "null",
+      "edition": "Cisco IOS XE 17.x, IP Routing Configuration Guide",
+      "section": "OSPFv2 Local RIB, discard routes for advertised area ranges, PDF p. 3064.",
+      "reference": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing.pdf#page=3064"
+    },
+    {
+      "id": "proof",
+      "edition": "Spec007, December 19, 2026",
+      "section": "O09, O10 and EW-B1. The accord follows fresh O09 proof. Link-State adds the summary.",
+      "reference": "specs/007-network-endless-wilderness/spec.md#story-progression-and-consequences"
+    }
+  ],
+  "profiles": {
+    "web": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "A",
+      "allowedActions": ["repair-and-predict", "inspect", "validate"],
+      "topology": {
+        "area": 0,
+        "root": "A",
+        "routers": ["A", "B", "C", "D", "E"],
+        "links": {"AB": 10, "AC": 5, "CB": 3, "BD": 1, "CD": 9, "DE": 4, "CE": 2},
+        "kind": "point-to-point",
+        "symmetric": true,
+        "cost": "configured",
+        "target": "AC",
+        "endpoints": {
+          "A": {
+            "rid": "10.9.0.1",
+            "ip": "10.9.10.1/30",
+            "area": 0,
+            "helloS": 10,
+            "deadS": 40,
+            "authProfile": "off",
+            "externalCapability": true,
+            "mtuB": 1500,
+            "interface": "ac"
+          },
+          "C": {
+            "rid": "10.9.0.3",
+            "ip": "10.9.10.2/30",
+            "area": 1,
+            "helloS": 10,
+            "deadS": 40,
+            "authProfile": "off",
+            "externalCapability": true,
+            "mtuB": 1500,
+            "interface": "ca"
+          }
+        },
+        "otherPairs": "Full",
+        "mtuOverride": false,
+        "requestsAtExchangeDone": 1
+      },
+      "tables": {
+        "lsdbByRouter": [{"A": 1, "B": 1, "C": 1, "D": 1, "E": 1}, {"A": 2, "B": 2, "C": 2, "D": 2, "E": 2}],
+        "ecmpLimit": 2,
+        "tieBreak": "alphabetical router ID label",
+        "neighborScan": "alphabetical router ID label",
+        "failure": "CB"
+      },
+      "clock": {
+        "neighborAfterEdit": {"helloS": [1, 11], "ddS": 12, "exchangeDoneS": 13, "requestsSatisfiedS": 14, "endS": 14},
+        "syncS": [15, 22],
+        "removeS": 20,
+        "endS": 22
+      },
+      "checkpoints": "2-Way denotes bidirectional recognition, including an immediate move to ExStart. Only changed tentative labels appear. Each changed label is a cost followed by all currently equal predecessors.",
+      "prediction": "Use a complete set of shortest paths to D and the four non-root costs at each phase. A path string lists consecutive router labels."
+    },
+    "pair": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "M",
+      "allowedActions": ["test-pair", "repair-pair"],
+      "topology": {
+        "kind": "broadcast",
+        "editable": "N",
+        "target": ["M", "N"],
+        "M": {
+          "rid": "10.9.0.9",
+          "ip": "10.9.1.9/24",
+          "area": 1,
+          "helloS": 10,
+          "deadS": 40,
+          "authProfile": "off",
+          "externalCapability": true,
+          "mtuB": 1500,
+          "interface": "lan",
+          "priority": 1
+        },
+        "N": {
+          "rid": "10.9.0.2",
+          "ip": "10.9.1.2/24",
+          "area": 1,
+          "helloS": 10,
+          "deadS": 40,
+          "authProfile": "off",
+          "externalCapability": true,
+          "mtuB": 1500,
+          "interface": "lan",
+          "priority": 1
+        },
+        "dr": "M",
+        "bdr": "Y",
+        "otherMembers": {"X": "10.9.1.7/24", "Y": "10.9.1.8/24"},
+        "mtuOverride": false,
+        "requestsAtExchangeDone": 1
+      },
+      "tables": {"helloListsObserver": true, "ddLeader": "M", "authProfileValues": ["off", "enabled"], "vendorDefaults": "xe"},
+      "clock": {"helloS": [1, 11], "ddS": 12, "exchangeDoneS": 13, "requestsSatisfiedS": 14, "endS": 14},
+      "limits": "Existing roles on a separate LAN. Only non-secret authentication status is modeled. A replacement is scoped to this exercise. Checkpoints track M unless the peer is named."
+    },
+    "router-id": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "M",
+      "allowedActions": ["select-id"],
+      "topology": {"device": "M", "when": "process initialization", "addressFamily": "ipv4"},
+      "tables": {"vendorProfile": "rid", "selection": "manual, then highest loopback, then highest active numbered interface"}
+    },
+    "cost": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "M",
+      "allowedActions": ["compare-costs"],
+      "topology": {"kind": "point-to-point", "symmetric": true, "mbps": {"Gi1": 1000, "Te1": 10000}, "manualCost": null},
+      "tables": {
+        "vendorProfile": "xe",
+        "referenceMbpsDefault": 100,
+        "referenceMbpsConfigured": 100000,
+        "minimum": 1,
+        "unit": "decimal Mb/s"
+      }
+    },
+    "council": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "R1",
+      "allowedActions": ["predict-roles", "inspect", "validate"],
+      "topology": {
+        "kind": "broadcast",
+        "area": 0,
+        "subnet": "10.10.0.0/24",
+        "interface": "council",
+        "addresses": {"R1": "10.10.0.1", "R2": "10.10.0.2", "R3": "10.10.0.3", "Dora": "10.10.0.4", "Bruno": "10.10.0.5"},
+        "rids": {"R1": "1.1.1.1", "R2": "2.2.2.2", "R3": "3.3.3.3", "Dora": "9.9.9.9", "Bruno": "1.1.1.9"},
+        "priority": {"R1": 1, "R2": 1, "R3": 1, "Dora": 0, "Bruno": 200}
+      },
+      "tables": {
+        "helloS": 10,
+        "deadS": 40,
+        "waitS": 40,
+        "incumbents": null,
+        "declarations": "none before the first election, then both incumbents self-declare until expiry",
+        "vendorDefaults": "xe"
+      },
+      "clock": {
+        "bidirectionalS": 10,
+        "waitExpiredS": 40,
+        "settledS": 42,
+        "joinedS": 50,
+        "joinedBidirectionalS": 60,
+        "joinedSettledS": 62,
+        "lastHelloS": {"R3": 70, "R2": 120},
+        "failsS": {"R3": 71, "R2": 121},
+        "promotionDelayS": 2,
+        "endS": 162
+      },
+      "limits": "Shared settled candidate view. All surviving members exchange periodic Hellos. Resolve declarations before comparing priority, then numeric router ID. Times include authored propagation and synchronization delays."
+    },
+    "area": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "Abraham",
+      "allowedActions": ["place-routes", "validate"],
+      "topology": {
+        "backbone": 0,
+        "area": 1,
+        "abr": "Abraham",
+        "abrID": "10.0.0.1",
+        "localBroadcast": "10.20.1.0/24",
+        "drAndFullNeighbors": true,
+        "remoteAsbrArea": 0,
+        "adjacentArea": 0,
+        "nssaInternalAsbr": "Nessa",
+        "nssaAsbrID": "10.0.0.4"
+      },
+      "tables": {
+        "inventory": {
+          "local-router": {"type": 1, "origin": "local routers", "scope": "area"},
+          "local-lan": {"type": 2, "origin": "local DR", "scope": "area"},
+          "remote-network": {"type": 3, "prefix": "10.30.1.0/24", "origin": "Abraham", "scope": "area"},
+          "remote-asbr": {"type": 4, "rid": "10.0.0.6", "origin": "Abraham", "scope": "area"},
+          "outside-route": {"type": 5, "prefix": "198.51.100.0/24", "origin": "10.0.0.6", "scope": "type-5-capable areas"},
+          "stub-exit": {"type": 3, "prefix": "0.0.0.0/0", "origin": "Abraham", "scope": "area"},
+          "nssa-route": {
+            "type": 7,
+            "prefix": "203.0.113.0/24",
+            "origin": "Nessa",
+            "scope": "NSSA only",
+            "forwardingAddress": "10.20.1.4",
+            "metricType": 2,
+            "metric": 30,
+            "tag": 72
+          },
+          "nssa-exit": {
+            "type": 7,
+            "prefix": "0.0.0.0/0",
+            "origin": "Abraham",
+            "pBit": false,
+            "forwardingAddress": "0.0.0.0",
+            "scope": "NSSA only"
+          }
+        },
+        "normalDefault": false,
+        "stubExit": "ABR type 3",
+        "nssaSummaries": true,
+        "nssaExit": "configured ABR type 7",
+        "competingTranslations": [],
+        "configuredAlwaysTranslators": [],
+        "nssaCandidates": ["Abraham"],
+        "otherLocalExternals": []
+      },
+      "clock": {"localS": 0, "boundaryS": 1, "exportS": 2, "endS": 3},
+      "limits": "Place route cards in the local map. Each card is a distinct kind of information, even if two cards share a type. Check the external crossing separately. Only the selected area counts toward O10."
+    },
+    "external": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "Council",
+      "allowedActions": ["compare-exits"],
+      "topology": {"area": 0, "asbrIDs": {"East": "10.0.0.6", "West": "10.0.0.7"}, "route": "198.51.100.0/24"},
+      "tables": {
+        "type": 5,
+        "forwardingAddress": "0.0.0.0",
+        "reachable": true,
+        "equalASBRPreference": true,
+        "internalOrInterAreaCompetitors": [],
+        "defaultSeedProfile": "seed",
+        "otherSeedOverrides": [],
+        "order": "same metric type per comparison"
+      },
+      "clock": {"seedS": 0, "compareS": 1},
+      "limits": "Compare advertised metrics and the selected external metric. Internal distance breaks equal E2 costs within this profile."
+    },
+    "range": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "protocol": "OSPFv2",
+      "ipProtocol": 89,
+      "observer": "Abraham",
+      "allowedActions": ["summarize"],
+      "topology": {
+        "role": "ABR",
+        "fromArea": 1,
+        "towardArea": 0,
+        "abrID": "10.0.0.1",
+        "backbone": "Backbone",
+        "probeDestinations": ["10.20.1.7", "10.20.240.7", "10.20.2.7", "10.21.0.7"]
+      },
+      "tables": {
+        "components": {"10.20.1.0/24": {"cost": 4, "via": "Orchard"}, "10.20.240.0/24": {"cost": 9, "via": "Tower"}},
+        "intraArea": true,
+        "defaultRoute": {"0.0.0.0/0": "Backbone"},
+        "existingRange": null,
+        "upstreamBefore": {"10.20.1.0/24": "Abraham", "10.20.240.0/24": "Abraham"},
+        "automaticDiscardProfile": "null",
+        "metricOverride": null,
+        "requiredRange": "10.20.0.0/16"
+      },
+      "clock": {"commitS": 0, "settledS": 1, "probeS": [2, 3, 4, 5], "endS": 5},
+      "limits": "Route lookups only. The exercise asks for the displayed area 1 range. A gap can revisit Abraham via the backbone only if the internal discard is disabled. Stop the loop demonstration at the second visit."
+    }
+  },
+  "cases": [
+    {
+      "id": "NW09.spf.both",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "positive",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {
+        "segment": 1,
+        "freshO09": false,
+        "accord": null,
+        "ac": "Down",
+        "lastHello": "area-mismatch",
+        "editable": "C.area",
+        "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"]
+      },
+      "action": {
+        "type": "repair-and-predict",
+        "edit": {"C.area": 0},
+        "before": {"costs": {"C": 5, "E": 7, "B": 8, "D": 9}, "pathsToD": ["ACBD"]},
+        "after": {"costs": {"C": 5, "E": 7, "B": 10, "D": 11}, "pathsToD": ["ACED", "ABD"]}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "hello.rejected", "receiver": "A", "reason": "area-mismatch", "local": 0, "received": 1},
+          {"atS": 0, "type": "setting.changed", "field": "C.area", "value": 0},
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 15, "type": "lsdb.synchronized", "revision": 1, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 15, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 15, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"B": [8, "C"], "D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 15, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 15, "type": "spf.settle", "router": "B", "cost": 8, "changed": {"D": [9, "B"]}},
+          {"atS": 15, "type": "spf.settle", "router": "D", "cost": 9, "changed": {}},
+          {
+            "atS": 15,
+            "type": "spf.installed",
+            "revision": 1,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 8, "D": 9},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["C"], "D": ["B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["ACB"], "D": ["ACBD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["C"], "D": ["C"]}
+          },
+          {"atS": 20, "type": "link.down", "link": "CB", "directions": ["CB", "BC"]},
+          {"atS": 20, "type": "observation.stale", "revision": 1},
+          {"atS": 22, "type": "lsdb.synchronized", "revision": 2, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 22, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 22, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 22, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 22, "type": "spf.settle", "router": "B", "cost": 10, "changed": {"D": [11, "E", "B"]}},
+          {"atS": 22, "type": "spf.settle", "router": "D", "cost": 11, "changed": {}},
+          {
+            "atS": 22,
+            "type": "spf.installed",
+            "revision": 2,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["A"], "D": ["E", "B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["AB"], "D": ["ACED", "ABD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]}
+          },
+          {"atS": 22, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "ac": "Full",
+          "cArea": 0,
+          "activeLinks": ["AB", "AC", "BD", "CD", "DE", "CE"],
+          "lsdbRevision": 2,
+          "staleRevisions": [1],
+          "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+          "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]},
+          "retry": null,
+          "freshO09": true,
+          "accord": null,
+          "offerEW_B1": true,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW09.spf.reversed"}]
+      }
+    },
+    {
+      "id": "NW09.spf.reversed",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "equivalent",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {
+        "segment": 1,
+        "freshO09": false,
+        "accord": null,
+        "ac": "Down",
+        "lastHello": "area-mismatch",
+        "editable": "C.area",
+        "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"]
+      },
+      "action": {
+        "type": "repair-and-predict",
+        "edit": {"C.area": 0},
+        "before": {"costs": {"C": 5, "E": 7, "B": 8, "D": 9}, "pathsToD": ["ACBD"]},
+        "after": {"costs": {"C": 5, "E": 7, "B": 10, "D": 11}, "pathsToD": ["ABD", "ACED"]}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "hello.rejected", "receiver": "A", "reason": "area-mismatch", "local": 0, "received": 1},
+          {"atS": 0, "type": "setting.changed", "field": "C.area", "value": 0},
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 15, "type": "lsdb.synchronized", "revision": 1, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 15, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 15, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"B": [8, "C"], "D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 15, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 15, "type": "spf.settle", "router": "B", "cost": 8, "changed": {"D": [9, "B"]}},
+          {"atS": 15, "type": "spf.settle", "router": "D", "cost": 9, "changed": {}},
+          {
+            "atS": 15,
+            "type": "spf.installed",
+            "revision": 1,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 8, "D": 9},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["C"], "D": ["B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["ACB"], "D": ["ACBD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["C"], "D": ["C"]}
+          },
+          {"atS": 20, "type": "link.down", "link": "CB", "directions": ["CB", "BC"]},
+          {"atS": 20, "type": "observation.stale", "revision": 1},
+          {"atS": 22, "type": "lsdb.synchronized", "revision": 2, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 22, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 22, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 22, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 22, "type": "spf.settle", "router": "B", "cost": 10, "changed": {"D": [11, "E", "B"]}},
+          {"atS": 22, "type": "spf.settle", "router": "D", "cost": 11, "changed": {}},
+          {
+            "atS": 22,
+            "type": "spf.installed",
+            "revision": 2,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["A"], "D": ["E", "B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["AB"], "D": ["ACED", "ABD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]}
+          },
+          {"atS": 22, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "ac": "Full",
+          "cArea": 0,
+          "activeLinks": ["AB", "AC", "BD", "CD", "DE", "CE"],
+          "lsdbRevision": 2,
+          "staleRevisions": [1],
+          "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+          "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]},
+          "retry": null,
+          "freshO09": true,
+          "accord": null,
+          "offerEW_B1": true,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW09.spf.both"}]
+      }
+    },
+    {
+      "id": "NW09.spf.one",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "boundary",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {
+        "segment": 1,
+        "freshO09": false,
+        "accord": null,
+        "ac": "Down",
+        "lastHello": "area-mismatch",
+        "editable": "C.area",
+        "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"]
+      },
+      "action": {
+        "type": "repair-and-predict",
+        "edit": {"C.area": 0},
+        "before": {"costs": {"C": 5, "E": 7, "B": 8, "D": 9}, "pathsToD": ["ACBD"]},
+        "after": {"costs": {"C": 5, "E": 7, "B": 10, "D": 11}, "pathsToD": ["ABD"]}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "hello.rejected", "receiver": "A", "reason": "area-mismatch", "local": 0, "received": 1},
+          {"atS": 0, "type": "setting.changed", "field": "C.area", "value": 0},
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 15, "type": "lsdb.synchronized", "revision": 1, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 15, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 15, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"B": [8, "C"], "D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 15, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 15, "type": "spf.settle", "router": "B", "cost": 8, "changed": {"D": [9, "B"]}},
+          {"atS": 15, "type": "spf.settle", "router": "D", "cost": 9, "changed": {}},
+          {
+            "atS": 15,
+            "type": "spf.installed",
+            "revision": 1,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 8, "D": 9},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["C"], "D": ["B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["ACB"], "D": ["ACBD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["C"], "D": ["C"]}
+          },
+          {"atS": 20, "type": "link.down", "link": "CB", "directions": ["CB", "BC"]},
+          {"atS": 20, "type": "observation.stale", "revision": 1},
+          {"atS": 22, "type": "lsdb.synchronized", "revision": 2, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 22, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 22, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 22, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 22, "type": "spf.settle", "router": "B", "cost": 10, "changed": {"D": [11, "E", "B"]}},
+          {"atS": 22, "type": "spf.settle", "router": "D", "cost": 11, "changed": {}},
+          {
+            "atS": 22,
+            "type": "spf.installed",
+            "revision": 2,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["A"], "D": ["E", "B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["AB"], "D": ["ACED", "ABD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]}
+          },
+          {"atS": 22, "type": "prediction.checked", "match": false, "reason": "incomplete-equal-paths"}
+        ],
+        "residual": {
+          "ac": "Full",
+          "cArea": 0,
+          "activeLinks": ["AB", "AC", "BD", "CD", "DE", "CE"],
+          "lsdbRevision": 2,
+          "staleRevisions": [1],
+          "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+          "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]},
+          "retry": "restore-lab",
+          "freshO09": false,
+          "accord": null,
+          "offerEW_B1": false,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "incomplete-equal-paths"
+      }
+    },
+    {
+      "id": "NW09.spf.stale",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "negative",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {
+        "segment": 1,
+        "freshO09": false,
+        "accord": null,
+        "ac": "Down",
+        "lastHello": "area-mismatch",
+        "editable": "C.area",
+        "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"]
+      },
+      "action": {
+        "type": "repair-and-predict",
+        "edit": {"C.area": 0},
+        "before": {"costs": {"C": 5, "E": 7, "B": 8, "D": 9}, "pathsToD": ["ACBD"]},
+        "after": {"costs": {"C": 5, "E": 7, "B": 10, "D": 9}, "pathsToD": ["ACBD"]}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "hello.rejected", "receiver": "A", "reason": "area-mismatch", "local": 0, "received": 1},
+          {"atS": 0, "type": "setting.changed", "field": "C.area", "value": 0},
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 15, "type": "lsdb.synchronized", "revision": 1, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 15, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 15, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"B": [8, "C"], "D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 15, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 15, "type": "spf.settle", "router": "B", "cost": 8, "changed": {"D": [9, "B"]}},
+          {"atS": 15, "type": "spf.settle", "router": "D", "cost": 9, "changed": {}},
+          {
+            "atS": 15,
+            "type": "spf.installed",
+            "revision": 1,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 8, "D": 9},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["C"], "D": ["B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["ACB"], "D": ["ACBD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["C"], "D": ["C"]}
+          },
+          {"atS": 20, "type": "link.down", "link": "CB", "directions": ["CB", "BC"]},
+          {"atS": 20, "type": "observation.stale", "revision": 1},
+          {"atS": 22, "type": "lsdb.synchronized", "revision": 2, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 22, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 22, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 22, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 22, "type": "spf.settle", "router": "B", "cost": 10, "changed": {"D": [11, "E", "B"]}},
+          {"atS": 22, "type": "spf.settle", "router": "D", "cost": 11, "changed": {}},
+          {
+            "atS": 22,
+            "type": "spf.installed",
+            "revision": 2,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["A"], "D": ["E", "B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["AB"], "D": ["ACED", "ABD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]}
+          },
+          {"atS": 22, "type": "prediction.checked", "match": false, "reason": "path-uses-failed-CB"}
+        ],
+        "residual": {
+          "ac": "Full",
+          "cArea": 0,
+          "activeLinks": ["AB", "AC", "BD", "CD", "DE", "CE"],
+          "lsdbRevision": 2,
+          "staleRevisions": [1],
+          "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+          "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]},
+          "retry": "restore-lab",
+          "freshO09": false,
+          "accord": null,
+          "offerEW_B1": false,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "path-uses-failed-CB"
+      }
+    },
+    {
+      "id": "NW09.spf.direct",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "negative",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {
+        "segment": 1,
+        "freshO09": false,
+        "accord": null,
+        "ac": "Down",
+        "lastHello": "area-mismatch",
+        "editable": "C.area",
+        "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"]
+      },
+      "action": {
+        "type": "repair-and-predict",
+        "edit": {"C.area": 0},
+        "before": {"costs": {"C": 5, "E": 7, "B": 8, "D": 14}, "pathsToD": ["ACD"]},
+        "after": {"costs": {"C": 5, "E": 7, "B": 10, "D": 11}, "pathsToD": ["ACED", "ABD"]}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "hello.rejected", "receiver": "A", "reason": "area-mismatch", "local": 0, "received": 1},
+          {"atS": 0, "type": "setting.changed", "field": "C.area", "value": 0},
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 15, "type": "lsdb.synchronized", "revision": 1, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 15, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 15, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"B": [8, "C"], "D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 15, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 15, "type": "spf.settle", "router": "B", "cost": 8, "changed": {"D": [9, "B"]}},
+          {"atS": 15, "type": "spf.settle", "router": "D", "cost": 9, "changed": {}},
+          {
+            "atS": 15,
+            "type": "spf.installed",
+            "revision": 1,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 8, "D": 9},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["C"], "D": ["B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["ACB"], "D": ["ACBD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["C"], "D": ["C"]}
+          },
+          {"atS": 20, "type": "link.down", "link": "CB", "directions": ["CB", "BC"]},
+          {"atS": 20, "type": "observation.stale", "revision": 1},
+          {"atS": 22, "type": "lsdb.synchronized", "revision": 2, "routers": ["A", "B", "C", "D", "E"]},
+          {"atS": 22, "type": "spf.settle", "router": "A", "cost": 0, "changed": {"B": [10, "A"], "C": [5, "A"]}},
+          {"atS": 22, "type": "spf.settle", "router": "C", "cost": 5, "changed": {"D": [14, "C"], "E": [7, "C"]}},
+          {"atS": 22, "type": "spf.settle", "router": "E", "cost": 7, "changed": {"D": [11, "E"]}},
+          {"atS": 22, "type": "spf.settle", "router": "B", "cost": 10, "changed": {"D": [11, "E", "B"]}},
+          {"atS": 22, "type": "spf.settle", "router": "D", "cost": 11, "changed": {}},
+          {
+            "atS": 22,
+            "type": "spf.installed",
+            "revision": 2,
+            "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+            "predecessors": {"A": [], "C": ["A"], "E": ["C"], "B": ["A"], "D": ["E", "B"]},
+            "paths": {"A": ["A"], "C": ["AC"], "E": ["ACE"], "B": ["AB"], "D": ["ACED", "ABD"]},
+            "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]}
+          },
+          {"atS": 22, "type": "prediction.checked", "match": false, "reason": "nonminimum-before"}
+        ],
+        "residual": {
+          "ac": "Full",
+          "cArea": 0,
+          "activeLinks": ["AB", "AC", "BD", "CD", "DE", "CE"],
+          "lsdbRevision": 2,
+          "staleRevisions": [1],
+          "costs": {"A": 0, "C": 5, "E": 7, "B": 10, "D": 11},
+          "firstHops": {"A": [], "C": ["C"], "E": ["C"], "B": ["B"], "D": ["C", "B"]},
+          "retry": "restore-lab",
+          "freshO09": false,
+          "accord": null,
+          "offerEW_B1": false,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "nonminimum-before"
+      }
+    },
+    {
+      "id": "NW09.adjacency.wrong-area",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "negative",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {
+        "segment": 1,
+        "freshO09": false,
+        "accord": null,
+        "ac": "Down",
+        "lastHello": "area-mismatch",
+        "editable": "C.area",
+        "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"]
+      },
+      "action": {
+        "type": "repair-and-predict",
+        "edit": {"C.area": 2},
+        "before": {"costs": {"C": 5, "E": 7, "B": 8, "D": 9}, "pathsToD": ["ACBD"]},
+        "after": {"costs": {"C": 5, "E": 7, "B": 10, "D": 11}, "pathsToD": ["ACED", "ABD"]}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "hello.rejected", "receiver": "A", "reason": "area-mismatch", "local": 0, "received": 1},
+          {"atS": 0, "type": "setting.changed", "field": "C.area", "value": 2},
+          {"atS": 1, "type": "hello.rejected", "receiver": "A", "reason": "area-mismatch", "local": 0, "received": 2},
+          {"atS": 1, "type": "spf.blocked", "reason": "required-pair-down"}
+        ],
+        "residual": {
+          "ac": "Down",
+          "cArea": 2,
+          "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"],
+          "lsdbRevision": null,
+          "freshO09": false,
+          "accord": null,
+          "offerEW_B1": false,
+          "retry": "repair-C.area",
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "area-mismatch"
+      }
+    },
+    {
+      "id": "NW09.adjacency.look",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "boundary",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {
+        "segment": 1,
+        "freshO09": false,
+        "accord": null,
+        "ac": "Down",
+        "lastHello": "area-mismatch",
+        "editable": "C.area",
+        "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"]
+      },
+      "action": {"type": "inspect", "command": "show ip ospf interface"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "atS": 0,
+            "type": "card.read",
+            "observer": "A",
+            "family": "ipv4",
+            "vrf": "default",
+            "command": "show ip ospf interface",
+            "rows": [
+              {
+                "interface": "ac",
+                "kind": "point-to-point",
+                "ip": "10.9.10.1/30",
+                "area": 0,
+                "neighborCount": 0,
+                "cost": 5,
+                "helloS": 10,
+                "deadS": 40
+              }
+            ]
+          }
+        ],
+        "residual": {
+          "ac": "Down",
+          "cArea": 1,
+          "activeLinks": ["AB", "CB", "BD", "CD", "DE", "CE"],
+          "lsdbRevision": null,
+          "freshO09": false,
+          "accord": null,
+          "offerEW_B1": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      },
+      "evidence": {
+        "cards": [
+          {
+            "observer": "A",
+            "family": "ipv4",
+            "vrf": "default",
+            "atS": 0,
+            "command": "show ip ospf interface",
+            "rows": [
+              {
+                "interface": "ac",
+                "kind": "point-to-point",
+                "ip": "10.9.10.1/30",
+                "area": 0,
+                "neighborCount": 0,
+                "cost": 5,
+                "helloS": 10,
+                "deadS": 40
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW09.invalid.endpoint",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "authoring-error",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {"scenario": "replace-input", "extraLink": {"CZ": 1}},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "unknown-endpoint"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "unknown-endpoint"
+      }
+    },
+    {
+      "id": "NW09.invalid.zero",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "authoring-error",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {"scenario": "replace-input", "linkCosts": {"AB": 10, "AC": 5, "CB": 3, "BD": 1, "CD": 0, "DE": 4, "CE": 2}},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "nonpositive-cost"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "nonpositive-cost"
+      }
+    },
+    {
+      "id": "NW09.invalid.split",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "authoring-error",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {"scenario": "replace-input", "phase": 2, "lsdbVersions": {"A": 2, "B": 2, "C": 2, "D": 2, "E": 1}},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "inconsistent-lsdb"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "inconsistent-lsdb"
+      }
+    },
+    {
+      "id": "NW09.invalid.pair",
+      "model": "NW09",
+      "version": 1,
+      "profile": "web",
+      "scope": "core",
+      "variant": "web",
+      "kind": "authoring-error",
+      "sources": ["neighbors", "spf", "proof"],
+      "initial": {"scenario": "replace-input", "target": null},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "undefined-adjacency-target"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "undefined-adjacency-target"
+      }
+    },
+    {
+      "id": "NW09.pair.area",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.area": 2}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "area-mismatch"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "packet.rejected", "receiver": "M", "packet": "Hello", "gate": "receive", "reason": "area-mismatch"},
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Down", "reason": "area-mismatch"}
+        ],
+        "residual": {
+          "localView": "Down",
+          "peerView": "Down",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.subnet",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.ip": "10.9.2.2/24"}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "source-off-subnet"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {
+            "atS": 1,
+            "type": "packet.rejected",
+            "receiver": "M",
+            "packet": "Hello",
+            "gate": "receive",
+            "reason": "source-off-subnet"
+          },
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Down", "reason": "source-off-subnet"}
+        ],
+        "residual": {
+          "localView": "Down",
+          "peerView": "Down",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.mask",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.ip": "10.9.1.2/25"}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "mask-mismatch"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "packet.rejected", "receiver": "M", "packet": "Hello", "gate": "hello", "reason": "mask-mismatch"},
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Down", "reason": "mask-mismatch"}
+        ],
+        "residual": {
+          "localView": "Down",
+          "peerView": "Down",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.hello",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.helloS": 5}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "hello-interval-mismatch"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {
+            "atS": 1,
+            "type": "packet.rejected",
+            "receiver": "M",
+            "packet": "Hello",
+            "gate": "hello",
+            "reason": "hello-interval-mismatch"
+          },
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Down", "reason": "hello-interval-mismatch"}
+        ],
+        "residual": {
+          "localView": "Down",
+          "peerView": "Down",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.dead",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.deadS": 45}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "dead-interval-mismatch"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {
+            "atS": 1,
+            "type": "packet.rejected",
+            "receiver": "M",
+            "packet": "Hello",
+            "gate": "hello",
+            "reason": "dead-interval-mismatch"
+          },
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Down", "reason": "dead-interval-mismatch"}
+        ],
+        "residual": {
+          "localView": "Down",
+          "peerView": "Down",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.authentication",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.authProfile": "enabled"}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "authentication-mismatch"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {
+            "atS": 1,
+            "type": "packet.rejected",
+            "receiver": "M",
+            "packet": "Hello",
+            "gate": "receive",
+            "reason": "authentication-mismatch"
+          },
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Down", "reason": "authentication-mismatch"}
+        ],
+        "residual": {
+          "localView": "Down",
+          "peerView": "Down",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.stub",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.externalCapability": false}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "external-capability-mismatch"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {
+            "atS": 1,
+            "type": "packet.rejected",
+            "receiver": "M",
+            "packet": "Hello",
+            "gate": "hello",
+            "reason": "external-capability-mismatch"
+          },
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Down", "reason": "external-capability-mismatch"}
+        ],
+        "residual": {
+          "localView": "Down",
+          "peerView": "Down",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.large-peer",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "boundary",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.mtuB": 9000}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "ExStart", "reason": "dd-mtu-too-large"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "peer.checkpoint", "peer": "N", "state": "Exchange"},
+          {
+            "atS": 12,
+            "type": "packet.rejected",
+            "receiver": "M",
+            "packet": "DD",
+            "gate": "dd",
+            "reason": "dd-mtu-too-large",
+            "advertisedB": 9000,
+            "acceptedB": 1500
+          },
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "ExStart", "reason": "dd-mtu-too-large"}
+        ],
+        "residual": {
+          "localView": "ExStart",
+          "peerView": "Exchange",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.large-leader",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "negative",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"M.mtuB": 9000}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Down", "reason": "hello-mtu-mismatch"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {
+            "atS": 12,
+            "type": "packet.rejected",
+            "receiver": "N",
+            "packet": "DD",
+            "gate": "dd",
+            "reason": "dd-mtu-too-large",
+            "advertisedB": 9000,
+            "acceptedB": 1500
+          },
+          {"atS": 14, "type": "prediction.checked", "match": false, "actual": "ExStart", "reason": "dd-mtu-too-large"}
+        ],
+        "residual": {
+          "localView": "ExStart",
+          "peerView": "ExStart",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "incorrect-adjacency-prediction"
+      }
+    },
+    {
+      "id": "NW09.pair.one-way",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "boundary",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {}, "dr": "M", "helloListsObserver": false, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Init", "reason": "observer-missing"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "hello.one-way", "missing": "M"},
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Init", "reason": "observer-missing"}
+        ],
+        "residual": {
+          "localView": "Init",
+          "peerView": "unobserved",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.others",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "boundary",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {}, "dr": "X", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "2-Way", "reason": "neither-dr-nor-bdr"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "adjacency.skipped", "reason": "neither-dr-nor-bdr"},
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "2-Way", "reason": "neither-dr-nor-bdr"}
+        ],
+        "residual": {
+          "localView": "2-Way",
+          "peerView": "2-Way",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.pair.others-wrong",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "negative",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {}, "dr": "X", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Full", "reason": null},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "adjacency.skipped", "reason": "neither-dr-nor-bdr"},
+          {"atS": 14, "type": "prediction.checked", "match": false, "actual": "2-Way", "reason": "neither-dr-nor-bdr"}
+        ],
+        "residual": {
+          "localView": "2-Way",
+          "peerView": "2-Way",
+          "pairSynchronized": false,
+          "freshO09": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "incorrect-adjacency-prediction"
+      }
+    },
+    {
+      "id": "NW09.pair.match",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Full", "reason": null},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 14, "type": "lsdb.synchronized", "revision": 1, "routers": ["M", "N"]},
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Full", "reason": null}
+        ],
+        "residual": {
+          "localView": "Full",
+          "peerView": "Full",
+          "pairSynchronized": true,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW09.pair.same-jumbo"}]
+      }
+    },
+    {
+      "id": "NW09.pair.same-jumbo",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "equivalent",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {"replace": {"N.mtuB": 9000, "M.mtuB": 9000}, "dr": "M", "helloListsObserver": true, "start": "Down"},
+      "action": {"type": "test-pair", "predictLocal": "Full", "reason": null},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 14, "type": "lsdb.synchronized", "revision": 1, "routers": ["M", "N"]},
+          {"atS": 14, "type": "prediction.checked", "match": true, "actual": "Full", "reason": null}
+        ],
+        "residual": {
+          "localView": "Full",
+          "peerView": "Full",
+          "pairSynchronized": true,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW09.pair.match"}]
+      }
+    },
+    {
+      "id": "NW09.pair.repair-mtu",
+      "model": "NW09",
+      "version": 1,
+      "profile": "pair",
+      "scope": "station",
+      "variant": "broadcast-checks",
+      "kind": "positive",
+      "sources": ["neighbors", "election", "xe"],
+      "initial": {
+        "replace": {"N.mtuB": 9000},
+        "dr": "M",
+        "helloListsObserver": true,
+        "start": "ExStart",
+        "peer": "Exchange",
+        "lastDrop": "dd-mtu-too-large"
+      },
+      "action": {"type": "repair-pair", "edit": {"N.mtuB": 1500}, "restartPair": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "setting.changed", "field": "N.mtuB", "value": 1500},
+          {"atS": 0, "type": "neighbor.checkpoint", "state": "Down"},
+          {"atS": 1, "type": "neighbor.checkpoint", "state": "Init"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "2-Way"},
+          {"atS": 11, "type": "neighbor.checkpoint", "state": "ExStart"},
+          {"atS": 12, "type": "neighbor.checkpoint", "state": "Exchange"},
+          {"atS": 13, "type": "neighbor.checkpoint", "state": "Loading"},
+          {"atS": 14, "type": "neighbor.checkpoint", "state": "Full"},
+          {"atS": 14, "type": "lsdb.synchronized", "revision": 1, "routers": ["M", "N"]}
+        ],
+        "residual": {
+          "localView": "Full",
+          "peerView": "Full",
+          "pairSynchronized": true,
+          "peerMtuB": 1500,
+          "freshO09": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.id.manual",
+      "model": "NW09",
+      "version": 1,
+      "profile": "router-id",
+      "scope": "station",
+      "variant": "router-id",
+      "kind": "positive",
+      "sources": ["rid"],
+      "initial": {
+        "manual": "10.0.0.1",
+        "activeLoopbacks": ["10.9.0.3", "10.9.0.15"],
+        "activeInterfaces": ["198.51.100.9", "198.51.100.11"],
+        "inactiveInterfaces": ["203.0.113.254"]
+      },
+      "action": {"type": "select-id", "rid": "10.0.0.1"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "router-id.selected", "rid": "10.0.0.1", "source": "manual"},
+          {"atS": 0, "type": "prediction.checked", "match": true}
+        ],
+        "residual": {"rid": "10.0.0.1", "freshO09": false, "retry": false, "saveChanged": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.id.loopback",
+      "model": "NW09",
+      "version": 1,
+      "profile": "router-id",
+      "scope": "station",
+      "variant": "router-id",
+      "kind": "positive",
+      "sources": ["rid"],
+      "initial": {
+        "manual": null,
+        "activeLoopbacks": ["10.9.0.3", "10.9.0.15"],
+        "activeInterfaces": ["198.51.100.9", "198.51.100.11"],
+        "inactiveInterfaces": ["203.0.113.254"]
+      },
+      "action": {"type": "select-id", "rid": "10.9.0.15"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "router-id.selected", "rid": "10.9.0.15", "source": "loopback"},
+          {"atS": 0, "type": "prediction.checked", "match": true}
+        ],
+        "residual": {"rid": "10.9.0.15", "freshO09": false, "retry": false, "saveChanged": false},
+        "alternatives": [{"case": "NW09.id.reverse"}]
+      }
+    },
+    {
+      "id": "NW09.id.reverse",
+      "model": "NW09",
+      "version": 1,
+      "profile": "router-id",
+      "scope": "station",
+      "variant": "router-id",
+      "kind": "equivalent",
+      "sources": ["rid"],
+      "initial": {
+        "manual": null,
+        "activeLoopbacks": ["10.9.0.15", "10.9.0.3"],
+        "activeInterfaces": ["198.51.100.9", "198.51.100.11"],
+        "inactiveInterfaces": ["203.0.113.254"]
+      },
+      "action": {"type": "select-id", "rid": "10.9.0.15"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "router-id.selected", "rid": "10.9.0.15", "source": "loopback"},
+          {"atS": 0, "type": "prediction.checked", "match": true}
+        ],
+        "residual": {"rid": "10.9.0.15", "freshO09": false, "retry": false, "saveChanged": false},
+        "alternatives": [{"case": "NW09.id.loopback"}]
+      }
+    },
+    {
+      "id": "NW09.id.active",
+      "model": "NW09",
+      "version": 1,
+      "profile": "router-id",
+      "scope": "station",
+      "variant": "router-id",
+      "kind": "boundary",
+      "sources": ["rid"],
+      "initial": {
+        "manual": null,
+        "activeLoopbacks": [],
+        "activeInterfaces": ["198.51.100.9", "198.51.100.11"],
+        "inactiveInterfaces": ["203.0.113.254"]
+      },
+      "action": {"type": "select-id", "rid": "198.51.100.11"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "router-id.selected", "rid": "198.51.100.11", "source": "interface"},
+          {"atS": 0, "type": "prediction.checked", "match": true}
+        ],
+        "residual": {"rid": "198.51.100.11", "freshO09": false, "retry": false, "saveChanged": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW09.id.inactive",
+      "model": "NW09",
+      "version": 1,
+      "profile": "router-id",
+      "scope": "station",
+      "variant": "router-id",
+      "kind": "negative",
+      "sources": ["rid"],
+      "initial": {
+        "manual": null,
+        "activeLoopbacks": [],
+        "activeInterfaces": ["198.51.100.9", "198.51.100.11"],
+        "inactiveInterfaces": ["203.0.113.254"]
+      },
+      "action": {"type": "select-id", "rid": "203.0.113.254"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "router-id.selected", "rid": "198.51.100.11", "source": "interface"},
+          {"atS": 0, "type": "prediction.checked", "match": false}
+        ],
+        "residual": {"rid": "198.51.100.11", "freshO09": false, "retry": true, "saveChanged": false},
+        "alternatives": [],
+        "reason": "wrong-router-id"
+      }
+    },
+    {
+      "id": "NW09.id.largest",
+      "model": "NW09",
+      "version": 1,
+      "profile": "router-id",
+      "scope": "station",
+      "variant": "router-id",
+      "kind": "negative",
+      "sources": ["rid"],
+      "initial": {
+        "manual": null,
+        "activeLoopbacks": ["10.9.0.3", "10.9.0.15"],
+        "activeInterfaces": ["198.51.100.9", "198.51.100.11"],
+        "inactiveInterfaces": ["203.0.113.254"]
+      },
+      "action": {"type": "select-id", "rid": "198.51.100.11"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "router-id.selected", "rid": "10.9.0.15", "source": "loopback"},
+          {"atS": 0, "type": "prediction.checked", "match": false}
+        ],
+        "residual": {"rid": "10.9.0.15", "freshO09": false, "retry": true, "saveChanged": false},
+        "alternatives": [],
+        "reason": "wrong-router-id"
+      }
+    },
+    {
+      "id": "NW09.cost.adjust",
+      "model": "NW09",
+      "version": 1,
+      "profile": "cost",
+      "scope": "station",
+      "variant": "cost",
+      "kind": "positive",
+      "sources": ["xe", "spf"],
+      "initial": {"start": "vendor-default", "setReferenceMbps": 100000},
+      "action": {"type": "compare-costs", "keys": "interface", "before": {"Gi1": 1, "Te1": 1}, "after": {"Gi1": 100, "Te1": 10}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "automatic.costs", "referenceMbps": 100, "costs": {"Gi1": 1, "Te1": 1}},
+          {"atS": 1, "type": "automatic.costs", "referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}},
+          {"atS": 1, "type": "prediction.checked", "match": true}
+        ],
+        "residual": {"referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}, "freshO09": false, "retry": false, "saveChanged": false},
+        "alternatives": [{"case": "NW09.cost.by-speed"}]
+      }
+    },
+    {
+      "id": "NW09.cost.floor",
+      "model": "NW09",
+      "version": 1,
+      "profile": "cost",
+      "scope": "station",
+      "variant": "cost",
+      "kind": "boundary",
+      "sources": ["xe", "spf"],
+      "initial": {"start": "vendor-default", "setReferenceMbps": 100000},
+      "action": {"type": "compare-costs", "keys": "interface", "before": {"Gi1": 0, "Te1": 0}, "after": {"Gi1": 100, "Te1": 10}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "automatic.costs", "referenceMbps": 100, "costs": {"Gi1": 1, "Te1": 1}},
+          {"atS": 1, "type": "automatic.costs", "referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}},
+          {"atS": 1, "type": "prediction.checked", "match": false}
+        ],
+        "residual": {"referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}, "freshO09": false, "retry": true, "saveChanged": false},
+        "alternatives": [],
+        "reason": "cost-must-be-positive"
+      }
+    },
+    {
+      "id": "NW09.cost.stale",
+      "model": "NW09",
+      "version": 1,
+      "profile": "cost",
+      "scope": "station",
+      "variant": "cost",
+      "kind": "negative",
+      "sources": ["xe", "spf"],
+      "initial": {"start": "vendor-default", "setReferenceMbps": 100000},
+      "action": {"type": "compare-costs", "keys": "interface", "before": {"Gi1": 1, "Te1": 1}, "after": {"Gi1": 1, "Te1": 1}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "automatic.costs", "referenceMbps": 100, "costs": {"Gi1": 1, "Te1": 1}},
+          {"atS": 1, "type": "automatic.costs", "referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}},
+          {"atS": 1, "type": "prediction.checked", "match": false}
+        ],
+        "residual": {"referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}, "freshO09": false, "retry": true, "saveChanged": false},
+        "alternatives": [],
+        "reason": "reference-changed"
+      }
+    },
+    {
+      "id": "NW09.cost.by-speed",
+      "model": "NW09",
+      "version": 1,
+      "profile": "cost",
+      "scope": "station",
+      "variant": "cost",
+      "kind": "equivalent",
+      "sources": ["xe", "spf"],
+      "initial": {"start": "vendor-default", "setReferenceMbps": 100000},
+      "action": {"type": "compare-costs", "keys": "Mbps", "before": {"1000": 1, "10000": 1}, "after": {"1000": 100, "10000": 10}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "automatic.costs", "referenceMbps": 100, "costs": {"Gi1": 1, "Te1": 1}},
+          {"atS": 1, "type": "automatic.costs", "referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}},
+          {"atS": 1, "type": "prediction.checked", "match": true}
+        ],
+        "residual": {"referenceMbps": 100000, "costs": {"Gi1": 100, "Te1": 10}, "freshO09": false, "retry": false, "saveChanged": false},
+        "alternatives": [{"case": "NW09.cost.adjust"}]
+      }
+    },
+    {
+      "id": "NW10.election.timeline",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "core",
+      "variant": "council",
+      "kind": "positive",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora"], "joiner": "Bruno", "accord": "Link-State", "proofs": []},
+      "action": {
+        "type": "predict-roles",
+        "by": "name",
+        "atS": [42, 62, 112, 162],
+        "drThenBdr": [["R3", "R2"], ["R3", "R2"], ["R2", "Bruno"], ["Bruno", "R1"]]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "lan.started", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 10, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 40, "type": "wait.expired"},
+          {
+            "atS": 42,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3"],
+            "excluded": ["Dora"],
+            "priorDeclarations": [],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 50, "type": "member.joined", "member": "Bruno", "priority": 200},
+          {"atS": 60, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {
+            "atS": 62,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R3", "R2"],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 70, "type": "hello.last", "sender": "R3"},
+          {"atS": 71, "type": "member.failed", "member": "R3"},
+          {"atS": 110, "type": "inactivity.expired", "member": "R3"},
+          {
+            "atS": 112,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R2"],
+            "dr": "R2",
+            "bdr": "Bruno",
+            "drID": "2.2.2.2",
+            "bdrID": "1.1.1.9"
+          },
+          {"atS": 120, "type": "hello.last", "sender": "R2"},
+          {"atS": 121, "type": "member.failed", "member": "R2"},
+          {"atS": 160, "type": "inactivity.expired", "member": "R2"},
+          {
+            "atS": 162,
+            "type": "election.settled",
+            "eligible": ["R1", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["Bruno"],
+            "dr": "Bruno",
+            "bdr": "R1",
+            "drID": "1.1.1.9",
+            "bdrID": "1.1.1.1"
+          },
+          {"atS": 162, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "dr": "Bruno",
+          "bdr": "R1",
+          "absent": ["R2", "R3"],
+          "electionProven": true,
+          "completeO10": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW10.election.by-id"}]
+      }
+    },
+    {
+      "id": "NW10.election.by-id",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "core",
+      "variant": "council",
+      "kind": "equivalent",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora"], "joiner": "Bruno", "accord": "Link-State", "proofs": []},
+      "action": {
+        "type": "predict-roles",
+        "by": "rid",
+        "atS": [42, 62, 112, 162],
+        "drThenBdr": [["3.3.3.3", "2.2.2.2"], ["3.3.3.3", "2.2.2.2"], ["2.2.2.2", "1.1.1.9"], ["1.1.1.9", "1.1.1.1"]]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "lan.started", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 10, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 40, "type": "wait.expired"},
+          {
+            "atS": 42,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3"],
+            "excluded": ["Dora"],
+            "priorDeclarations": [],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 50, "type": "member.joined", "member": "Bruno", "priority": 200},
+          {"atS": 60, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {
+            "atS": 62,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R3", "R2"],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 70, "type": "hello.last", "sender": "R3"},
+          {"atS": 71, "type": "member.failed", "member": "R3"},
+          {"atS": 110, "type": "inactivity.expired", "member": "R3"},
+          {
+            "atS": 112,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R2"],
+            "dr": "R2",
+            "bdr": "Bruno",
+            "drID": "2.2.2.2",
+            "bdrID": "1.1.1.9"
+          },
+          {"atS": 120, "type": "hello.last", "sender": "R2"},
+          {"atS": 121, "type": "member.failed", "member": "R2"},
+          {"atS": 160, "type": "inactivity.expired", "member": "R2"},
+          {
+            "atS": 162,
+            "type": "election.settled",
+            "eligible": ["R1", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["Bruno"],
+            "dr": "Bruno",
+            "bdr": "R1",
+            "drID": "1.1.1.9",
+            "bdrID": "1.1.1.1"
+          },
+          {"atS": 162, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "dr": "Bruno",
+          "bdr": "R1",
+          "absent": ["R2", "R3"],
+          "electionProven": true,
+          "completeO10": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW10.election.timeline"}]
+      }
+    },
+    {
+      "id": "NW10.election.ineligible",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "core",
+      "variant": "council",
+      "kind": "negative",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora"], "joiner": "Bruno", "accord": "Link-State", "proofs": []},
+      "action": {
+        "type": "predict-roles",
+        "by": "name",
+        "atS": [42, 62, 112, 162],
+        "drThenBdr": [["Dora", "R3"], ["R3", "R2"], ["R2", "Bruno"], ["Bruno", "R1"]]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "lan.started", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 10, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 40, "type": "wait.expired"},
+          {
+            "atS": 42,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3"],
+            "excluded": ["Dora"],
+            "priorDeclarations": [],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 50, "type": "member.joined", "member": "Bruno", "priority": 200},
+          {"atS": 60, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {
+            "atS": 62,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R3", "R2"],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 70, "type": "hello.last", "sender": "R3"},
+          {"atS": 71, "type": "member.failed", "member": "R3"},
+          {"atS": 110, "type": "inactivity.expired", "member": "R3"},
+          {
+            "atS": 112,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R2"],
+            "dr": "R2",
+            "bdr": "Bruno",
+            "drID": "2.2.2.2",
+            "bdrID": "1.1.1.9"
+          },
+          {"atS": 120, "type": "hello.last", "sender": "R2"},
+          {"atS": 121, "type": "member.failed", "member": "R2"},
+          {"atS": 160, "type": "inactivity.expired", "member": "R2"},
+          {
+            "atS": 162,
+            "type": "election.settled",
+            "eligible": ["R1", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["Bruno"],
+            "dr": "Bruno",
+            "bdr": "R1",
+            "drID": "1.1.1.9",
+            "bdrID": "1.1.1.1"
+          },
+          {"atS": 162, "type": "prediction.checked", "match": false, "reason": "priority-zero"}
+        ],
+        "residual": {
+          "dr": "Bruno",
+          "bdr": "R1",
+          "absent": ["R2", "R3"],
+          "electionProven": false,
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "priority-zero"
+      }
+    },
+    {
+      "id": "NW10.election.preemption",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "core",
+      "variant": "council",
+      "kind": "negative",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora"], "joiner": "Bruno", "accord": "Link-State", "proofs": []},
+      "action": {
+        "type": "predict-roles",
+        "by": "name",
+        "atS": [42, 62, 112, 162],
+        "drThenBdr": [["R3", "R2"], ["Bruno", "R3"], ["R2", "Bruno"], ["Bruno", "R1"]]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "lan.started", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 10, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 40, "type": "wait.expired"},
+          {
+            "atS": 42,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3"],
+            "excluded": ["Dora"],
+            "priorDeclarations": [],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 50, "type": "member.joined", "member": "Bruno", "priority": 200},
+          {"atS": 60, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {
+            "atS": 62,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R3", "R2"],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 70, "type": "hello.last", "sender": "R3"},
+          {"atS": 71, "type": "member.failed", "member": "R3"},
+          {"atS": 110, "type": "inactivity.expired", "member": "R3"},
+          {
+            "atS": 112,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R2"],
+            "dr": "R2",
+            "bdr": "Bruno",
+            "drID": "2.2.2.2",
+            "bdrID": "1.1.1.9"
+          },
+          {"atS": 120, "type": "hello.last", "sender": "R2"},
+          {"atS": 121, "type": "member.failed", "member": "R2"},
+          {"atS": 160, "type": "inactivity.expired", "member": "R2"},
+          {
+            "atS": 162,
+            "type": "election.settled",
+            "eligible": ["R1", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["Bruno"],
+            "dr": "Bruno",
+            "bdr": "R1",
+            "drID": "1.1.1.9",
+            "bdrID": "1.1.1.1"
+          },
+          {"atS": 162, "type": "prediction.checked", "match": false, "reason": "incumbents-retained"}
+        ],
+        "residual": {
+          "dr": "Bruno",
+          "bdr": "R1",
+          "absent": ["R2", "R3"],
+          "electionProven": false,
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "incumbents-retained"
+      }
+    },
+    {
+      "id": "NW10.election.skipped-backup",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "core",
+      "variant": "council",
+      "kind": "boundary",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora"], "joiner": "Bruno", "accord": "Link-State", "proofs": []},
+      "action": {
+        "type": "predict-roles",
+        "by": "name",
+        "atS": [42, 62, 112, 162],
+        "drThenBdr": [["R3", "R2"], ["R3", "R2"], ["Bruno", "R2"], ["Bruno", "R1"]]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "lan.started", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 10, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 40, "type": "wait.expired"},
+          {
+            "atS": 42,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3"],
+            "excluded": ["Dora"],
+            "priorDeclarations": [],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 50, "type": "member.joined", "member": "Bruno", "priority": 200},
+          {"atS": 60, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {
+            "atS": 62,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R3", "R2"],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 70, "type": "hello.last", "sender": "R3"},
+          {"atS": 71, "type": "member.failed", "member": "R3"},
+          {"atS": 110, "type": "inactivity.expired", "member": "R3"},
+          {
+            "atS": 112,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R2"],
+            "dr": "R2",
+            "bdr": "Bruno",
+            "drID": "2.2.2.2",
+            "bdrID": "1.1.1.9"
+          },
+          {"atS": 120, "type": "hello.last", "sender": "R2"},
+          {"atS": 121, "type": "member.failed", "member": "R2"},
+          {"atS": 160, "type": "inactivity.expired", "member": "R2"},
+          {
+            "atS": 162,
+            "type": "election.settled",
+            "eligible": ["R1", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["Bruno"],
+            "dr": "Bruno",
+            "bdr": "R1",
+            "drID": "1.1.1.9",
+            "bdrID": "1.1.1.1"
+          },
+          {"atS": 162, "type": "prediction.checked", "match": false, "reason": "backup-promoted-first"}
+        ],
+        "residual": {
+          "dr": "Bruno",
+          "bdr": "R1",
+          "absent": ["R2", "R3"],
+          "electionProven": false,
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "backup-promoted-first"
+      }
+    },
+    {
+      "id": "NW10.election.fresh",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "station",
+      "variant": "simultaneous-restart",
+      "kind": "boundary",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora", "Bruno"], "joiner": null, "allProcessesRestarted": true, "stopS": 42},
+      "action": {"type": "predict-roles", "by": "name", "atS": [42], "drThenBdr": [["Bruno", "R3"]]},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "lan.started", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {"atS": 10, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {"atS": 40, "type": "wait.expired"},
+          {
+            "atS": 42,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": [],
+            "dr": "Bruno",
+            "bdr": "R3",
+            "drID": "1.1.1.9",
+            "bdrID": "3.3.3.3"
+          },
+          {"atS": 42, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "dr": "Bruno",
+          "bdr": "R3",
+          "absent": [],
+          "electionProven": false,
+          "completeO10": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.election.look",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "core",
+      "variant": "council",
+      "kind": "boundary",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora"], "joiner": "Bruno", "stopS": 62, "proofs": []},
+      "action": {"type": "inspect", "commands": ["show ip ospf neighbor", "show ip ospf interface"]},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"atS": 0, "type": "lan.started", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 10, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora"]},
+          {"atS": 40, "type": "wait.expired"},
+          {
+            "atS": 42,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3"],
+            "excluded": ["Dora"],
+            "priorDeclarations": [],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {"atS": 50, "type": "member.joined", "member": "Bruno", "priority": 200},
+          {"atS": 60, "type": "lan.bidirectional", "members": ["R1", "R2", "R3", "Dora", "Bruno"]},
+          {
+            "atS": 62,
+            "type": "election.settled",
+            "eligible": ["R1", "R2", "R3", "Bruno"],
+            "excluded": ["Dora"],
+            "priorDeclarations": ["R3", "R2"],
+            "dr": "R3",
+            "bdr": "R2",
+            "drID": "3.3.3.3",
+            "bdrID": "2.2.2.2"
+          },
+          {
+            "atS": 62,
+            "type": "card.read",
+            "observer": "R1",
+            "family": "ipv4",
+            "vrf": "default",
+            "command": "show ip ospf neighbor",
+            "rows": [
+              {"rid": "2.2.2.2", "state": "Full", "role": "BDR", "priority": 1, "address": "10.10.0.2", "interface": "council"},
+              {"rid": "3.3.3.3", "state": "Full", "role": "DR", "priority": 1, "address": "10.10.0.3", "interface": "council"},
+              {"rid": "9.9.9.9", "state": "2-Way", "role": "DROTHER", "priority": 0, "address": "10.10.0.4", "interface": "council"},
+              {"rid": "1.1.1.9", "state": "2-Way", "role": "DROTHER", "priority": 200, "address": "10.10.0.5", "interface": "council"}
+            ]
+          },
+          {
+            "atS": 62,
+            "type": "card.read",
+            "observer": "R1",
+            "family": "ipv4",
+            "vrf": "default",
+            "command": "show ip ospf interface",
+            "rows": [
+              {
+                "interface": "council",
+                "ip": "10.10.0.1/24",
+                "area": 0,
+                "kind": "broadcast",
+                "state": "DROTHER",
+                "rid": "1.1.1.1",
+                "priority": 1,
+                "drID": "3.3.3.3",
+                "drIP": "10.10.0.3",
+                "bdrID": "2.2.2.2",
+                "bdrIP": "10.10.0.2",
+                "helloS": 10,
+                "deadS": 40,
+                "neighbors": 4,
+                "adjacent": 2
+              }
+            ]
+          }
+        ],
+        "residual": {"dr": "R3", "bdr": "R2", "absent": [], "electionProven": false, "completeO10": false, "saveChanged": false},
+        "alternatives": []
+      },
+      "evidence": {
+        "cards": [
+          {
+            "observer": "R1",
+            "family": "ipv4",
+            "vrf": "default",
+            "atS": 62,
+            "command": "show ip ospf neighbor",
+            "rows": [
+              {"rid": "2.2.2.2", "state": "Full", "role": "BDR", "priority": 1, "address": "10.10.0.2", "interface": "council"},
+              {"rid": "3.3.3.3", "state": "Full", "role": "DR", "priority": 1, "address": "10.10.0.3", "interface": "council"},
+              {"rid": "9.9.9.9", "state": "2-Way", "role": "DROTHER", "priority": 0, "address": "10.10.0.4", "interface": "council"},
+              {"rid": "1.1.1.9", "state": "2-Way", "role": "DROTHER", "priority": 200, "address": "10.10.0.5", "interface": "council"}
+            ]
+          },
+          {
+            "observer": "R1",
+            "family": "ipv4",
+            "vrf": "default",
+            "atS": 62,
+            "command": "show ip ospf interface",
+            "rows": [
+              {
+                "interface": "council",
+                "ip": "10.10.0.1/24",
+                "area": 0,
+                "kind": "broadcast",
+                "state": "DROTHER",
+                "rid": "1.1.1.1",
+                "priority": 1,
+                "drID": "3.3.3.3",
+                "drIP": "10.10.0.3",
+                "bdrID": "2.2.2.2",
+                "bdrIP": "10.10.0.2",
+                "helloS": 10,
+                "deadS": 40,
+                "neighbors": 4,
+                "adjacent": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW10.invalid.clock",
+      "model": "NW10",
+      "version": 1,
+      "profile": "council",
+      "scope": "core",
+      "variant": "council",
+      "kind": "authoring-error",
+      "sources": ["election", "neighbors", "xe", "proof"],
+      "initial": {"launch": ["R1", "R2", "R3", "Dora"], "joiner": "Bruno", "scenario": "replace-input", "joinedS": null},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "missing-join-time"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "missing-join-time"
+      }
+    },
+    {
+      "id": "NW10.area.stub",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "core",
+      "variant": "area",
+      "kind": "positive",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "stub", "accord": "DUAL", "electionProven": true, "summaryProven": false},
+      "action": {"type": "place-routes", "keep": ["local-router", "local-lan", "remote-network", "stub-exit"], "default": "stub-exit"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "stub-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "stub-exit"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "stub-exit"],
+          "default": "stub-exit",
+          "export": null,
+          "electionProven": true,
+          "filterProven": true,
+          "summary": "closed",
+          "completeO10": true,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW10.area.stub-order"}]
+      }
+    },
+    {
+      "id": "NW10.area.stub-order",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "core",
+      "variant": "area",
+      "kind": "equivalent",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "stub", "accord": "DUAL", "electionProven": true, "summaryProven": false},
+      "action": {"type": "place-routes", "keep": ["stub-exit", "remote-network", "local-lan", "local-router"], "default": "stub-exit"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "stub-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "stub-exit"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "stub-exit"],
+          "default": "stub-exit",
+          "export": null,
+          "electionProven": true,
+          "filterProven": true,
+          "summary": "closed",
+          "completeO10": true,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW10.area.stub"}]
+      }
+    },
+    {
+      "id": "NW10.area.leak",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "core",
+      "variant": "area",
+      "kind": "negative",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "stub", "accord": "DUAL", "electionProven": true, "summaryProven": false},
+      "action": {
+        "type": "place-routes",
+        "keep": ["local-router", "local-lan", "remote-network", "stub-exit", "remote-asbr", "outside-route"],
+        "default": "stub-exit"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "stub-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "stub-exit"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": false, "reason": "external-information-leaked"}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "stub-exit"],
+          "default": "stub-exit",
+          "export": null,
+          "electionProven": true,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "external-information-leaked"
+      }
+    },
+    {
+      "id": "NW10.area.normal",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "positive",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "normal", "accord": "DUAL", "electionProven": false, "summaryProven": false},
+      "action": {
+        "type": "place-routes",
+        "keep": ["local-router", "local-lan", "remote-network", "remote-asbr", "outside-route"],
+        "default": null
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "remote-asbr", "outside-route"],
+            "suppressed": {},
+            "default": null
+          },
+          {"atS": 3, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "remote-asbr", "outside-route"],
+          "default": null,
+          "export": null,
+          "electionProven": false,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.area.total",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "core",
+      "variant": "area",
+      "kind": "boundary",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "totally-stubby", "accord": "Link-State", "electionProven": true, "summaryProven": false},
+      "action": {"type": "place-routes", "keep": ["local-router", "local-lan", "stub-exit"], "default": "stub-exit"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "stub-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5", "remote-network": "no-summary"},
+            "default": "stub-exit"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "stub-exit"],
+          "default": "stub-exit",
+          "export": null,
+          "electionProven": true,
+          "filterProven": true,
+          "summary": "open",
+          "completeO10": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.area.lost-default",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "negative",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "totally-stubby", "accord": "DUAL", "electionProven": false, "summaryProven": false},
+      "action": {"type": "place-routes", "keep": ["local-router", "local-lan"], "default": null},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "stub-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5", "remote-network": "no-summary"},
+            "default": "stub-exit"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": false, "reason": "default-summary-lost"}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "stub-exit"],
+          "default": "stub-exit",
+          "export": null,
+          "electionProven": false,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "default-summary-lost"
+      }
+    },
+    {
+      "id": "NW10.area.extra-summary",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "negative",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "totally-stubby", "accord": "DUAL", "electionProven": false, "summaryProven": false},
+      "action": {"type": "place-routes", "keep": ["local-router", "local-lan", "remote-network", "stub-exit"], "default": "stub-exit"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "stub-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5", "remote-network": "no-summary"},
+            "default": "stub-exit"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": false, "reason": "nondefault-summary-leaked"}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "stub-exit"],
+          "default": "stub-exit",
+          "export": null,
+          "electionProven": false,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "nondefault-summary-leaked"
+      }
+    },
+    {
+      "id": "NW10.area.translate",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "core",
+      "variant": "area",
+      "kind": "positive",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "accord": "DUAL",
+        "electionProven": true,
+        "summaryProven": false,
+        "eligibility": {
+          "pBit": true,
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {
+        "type": "place-routes",
+        "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+        "default": "nssa-exit",
+        "exportAs": 5
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "nssa-exit"
+          },
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-route",
+            "result": {
+              "type": 5,
+              "prefix": "203.0.113.0/24",
+              "advertiser": "10.0.0.1",
+              "forwardingAddress": "10.20.1.4",
+              "metricType": 2,
+              "metric": 30,
+              "tag": 72,
+              "scope": "type-5-capable areas"
+            },
+            "reason": null
+          },
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-exit",
+            "result": null,
+            "reason": "abr-default-p-clear"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+          "default": "nssa-exit",
+          "export": {
+            "type": 5,
+            "prefix": "203.0.113.0/24",
+            "advertiser": "10.0.0.1",
+            "forwardingAddress": "10.20.1.4",
+            "metricType": 2,
+            "metric": 30,
+            "tag": 72,
+            "scope": "type-5-capable areas"
+          },
+          "electionProven": true,
+          "filterProven": true,
+          "summary": "closed",
+          "completeO10": true,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.area.leak-seven",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "negative",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "accord": "DUAL",
+        "electionProven": false,
+        "summaryProven": false,
+        "eligibility": {
+          "pBit": true,
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {
+        "type": "place-routes",
+        "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+        "default": "nssa-exit",
+        "exportAs": 7
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "nssa-exit"
+          },
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-route",
+            "result": {
+              "type": 5,
+              "prefix": "203.0.113.0/24",
+              "advertiser": "10.0.0.1",
+              "forwardingAddress": "10.20.1.4",
+              "metricType": 2,
+              "metric": 30,
+              "tag": 72,
+              "scope": "type-5-capable areas"
+            },
+            "reason": null
+          },
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-exit",
+            "result": null,
+            "reason": "abr-default-p-clear"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": false, "reason": "type-7-has-local-scope"}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+          "default": "nssa-exit",
+          "export": {
+            "type": 5,
+            "prefix": "203.0.113.0/24",
+            "advertiser": "10.0.0.1",
+            "forwardingAddress": "10.20.1.4",
+            "metricType": 2,
+            "metric": 30,
+            "tag": 72,
+            "scope": "type-5-capable areas"
+          },
+          "electionProven": false,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "type-7-has-local-scope"
+      }
+    },
+    {
+      "id": "NW10.area.clear",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "boundary",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "accord": "DUAL",
+        "electionProven": false,
+        "summaryProven": false,
+        "eligibility": {
+          "pBit": false,
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {
+        "type": "place-routes",
+        "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+        "default": "nssa-exit",
+        "exportAs": null
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "nssa-exit"
+          },
+          {"atS": 2, "type": "nssa.translation", "translator": "Abraham", "card": "nssa-route", "result": null, "reason": "p-clear"},
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-exit",
+            "result": null,
+            "reason": "abr-default-p-clear"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+          "default": "nssa-exit",
+          "export": null,
+          "electionProven": false,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.area.clear-wrong",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "negative",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "accord": "DUAL",
+        "electionProven": false,
+        "summaryProven": false,
+        "eligibility": {
+          "pBit": false,
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {
+        "type": "place-routes",
+        "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+        "default": "nssa-exit",
+        "exportAs": 5
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "nssa-exit"
+          },
+          {"atS": 2, "type": "nssa.translation", "translator": "Abraham", "card": "nssa-route", "result": null, "reason": "p-clear"},
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-exit",
+            "result": null,
+            "reason": "abr-default-p-clear"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": false, "reason": "export-ineligible"}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+          "default": "nssa-exit",
+          "export": null,
+          "electionProven": false,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "export-ineligible"
+      }
+    },
+    {
+      "id": "NW10.area.suppress",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "boundary",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "accord": "DUAL",
+        "electionProven": false,
+        "summaryProven": false,
+        "eligibility": {
+          "pBit": true,
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "DoNotAdvertise",
+          "range": "203.0.113.0/24"
+        }
+      },
+      "action": {
+        "type": "place-routes",
+        "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+        "default": "nssa-exit",
+        "exportAs": null
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "local.visible", "cards": ["local-router", "local-lan"]},
+          {
+            "atS": 1,
+            "type": "area.filtered",
+            "area": 1,
+            "keep": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+            "suppressed": {"remote-asbr": "no-type-4", "outside-route": "no-type-5"},
+            "default": "nssa-exit"
+          },
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-route",
+            "result": null,
+            "reason": "do-not-advertise"
+          },
+          {
+            "atS": 2,
+            "type": "nssa.translation",
+            "translator": "Abraham",
+            "card": "nssa-exit",
+            "result": null,
+            "reason": "abr-default-p-clear"
+          },
+          {"atS": 3, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "local": ["local-router", "local-lan", "remote-network", "nssa-route", "nssa-exit"],
+          "default": "nssa-exit",
+          "export": null,
+          "electionProven": false,
+          "filterProven": false,
+          "summary": "closed",
+          "completeO10": false,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.invalid.area",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "authoring-error",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {"chosenAreaType": "mystery"},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "unknown-area-type"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "unknown-area-type"
+      }
+    },
+    {
+      "id": "NW10.invalid.p",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "authoring-error",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "eligibility": {
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "missing-pBit"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "missing-pBit"
+      }
+    },
+    {
+      "id": "NW10.invalid.translator",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "authoring-error",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "eligibility": {
+          "pBit": true,
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "missing-translator"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "missing-translator"
+      }
+    },
+    {
+      "id": "NW10.invalid.eligibility",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "authoring-error",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "eligibility": {
+          "pBit": true,
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "10.20.1.4",
+          "intraAreaReachable": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "missing-installed"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "missing-installed"
+      }
+    },
+    {
+      "id": "NW10.invalid.zero-fa",
+      "model": "NW10",
+      "version": 1,
+      "profile": "area",
+      "scope": "station",
+      "variant": "area",
+      "kind": "authoring-error",
+      "sources": ["areas", "stub", "nssa", "proof"],
+      "initial": {
+        "chosenAreaType": "NSSA",
+        "eligibility": {
+          "pBit": true,
+          "translator": "Abraham",
+          "translatorState": "elected",
+          "reachableFromNssaAndBackbone": true,
+          "forwardingAddress": "0.0.0.0",
+          "intraAreaReachable": true,
+          "installed": true,
+          "rangePolicy": "none"
+        }
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"atS": 0, "type": "fixture.refused", "reason": "p-set-needs-nonzero-forwarding-address"}],
+        "residual": {"recoverable": true, "exerciseStarted": false, "completionChanged": false, "learnerFailure": false, "saveChanged": false},
+        "alternatives": [],
+        "reason": "p-set-needs-nonzero-forwarding-address"
+      }
+    },
+    {
+      "id": "NW10.metric.add",
+      "model": "NW10",
+      "version": 1,
+      "profile": "external",
+      "scope": "station",
+      "variant": "external",
+      "kind": "positive",
+      "sources": ["external", "seed"],
+      "initial": {
+        "metricType": "E1",
+        "candidates": [
+          {"via": "East", "internal": 8, "source": "RIP", "configuredSeed": null},
+          {"via": "West", "internal": 2, "source": "static", "configuredSeed": 23}
+        ]
+      },
+      "action": {"type": "compare-exits", "via": "West", "metric": 25},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "external.seeds", "metrics": {"East": 20, "West": 23}},
+          {
+            "atS": 1,
+            "type": "external.compared",
+            "candidates": [{"via": "West", "metric": 25, "internal": 2}, {"via": "East", "metric": 28, "internal": 8}],
+            "via": "West",
+            "metric": 25
+          },
+          {"atS": 1, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {"via": "West", "metric": 25, "completeO10": false, "retry": false, "saveChanged": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.metric.seed",
+      "model": "NW10",
+      "version": 1,
+      "profile": "external",
+      "scope": "station",
+      "variant": "external",
+      "kind": "positive",
+      "sources": ["external", "seed"],
+      "initial": {
+        "metricType": "E2",
+        "candidates": [
+          {"via": "East", "internal": 8, "source": "RIP", "configuredSeed": null},
+          {"via": "West", "internal": 2, "source": "static", "configuredSeed": 23}
+        ]
+      },
+      "action": {"type": "compare-exits", "via": "East", "metric": 20},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "external.seeds", "metrics": {"East": 20, "West": 23}},
+          {
+            "atS": 1,
+            "type": "external.compared",
+            "candidates": [{"via": "East", "metric": 20, "internal": 8}, {"via": "West", "metric": 23, "internal": 2}],
+            "via": "East",
+            "metric": 20
+          },
+          {"atS": 1, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {"via": "East", "metric": 20, "completeO10": false, "retry": false, "saveChanged": false},
+        "alternatives": [{"case": "NW10.metric.reverse"}]
+      }
+    },
+    {
+      "id": "NW10.metric.reverse",
+      "model": "NW10",
+      "version": 1,
+      "profile": "external",
+      "scope": "station",
+      "variant": "external",
+      "kind": "equivalent",
+      "sources": ["external", "seed"],
+      "initial": {
+        "metricType": "E2",
+        "candidates": [
+          {"via": "West", "internal": 2, "source": "static", "configuredSeed": 23},
+          {"via": "East", "internal": 8, "source": "RIP", "configuredSeed": null}
+        ]
+      },
+      "action": {"type": "compare-exits", "via": "East", "metric": 20},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "external.seeds", "metrics": {"East": 20, "West": 23}},
+          {
+            "atS": 1,
+            "type": "external.compared",
+            "candidates": [{"via": "East", "metric": 20, "internal": 8}, {"via": "West", "metric": 23, "internal": 2}],
+            "via": "East",
+            "metric": 20
+          },
+          {"atS": 1, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {"via": "East", "metric": 20, "completeO10": false, "retry": false, "saveChanged": false},
+        "alternatives": [{"case": "NW10.metric.seed"}]
+      }
+    },
+    {
+      "id": "NW10.metric.wrong-sum",
+      "model": "NW10",
+      "version": 1,
+      "profile": "external",
+      "scope": "station",
+      "variant": "external",
+      "kind": "negative",
+      "sources": ["external", "seed"],
+      "initial": {
+        "metricType": "E2",
+        "candidates": [
+          {"via": "East", "internal": 8, "source": "RIP", "configuredSeed": null},
+          {"via": "West", "internal": 2, "source": "static", "configuredSeed": 23}
+        ]
+      },
+      "action": {"type": "compare-exits", "via": "West", "metric": 25},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "external.seeds", "metrics": {"East": 20, "West": 23}},
+          {
+            "atS": 1,
+            "type": "external.compared",
+            "candidates": [{"via": "East", "metric": 20, "internal": 8}, {"via": "West", "metric": 23, "internal": 2}],
+            "via": "East",
+            "metric": 20
+          },
+          {"atS": 1, "type": "prediction.checked", "match": false, "reason": "added-internal-to-e2"}
+        ],
+        "residual": {"via": "East", "metric": 20, "completeO10": false, "retry": true, "saveChanged": false},
+        "alternatives": [],
+        "reason": "added-internal-to-e2"
+      }
+    },
+    {
+      "id": "NW10.metric.wrong-seed",
+      "model": "NW10",
+      "version": 1,
+      "profile": "external",
+      "scope": "station",
+      "variant": "external",
+      "kind": "negative",
+      "sources": ["external", "seed"],
+      "initial": {
+        "metricType": "E1",
+        "candidates": [
+          {"via": "East", "internal": 8, "source": "RIP", "configuredSeed": null},
+          {"via": "West", "internal": 2, "source": "static", "configuredSeed": 23}
+        ]
+      },
+      "action": {"type": "compare-exits", "via": "East", "metric": 20},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "external.seeds", "metrics": {"East": 20, "West": 23}},
+          {
+            "atS": 1,
+            "type": "external.compared",
+            "candidates": [{"via": "West", "metric": 25, "internal": 2}, {"via": "East", "metric": 28, "internal": 8}],
+            "via": "West",
+            "metric": 25
+          },
+          {"atS": 1, "type": "prediction.checked", "match": false, "reason": "omitted-internal-on-e1"}
+        ],
+        "residual": {"via": "West", "metric": 25, "completeO10": false, "retry": true, "saveChanged": false},
+        "alternatives": [],
+        "reason": "omitted-internal-on-e1"
+      }
+    },
+    {
+      "id": "NW10.metric.tie",
+      "model": "NW10",
+      "version": 1,
+      "profile": "external",
+      "scope": "station",
+      "variant": "external",
+      "kind": "boundary",
+      "sources": ["external", "seed"],
+      "initial": {
+        "metricType": "E2",
+        "candidates": [
+          {"via": "East", "internal": 8, "source": "RIP", "configuredSeed": null},
+          {"via": "West", "internal": 2, "source": "static", "configuredSeed": null}
+        ]
+      },
+      "action": {"type": "compare-exits", "via": "West", "metric": 20},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "external.seeds", "metrics": {"East": 20, "West": 20}},
+          {
+            "atS": 1,
+            "type": "external.compared",
+            "candidates": [{"via": "West", "metric": 20, "internal": 2}, {"via": "East", "metric": 20, "internal": 8}],
+            "via": "West",
+            "metric": 20
+          },
+          {"atS": 1, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {"via": "West", "metric": 20, "completeO10": false, "retry": false, "saveChanged": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.metric.bgp",
+      "model": "NW10",
+      "version": 1,
+      "profile": "external",
+      "scope": "station",
+      "variant": "external",
+      "kind": "boundary",
+      "sources": ["external", "seed"],
+      "initial": {
+        "metricType": "E2",
+        "candidates": [
+          {"via": "East", "internal": 8, "source": "BGP", "configuredSeed": null},
+          {"via": "West", "internal": 2, "source": "static", "configuredSeed": 23}
+        ]
+      },
+      "action": {"type": "compare-exits", "via": "East", "metric": 1},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "external.seeds", "metrics": {"East": 1, "West": 23}},
+          {
+            "atS": 1,
+            "type": "external.compared",
+            "candidates": [{"via": "East", "metric": 1, "internal": 8}, {"via": "West", "metric": 23, "internal": 2}],
+            "via": "East",
+            "metric": 1
+          },
+          {"atS": 1, "type": "prediction.checked", "match": true, "reason": null}
+        ],
+        "residual": {"via": "East", "metric": 1, "completeO10": false, "retry": false, "saveChanged": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW10.range.gaps",
+      "model": "NW10",
+      "version": 1,
+      "profile": "range",
+      "scope": "core",
+      "variant": "range",
+      "kind": "positive",
+      "sources": ["areas", "aggregate", "null", "proof"],
+      "initial": {"accord": "Link-State", "electionProven": true, "filterProven": true, "areaType": "totally-stubby"},
+      "action": {
+        "type": "summarize",
+        "area": 1,
+        "range": "10.20.0.0/16",
+        "internalDiscard": true,
+        "probes": [
+          {"destination": "10.20.1.7", "prediction": "Orchard"},
+          {"destination": "10.20.240.7", "prediction": "Tower"},
+          {"destination": "10.20.2.7", "prediction": "Null0"},
+          {"destination": "10.21.0.7", "prediction": "Backbone"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "area.range", "area": 1, "prefix": "10.20.0.0/16", "discardEnabled": true},
+          {
+            "atS": 1,
+            "type": "summary.sent",
+            "intoArea": 0,
+            "lsaType": 3,
+            "prefix": "10.20.0.0/16",
+            "metric": 9,
+            "suppressed": ["10.20.1.0/24", "10.20.240.0/24"]
+          },
+          {
+            "atS": 1,
+            "type": "local.range",
+            "prefix": "10.20.0.0/16",
+            "via": "Null0",
+            "retained": ["10.20.1.0/24", "10.20.240.0/24"]
+          },
+          {"atS": 2, "type": "lookup", "destination": "10.20.1.7", "match": "10.20.1.0/24", "via": "Orchard", "decision": "forward"},
+          {
+            "atS": 3,
+            "type": "lookup",
+            "destination": "10.20.240.7",
+            "match": "10.20.240.0/24",
+            "via": "Tower",
+            "decision": "forward"
+          },
+          {
+            "atS": 4,
+            "type": "lookup",
+            "destination": "10.20.2.7",
+            "match": "10.20.0.0/16",
+            "via": "Null0",
+            "decision": "discard-gap"
+          },
+          {"atS": 5, "type": "lookup", "destination": "10.21.0.7", "match": "0.0.0.0/0", "via": "Backbone", "decision": "forward"},
+          {"atS": 5, "type": "assignment.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "accord": "Link-State",
+          "specifics": ["10.20.1.0/24", "10.20.240.0/24"],
+          "advertised": ["10.20.0.0/16"],
+          "discard": "10.20.0.0/16",
+          "defaultVia": "Backbone",
+          "results": {"10.20.1.7": "Orchard", "10.20.240.7": "Tower", "10.20.2.7": "Null0", "10.21.0.7": "Backbone"},
+          "electionProven": true,
+          "filterProven": true,
+          "completeO10": true,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW10.range.gap-first"}]
+      }
+    },
+    {
+      "id": "NW10.range.gap-first",
+      "model": "NW10",
+      "version": 1,
+      "profile": "range",
+      "scope": "core",
+      "variant": "range",
+      "kind": "equivalent",
+      "sources": ["areas", "aggregate", "null", "proof"],
+      "initial": {"accord": "Link-State", "electionProven": true, "filterProven": true, "areaType": "totally-stubby"},
+      "action": {
+        "type": "summarize",
+        "area": 1,
+        "range": "10.20.0.0/16",
+        "internalDiscard": true,
+        "probes": [
+          {"destination": "10.20.2.7", "prediction": "Null0"},
+          {"destination": "10.20.240.7", "prediction": "Tower"},
+          {"destination": "10.20.1.7", "prediction": "Orchard"},
+          {"destination": "10.21.0.7", "prediction": "Backbone"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"atS": 0, "type": "area.range", "area": 1, "prefix": "10.20.0.0/16", "discardEnabled": true},
+          {
+            "atS": 1,
+            "type": "summary.sent",
+            "intoArea": 0,
+            "lsaType": 3,
+            "prefix": "10.20.0.0/16",
+            "metric": 9,
+            "suppressed": ["10.20.1.0/24", "10.20.240.0/24"]
+          },
+          {
+            "atS": 1,
+            "type": "local.range",
+            "prefix": "10.20.0.0/16",
+            "via": "Null0",
+            "retained": ["10.20.1.0/24", "10.20.240.0/24"]
+          },
+          {
+            "atS": 2,
+            "type": "lookup",
+            "destination": "10.20.2.7",
+            "match": "10.20.0.0/16",
+            "via": "Null0",
+            "decision": "discard-gap"
+          },
+          {
+            "atS": 3,
+            "type": "lookup",
+            "destination": "10.20.240.7",
+            "match": "10.20.240.0/24",
+            "via": "Tower",
+            "decision": "forward"
+          },
+          {"atS": 4, "type": "lookup", "destination": "10.20.1.7", "match": "10.20.1.0/24", "via": "Orchard", "decision": "forward"},
+          {"atS": 5, "type": "lookup", "destination": "10.21.0.7", "match": "0.0.0.0/0", "via": "Backbone", "decision": "forward"},
+          {"atS": 5, "type": "assignment.checked", "match": true, "reason": null}
+        ],
+        "residual": {
+          "accord": "Link-State",
+          "specifics": ["10.20.1.0/24", "10.20.240.0/24"],
+          "advertised": ["10.20.0.0/16"],
+          "discard": "10.20.0.0/16",
+          "defaultVia": "Backbone",
+          "results": {"10.20.1.7": "Orchard", "10.20.240.7": "Tower", "10.20.2.7": "Null0", "10.21.0.7": "Backbone"},
+          "electionProven": true,
+          "filterProven": true,
+          "completeO10": true,
+          "retry": false,
+          "saveChanged": false
+        },
+        "alternatives": [{"case": "NW10.range.gaps"}]
+      }
+    },
+    {
+      "id": "NW10.range.no-discard",
+      "model": "NW10",
+      "version": 1,
+      "profile": "range",
+      "scope": "core",
+      "variant": "range",
+      "kind": "negative",
+      "sources": ["areas", "aggregate", "null", "proof"],
+      "initial": {"accord": "Link-State", "electionProven": true, "filterProven": true, "areaType": "totally-stubby"},
+      "action": {
+        "type": "summarize",
+        "area": 1,
+        "range": "10.20.0.0/16",
+        "internalDiscard": false,
+        "probes": [
+          {"destination": "10.20.1.7", "prediction": "Orchard"},
+          {"destination": "10.20.240.7", "prediction": "Tower"},
+          {"destination": "10.20.2.7", "prediction": "Backbone"},
+          {"destination": "10.21.0.7", "prediction": "Backbone"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "area.range", "area": 1, "prefix": "10.20.0.0/16", "discardEnabled": false},
+          {
+            "atS": 1,
+            "type": "summary.sent",
+            "intoArea": 0,
+            "lsaType": 3,
+            "prefix": "10.20.0.0/16",
+            "metric": 9,
+            "suppressed": ["10.20.1.0/24", "10.20.240.0/24"]
+          },
+          {"atS": 1, "type": "local.range", "prefix": "10.20.0.0/16", "via": null, "retained": ["10.20.1.0/24", "10.20.240.0/24"]},
+          {"atS": 2, "type": "lookup", "destination": "10.20.1.7", "match": "10.20.1.0/24", "via": "Orchard", "decision": "forward"},
+          {
+            "atS": 3,
+            "type": "lookup",
+            "destination": "10.20.240.7",
+            "match": "10.20.240.0/24",
+            "via": "Tower",
+            "decision": "forward"
+          },
+          {"atS": 4, "type": "lookup", "destination": "10.20.2.7", "match": "0.0.0.0/0", "via": "Backbone", "decision": "forward"},
+          {
+            "atS": 4,
+            "type": "lookup.loop",
+            "destination": "10.20.2.7",
+            "at": "Backbone",
+            "match": "10.20.0.0/16",
+            "path": ["Abraham", "Backbone", "Abraham"],
+            "reason": "no-local-discard"
+          },
+          {"atS": 5, "type": "lookup", "destination": "10.21.0.7", "match": "0.0.0.0/0", "via": "Backbone", "decision": "forward"},
+          {"atS": 5, "type": "assignment.checked", "match": false, "reason": "gap-loops"}
+        ],
+        "residual": {
+          "accord": "Link-State",
+          "specifics": ["10.20.1.0/24", "10.20.240.0/24"],
+          "advertised": ["10.20.0.0/16"],
+          "discard": null,
+          "defaultVia": "Backbone",
+          "results": {"10.20.1.7": "Orchard", "10.20.240.7": "Tower", "10.20.2.7": "loop", "10.21.0.7": "Backbone"},
+          "electionProven": true,
+          "filterProven": true,
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "gap-loops"
+      }
+    },
+    {
+      "id": "NW10.range.overreach",
+      "model": "NW10",
+      "version": 1,
+      "profile": "range",
+      "scope": "core",
+      "variant": "range",
+      "kind": "boundary",
+      "sources": ["areas", "aggregate", "null", "proof"],
+      "initial": {"accord": "Link-State", "electionProven": true, "filterProven": true, "areaType": "totally-stubby"},
+      "action": {
+        "type": "summarize",
+        "area": 1,
+        "range": "10.20.0.0/16",
+        "internalDiscard": true,
+        "probes": [
+          {"destination": "10.20.1.7", "prediction": "Null0"},
+          {"destination": "10.20.240.7", "prediction": "Null0"},
+          {"destination": "10.20.2.7", "prediction": "Null0"},
+          {"destination": "10.21.0.7", "prediction": "Backbone"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"atS": 0, "type": "area.range", "area": 1, "prefix": "10.20.0.0/16", "discardEnabled": true},
+          {
+            "atS": 1,
+            "type": "summary.sent",
+            "intoArea": 0,
+            "lsaType": 3,
+            "prefix": "10.20.0.0/16",
+            "metric": 9,
+            "suppressed": ["10.20.1.0/24", "10.20.240.0/24"]
+          },
+          {
+            "atS": 1,
+            "type": "local.range",
+            "prefix": "10.20.0.0/16",
+            "via": "Null0",
+            "retained": ["10.20.1.0/24", "10.20.240.0/24"]
+          },
+          {"atS": 2, "type": "lookup", "destination": "10.20.1.7", "match": "10.20.1.0/24", "via": "Orchard", "decision": "forward"},
+          {
+            "atS": 3,
+            "type": "lookup",
+            "destination": "10.20.240.7",
+            "match": "10.20.240.0/24",
+            "via": "Tower",
+            "decision": "forward"
+          },
+          {
+            "atS": 4,
+            "type": "lookup",
+            "destination": "10.20.2.7",
+            "match": "10.20.0.0/16",
+            "via": "Null0",
+            "decision": "discard-gap"
+          },
+          {"atS": 5, "type": "lookup", "destination": "10.21.0.7", "match": "0.0.0.0/0", "via": "Backbone", "decision": "forward"},
+          {"atS": 5, "type": "assignment.checked", "match": false, "reason": "specific-routes-win"}
+        ],
+        "residual": {
+          "accord": "Link-State",
+          "specifics": ["10.20.1.0/24", "10.20.240.0/24"],
+          "advertised": ["10.20.0.0/16"],
+          "discard": "10.20.0.0/16",
+          "defaultVia": "Backbone",
+          "results": {"10.20.1.7": "Orchard", "10.20.240.7": "Tower", "10.20.2.7": "Null0", "10.21.0.7": "Backbone"},
+          "electionProven": true,
+          "filterProven": true,
+          "completeO10": false,
+          "retry": true,
+          "saveChanged": false
+        },
+        "alternatives": [],
+        "reason": "specific-routes-win"
+      }
+    },
+    {
+      "id": "NW10.range.closed",
+      "model": "NW10",
+      "version": 1,
+      "profile": "range",
+      "scope": "core",
+      "variant": "range",
+      "kind": "boundary",
+      "sources": ["areas", "aggregate", "null", "proof"],
+      "initial": {"accord": "DUAL", "electionProven": true, "filterProven": true, "areaType": "stub", "completeO10": true},
+      "action": {"type": "summarize", "area": 1, "range": "10.20.0.0/16", "internalDiscard": true, "probes": []},
+      "expected": {
+        "outcome": "observed",
+        "events": [{"atS": 0, "type": "assignment.closed", "reason": "dual-accord"}],
+        "residual": {
+          "accord": "DUAL",
+          "summaryProven": false,
+          "completeO10": true,
+          "advertised": ["10.20.1.0/24", "10.20.240.0/24"],
+          "discard": null,
+          "configurationChanged": false,
+          "saveChanged": false
+        },
+        "alternatives": []
+      }
+    }
+  ],
+  "evidence": {
+    "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+    "method": "docs/evidence/spec007/T015/verification.md",
+    "time": "Each exercise starts at virtual second 0. Times are authored snapshots, not measured delays. Array order breaks same-second ties. Clocks stop at the last event. Timer units are seconds.",
+    "convention": "Read the immutable profile, then the case initial state. Explicit replace fields and deliberately invalid replacement inputs apply only to their own cases. Omitted unchanged input fields persist. Wrong submissions show the actual observation and can retry from the initial exercise.",
+    "equality": "Ordered events and checkpoints. Compare learner path collections, first-hop sets, predecessor sets and area cards without regard to order and reject duplicates. Link direction inside a path matters.",
+    "scoring": "Core subproofs compose within the same current segment. An isolated station never grants a core proof. Inspection earns no credit. EW-B1 availability is separate from a signature. All exercises are fictional.",
+    "inputs": "Profiles pin the OSPFv2 IPv4 default VRF. Labels denote fictional routers. Dotted router IDs are identifiers. Vendor defaults are scoped to the listed Cisco references."
+  }
+}

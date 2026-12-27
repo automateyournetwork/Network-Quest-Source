@@ -26,7 +26,7 @@
   justify-content: center;
   align-content: center;
   align-items: center;
-  padding: 4px 8px;
+  padding: 4px;
   gap: 0 5px;
   min-height: 62px;
   font: inherit;
@@ -105,6 +105,11 @@
     padding-block: 37px 6px;
   }
 }
+/* The tools after Evidence vary by room. Let them share the spare space
+   so Walk, Look, Talk and Use stay put on the way through Customs. */
+@container frame (width >= 52em) {
+  .nq-game-toolbar .nq-shell-control:has([aria-pressed]) { flex-grow: 0; }
+}
 @container frame (width >= 62em) {
   .nq-game-toolbar .nq-shell-control:has([aria-pressed]) { flex-basis: 9%; }
   .nq-game-toolbar .nq-shell-control:has([data-emblem=inventory]) { margin-inline-start: 7px; }
@@ -171,6 +176,23 @@
    and below the two-line scene button. Keep the command rail scrollable. */
 .nq-game[data-text-scene=true] .nq-game-toolbar {
   max-height: max(76px, calc(100% - max(25dvh, 8.5em)));
+}
+@container frame (width < 40em) {
+  .nq-game .nq-game-stage:has(> .nq-room-read) + .nq-game-toolbar {
+    max-height: max(76px, calc(100% - max(25dvh, 10em)));
+  }
+}
+
+/* The compact landscape header and inline emblems fit the ten standard
+   commands in three rows. Keep a line for the caption and a station above
+   it. Extra activity commands can still scroll within the rail. */
+@media (orientation: landscape) and (max-height: 540px) {
+  @container frame (19em <= width < 40em) {
+    .nq-game[data-playing=true] .nq-game-stage + .nq-game-toolbar {
+      max-height: max(76px, calc(100% - max(25dvh, 4.125em)));
+      padding-block: 4px 2px;
+    }
+  }
 }
 .nq-game[data-text-scene=true] .nq-scene-fallback {
   top: 50%;

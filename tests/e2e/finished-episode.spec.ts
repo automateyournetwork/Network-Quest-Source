@@ -7,6 +7,7 @@ import { balcony, historicalBytes } from '../fixtures/migrations/spec001-cases';
 import { closeFrame, openFrame } from './support/adventure-controls';
 import { dialog, expect, notesBefore, test } from './support/outcome-journey';
 import { installCookie } from './support/t056-journey';
+import sources from '../../src/manual/edition-sources.json' with { type: 'json' };
 
 const rooms = ["The Arrival Lift", "The Titan's Workshop", 'The Copper Warrens', 'The Echo Cavern',
   'The Photon Gardens', 'The Prism Vault', 'The Skywell', 'The Storm Observatory', 'The Shell Market',
@@ -80,6 +81,13 @@ async function mediaWitness(page: Page) {
     await expect(stage.locator('canvas.nq-room-focal')).toBeVisible();
     const seen = visited.includes(number);
     visited.push(number);
+    const welcome = new Map([[1, '001'], [2, '019'], [9, '049'], [10, '011']]).get(number);
+    if (welcome) {
+      const reading = page.locator(`.nq-media-cue[data-asset-id="spec001:ASSET-VOICE-${welcome}"]`);
+      await expect(reading).toHaveCount(1);
+      if (seen) await expect(reading).not.toHaveAttribute('data-audio-status', /playing|loading|ended/);
+      else await expect(reading).toHaveAttribute('data-audio-status', /playing|ended/);
+    }
     if (seen) return;
     const resident = (await stage.getAttribute('data-asset-ids'))!.split(' ');
     const ids = ['ARCH-' + room, ...['background', 'midground', 'foreground'].map(plane => `LAYER-${room}-${plane}`)];
@@ -230,7 +238,8 @@ test.describe('US8 finished episode', () => {
     await j.click('Credits');
     const registerLink = dialog(j.page, 'Credits').getByRole('link', { name: 'Media credits and editable sources' });
     const [register] = await Promise.all([j.context.waitForEvent('page'), registerLink.click()]);
-    const pin = `https://github.com/automateyournetwork/Network-Quest-Source/blob/${witness.sourceRevision}/`;
+    expect(witness.sourceRevision).toBe(sources.underworld);
+    const pin = sources.project + '/blob/' + sources.underworld + '/';
     for (const [id, source] of [['ARCH-R12', 'assets-src/rooms/R12.blend'], ['AMBIENCE-R12', 'assets-src/audio/T126/projects/r12.aup4']] as const) {
       const entry = register.locator('details').filter({ has: register.locator('summary').filter({ hasText: id + ' —' }) });
       await entry.locator('summary').click();

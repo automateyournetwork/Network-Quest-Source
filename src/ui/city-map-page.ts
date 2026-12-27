@@ -1,6 +1,7 @@
 // Copyright 2026 John Capobianco and Network Quest contributors.
 // Code: Apache-2.0. Original writing: CC BY 4.0.
-import { door } from '../../content/spec002/world.json';
+import { boundary, door } from '../../content/spec002/world.json';
+import { posternReading } from '../state/postern';
 import { containWindowTab } from './accessibility';
 import { notebookGuides } from './guide-links';
 import type { CityTravel } from './city-passages';
@@ -15,9 +16,20 @@ function reveal(dialog: HTMLDialogElement, control: HTMLElement) {
   else if (box.bottom + ring > frame.bottom) dialog.scrollTop += Math.ceil(box.bottom + ring - frame.bottom);
 }
 
-function notebookMap(dialog: HTMLDialogElement, { run }: Pick<CityTravel, 'run'>) {
+type MapVisit = Pick<CityTravel, 'run' | 'wildernessConnected'>;
+
+export function posternDirections(run: CityTravel['run']) {
+  const order = posternReading(run);
+  if (order.kind === 'waiting') return 'Visit C11 for a signed ruling before taking the road to W01.';
+  if (order.kind === 'shutdown') return 'W01 · Sealed. The stair back to the Hall stays open.';
+  if (!order.lead) return 'For W01, choose Send to the gateway at the C12 handover desk.';
+  if (!order.earned) return 'For W01, check the local receipt at C12, then choose File the handover.';
+  return 'W01 · The Outer Postern. At C12 choose Check Wilderness routes.';
+}
+
+function notebookMap(dialog: HTMLDialogElement, { run, wildernessConnected }: MapVisit) {
   const doc = dialog.ownerDocument;
-  const map = walkSurvey(run);
+  const map = walkSurvey(run, wildernessConnected);
   const page = doc.createElement('section');
   if (!map.here) return;
   page.className = 'city-map-page';
@@ -72,6 +84,7 @@ function notebookMap(dialog: HTMLDialogElement, { run }: Pick<CityTravel, 'run'>
       street(edge.name + ' → ' + place(forward ? edge.to : edge.from) + stamp);
     }
     if (id === door.to) street('Return to ' + place(door.from));
+    if (id === boundary.roomId && wildernessConnected) street(posternDirections(run));
     detail.replaceChildren(heading, 'Known passages', passages);
     if (!passages.children.length) detail.append('No adjoining visits yet.');
   }
@@ -85,7 +98,7 @@ function notebookMap(dialog: HTMLDialogElement, { run }: Pick<CityTravel, 'run'>
 
 /** Turn a page inside the existing dialog. Keep its live editors, selections,
  * observations and native return target mounted throughout the excursion. */
-export function bindWalkMap(dialog: HTMLDialogElement, binding: HTMLElement, travel: Pick<CityTravel, 'run'>) {
+export function bindWalkMap(dialog: HTMLDialogElement, binding: HTMLElement, travel: MapVisit) {
   const button = dialog.ownerDocument.createElement('button');
   button.type = 'button';
   button.className = 'city-map-tab';

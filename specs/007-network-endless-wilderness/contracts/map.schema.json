@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0",
+  "title": "The Endless Wilderness walking map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["copyright", "episodeId", "schemaVersion", "bidirectional", "door", "rooms", "edges", "gates"],
+  "properties": {
+    "copyright": { "const": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0" },
+    "episodeId": { "const": "spec007" },
+    "schemaVersion": { "const": 1 },
+    "bidirectional": { "const": true },
+    "door": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": { "from": { "const": "spec002:C12" }, "to": { "const": "spec007:W01" } }
+    },
+    "rooms": {
+      "type": "array", "minItems": 24, "maxItems": 24,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "region", "name", "safePositionId", "x", "y"],
+        "properties": {
+          "id": { "$ref": "#/$defs/room" },
+          "region": { "enum": ["I", "II", "III", "IV", "V", "VI", "VII"] },
+          "name": { "type": "string", "minLength": 1 },
+          "safePositionId": { "type": "string", "pattern": "^spec007:W[0-9]{2}\\.entry$" },
+          "x": { "type": "integer", "minimum": 0, "maximum": 810 },
+          "y": { "type": "integer", "minimum": 0, "maximum": 450 }
+        }
+      }
+    },
+    "edges": {
+      "type": "array", "minItems": 29, "maxItems": 29,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["from", "to"],
+        "properties": { "from": { "$ref": "#/$defs/room" }, "to": { "$ref": "#/$defs/room" } }
+      }
+    },
+    "gates": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["from", "to", "requires"],
+        "properties": {
+          "from": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/room" } },
+          "to": { "$ref": "#/$defs/room" },
+          "requires": {
+            "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^spec007:O(0[1-9]|1[0-9]|2[0-3])$" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": { "room": { "type": "string", "pattern": "^spec007:W(0[1-9]|1[0-9]|2[0-4])$" } }
+}

@@ -87,8 +87,8 @@ async function journey(browser: OutcomeBrowser, engine: 'chromium' | 'firefox', 
     ...outcomeControls(local, context, page, () => writes) };
 }
 
-/** Exercise the same full player route with either the outcome fixture or the account fixture. */
-export function outcomeControls(local: Awaited<ReturnType<typeof configuredSave>>, context: BrowserContext,
+/** Exercise the same full player route with a disposable account or the in-memory guest build. */
+export function outcomeControls(local: Pick<Awaited<ReturnType<typeof configuredSave>>, 'url' | 'cookies' | 'inspectSlot'>, context: BrowserContext,
   page: Page, writes: () => readonly unknown[]) {
   let keyboard = false;
   let input: RouteInput | undefined;

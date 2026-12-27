@@ -1,0 +1,131 @@
+<!-- Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.
+     G4 stage. Reuses the apprentice and Photon from the same author's W17. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="hex-night" x2="0" y2="1"><stop stop-color="#080e38"/><stop offset=".5" stop-color="#50429e"/><stop offset="1" stop-color="#172350"/></linearGradient>
+  <linearGradient id="hex-opal" x2=".4" y2="1"><stop stop-color="#fdfcff"/><stop offset=".45" stop-color="#b3f6db"/><stop offset=".6" stop-color="#39bdc7"/><stop offset="1" stop-color="#50429e"/></linearGradient>
+  <linearGradient id="hex-ice" x2="1" y2=".32"><stop stop-color="#474285"/><stop offset=".3" stop-color="#9979d4"/><stop offset=".4" stop-color="#f8d8ff"/><stop offset=".58" stop-color="#61dbdb"/><stop offset="1" stop-color="#172350"/></linearGradient>
+  <linearGradient id="hex-air" x2="0" y2="1"><stop stop-color="#39bdc7" stop-opacity="0"/><stop offset=".77" stop-color="#2cebd0" stop-opacity=".65"/><stop offset="1" stop-color="#b3f6db"/></linearGradient>
+  <radialGradient id="hex-glow"><stop stop-color="#fffbca"/><stop offset=".31" stop-color="#aafcee"/><stop offset="1" stop-color="#39bdc7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hex-lamp"><stop stop-color="#fff1aa"/><stop offset="1" stop-color="#ff7734" stop-opacity="0"/></radialGradient>
+  <pattern id="hex-stars" width="213" height="140" patternUnits="userSpaceOnUse" fill="#e1fff5">
+   <path d="M66 32l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"/><circle cx="155" cy="109" r="2"/><circle cx="18" cy="54" r="1.8"/><circle cx="114" cy="23" r="1.4"/><circle cx="91" cy="90" r="1"/>
+  </pattern>
+  <g id="hex-home" stroke="#70ceea" stroke-width="2">
+   <path d="M-26 0V-74L0-136 26-74V0L0 84Z" fill="url(#hex-ice)"/>
+   <path d="M0-136V84L26 0V-74Z" fill="#1f3060" opacity=".7"/>
+   <path d="M-39-56L0-70 39-56 29-42H-29ZM-35-9H35L26 4H-26Z" fill="#222456"/>
+   <path d="M-14-37V-18M0-37V-18M14-37V-18" stroke="#fffabe" stroke-width="6"/>
+  </g>
+  <g id="hex-medusa" stroke="#dfbbff" stroke-width="2">
+   <g fill="none"><path d="M-37 9Q-48 40-22 64T-32 112M-18 9C18 51-50 64 7 134M8 9C-5 41 41 61 15 94M26 4Q18 33 49 47T39 118"/></g>
+   <path d="M-55 7C-43-69 43-69 55 7Q38 20 26 5Q0 27-26 5Q-38 20-55 7Z" fill="url(#hex-ice)" fill-opacity=".74"/>
+   <path d="M-26 5Q-22-39 0-45Q22-39 26 5" fill="#fcbbe9" opacity=".42"/>
+   <circle cy="-13" r="32" fill="url(#hex-glow)" stroke="none"/><path d="M-35-9Q-31-22-20-26" stroke="#fff" stroke-width="5" fill="none"/>
+  </g>
+  <g id="hex-side">
+   <use href="#hex-home" transform="translate(25 200) scale(1.3)"/><use href="#hex-home" transform="translate(214 265)"/>
+   <use href="#hex-home" transform="translate(183 272) scale(.6)"/><use href="#hex-home" transform="translate(414 236) scale(1.4)"/>
+   <use href="#hex-home" transform="translate(335 248) scale(.7)"/>
+   <path d="M0 281L158 255 261 302 454 156 524 298 510 510H0Z" fill="#161f49"/>
+   <path d="M261 302L454 156 396 302 432 343 159 457Z" fill="#3f428b"/>
+   <path d="M261 302L454 156 324 303Z" fill="url(#hex-ice)"/>
+   <path d="M0 293L147 232 70 388 13 385Z" fill="url(#hex-night)"/>
+   <path d="M145 232L243 330 71 388Z" fill="#6261a0"/>
+   <path d="M544 117L412 289 458 363H544Z" fill="url(#hex-ice)" stroke="#aaeace" stroke-width="3"/>
+   <path d="M538 156L465 322 538 350Z" fill="#141541"/>
+  </g>
+  <path id="hex-ray" d="M-6 0L-10-51 0-88 10-51 6 0Z" stroke="#b3f6db" stroke-width="2" fill="url(#hex-opal)"/>
+  <g id="hex-fan">
+   <path d="M-15 4Q-173 94-205-4Q-27 33-22-8" fill="#5ecbcd" stroke="#adfaff" stroke-width="5"/>
+   <use href="#hex-ray" transform="translate(-21 4) rotate(7) scale(.87)"/>
+   <use href="#hex-ray" transform="translate(-46 12) rotate(-5)"/>
+   <use href="#hex-ray" transform="translate(-70 20) rotate(-13) scale(1 1.3)"/>
+   <use href="#hex-ray" transform="translate(-98 24) rotate(-22) scale(1 1.52)"/>
+   <use href="#hex-ray" transform="translate(-127 25) rotate(-31) scale(1 1.48)"/>
+   <use href="#hex-ray" transform="translate(-154 24) rotate(-42) scale(1 1.38)"/>
+   <use href="#hex-ray" transform="translate(-178 18) rotate(-54) scale(1 1.23)"/>
+   <use href="#hex-ray" transform="translate(-197 10) rotate(-70) scale(1 1.08)"/>
+  </g>
+  <g id="hex-step">
+   <path d="M-15 0L-9-12H9L15 0 7 15H-7Z" fill="url(#hex-opal)" stroke="#172350" stroke-width="2"/>
+   <path d="M-15 0H15L0 15Z" fill="#345780"/>
+  </g>
+ </defs>
+ <path d="M0 0H1200V520H0Z" fill="url(#hex-night)"/>
+ <path d="M0 0H1200V90C868-76 924 203 652 113S280-10 0 144Z" fill="url(#hex-air)"/>
+ <path d="M0 0H1200V19Q1150 108 955 71T614 132T0 51Z" fill="url(#hex-air)" opacity=".4"/>
+ <path d="M0 0H1200V520H0Z" fill="url(#hex-stars)"/>
+ <use href="#hex-side"/><use href="#hex-side" transform="translate(1200) scale(-1 1)"/>
+ <use href="#hex-medusa" transform="translate(285 87) rotate(13) scale(.75)"/>
+ <use href="#hex-medusa" transform="translate(906 67) rotate(-18) scale(.76)"/>
+ <use href="#hex-medusa" transform="translate(969 122) rotate(8) scale(.39)"/>
+ <path fill="#171e49" d="M0 350L431 312 777 308 1200 350V520H0Z"/>
+ <path fill="url(#hex-night)" stroke="#3fa9bd" stroke-width="3" d="M0 427L234 330 506 383 781 349 962 357 1200 311V520H0Z"/>
+ <path fill="#201b55" stroke="#484899" stroke-width="3" d="M0 472L360 380 517 360 680 379 951 428 1200 447V520H0Z"/>
+ <path d="M580 343L255 520H920L620 343Z" fill="#3d4689"/>
+ <path d="M582 356L320 520M618 356L865 520M491 420H711M440 458H762M385 490H815" fill="none" stroke="#59b9cc" stroke-width="3"/>
+ <g class="shut"><path d="M600 75L475 311 516 362H684L725 311Z" fill="#1c2756" stroke="#6feadb" stroke-width="5"/><path d="M600 75L686 362H600Z" fill="#30367a"/></g>
+ <g class="open-shaft"><ellipse cx="600" cy="232" rx="208" ry="200" fill="url(#hex-glow)"/><path d="M359 292V230H330L382 176 434 230H405V292ZM795 292V230H766L818 176 870 230H841V292Z" fill="#b3f6db"/></g>
+ <!-- Hexadecimal Hector the Sixteen-Horned Stag -->
+ <g transform="translate(600 185)">
+  <ellipse cy="173" rx="78" ry="13" fill="#0d1536"/>
+  <use href="#hex-fan"/><use href="#hex-fan" transform="scale(-1 1)"/>
+  <g stroke="#92e4fa" stroke-width="3" fill="#302569">
+   <path d="M-25 18Q-49 76-21 120L-31 173H-12L-4 129H8L19 173H38L29 123Q50 58 25 18Z"/>
+   <path d="M-29 78L-52 56-86 78-78 87-50 77-26 104ZM29 78L52 56 86 78 78 87 50 77 26 104Z"/>
+   <path d="M-15 66L0 108 15 66Z" fill="#83d6ec"/>
+   <path d="M-21 9Q-40-15-66-6Q-59 19-24 23ZM21 9Q40-15 66-6Q59 19 24 23Z"/>
+   <path d="M-32 1L0-13 32 1 17 56 0 66-17 56Z" fill="#5442a6"/>
+  </g>
+  <path d="M-24 14L-8 23-15 28ZM24 14L8 23 15 28Z" fill="#fffde3"/>
+  <path d="M0-6L-6 5 0 17 6 5Z" fill="#b3f6db"/>
+  <ellipse cy="48" rx="17" ry="13" fill="#b2a3ed"/><ellipse cy="44" rx="11" ry="6" fill="#12182e"/>
+  <path d="M-7 53Q0 59 7 53" fill="none" stroke="#172350" stroke-width="2"/>
+ </g>
+ <g transform="translate(135 114)">
+  <circle r="78" fill="#151f42" stroke="url(#hex-ice)" stroke-width="9"/>
+  <path d="M0-65L65 0 0 65-65 0Z" fill="url(#hex-opal)"/><path d="M-65 0H0V-65ZM0 0V65L65 0Z" fill="#835cbc"/>
+  <g fill="white" text-anchor="middle" font-family="serif" font-weight="bold" font-size="24" stroke="#172350" stroke-width="4" paint-order="stroke">
+   <text x="-21" y="-11">8</text><text x="21" y="-11">4</text><text x="-21" y="28">2</text><text x="21" y="28">1</text>
+  </g>
+ </g>
+ <g transform="translate(1070 113)" stroke="#b3f6db" stroke-width="3" fill="url(#hex-ice)">
+  <ellipse rx="64" ry="68" fill="url(#hex-glow)" stroke="none"/>
+  <ellipse rx="31" ry="77" transform="rotate(-36)" opacity=".68"/><ellipse rx="31" ry="77" transform="rotate(36)" opacity=".68"/><ellipse rx="27" ry="75"/>
+  <path d="M0-56L17 0 0 51-17 0Z" fill="url(#hex-air)"/>
+ </g>
+ <g transform="translate(123 350)">
+  <circle r="85" fill="url(#hex-opal)" stroke="#96f3ef" stroke-width="3"/><ellipse rx="51" ry="85" fill="none" stroke="#172350" stroke-width="4"/>
+  <ellipse rx="85" ry="32" fill="none" stroke="#172350" stroke-width="4"/>
+  <path d="M0-89V89M-86 0H86" stroke="#f6edcc" stroke-width="5"/>
+  <rect x="-40" y="-22" width="80" height="44" rx="10" fill="#171c45"/><text font-size="31" font-weight="bold" text-anchor="middle" y="10" fill="#fff5cf">/64</text>
+ </g>
+ <g transform="translate(360 415)">
+  <path d="M-141-10Q0 18 141-10" stroke="#e9b2fc" stroke-width="4" fill="none"/>
+  <use href="#hex-step" x="-112" y="-6"/><use href="#hex-step" x="-80" y="-2"/><use href="#hex-step" x="-48" y="2"/><use href="#hex-step" x="-16" y="4"/>
+  <use href="#hex-step" x="16" y="4"/><use href="#hex-step" x="48" y="2"/><use href="#hex-step" x="80" y="-2"/><use href="#hex-step" x="112" y="-6"/>
+ </g>
+ <g transform="translate(1050 350)">
+  <path d="M-83 75L-71 48H78L89 75M-94-6Q-127-31-111 17T-69 59H85Q108 41 109-16T74 24H-78Z" stroke="#ffe9ce" stroke-width="5" fill="url(#hex-ice)"/>
+  <g class="colonel" stroke="#31194c" stroke-width="4">
+   <path d="M-11-10L-44 9-34 26M11-10L44 9 34 26M-15-27L-54-13-51-37M15-27L44-42 60-60" fill="none" stroke="#e5c7fb" stroke-width="7"/>
+   <path d="M-10-36L-47-58-66-48M10-36L35-26 55-30M-8-55L-29-85M8-55L29-85" fill="none" stroke="#b9abe6" stroke-width="5"/>
+   <ellipse rx="18" ry="34" cy="-13" fill="#b886d1"/><ellipse rx="24" ry="18" cy="-53" fill="#e6beff"/>
+   <circle cx="-20" cy="-29" r="11" fill="#fff6dc"/><circle cx="20" cy="-29" r="11" fill="#fff6dc"/>
+   <path d="M-20-64L-27-79 17-84 26-72 14-64Z" fill="#695197"/>
+   <circle cx="-9" cy="-54" r="4"/><circle cx="9" cy="-54" r="4"/><path d="M-17-39L0-48 17-39" fill="#ffdfbb"/>
+  </g>
+ </g>
+ <g class="travellers">
+  <g class="apprentice" transform="translate(796 415)" stroke="#151a26" stroke-width="3">
+   <ellipse cy="27" rx="33" ry="6" fill="#171827"/>
+   <path d="M-10 9L-17 24H-4L2 11 9 25H21L12 4" fill="#5b3030"/>
+   <path d="M-18 7Q-14-26 0-27Q19-17 18 8Z" fill="#35939a"/>
+   <path d="M-12-20Q-29-23-24 1L-15 0Z" fill="#a85439"/>
+   <circle cy="-36" r="15" fill="#fac182"/><path d="M14-44Q5-63-13-51Q-23-45-8-23L-4-41Z" fill="#472735"/>
+   <path d="M-13-22L12-25 11-17-15-15-34-7-28-18Z" fill="#ffc136"/><circle cx="10" cy="-36" r="2"/>
+  </g>
+  <g class="photon" transform="translate(751 394)"><circle r="27" fill="url(#hex-lamp)"/><circle r="10" fill="#fff693" stroke="#bc6c22" stroke-width="3"/><circle cx="4" cy="-2" r="2" fill="#302439"/></g>
+ </g>
+</svg>

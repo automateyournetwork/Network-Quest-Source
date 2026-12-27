@@ -120,17 +120,12 @@ export function mountCityCompendium(host: HTMLElement, port: CityCompanions, vie
   opener.type = 'button';
   opener.setAttribute('aria-label', 'Compendium');
   opener.setAttribute('aria-haspopup', 'dialog');
-  // Brass portrait clasp, stamped on the same scale as the other five verbs and tools.
-  const icon = host.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  icon.setAttribute('aria-hidden', 'true');
-  icon.setAttribute('viewBox', '0 0 40 34');
-  icon.innerHTML = '<g stroke="#241813" stroke-width="2" stroke-linejoin="round"><path d="M2 7L17 3L21 6L36 2V27L20 31L4 30Z" fill="#b2603b"/><path d="M2 4L14 3L20 6L25 3H35V25L25 26L20 29L15 26H2Z" fill="#ffeab2"/><path d="M20 7V26" stroke="#aa7843"/><circle cx="20" cy="15" r="12" fill="#f1b863"/><circle cx="20" cy="15" r="9" fill="#21545b"/><path d="M16 13a4 4 0 1 1 6 3l5 4q-7 5-14 0l5-4Z" fill="#ffdaa0" stroke="none"/></g>';
-  opener.append(icon);
-  cityKey(opener, 'C', part(opener, 'span', 'Compendium', 'canopy-command-name'));
+  opener.textContent = 'Compendium';
+  opener.setAttribute('aria-keyshortcuts', 'C');
   const book = part(room, 'dialog', '', 'city-compendium');
   book.setAttribute('aria-label', 'Compendium');
   const bar = part(book, 'header');
-  part(bar, 'h2', 'Compendium');
+  const heading = part(bar, 'h2', 'Compendium');
   const count = part(bar, 'span');
   const turn = command(bar, '', 'P', () => {
     if (!book.open || !book.isConnected) return;
@@ -324,15 +319,27 @@ export function mountCityCompendium(host: HTMLElement, port: CityCompanions, vie
   }
 
   select.onchange = () => { partyId = personId = select.value; receipt = ''; reader = null; render(); };
-  opener.onclick = () => {
+  function open(from: HTMLButtonElement, person?: string, showParty = false) {
     if (!room.isConnected || room.closest('[hidden],[inert]') || host.querySelector('dialog[open]') || !port.read()) return;
+    if (person) personId = person;
+    // Open the same register to the requested page. The crew comes first in
+    // both the keyboard order and the narrow, single-column edition.
+    heading.textContent = showParty ? 'Party' : 'Compendium';
+    book.setAttribute('aria-label', heading.textContent);
+    turn.hidden = count.hidden = showParty;
+    spread.prepend(showParty ? right : left);
     reader = null;
     residentsPage();
     render();
-    opener.focus({ preventScroll: true });
+    from.focus({ preventScroll: true });
     book.showModal();
     book.scrollTop = 0;
-  };
+    if (showParty) right.querySelector('h3')?.focus();
+    // Selecting a resident on the artwork is the same deliberate Talk action
+    // as choosing them on the register page, including its eligibility check.
+    if (person) entry.querySelector<HTMLButtonElement>('[aria-keyshortcuts="T"]')?.click();
+  }
+  opener.onclick = () => open(opener);
   book.onkeydown = event => {
     event.stopPropagation();
     containWindowTab(event, book);
@@ -350,4 +357,8 @@ export function mountCityCompendium(host: HTMLElement, port: CityCompanions, vie
       opener.click();
     }
   });
+  return {
+    party: (from: HTMLButtonElement) => open(from, undefined, true),
+    talk: (id: string) => open(opener, id),
+  };
 }

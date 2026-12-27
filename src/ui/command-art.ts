@@ -104,6 +104,25 @@ const emblems: Readonly<Record<string, Parameters<typeof engraving>[2]>> = {
     [teal, 'M19 25a7 7 0 1 1 14 0 7 7 0 1 1-14 0'],
     [ivory, 'M22 25l3 3 5-6', 2],
   ],
+  diagnostics: [
+    [ink, 'M10 8V4l3-3h12l3 3v4h6l3 3v18l-3 3h-3v3h-7v-3H13v3H6v-3H4l-3-3V11l3-3z'],
+    [copper, 'M12 8V5l2-2h10l2 2v3h-3V6h-8v2zM3 12l2-2h28l2 2v16l-2 2H5l-2-2z'],
+    [brass, 'M4 12h30v15H4z'],
+    [ink, 'M5 12h21v15H5zM28 14h5v5h-5zM28 21h5v5h-5z'],
+    [teal, 'M6 13h19v13H6z'],
+    [glass, 'M7 20h4l3-5 3 9 3-6 2 2h2', 1.9],
+    [ivory, 'M6 10h21m2 6h2m-2 7h2', 1.6],
+  ],
+  repair: [
+    [ink, 'M20 13A12 12 0 0 1 33 1l-7 7 4 4 7-7a12 12 0 0 1-13 13L11 33a6 6 0 1 1-8-9z'],
+    [copper, 'M22 14A9 9 0 0 1 28 4l-5 4 7 7 4-5a9 9 0 0 1-11 6L10 31a4 4 0 1 1-5-6z'],
+    [brass, 'M22 14L5 27a3 3 0 0 0 4 4l14-15 4-1-5-5z'],
+    [ivory, 'M6 26l14-11m3-7 7 7', 1.8],
+    [ink, 'M5 29a2 2 0 1 1 4 0 2 2 0 1 1-4 0M20 26l8-7 8 4v8l-7 4-9-4z'],
+    [glass, 'M22 26l6-5 6 3v6l-5 3-7-3z'],
+    [blue, 'M25 27l3-3 3 1v4l-3 1-3-1z'],
+    [ivory, 'M2 11l5-2 2-6 2 6 5 2-5 2-2 5-2-5z'],
+  ],
 };
 
 export function commandArt(doc: Document, id: string) {

@@ -1,13 +1,14 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import {
-  AdditiveBlending, CanvasTexture, DirectionalLight, HemisphereLight, Mesh, MeshBasicMaterial,
+  AdditiveBlending, Box3, CanvasTexture, DirectionalLight, HemisphereLight, Mesh, MeshBasicMaterial,
   type Object3D, OrthographicCamera, PlaneGeometry, Scene, Sprite, SpriteMaterial, Vector3, WebGLRenderer,
 } from 'three';
+import { ironWalk } from './iron-walk';
 import { fitIronProps, loadIronProps } from './iron-props';
 import { createRoomResource } from '../presentation/three-room';
 import { playResidents, registerResident, residents } from './iron-cast';
 import { mountIronArt } from './iron-art';
-import type { IronView } from './iron-model';
+import { ironPoints, type IronPoint, type IronView } from './iron-model';
 
 /** A workshop is one registered camera, a magnifier, switchable groups and
  * replaceable cast. Missing fittings fall back to the matching engraving. */
@@ -42,7 +43,7 @@ export function registerIronScene(room: Object3D, code: string) {
       camera.bottom = lift - half;
       camera.updateProjectionMatrix();
     },
-    set(view: IronView) {
+    set(view: IronView, placeTailoring = true) {
       trim.visible = view.mode !== 'low';
       const values = view.switches;
       for (const group of fittings) {
@@ -51,8 +52,10 @@ export function registerIronScene(room: Object3D, code: string) {
         group.visible = values[name]!;
       }
       const mark = item('walk_' + view.walk);
-      tailoring.position.copy(mark.position);
-      tailoring.rotation.y = mark.userData['heading'];
+      if (placeTailoring) {
+        tailoring.position.copy(mark.position);
+        tailoring.rotation.y = mark.userData['heading'];
+      }
       return { mark, tailoring, flutter: item('photon_' + view.walk) };
     },
   };
@@ -124,7 +127,7 @@ export async function openIronScene(host: HTMLElement, code: string, owner: Abor
   }
   try {
     const roles = residents[code] ?? [];
-    const [set, {scene: apprentice}, {scene: photon}, cast, props] = await Promise.all([
+    const [set, walker, scout, cast, props] = await Promise.all([
       load('spec002:' + code, 'public/assets/spec002/rooms/' + code + '/room.glb', 'room-architecture'),
       load('spec001:CH01', 'public/assets/models/CH01.glb', 'character-placement'),
       load('spec001:CH03', 'public/assets/models/CH03.glb', 'character-placement'),
@@ -133,6 +136,7 @@ export async function openIronScene(host: HTMLElement, code: string, owner: Abor
       loadIronProps(code, load),
     ]);
     signal.throwIfAborted();
+    const apprentice = walker.scene, photon = scout.scene;
     const room = set.scene;
     const survey = registerIronScene(room,code);
     const {camera,lens} = survey;
@@ -171,6 +175,28 @@ export async function openIronScene(host: HTMLElement, code: string, owner: Abor
     canvas.addEventListener('webglcontextlost',onLost,{signal});
     host.append(canvas);
     const at = new Vector3();
+    // Project the same surveyed tool sockets and actor rigs that the
+    // camera actually renders, including phone zoom and walking Photon.
+    const heads = actors.map(actor => {
+      const bounds = new Box3().setFromObject(actor.body);
+      return { actor, height: Math.min(2.05, Math.max(0, bounds.max.y - actor.body.position.y)) };
+    });
+    function projectTargets() {
+      const points = new Map<string, IronPoint>();
+      function put(name: string, object: Object3D, lift = 0) {
+        object.getWorldPosition(at);
+        at.y += lift;
+        at.project(camera);
+        if (at.z >= -1 && at.z <= 1 && Math.abs(at.x) <= 1 && Math.abs(at.y) <= 1)
+          points.set(name, { x: (1 + at.x) / 2, y: (1 - at.y) / 2 });
+      }
+      for (const key of ['tool_0','tool_1','tool_2']) put(key, survey.item(key), code === 'C07' ? .55 : code === 'C03' ? .35 : 1.6);
+      put('photon', photon, 1.22);
+      for (const { actor, height } of heads) {
+        if (actor.body.visible) put('spec002:CHAR-' + actor.role.slug, actor.body, height);
+      }
+      ironPoints.set(host, points);
+    }
     const keeper = actors.find(actor => actor.role.cameo);
     const brush = keeper ? cameo.getContext('2d') : null;
     // A single render supplies the room and the open press. Copy before
@@ -191,6 +217,12 @@ export async function openIronScene(host: HTMLElement, code: string, owner: Abor
     if (gestures) release.push(gestures.dispose);
 
     const art = mountIronArt(canvas,camera,lens,survey.item('sky'),code,signal,paint,artUnavailable);
+    const travel = ironWalk(canvas, walker, scout, survey.item('tailoring'), light, () => {
+      paint();
+      projectTargets();
+      host.dispatchEvent(new Event('iron-travel'));
+    }, onLost, signal, code);
+    release.push(travel.dispose);
     let last = '';
     return {
       dispose, retryArt: art.retry,
@@ -200,20 +232,13 @@ export async function openIronScene(host: HTMLElement, code: string, owner: Abor
         const rendered = !!witness && host.parentElement?.dataset['witness'] === 'ready';
         const key = JSON.stringify([view,width,height,ratio,rendered]);
         if (last === key) return;
-        const { mark, tailoring, flutter } = survey.set(view);
+        const { mark, flutter } = survey.set(view, false);
         fittings.show(view.switches);
         if (witness) {
           witness.body.visible = !!view.switches['hearing'] && !rendered;
           canvas.dataset['witness'] = witness.body.visible ? 'rig' : rendered ? 'sprite' : 'absent';
         }
-        apprentice.position.copy(mark.position);
-        apprentice.rotation.y = tailoring.rotation.y;
-        photon.position.copy(flutter.position);
-        photon.rotation.y = -tailoring.rotation.y;
-        light.boots.position.copy(mark.position);
-        light.boots.position.y += .025;
-        light.wings.position.copy(photon.position);
-        light.wings.position.y = light.boots.position.y;
+        travel.place(mark.position, flutter.position, mark.userData['heading'], -mark.userData['heading'], low, view.walk);
         for (const lamp of light.lights) lamp.visible = !low;
         renderer.setSize(Math.round(width*ratio), Math.round(height*ratio), false);
         canvas.dataset['detail'] = low ? 'low' : 'full';
@@ -221,6 +246,7 @@ export async function openIronScene(host: HTMLElement, code: string, owner: Abor
         art.show(low);
         if (gestures) gestures.show(view);
         else renderer.render(scene,camera);
+        projectTargets();
         if (code === 'C03') {
           survey.item('door_2').getWorldPosition(at).project(camera);
           host.parentElement!.style.setProperty('--door-height', (1 - at.y) * 50 + '%');

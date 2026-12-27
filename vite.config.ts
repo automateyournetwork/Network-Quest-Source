@@ -15,7 +15,11 @@ const privateFiles = [
   '**/auth.json', '**/config.local.*',
 ];
 
-const cityRuntimeDocuments = new Set([
+const episodeRuntimeDocuments = new Set([
+  'content/spec007/catalog.json', 'content/spec007/map.json', 'content/spec007/dispatches.json',
+  'content/spec007/discoveries.json', 'content/spec007/field-hints.json', 'content/spec007/hints.json',
+  'content/spec007/items.json', 'content/spec007/practices.json', 'content/spec007/quests.json',
+  'content/spec007/dialogue/W05.json', 'content/spec007/dialogue/W21.json',
   'content/spec002/catalog.json', 'content/spec002/hints.json', 'content/spec002/quay-neighbors.json',
   'content/spec002/exhibits/ipv6-neighbor.json',
   'content/spec002/topologies.json', 'content/spec002/canopy-tree.json', 'content/spec002/canopy-outages.json',
@@ -78,11 +82,11 @@ function frontendBoundary(preview = false): Connect.NextHandleFunction {
       const underworldDocument = local.startsWith('content/spec001/')
         && path.extname(candidate) === '.json' && path.extname(resolved) === '.json'
         && beneath(resolved, path.join(root, 'content/spec001'));
-      const cityDocument = cityRuntimeDocuments.has(local) && resolved === path.join(root, local);
-      const authoredContent = !preview && (underworldDocument || cityDocument);
+      const episodeDocument = episodeRuntimeDocuments.has(local) && resolved === path.join(root, local);
+      const authoredContent = !preview && (underworldDocument || episodeDocument);
       const allowed = roots.some((directory) => beneath(resolved, directory))
         || authoredContent
-        || (!preview && ['index.html', 'manual', 'manual/index.html', 'manual/iron-city', 'manual/iron-city/index.html'].some(name => resolved === path.join(root, name)))
+        || (!preview && ['index.html', 'manual', 'manual/index.html', 'manual/iron-city', 'manual/iron-city/index.html', 'manual/wilderness', 'manual/wilderness/index.html'].some(name => resolved === path.join(root, name)))
         || resolved === (preview ? path.join(root, 'dist') : root);
       if (!allowed || privatePath(path.relative(root, resolved))) {
         res.writeHead(404, { 'Cache-Control': 'no-store' }).end();
@@ -132,6 +136,7 @@ export default defineConfig({
         index: path.join(root, 'index.html'),
         manual: path.join(root, 'manual/index.html'),
         ironCityGuide: path.join(root, 'manual/iron-city/index.html'),
+        wildernessGuide: path.join(root, 'manual/wilderness/index.html'),
       },
       // Shared modules such as three.module must keep the package's plain chunk names.
       output: { chunkFileNames: chunk => 'assets/' + chunk.name.replaceAll('.', '-') + '-[hash].js' },

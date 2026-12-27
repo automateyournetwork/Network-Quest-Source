@@ -1,0 +1,114 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* Load after chapters.css. Every rule stays inside the Volume III bench. */
+.field-bench { display: block; container: bench / inline-size; }
+.field-bench section { border-block-start: 3px double var(--notes-rule); margin-block-start: 2.2rem; }
+.field-bench :is(h2, h3) { font-family: var(--display); scroll-margin-top: 1rem; }
+.field-bench section > div {
+  display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); grid-template-rows: auto 1fr; gap: 1rem 1.8rem; align-items: start;
+}
+.field-bench section > div > div { min-width: 0; }
+.field-bench section > div > div:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+
+.field-bench figure { margin: 0 0 .8rem; }
+.field-bench figure > p { margin: 0; padding: 1rem; border: 1px dashed var(--notes-secondary); }
+.field-bench figure img { display: block; width: 100%; height: auto; border: 1px solid #7d6a4c; border-radius: 3px; }
+.field-bench figcaption { margin: .4em 0 0; color: var(--notes-secondary); font-size: .93em; font-style: italic; }
+
+.field-bench button, .field-bench select {
+  min-height: 44px; min-width: 0; padding: .4rem .7rem; border-radius: 3px; font: 600 .95rem/1.25 var(--sans);
+}
+.field-bench button { border: 1px solid #0d282b; color: #fff0cb; background: linear-gradient(#285154, #12363a); }
+.field-bench button:hover { background: #12363a; }
+.field-bench .bench-toggle { width: 100%; }
+.field-bench .bench-toggle[aria-expanded=true] { text-decoration: underline; text-underline-offset: .2em; }
+.field-bench :is(button, select):focus-visible { outline: 3px solid #934524; outline-offset: 2px; }
+.field-bench .bench-panel { margin-block-start: .6rem; }
+.field-bench .bench-stage {
+  position: relative; aspect-ratio: 8 / 5; max-height: 40svh; width: 100%; overflow: hidden; border: 1px solid #7d6a4c; border-radius: 3px;
+  background: radial-gradient(ellipse at 50% 42%, #cfc2a2, #a99a78);
+}
+/* Sideways strokes turn the model. Up and down still scroll the page. */
+.field-bench canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.field-bench canvas:active { cursor: grabbing; }
+.field-bench .bench-badge {
+  position: absolute; transform: translate(-50%, -50%); min-width: 2em; padding: .15em .4em; border-radius: 1em; pointer-events: none;
+  text-align: center; font: 700 min(1rem, 5cqi)/1.5 var(--sans); color: #fff6df; background: #1c2630; border: 2px solid #fff6df;
+}
+.field-bench .bench-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-block-start: .5rem; }
+.field-bench .bench-controls[inert] { opacity: .6; }
+.field-bench .bench-controls label { grid-column: 1 / -1; display: grid; gap: .2rem; font-weight: 600; }
+.field-bench select { width: 100%; font-weight: 400; color: var(--ink); background: #fbf5e6; border: 1px solid #857a62; }
+.field-bench .bench-status { margin: .6rem 0 0; }
+.field-bench .bench-status:empty { margin: 0; }
+
+.field-bench table { width: 100%; border-collapse: collapse; font-size: .95em; line-height: 1.4; }
+.field-bench caption { text-align: start; font-weight: 700; color: var(--notes-emphasis); padding-block-end: .4em; }
+.field-bench :is(th, td) { text-align: start; vertical-align: top; padding: .42em .5em .42em 0; border-block-end: 1px solid var(--notes-rule); overflow-wrap: break-word; }
+.field-bench thead th { color: var(--notes-secondary); white-space: nowrap; }
+.field-bench td:first-child { font-variant-numeric: tabular-nums; }
+.field-bench td:nth-child(4) { white-space: nowrap; }
+.field-bench td b { font-family: var(--mono); font-size: .95em; }
+.field-bench td small { display: block; font-size: .95em; color: var(--notes-secondary); }
+.field-bench .bench-group th { padding-block-start: .9em; color: var(--notes-emphasis); }
+.field-bench .bench-sent { margin: .8rem 0 0; }
+.field-bench code { display: block; margin-block-start: .3em; font: .92em/1.5 var(--mono); }
+
+.field-bench .bench-questions > div + div details { border-block-start: 0; }
+.field-bench summary { padding-block: .55em; line-height: 1.4; }
+.field-bench details { padding: 0; }
+.field-bench details p { max-width: 72ch; margin: 0 0 .9rem; }
+.field-bench .bench-print { display: none; }
+.field-bench ul { list-style: none; margin: .8rem 0 0; padding: 0; }
+/* Inline, so a full stop stays with its link. The padding makes the target 44 px. */
+.field-bench li { padding-block: .6rem; }
+.field-bench li a { padding-block: .8rem; }
+
+@container bench (width < 48rem) {
+  .field-bench section > div { grid-template: none / minmax(0, 1fr); }
+  .field-bench section > div > div:nth-child(2) { grid-area: auto; }
+  .field-bench figure, .field-bench .bench-work { max-width: 34rem; }
+}
+/* Stack the cells once five columns no longer fit. */
+@container bench (width < 34rem) {
+  /* Out of sight, still read out as column names. */
+  .field-bench table { position: relative; }
+  .field-bench thead { position: absolute; inset: 0 0 auto; clip-path: inset(50%); pointer-events: none; }
+  .field-bench thead th { white-space: normal; }
+  .field-bench :is(table, tbody, caption) { display: block; }
+  .field-bench tr { display: grid; grid-template-columns: 2em minmax(0, 1fr); padding-block: .5em; border-block-end: 1px solid var(--notes-rule); }
+  .field-bench :is(th, td), .field-bench td:nth-child(4) { padding: 0; border: 0; white-space: normal; }
+  .field-bench tr > :nth-child(n+3) { grid-column: 2; }
+  .field-bench .bench-group th { grid-column: 1 / -1; padding-block-start: .5em; }
+}
+@container bench (width < 15rem) {
+  .field-bench select { padding-inline: .35rem; }
+  .field-bench .bench-stage { aspect-ratio: 2; }
+  .field-bench .bench-controls { grid-template-columns: minmax(0, 1fr); }
+  .field-bench tr { grid-template-columns: minmax(0, 1fr); }
+  .field-bench tr > :nth-child(n+2) { grid-column: 1; }
+}
+
+@media (forced-colors: active) {
+  /* Forced text needs a forced ground. A drawn gradient would stay behind it. */
+  .field-bench :is(button, select), .field-bench button:hover { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+  .field-bench .bench-badge { color: CanvasText; background: Canvas; border-color: CanvasText; }
+  .field-bench summary { text-decoration: underline; }
+}
+
+@media print {
+  .field-bench { container-type: normal; font-size: 10pt; line-height: 1.32; }
+  .field-bench > p { margin: 0 0 .5em; font-size: 1em; max-width: none; }
+  .field-bench section { break-before: page; margin: 0; border: 0; }
+  .field-bench section:first-of-type { break-before: auto; }
+  /* Floats, because a grid row stays too short when its table crosses a sheet. */
+  .field-bench section > div { display: flow-root; }
+  .field-bench section > div > div { float: left; clear: left; width: 40%; }
+  .field-bench section > div > div:nth-child(2) { float: right; clear: none; width: 57%; }
+  .field-bench :is(.bench-work, details p) { display: none; }
+  .field-bench .bench-print { display: block; margin: 0 0 .6em; }
+  .field-bench details { border: 0; }
+  .field-bench summary { min-height: 0; padding: 0; list-style: none; color: #222; }
+  .field-bench :is(th, td) { padding-block: .18em; }
+  .field-bench :is(tr, .bench-questions > div, figure) { break-inside: avoid; }
+  .field-bench :is(li, li a) { padding-block: 0; }
+}

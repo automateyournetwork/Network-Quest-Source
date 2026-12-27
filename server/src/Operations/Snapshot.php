@@ -6,7 +6,6 @@ declare(strict_types=1);
 
 namespace NetworkQuest\Operations;
 
-use NetworkQuest\CampaignChoicePolicy;
 use NetworkQuest\CampaignSaveParts;
 use NetworkQuest\CityRuns;
 use NetworkQuest\Database;
@@ -16,7 +15,7 @@ use stdClass;
 
 final class Snapshot
 {
-    public static function checkSchema(Database $db, string $kind): int
+    public static function checkSchema(Database $db, string $kind, ?WildernessRecovery $wilderness = null): int
     {
         $pdo = $db->connection();
         $installed = $db->readMigrationChecksums();
@@ -24,6 +23,8 @@ final class Snapshot
         if ($kind === 'game') {
             $files = ['migrations/001_game.sql', 'migrations/002_delete_reauth.sql', 'migrations/003_campaign_parts.sql',
                 'migrations/004_city_choices.sql', 'migrations/005_city_observation_freshness.sql'];
+            if ($wilderness) $files[] = $wilderness->issued
+                ? 'migrations/wilderness/006_issued.sql' : 'migrations/wilderness/006_wilderness_choices.sql';
             PrivatePaths::check($version >= 2 && $version <= count($files));
         } else {
             $files = ['recovery/001_ledger.sql'];
@@ -33,6 +34,7 @@ final class Snapshot
         $versions = [];
         foreach (array_slice($files, 0, $version) as $i => $file) {
             $sql = file_get_contents(dirname(__DIR__, 2) . '/' . $file);
+            if ($kind === 'game' && $version === 6 && $i === 2) $sql = $wilderness->partsMigration($sql);
             $empty->exec($sql);
             $versions[] = ['version' => $i + 1, 'checksum' => hash('sha256', $sql)];
         }
@@ -48,18 +50,18 @@ final class Snapshot
         return $version;
     }
 
-    public static function checkStructure(Database $db, string $kind): int
+    public static function checkStructure(Database $db, string $kind, ?WildernessRecovery $wilderness = null): int
     {
-        $version = self::checkSchema($db, $kind);
+        $version = self::checkSchema($db, $kind, $wilderness);
         $pdo = $db->connection();
         PrivatePaths::check($pdo->query('PRAGMA integrity_check')->fetchAll(PDO::FETCH_COLUMN) === ['ok']
             && $pdo->query('PRAGMA foreign_key_check')->fetch() === false);
         return $version;
     }
 
-    public static function validate(Database $db, string $kind, Settings $settings): void
+    public static function validate(Database $db, string $kind, Settings $settings, ?WildernessRecovery $wilderness = null): void
     {
-        $version = self::checkStructure($db, $kind);
+        $version = self::checkStructure($db, $kind, $wilderness);
         $pdo = $db->connection();
         if ($kind === 'ledger') {
             $policy = $settings->policy;
@@ -84,8 +86,15 @@ final class Snapshot
             $validator = new SaveValidator([]);
             self::checkCityRecords($pdo, $validator);
         }
+        if ($version === 6) $wilderness->checkRecords($pdo);
         foreach ($pdo->query('SELECT * FROM saves') as $slot) {
             $summary = json_decode($slot['summary_json'], true, 8, JSON_THROW_ON_ERROR);
+            if ($version === 6 && $slot['schema_version'] === 3 && $slot['content_version'] === '3.0.0') {
+                // Never assemble a large Wilderness slot in memory. The dedicated
+                // reader verifies the full byte stream and then checks its decision history.
+                $db->immediate(fn (PDO $tx) => $wilderness->checkSlot($tx, $slot, $summary));
+                continue;
+            }
             $partBytes = $slot['part_bytes'] ?? null;
             $raw = $partBytes === null ? $slot['payload_json']
                 : (new CampaignSaveParts($partBytes, $slot['payload_hash']))->verifiedBytes($pdo, $slot['account_id'], $slot['revision']);
@@ -120,23 +129,7 @@ final class Snapshot
             PrivatePaths::check($slot['city_epoch'] === 0);
             return;
         }
-        $runs = [...$known->archivedRuns, $known->activeRun];
-        $claimed = CityRuns::claimed($snapshot);
-        $retired = count($claimed->archivedRuns);
-        $epoch = $retired;
-        foreach ([...$claimed->archivedRuns, $claimed->activeRun] as $i=>$saved) {
-            $record = $runs[$i] ?? null;
-            PrivatePaths::check($record !== null && strcasecmp($saved->runId, $record->runId) === 0);
-            foreach ($saved->choices as $fork=>$signature) {
-                if ($signature === null) {
-                    if ($i < $retired) PrivatePaths::check($record->choices->{$fork} === null);
-                    continue;
-                }
-                $epoch++;
-                PrivatePaths::check(CampaignChoicePolicy::sameSignature($signature, $record->choices->{$fork}, $fork === 'IC-B2'));
-            }
-        }
-        PrivatePaths::check($slot['city_epoch'] === $epoch);
+        PrivatePaths::check(CityRuns::coversSnapshot($snapshot, $known, $slot['city_epoch']));
     }
 
     private static function checkCityRecords(PDO $pdo, SaveValidator $validator): void
@@ -180,11 +173,12 @@ final class Snapshot
     }
 
     /** Compare complete rows for all durable acknowledged state under the account barrier. */
-    public static function matchesCurrent(Database $current, Database $candidate, array $markers, int $now): void
+    public static function matchesCurrent(Database $current, Database $candidate, array $markers, int $now,
+        ?WildernessRecovery $wilderness = null): void
     {
         $deleted = array_fill_keys(array_column($markers, 'accountId'), true);
-        $version = self::checkSchema($candidate, 'game');
-        PrivatePaths::check(self::checkSchema($current, 'game') === $version);
+        $version = self::checkSchema($candidate, 'game', $wilderness);
+        PrivatePaths::check(self::checkSchema($current, 'game', $wilderness) === $version);
         $webVersion = $current->webSchemaVersion();
         PrivatePaths::check($webVersion === $candidate->webSchemaVersion()
             && $current->connection()->query('PRAGMA user_version')->fetchColumn() === $candidate->connection()->query('PRAGMA user_version')->fetchColumn());
@@ -193,6 +187,9 @@ final class Snapshot
         if ($version >= 3) $tables['campaign_save_parts'] = 'account_id,revision,part_index';
         if ($version >= 4) $tables += ['city_runs'=>'account_id,adventure_id,generation',
             'city_observations'=>'account_id,adventure_id,observation_id,run_id', 'city_operations'=>'account_id,operation_id'];
+        if ($version === 6) $tables += ['wilderness_segments'=>'account_id,adventure_id,ordinal',
+            'wilderness_observations'=>'account_id,adventure_id,segment_id,position',
+            'wilderness_operations'=>'account_id,operation_id'];
         // Level 1 commerce tables live in their own ledger (web_commerce_migrations).
         if ($webVersion >= 1) $tables['web_orders'] = 'account_id,id';
         if ($webVersion >= 3) $tables += ['web_disputes'=>'account_id,t.id', 'web_payment_events'=>'account_id,event_id'];

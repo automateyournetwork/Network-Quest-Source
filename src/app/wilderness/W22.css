@@ -1,0 +1,33 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-crystal[data-full=false] .joined, .nq-crystal[data-arrived=false] .delivered { display: none; }
+.nq-crystal[data-stop=mirror] .travellers { transform: translate(-96px,-5px); }
+.nq-crystal[data-stop=cleats] .travellers { transform: translate(-538px,-3px); }
+.nq-crystal[data-stop=cube] .travellers { transform: translate(-328px,2px); }
+.nq-crystal[data-stop=lattice] .travellers { transform: translate(20px,-14px); }
+.nq-crystal[data-stop=prism] .travellers { transform: translate(246px,-8px); }
+.nq-crystal[data-stop=reeds] .travellers { transform: translate(-510px,-72px); }
+.nq-crystal[data-stop=shard] .travellers { transform: translate(240px,-72px); }
+.nq-crystal[data-stop=lens] .travellers { transform: translate(75px,-93px); }
+.nq-game .nq-crystal .nq-runes-actions [data-place=mirror] {
+  left: 50%; top: 91%; grid-column: 1/-1;
+  color: #231336; background: linear-gradient(#fff2bf,#ffb353); border-color: #ffe0a7;
+}
+.nq-crystal [data-place=cleats] { left: 10%; top: 91%; }
+.nq-crystal [data-place=cube] { left: 29%; top: 91%; }
+.nq-crystal [data-place=lattice] { left: 71%; top: 91%; }
+.nq-crystal [data-place=prism] { left: 90%; top: 91%; }
+.nq-crystal [data-place=reeds] { left: 10%; top: 40%; }
+.nq-crystal [data-place=shard] { left: 90%; top: 40%; }
+.nq-crystal [data-place=lens] { left: 72%; top: 36%; }
+@container frame (width >= 52em) {
+  .nq-gate-reader .nq-crystal-log tr > :first-child { width: 10%; }
+  .nq-gate-reader .nq-crystal-log tr > :last-child { width: 90%; }
+}
+@container frame (width >= 56em) {
+  .nq-game .nq-crystal .nq-runes-actions button {
+    width: max-content;
+    max-width: 17%;
+    text-align: center;
+    justify-content: center;
+  }
+}

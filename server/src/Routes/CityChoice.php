@@ -61,7 +61,7 @@ final readonly class CityChoice
                     }
                 }
                 $result = $transaction(fn ($db, $account) => $lookup($db, $account)
-                    ?? $this->commit($db, $account, $key, $hash, $command, $proof));
+                    ?? $this->commit($db, $account, $key, $hash, $command, $proof, $headers['if-match'] ?? null));
             }
             $response = Security::problem(new RequestRejected('invalid-request'));
             $response['status'] = 200;
@@ -72,7 +72,8 @@ final readonly class CityChoice
         }
     }
 
-    private function commit(PDO $db, string $account, string $key, string $hash, mixed $command, ?stdClass $proof): array
+    private function commit(PDO $db, string $account, string $key, string $hash, mixed $command,
+        ?stdClass $proof, ?string $reviewed): array
     {
         $action = $command->action ?? null;
         // Dispatch and verdict signatures (and replaying the city) are Level 2 content beyond the free rooms.
@@ -92,7 +93,7 @@ final readonly class CityChoice
             $runId = $proof->episodes->spec002->activeRun->runId;
         }
 
-        $adventure = $this->saves->readableCityAdventure($db, $account);
+        $adventure = $this->saves->readableCityAdventure($db, $account, $reviewed);
         if (!$adventure || strcasecmp($adventure, $adventureId) !== 0) throw new RequestRejected('city-conflict');
         $known = CityRuns::load($db, $account, $adventure);
         $authority = $known ?? CityRuns::initial($adventure);
@@ -203,9 +204,14 @@ final readonly class CityChoice
         $query->execute([$account]);
         $slot = $query->fetch(PDO::FETCH_ASSOC);
         if ($slot['schema_version'] === 1) return; // An Underworld slot has no recorded city observations.
-        if ($slot['schema_version'] !== 2) throw new RequestRejected('unavailable');
         $bytes = $slot['payload_json'];
-        if ($slot['part_bytes'] !== null) {
+        if ($slot['schema_version'] === 3) {
+            // Only reachable on the explicitly enabled writer with a matching
+            // revision. Verify large histories in bounded windows.
+            $bytes = \NetworkQuest\WildernessReference::forDecision($db, $account, $slot['revision'], $slot['payload_hash']);
+        } elseif ($slot['schema_version'] !== 2) {
+            throw new RequestRejected('unavailable');
+        } elseif ($slot['part_bytes'] !== null) {
             $parts = new CampaignSaveParts($slot['part_bytes'], $slot['payload_hash']);
             try {
                 $bytes = $parts->verifiedBytes($db, $account, $slot['revision']);

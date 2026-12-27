@@ -1,0 +1,176 @@
+<!-- Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.
+     W23 G4. Reuses the Dominion sky, lights, towers, jellyfish and travellers from W19 via W20 and W22. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="u23-night" x2="0" y2="1"><stop stop-color="#080e38"/><stop offset=".5" stop-color="#50429e"/><stop offset="1" stop-color="#172350"/></linearGradient>
+  <linearGradient id="u23-opal" x2=".4" y2="1"><stop stop-color="#fdfcff"/><stop offset=".45" stop-color="#b3f6db"/><stop offset=".6" stop-color="#39bdc7"/><stop offset="1" stop-color="#50429e"/></linearGradient>
+  <linearGradient id="u23-ice" x2="1" y2=".32"><stop stop-color="#474285"/><stop offset=".3" stop-color="#9979d4"/><stop offset=".4" stop-color="#f8d8ff"/><stop offset=".58" stop-color="#61dbdb"/><stop offset="1" stop-color="#172350"/></linearGradient>
+  <linearGradient id="u23-air" x2="0" y2="1"><stop stop-color="#39bdc7" stop-opacity="0"/><stop offset=".77" stop-color="#2cebd0" stop-opacity=".65"/><stop offset="1" stop-color="#b3f6db"/></linearGradient>
+  <radialGradient id="u23-glow"><stop stop-color="#fffbca"/><stop offset=".31" stop-color="#aafcee"/><stop offset="1" stop-color="#39bdc7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="u23-lamp"><stop stop-color="#fff1aa"/><stop offset="1" stop-color="#ff7734" stop-opacity="0"/></radialGradient>
+  <pattern id="u23-stars" width="213" height="140" patternUnits="userSpaceOnUse" fill="#e1fff5">
+   <path d="M66 32l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"/><circle cx="155" cy="109" r="2"/><circle cx="18" cy="54" r="1.8"/><circle cx="114" cy="23" r="1.4"/><circle cx="91" cy="90" r="1"/>
+  </pattern>
+  <g id="u23-home" stroke="#70ceea" stroke-width="2">
+   <path d="M-26 0V-74L0-136 26-74V0L0 84Z" fill="url(#u23-ice)"/>
+   <path d="M0-136V84L26 0V-74Z" fill="#1f3060" opacity=".7"/>
+   <path d="M-39-56L0-70 39-56 29-42H-29ZM-35-9H35L26 4H-26Z" fill="#222456"/>
+   <path d="M-14-37V-18M0-37V-18M14-37V-18" stroke="#fffabe" stroke-width="6"/>
+  </g>
+  <g id="u23-medusa" stroke="#dfbbff" stroke-width="2">
+   <g fill="none"><path d="M-37 9Q-48 40-22 64T-32 112M-18 9C18 51-50 64 7 134M8 9C-5 41 41 61 15 94M26 4Q18 33 49 47T39 118"/></g>
+   <path d="M-55 7C-43-69 43-69 55 7Q38 20 26 5Q0 27-26 5Q-38 20-55 7Z" fill="url(#u23-ice)" fill-opacity=".74"/>
+   <path d="M-26 5Q-22-39 0-45Q22-39 26 5" fill="#fcbbe9" opacity=".42"/>
+   <circle cy="-13" r="32" fill="url(#u23-glow)" stroke="none"/><path d="M-35-9Q-31-22-20-26" stroke="#fff" stroke-width="5" fill="none"/>
+  </g>
+  <g id="u23-islet">
+   <use href="#u23-home" transform="translate(-38 -35) scale(.55)"/>
+   <use href="#u23-home" transform="translate(31 -38) scale(.73)"/>
+   <use href="#u23-home" transform="translate(-7 -36)"/>
+   <path d="M-60-30L3-11 61-30 30 20 7 57-38 14Z" fill="url(#u23-ice)" stroke="#b3f6db" stroke-width="2"/>
+   <path d="M-35-15L-7 6 31-11 7 57Z" fill="#312168"/>
+  </g>
+  <g id="u23-pearl"><circle r="13" fill="url(#u23-opal)" stroke="#233262" stroke-width="3"/><circle cx="-3" cy="-3" r="4" fill="#fff"/></g>
+  <radialGradient id="u23-glass" fx=".35" fy=".2"><stop stop-color="#a6fff6"/><stop offset=".33" stop-color="#409db6"/><stop offset=".85" stop-color="#252a78"/><stop offset=".97" stop-color="#37bab8"/><stop offset="1" stop-color="#b3f6db"/></radialGradient>
+  <linearGradient id="u23-brass" x2="0" y2="1"><stop stop-color="#fffacb"/><stop offset=".3" stop-color="#ffc56d"/><stop offset=".8" stop-color="#b46031"/><stop offset="1" stop-color="#ecab55"/></linearGradient>
+  <g id="u23-star"><circle r="20" fill="url(#u23-lamp)"/><circle r="7" fill="#ffe287" stroke="#a24425" stroke-width="2"/><circle cx="-2" cy="-2" r="3" fill="white"/></g>
+  <linearGradient id="u23-honey" x2="0" y2="1"><stop stop-color="#fffbca"/><stop offset=".3" stop-color="#ff9e49"/><stop offset=".65" stop-color="#db5730"/><stop offset="1" stop-color="#732856"/></linearGradient>
+  <radialGradient id="u23-coat" cx=".5" cy=".29" r=".74"><stop stop-color="#a85298"/><stop offset=".65" stop-color="#522359"/><stop offset="1" stop-color="#201344"/></radialGradient>
+  <pattern id="u23-flecks" width="164" height="40" patternUnits="userSpaceOnUse" stroke="#ffe69b" stroke-width="3" stroke-linecap="round">
+   <path d="M8 11h30m8 0h5M66 22h24m14 0h23M4 34h15m118-26h17" opacity=".7"/>
+  </pattern>
+  <g id="u23-bank" stroke="#91ecee" stroke-linejoin="round">
+   <path d="M0 224L367 250 510 286 433 410 386 520H0Z" fill="#1c184b" stroke-width="3"/>
+   <path d="M0 235L428 278 502 309 363 470 0 420Z" fill="url(#u23-ice)" opacity=".75"/>
+   <path d="M0 219L407 246 533 273 518 302 465 308 360 290 0 255Z" fill="#423473" stroke-width="4"/>
+   <path d="M0 219L407 246 533 273 465 282 0 243Z" fill="url(#u23-opal)"/>
+   <path d="M276 258L294 277 330 262 352 287 389 271 410 294 447 280 465 308 488 282 518 302" fill="none" stroke-width="3"/>
+   <path d="M0 286L225 316 416 316 505 380 487 408 356 451 158 424 0 444Z" fill="#38437c" stroke-width="3"/>
+   <path d="M0 414L118 402 316 420 507 383 454 461 397 520H0Z" fill="#1b1b4e" stroke-width="3"/>
+   <path d="M0 463L390 469 398 520M121 413L156 520M291 421L323 520M404 406L398 459" opacity=".6" fill="none"/>
+  </g>
+  <g id="u23-paw">
+   <path d="M-38-61Q-5-66 0-38L12 15Q-38 5-34-10Z" fill="url(#u23-coat)" stroke="#230f3c" stroke-width="5"/>
+   <path d="M-33-9C-40 6-24 21 6 17Q33 15 17-3Q-3-15-33-9Z" fill="#eba5b8" stroke="#401740" stroke-width="4"/>
+   <path d="M-14 3L-12 16M0 2L4 16" stroke="#411849" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="u23-dot" fill="#271342" stroke="#ffaf64" stroke-width="3">
+   <path d="M-8-5L-1-10 8-7 11 3 4 9-5 7-9 1Z"/><circle r="3" fill="#ffcd79" stroke="none"/>
+  </g>
+  <g id="u23-face">
+   <path d="M9-54Q43-56 58-32L38-10 25-14Z" fill="#eb8c93"/>
+   <path d="M19-17L52-27Q44 2 20 1Z" fill="#effbce" stroke="#34163f" stroke-width="4"/>
+   <path d="M32-18L35-6" stroke="#231136" stroke-linecap="round" stroke-width="7"/>
+   <path d="M55-6L40 6 58 3M51 13L45 18 56 18" fill="#ffb771"/>
+   <path d="M43 18L88 10M45 26L92 32M38 35L80 48" fill="none" stroke="#ffe7ce" stroke-width="2.5"/>
+  </g>
+ </defs>
+ <!-- Two shores and the amber channel. -->
+ <path d="M0 0H1200V520H0Z" fill="url(#u23-night)"/>
+ <path d="M0 0H1200V75C923-58 910 173 667 105S250-38 0 171Z" fill="url(#u23-air)"/>
+ <path d="M0 0H1200V19Q1150 108 955 71T614 132T0 51Z" fill="url(#u23-air)" opacity=".42"/>
+ <path d="M0 0H1200V520H0Z" fill="url(#u23-stars)"/>
+ <ellipse cx="600" cy="233" rx="348" ry="256" fill="url(#u23-glow)" opacity=".63"/>
+ <g opacity=".85">
+  <use href="#u23-islet" transform="translate(21 163) scale(.8)"/><use href="#u23-islet" transform="translate(228 155) scale(.66)"/>
+  <use href="#u23-islet" transform="translate(451 186) scale(.53)"/><use href="#u23-islet" transform="translate(904 153) scale(.87)"/>
+  <use href="#u23-islet" transform="translate(1187 176) scale(.9)"/>
+  <use href="#u23-medusa" transform="translate(168 20) rotate(-14) scale(.48)"/>
+  <use href="#u23-medusa" transform="translate(771 48) rotate(17) scale(.52)"/>
+ </g>
+ <path d="M0 198L168 248 315 204 406 251 617 222 771 252 962 173 1200 227V520H0Z" fill="url(#u23-honey)"/>
+ <path d="M0 253H1200V520H0Z" fill="url(#u23-flecks)"/>
+ <path d="M430 497Q537 430 609 442T730 388M515 403Q537 384 594 385T707 331M545 356Q560 336 610 342T670 314" fill="none" stroke="#ffdd96" stroke-width="6" opacity=".75"/>
+ <use href="#u23-bank"/><use href="#u23-bank" transform="translate(1200 0) scale(-1 1)"/>
+ <g class="joined" stroke="#ffebbe" stroke-width="4">
+  <path d="M457 285L533 273H667L743 285 684 309 600 334 518 309Z" fill="url(#u23-ice)"/>
+  <path d="M471 283L600 301 729 283M552 276L550 318M648 276L650 318" fill="none"/>
+  <circle cx="600" cy="301" r="26" fill="url(#u23-brass)"/>
+  <path d="M600 291L620 301 600 313 580 301Z" fill="#581f52"/>
+ </g>
+ <!-- Janus, with a paw on each bank. -->
+ <g transform="translate(600 192)" stroke-linejoin="round">
+  <path d="M105 35C224 37 177-87 244-48C264-31 250-5 233-10" fill="none" stroke="#291345" stroke-width="29" stroke-linecap="round"/>
+  <path d="M105 35C224 37 177-87 244-48C264-31 250-5 233-10" fill="none" stroke="#9d548f" stroke-width="17" stroke-linecap="round"/>
+  <path d="M-167 55Q-162-34-88-14Q1-28 114-13Q161-1 166 55L104 63 78 36 24 52-74 41-105 59Z" fill="url(#u23-coat)" stroke="#271442" stroke-width="7"/>
+  <use href="#u23-paw" x="-125" y="69"/><use href="#u23-paw" transform="translate(125 69) scale(-1 1)"/>
+  <use href="#u23-dot" x="-131" y="7"/><use href="#u23-dot" x="-96" y="5"/><use href="#u23-dot" x="-119" y="33"/>
+  <use href="#u23-dot" x="130" y="7"/><use href="#u23-dot" x="94" y="5"/><use href="#u23-dot" x="119" y="33"/>
+  <path d="M-66-40Q-106-99-70-98Q-48-98-38-70Q0-85 38-70Q48-98 70-98Q106-99 66-40Q91 7 48 40Q1 74-48 40Q-91 7-66-40Z" fill="url(#u23-coat)" stroke="#281442" stroke-width="7"/>
+  <path d="M-64-49L-76-84-52-69ZM64-49L76-84 52-69Z" fill="#ff9c93"/>
+  <path d="M0-61L9-43 0-30-9-43Z" fill="#ffdd83"/>
+  <path d="M0 7C54-15 54 50 0 43C-54 50-54-15 0 7Z" fill="#ffe9cb"/>
+  <use href="#u23-face"/><use href="#u23-face" transform="scale(-1 1)"/>
+  <path d="M-19 5Q0-5 19 5L0 21Z" fill="#2e1239"/>
+  <path d="M0 20Q-7 35-23 28M0 20Q7 35 23 28" fill="none" stroke="#371531" stroke-width="4"/>
+  <g class="joined" transform="translate(0 66) rotate(-7)" stroke="#7e3827" stroke-width="3">
+   <rect x="-42" y="-25" width="84" height="50" rx="5" fill="#ffdf91"/>
+   <path d="M-42-22L0 7 42-22M-42 23L-11-1M42 23L11-1" fill="none"/>
+   <circle cy="4" r="8" fill="#eb4f37"/>
+  </g>
+ </g>
+ <!-- Parallel cables above the Press, with its native-path cab. -->
+ <path d="M701 0L1200 74M701 9L1200 83" fill="none" stroke="#9ac7ed" stroke-width="3"/>
+ <g class="native-cab" transform="translate(835 66)" stroke="#30224e" stroke-width="4">
+  <path d="M0-45V-24" stroke="#ffeba5" stroke-width="7"/>
+  <rect x="-31" y="-25" width="62" height="51" rx="10" fill="url(#u23-brass)"/>
+  <path d="M-23-15H23V6H-23ZM0-15V6" fill="#9ff8f2"/>
+ </g>
+ <!-- Well, Phoenix crest and segment train. -->
+ <g transform="translate(112 122)" stroke="#271a4d" stroke-width="4">
+  <path d="M-44-6V-65H44V-6M0-65V-42" fill="none" stroke="#ffdb95" stroke-width="7"/>
+  <path d="M-50-8V25Q0 50 50 25V-8Z" fill="url(#u23-ice)"/>
+  <ellipse cy="-8" rx="50" ry="15" fill="url(#u23-glass)"/>
+  <path d="M-16-42H16L12-18H-12Z" fill="url(#u23-brass)"/>
+ </g>
+ <g transform="translate(351 100)" stroke="#fff4cc" stroke-width="3">
+  <path d="M0 52L-74-4-26 5-48-45-9-22 21-72 15-3 71-25 47 15Z" fill="url(#u23-ice)"/>
+  <path d="M0 48Q-47-28-69-22Q-28-38-10 0Q-9-53 31-58Q4-26 9 2Q20-31 65-18Q21-10 0 48Z" fill="url(#u23-honey)"/>
+ </g>
+ <g transform="translate(1064 103)">
+  <path d="M-86 60L-48 37 8 48 95 14" fill="none" stroke="#efc289" stroke-width="6"/>
+  <g stroke="#112c47" stroke-width="3">
+   <circle cx="-59" cy="19" r="21" fill="url(#u23-opal)"/><circle cx="-25" cy="27" r="22" fill="url(#u23-opal)"/>
+   <circle cx="15" cy="25" r="23" fill="url(#u23-opal)"/><circle cx="50" cy="8" r="24" fill="url(#u23-opal)"/>
+   <circle cx="73" cy="-20" r="25" fill="url(#u23-opal)"/>
+   <path d="M45-33L39-51 90-58 98-37 109-31 44-26Z" fill="url(#u23-brass)"/>
+   <circle cx="83" cy="-19" r="3"/><path d="M80-8L90-12"/>
+  </g>
+ </g>
+ <!-- Lower exhibits, from west to east. -->
+ <g transform="translate(115 349)" stroke="#adffff" stroke-width="4">
+  <path d="M-18-62H18V-30Q69 11 29 57H-29Q-69 11-18-30Z" fill="url(#u23-glass)"/>
+  <path d="M-37 12Q-22 21 36 3L23 49H-23Z" fill="#bf80db"/>
+  <path d="M-26-77H26V-58H-26Z" fill="url(#u23-brass)" stroke="#332050"/>
+  <path d="M-22-15L-30 0" stroke="white" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(345 356)" stroke="#3d285e" stroke-width="4">
+  <circle r="62" fill="url(#u23-brass)"/><circle r="45" fill="url(#u23-glass)"/>
+  <path d="M-26-28L26 28H-26L26-28Z" fill="#ffdb9e"/>
+  <use href="#u23-pearl" y="-53"/><use href="#u23-pearl" y="53"/><use href="#u23-pearl" x="53"/><use href="#u23-pearl" x="-53"/>
+ </g>
+ <g transform="translate(867 353)" stroke="#281939" stroke-width="4">
+  <ellipse cx="-43" rx="29" ry="40" fill="#794866"/><ellipse cx="43" rx="29" ry="40" fill="#794866"/>
+  <path d="M-47 7Q-63-60 0-65Q60-64 48 2L24 39H-24Z" fill="url(#u23-honey)"/>
+  <path d="M-32 10Q-46 59-72-4Q-58 83-19 22ZM32 10Q46 59 72-4Q58 83 19 22Z" fill="#fff1c2"/>
+  <path d="M-13-4Q-20 75 13 64L23 51Q5 50 13-4" fill="#d07754"/>
+  <path d="M-49-23Q-55-66 0-67Q48-64 51-24L34-30 25-13 11-25-2-9-16-24-30-14Z" fill="#752d44"/>
+  <circle cx="-28" r="4"/><circle cx="28" r="4"/>
+ </g>
+ <g transform="translate(1083 353)" stroke="#2b1c46" stroke-width="4">
+  <path d="M-73 23H65V54H-73Z" fill="#e27a9a"/><ellipse cx="65" cy="39" rx="12" ry="17" fill="url(#u23-opal)"/>
+  <path d="M-51 44L-14-56H14L52 44 4-30-9-28Z" fill="#fff6d4"/>
+  <circle cy="-54" r="17" fill="url(#u23-brass)"/><path d="M-35 0H35" stroke="#f0c778" stroke-width="8"/>
+ </g>
+ <g class="travellers">
+  <g class="apprentice" transform="translate(748 385)" stroke="#151a26" stroke-width="3">
+   <ellipse cy="27" rx="33" ry="6" fill="#171827"/>
+   <path d="M-10 9L-17 24H-4L2 11 9 25H21L12 4" fill="#5b3030"/>
+   <path d="M-18 7Q-14-26 0-27Q19-17 18 8Z" fill="#35939a"/>
+   <path d="M-12-20Q-29-23-24 1L-15 0Z" fill="#a85439"/>
+   <circle cy="-36" r="15" fill="#fac182"/><path d="M14-44Q5-63-13-51Q-23-45-8-23L-4-41Z" fill="#472735"/>
+   <path d="M-13-22L12-25 11-17-15-15-34-7-28-18Z" fill="#ffc136"/><circle cx="10" cy="-36" r="2"/>
+  </g>
+  <g class="photon" transform="translate(703 364)"><circle r="27" fill="url(#u23-lamp)"/><circle r="10" fill="#fff693" stroke="#bc6c22" stroke-width="3"/><circle cx="4" cy="-2" r="2" fill="#302439"/></g>
+ </g>
+</svg>

@@ -1,0 +1,833 @@
+{
+  "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0",
+  "discoveries": [
+    {
+      "id": "spec007:DISCOVERY-the-missing-sixteen",
+      "title": "The missing sixteen",
+      "roomId": "spec007:W01",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-padding-comb",
+        "action": "Read the tiny zeroes beyond the NQ stop."
+      },
+      "fact": "The 30-byte IPv4 packet needs 16 more bytes to fill this Ethernet data field. Padding stays outside the IP total length.",
+      "source": {
+        "edition": "RFC 894",
+        "section": "Frame Format",
+        "url": "https://www.rfc-editor.org/rfc/rfc894.html"
+      },
+      "compendiumId": "spec007:COMPENDIUM-gary-the-gateway",
+      "target": "Padding comb",
+      "character": "Gary the Gateway",
+      "station": "",
+      "clue": "Gary’s bone comb catches on a row of tiny rings just past the wax seal.",
+      "reply": "The last tooth clicks home. Gary counts thirty bytes for the packet and sixteen for the comb. “Forty-six! That’ll keep the letter from rattling.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-five-on-the-glass",
+      "title": "Five on the glass",
+      "roomId": "spec007:W01",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-header-loupe",
+        "action": "Turn the four panes to the little 5 in the arrival header."
+      },
+      "fact": "An IPv4 header length of 5 counts five 32-bit words. That puts the first data byte after 20 header bytes.",
+      "source": {
+        "edition": "RFC 791",
+        "section": "3.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.html#section-3.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-adjacent-annie",
+      "target": "Header loupe",
+      "character": "Adjacent Annie",
+      "station": "",
+      "clue": "Annie’s brass lens has four little panes. One corner of the header winks when you turn it.",
+      "reply": "Five rows of four bytes come into focus. Just beyond the fifth row, the letter begins."
+    },
+    {
+      "id": "spec007:DISCOVERY-house-number-zero",
+      "title": "House number zero",
+      "roomId": "spec007:W02",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-two-bank-footbridge",
+        "action": "Lift the brass heel plate on the near-bank boot socket."
+      },
+      "fact": "A point-to-point /31 has only one host bit. Both values name endpoints, so even the all-zero host part gets a house here.",
+      "source": {
+        "edition": "RFC 3021",
+        "section": "2.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc3021.html#section-2.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-maskwell",
+      "target": "Two-bank footbridge",
+      "character": "Maskwell",
+      "station": "",
+      "clue": "The near boot socket has a loose heel plate. Somebody keeps polishing the number underneath.",
+      "reply": "A bright brass 0! “The postman kept returning my parcels,” says the bridge keeper. “He thought I lived nowhere.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-claw-at-the-end",
+      "title": "The claw at the end",
+      "roomId": "spec007:W03",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-victor-the-vrrp-vulture",
+        "action": "Ask why the roost ends with 1e when the group is 30."
+      },
+      "fact": "For IPv4 VRRP the last octet of the virtual MAC carries the virtual router ID. Thirty in decimal fits in one byte as hexadecimal 1e.",
+      "source": {
+        "edition": "RFC 9568",
+        "section": "7.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc9568.html#section-7.3"
+      },
+      "compendiumId": "spec007:COMPENDIUM-victor-the-vrrp-vulture",
+      "target": "Victor the VRRP vulture",
+      "character": "Victor the VRRP vulture",
+      "station": "Victor",
+      "clue": "One claw on the IPv4 roost curls around a tiny 1e.",
+      "reply": "Victor scratches 00:00:5e:00:01:1e in the dust. “One sixteen and fourteen ones. Thirty. The hippos across the arch have their own markings.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-a-very-particular-tenant",
+      "title": "A very particular tenant",
+      "roomId": "spec007:W04",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-lease-request-pad",
+        "action": "Turn over the last bead on the client’s wish list."
+      },
+      "fact": "DHCP option 55 carries a list of requested option codes. A client may even put them in order of preference.",
+      "source": {
+        "edition": "RFC 2132",
+        "section": "9.8",
+        "url": "https://www.rfc-editor.org/rfc/rfc2132.html#section-9.8"
+      },
+      "compendiumId": "spec007:COMPENDIUM-hector-the-helpful-heron",
+      "target": "Lease request pad",
+      "character": "Hector the Helpful Heron",
+      "station": "",
+      "clue": "A string of numbered beads dangles from Hector’s slate. The last bead sits backwards.",
+      "reply": "The back reads “Please”. Hector tucks the list under his wing. “The client made a wish list. Let’s see which wishes the server grants.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-rent-by-the-second",
+      "title": "Rent by the second",
+      "roomId": "spec007:W04",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-cottage-lease-clock",
+        "action": "Open the chimney hatch below the four pale squares."
+      },
+      "fact": "The DHCP lease time in option 51 occupies four bytes and counts seconds. An offer of 3,600 means one hour.",
+      "source": {
+        "edition": "RFC 2132",
+        "section": "9.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc2132.html#section-9.2"
+      },
+      "compendiumId": "spec007:COMPENDIUM-hector-the-helpful-heron",
+      "target": "Cottage lease clock",
+      "character": "Hector the Helpful Heron",
+      "station": "",
+      "clue": "The cottage clock ticks behind a chimney with four pale windows.",
+      "reply": "A brass wheel reads 3,600. “Seconds,” says Hector. “If it were hours, I could take the entire summer off.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-everywhere-on-one-page",
+      "title": "Everywhere on one page",
+      "roomId": "spec007:W05",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-longshots-aperture",
+        "action": "Slide the widest paper aperture all the way open."
+      },
+      "fact": "The IPv4 default prefix 0.0.0.0/0 covers all 4,294,967,296 possible addresses. It needs zero matching address bits.",
+      "source": {
+        "edition": "RFC 4632",
+        "section": "3.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-longshot",
+      "target": "Longshot’s aperture",
+      "character": "Longshot",
+      "station": "",
+      "clue": "The outer ring on Longshot’s lens opens wider than the edge of the map.",
+      "reply": "Every corner of the map fits. “Keep the smaller windows handy,” he says. “A longer matching prefix still wins at lookup.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-room-for-two-more",
+      "title": "Room for two more",
+      "roomId": "spec007:W05",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-the-identical-eels",
+        "action": "Ask why two spare berths are roped off."
+      },
+      "fact": "OSPF can find more equal-cost paths than a router keeps. An implementation may cap the number retained for a destination.",
+      "source": {
+        "edition": "RFC 2328",
+        "section": "16.8",
+        "url": "https://www.rfc-editor.org/rfc/rfc2328.html#page-178"
+      },
+      "compendiumId": "spec007:COMPENDIUM-the-identical-eels",
+      "target": "The Identical Eels",
+      "character": "The Identical Eels",
+      "station": "",
+      "clue": "Two little ferries bob beside a velvet rope. The Eels have painted their names on every seat.",
+      "reply": "“We found more crossings than the keeper had room to list,” the Eels explain. “Two spare berths are his choice here. The river doesn’t insist on two.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-two-different-heartbeats",
+      "title": "Two different heartbeats",
+      "roomId": "spec007:W06",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-biff-the-hummingbird",
+        "action": "Ask to see the slow hand on the back of the clock."
+      },
+      "fact": "BFD peers calculate detection time independently. One end can declare the session down sooner than the other.",
+      "source": {
+        "edition": "RFC 5880",
+        "section": "6.8.4",
+        "url": "https://www.rfc-editor.org/rfc/rfc5880.html#section-6.8.4"
+      },
+      "compendiumId": "spec007:COMPENDIUM-biff-the-hummingbird",
+      "target": "Biff the hummingbird",
+      "character": "Biff the hummingbird",
+      "station": "Biff",
+      "clue": "Biff’s wing beats in time with a second tick somewhere behind the dial.",
+      "reply": "Biff turns the clock round. “Two ends, two calculations. And my clock only checks the neighbour on this link.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-last-paper-boat",
+      "title": "The last paper boat",
+      "roomId": "spec007:W06",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-discard-funnel",
+        "action": "Read the address on the damp boat under the bypass."
+      },
+      "fact": "A router advertising an aggregate must discard traffic for gaps in its own summary. Sending that traffic back by default could form a loop.",
+      "source": {
+        "edition": "RFC 4632",
+        "section": "5.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632.html#section-5.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-the-black-hole",
+      "target": "Discard funnel",
+      "character": "The Black Hole",
+      "station": "",
+      "clue": "One little paper boat has slipped beneath the stone lip of the funnel.",
+      "reply": "The soggy label reads 10.20.1.1. It misses Grove’s 10.20.0.0/24 but fits Gary’s 10.20.0.0/16 discard. “I saved it another lap,” murmurs the Black Hole."
+    },
+    {
+      "id": "spec007:DISCOVERY-the-price-of-bad-news",
+      "title": "The price of bad news",
+      "roomId": "spec007:W07",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-ripley",
+        "action": "Ask why the ink bill grew when the loop stopped."
+      },
+      "fact": "Simple split horizon omits a return entry. Poisoned reverse includes it with metric 16, so the explicit warning can make the update bigger.",
+      "source": {
+        "edition": "RFC 1058",
+        "section": "2.2.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc1058.html#section-2.2.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-ripley",
+      "target": "Ripley",
+      "character": "Ripley",
+      "station": "Ripley",
+      "clue": "Ripley is trying to erase a very large ink bill with a very small lily pad.",
+      "reply": "“I used to leave that line out,” he sighs. “Writing sixteen beside it takes ink. At least the neighbour gets the warning.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-an-empty-arrow",
+      "title": "An empty arrow",
+      "roomId": "spec007:W08",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-advisory-dance-card",
+        "action": "Check the four zeroes under the removable direction arrow."
+      },
+      "fact": "A next hop of 0.0.0.0 in a RIPv2 entry points back to the router that sent the update. It has a different job from a default prefix.",
+      "source": {
+        "edition": "RFC 2453",
+        "section": "4.4",
+        "url": "https://www.rfc-editor.org/rfc/rfc2453.html#section-4.4"
+      },
+      "compendiumId": "spec007:COMPENDIUM-prince-ripley-ii",
+      "target": "Advisory dance card",
+      "character": "Prince Ripley II",
+      "station": "dance card",
+      "clue": "A paper arrow on the prince’s programme peels away at one corner.",
+      "reply": "The prince lifts the flap. “Four zeroes where the next hop goes. Follow the messenger who brought you this update.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-quiet-perch",
+      "title": "The quiet perch",
+      "roomId": "spec007:W09",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-two-way-perch",
+        "action": "Check the two ordinary perches under the elected pair."
+      },
+      "fact": "On a broadcast network two OSPF neighbours that are neither designated nor backup can stay at 2-Way with each other. That can be healthy.",
+      "source": {
+        "edition": "RFC 2328",
+        "section": "10.4",
+        "url": "https://www.rfc-editor.org/rfc/rfc2328.html#page-95"
+      },
+      "compendiumId": "spec007:COMPENDIUM-professor-osprey",
+      "target": "Two-way perch",
+      "character": "Professor Osprey",
+      "station": "",
+      "clue": "From the broadcast balcony, two birds keep calling each other’s names. Neither carries a map across.",
+      "reply": "Each bird has written the other’s name on its perch. “They’ve heard each other,” says Professor Osprey. “See where they take their maps? Up to the designated router and its backup.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-too-big-on-paper",
+      "title": "Too big on paper",
+      "roomId": "spec007:W09",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-description-mail-slot",
+        "action": "Compare the flange inscription with the slot even on a tiny envelope."
+      },
+      "fact": "The OSPF Database Description advertises an interface MTU. A receiver can reject a small message because the advertised size exceeds what its interface can accept without fragmentation.",
+      "source": {
+        "edition": "RFC 2328",
+        "section": "10.6",
+        "url": "https://www.rfc-editor.org/rfc/rfc2328.html#page-99"
+      },
+      "compendiumId": "spec007:COMPENDIUM-dijkstra-the-spider",
+      "target": "Description mail slot",
+      "character": "Dijkstra the spider",
+      "station": "",
+      "clue": "A tiny envelope lies under the slot. Dijkstra has stamped it TOO BIG and gone off to find a smaller stamp.",
+      "reply": "You can slip the envelope right through. The flap advertises 1,500 bytes, but the jaw on this example slot accepts only 1,400. Dijkstra taps the number on the flap. “That’s what stopped it.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-an-easel-left-blank",
+      "title": "An easel left blank",
+      "roomId": "spec007:W10",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-dora-the-dr-dragon",
+        "action": "Ask why the reserve painter never signs a network sheet."
+      },
+      "fact": "An OSPF backup designated router already forms adjacencies around the LAN. While it is backup it leaves the network LSA to the designated router.",
+      "source": {
+        "edition": "RFC 2328",
+        "section": "7.4",
+        "url": "https://www.rfc-editor.org/rfc/rfc2328.html#page-56"
+      },
+      "compendiumId": "spec007:COMPENDIUM-dora-the-dr-dragon",
+      "target": "Dora the DR dragon",
+      "character": "Dora the DR dragon",
+      "station": "Dora",
+      "clue": "The reserve painter has a full palette, clean brushes and a blank sheet. Dora keeps a second sheet rolled under her chair.",
+      "reply": "“The backup already knows the neighbours,” says Dora. “If the designated router falls, the backup takes the chair and can paint the new map straight away. Until then, we save on paint.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-old-low-water-mark",
+      "title": "The old low-water mark",
+      "roomId": "spec007:W11",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-memory-cairn",
+        "action": "Read the older notch beneath today’s best distance."
+      },
+      "fact": "EIGRP’s feasible distance remembers the lowest distance since the last change from active to passive. It can be lower than today’s best distance.",
+      "source": {
+        "edition": "RFC 7868",
+        "section": "3.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc7868.html#section-3.3"
+      },
+      "compendiumId": "spec007:COMPENDIUM-felix-the-feasible-fox",
+      "target": "Memory cairn",
+      "character": "Felix the Feasible Fox",
+      "station": "",
+      "clue": "A tiny fox has stacked one more stone on the cairn. An old knife mark still shows below the top.",
+      "reply": "Felix rubs chalk into the notch. “The cost went up when we took a longer trail. We stayed passive the whole time, so the lower mark still counts.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-a-perfectly-good-nap",
+      "title": "A perfectly good nap",
+      "roomId": "spec007:W11",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-eddie-the-eigrp-kangaroo",
+        "action": "Ask why the passive flag flies over a busy pass."
+      },
+      "fact": "A passive EIGRP route can carry traffic. No coordinated search with neighbours is needed in that state.",
+      "source": {
+        "edition": "RFC 7868",
+        "section": "3.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc7868.html#section-3.2"
+      },
+      "compendiumId": "spec007:COMPENDIUM-eddie-the-eigrp-kangaroo",
+      "target": "Eddie the EIGRP kangaroo",
+      "character": "Eddie the EIGRP kangaroo",
+      "station": "Eddie",
+      "clue": "The PASSIVE flag flutters above a stream of loaded carts. Eddie’s search party is sound asleep.",
+      "reply": "“The route is ready,” Eddie whispers. “The carts know which way to go. Nobody has to wake the neighbours to ask for a detour.” A cart rolls by on tiptoe."
+    },
+    {
+      "id": "spec007:DISCOVERY-three-cuts-four-cuts",
+      "title": "Three cuts, four cuts",
+      "roomId": "spec007:W12",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-deep-carving-chisel",
+        "action": "Compare the width of the neighbour carving and the IP carving."
+      },
+      "fact": "In the IS-IS extensions the neighbour metric takes 24 bits. The extended IP reachability metric has room for 32.",
+      "source": {
+        "edition": "RFC 5305",
+        "section": "3",
+        "url": "https://www.rfc-editor.org/rfc/rfc5305.html#section-3"
+      },
+      "compendiumId": "spec007:COMPENDIUM-isidora-the-ibis",
+      "target": "Deep carving chisel",
+      "character": "Isidora the Ibis",
+      "station": "deep carving chisel",
+      "clue": "Isidora’s chisel has left three grooves in one tablet. A second tablet has room for another groove.",
+      "reply": "A feather fits exactly eight marks in each groove. Isidora counts three bytes for the extended neighbour metric and four for the extended IP metric. “The grooves tell you how much room the number gets.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-one-second-too-few",
+      "title": "One second too few",
+      "roomId": "spec007:W13",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-treaty-sand-bowls",
+        "action": "Tip the little two-second sample toward the OPEN bowl."
+      },
+      "fact": "A BGP OPEN can offer a hold time of zero or at least three seconds. One and two seconds are both outside that choice.",
+      "source": {
+        "edition": "RFC 4271",
+        "section": "4.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc4271.html#section-4.2"
+      },
+      "compendiumId": "spec007:COMPENDIUM-baron-von-bgp",
+      "target": "Treaty sand bowls",
+      "character": "Baron von BGP",
+      "station": "sand bowls",
+      "clue": "A sample marked 2 s hangs from the rim. There is a gap in the scale just before the three-second mark.",
+      "reply": "The bowl spits the sand back into the Baron’s hat. “Three seconds is the smallest positive offer,” he says. “Zero is its own agreement. It switches off the hold timer.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-nothing-in-the-cup",
+      "title": "Nothing in the cup",
+      "roomId": "spec007:W13",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-keepalive-thimble",
+        "action": "Look under the empty cup for the nineteen tiny dents."
+      },
+      "fact": "A BGP KEEPALIVE consists entirely of its 19-byte message header. The empty space inside is intentional.",
+      "source": {
+        "edition": "RFC 4271",
+        "section": "4.4",
+        "url": "https://www.rfc-editor.org/rfc/rfc4271.html#section-4.4"
+      },
+      "compendiumId": "spec007:COMPENDIUM-porter-the-pigeon",
+      "target": "KEEPALIVE thimble",
+      "character": "Porter the pigeon",
+      "station": "",
+      "clue": "Porter has turned a tiny cup upside down on the greeting stair. No tea has escaped.",
+      "reply": "Porter counts sixteen dents for the marker, two for the length and one for the type. “That’s my whole KEEPALIVE. I brought another cup for tea.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-unlisted-shore",
+      "title": "The unlisted shore",
+      "roomId": "spec007:W14",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-origin-charter-stencil",
+        "action": "Slide the uncovered example under the length stop."
+      },
+      "fact": "During origin validation, no covering record gives NotFound. Invalid requires a covering record and no matching one.",
+      "source": {
+        "edition": "RFC 6811",
+        "section": "2",
+        "url": "https://www.rfc-editor.org/rfc/rfc6811.html#section-2"
+      },
+      "compendiumId": "spec007:COMPENDIUM-lord-local-preference",
+      "target": "Origin charter stencil",
+      "character": "Lord Local Preference",
+      "station": "",
+      "clue": "The Phoenix has left a brass stencil over the coast. One island sits beyond the edge of every charter.",
+      "reply": "The island misses every outline, wherever you slide the length stop. Lord Local Preference stamps it NotFound. “I’d need a covering record before I could call the claim Invalid.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-back-of-the-mirror",
+      "title": "The back of the mirror",
+      "roomId": "spec007:W14",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-reflection-screen",
+        "action": "Trace the silver line from the non-client side."
+      },
+      "fact": "Under the ordinary route-reflector rule, a best route learned from an internal non-client peer is reflected to clients. The other non-clients need their own exchange.",
+      "source": {
+        "edition": "RFC 4456",
+        "section": "6",
+        "url": "https://www.rfc-editor.org/rfc/rfc4456.html#section-6"
+      },
+      "compendiumId": "spec007:COMPENDIUM-the-confederated-crabs",
+      "target": "Reflection screen",
+      "character": "The Confederated Crabs",
+      "station": "mirror",
+      "clue": "A small silver crab has slipped behind the mirror. Its reflection appears on only one side of the chamber.",
+      "reply": "The line fans out to the client mirrors. The other non-client panes stay dark. “We trade those routes among ourselves,” say the Crabs, passing a tiny map from claw to claw."
+    },
+    {
+      "id": "spec007:DISCOVERY-a-number-without-a-port",
+      "title": "A number without a port",
+      "roomId": "spec007:W15",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-natalie-the-newt",
+        "action": "Ask about the round badge beside the square port slips."
+      },
+      "fact": "In traditional address and port translation, even an ICMP query can get a translated identifier. The reply needs the original identifier restored.",
+      "source": {
+        "edition": "RFC 3022",
+        "section": "4.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc3022.html#section-4.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-natalie-the-newt",
+      "target": "Natalie the Newt",
+      "character": "Natalie the Newt",
+      "station": "villages",
+      "clue": "Natalie sorts square slips into port drawers. A round badge marked ECHO keeps rolling back out.",
+      "reply": "“An ICMP Echo Request has an identifier instead of a port,” says Natalie. “Here I swap badge 7 for 42, then turn 42 back into 7 on the Echo Reply.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-thirty-two-songs-one-pedal",
+      "title": "Thirty-two songs, one pedal",
+      "roomId": "spec007:W16",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-alias-organ",
+        "action": "Depress the bottom pedal and count the upper stops it leaves free."
+      },
+      "fact": "Ethernet uses only the low 23 of the 28 variable IPv4 multicast address bits. Five bits can differ, so 32 groups can share one MAC.",
+      "source": {
+        "edition": "RFC 1112",
+        "section": "6.4",
+        "url": "https://www.rfc-editor.org/rfc/rfc1112.html#section-6.4"
+      },
+      "compendiumId": "spec007:COMPENDIUM-pimothy-the-pim-penguin",
+      "target": "Alias organ",
+      "character": "Pimothy the PIM penguin",
+      "station": "alias organ",
+      "clue": "A rake under the keys links a whole rank of pipes to one pedal. Several of the upper stops still wiggle.",
+      "reply": "Five stops spring loose. Each can sit up or down. Pimothy doubles the count five times and gets thirty-two. “Check the IP group too, or the tuba section might get the flute music.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-inner-label",
+      "title": "The inner label",
+      "roomId": "spec007:W17",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-protocol-type-punch",
+        "action": "Inspect the faint 0800 impression inside the tunnel lining."
+      },
+      "fact": "GRE records the kind of packet inside. An IPv4 payload gives its Protocol Type field the value 0x0800.",
+      "source": {
+        "edition": "RFC 2784",
+        "section": "3",
+        "url": "https://www.rfc-editor.org/rfc/rfc2784.html#section-3"
+      },
+      "compendiumId": "spec007:COMPENDIUM-gregory-the-gre-mole",
+      "target": "Protocol type punch",
+      "character": "Gregory the GRE mole",
+      "station": "",
+      "clue": "Gregory has stamped 47 on the outer wrapper. A much smaller punch has left a second mark inside.",
+      "reply": "Two pairs of digits surface in the wax. “Forty-seven tells the outer IPv4 reader to expect GRE,” says Gregory. “The 0800 inside tells me I’ve dug up another IPv4 packet.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-a-telegram-in-the-margin",
+      "title": "A telegram in the margin",
+      "roomId": "spec007:W17",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-error-telegram-drum",
+        "action": "Turn the drum until the lower half of the old unused box is legible."
+      },
+      "fact": "An IPv4 Fragmentation Needed reply can carry the next link’s MTU in the low 16 bits of a field once marked unused.",
+      "source": {
+        "edition": "RFC 1191",
+        "section": "4",
+        "url": "https://www.rfc-editor.org/rfc/rfc1191.html#section-4"
+      },
+      "compendiumId": "spec007:COMPENDIUM-gregory-the-gre-mole",
+      "target": "Error telegram drum",
+      "character": "Gregory the GRE mole",
+      "station": "",
+      "clue": "An old copper drum has snagged a strip of paper. Half a number peeks out below the word UNUSED.",
+      "reply": "The drum prints 1,476 bytes on a sample warning. “That’s the size we can take into this tunnel,” Gregory says. “A fine tip, provided the telegram gets back to the sender.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-label-never-printed",
+      "title": "The label never printed",
+      "roomId": "spec007:W18",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-montgomery-the-mpls-platypus",
+        "action": "Ask why the brass stencil marked 3 has no ink."
+      },
+      "fact": "MPLS routers can advertise implicit null, label 3. The preceding router pops instead of writing 3 into the transmitted stack.",
+      "source": {
+        "edition": "RFC 3032",
+        "section": "2.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc3032.html#section-2.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-montgomery-the-mpls-platypus",
+      "target": "Montgomery the MPLS platypus",
+      "character": "Montgomery the MPLS platypus",
+      "station": "Montgomery",
+      "clue": "Every stencil on Montgomery’s bill leaves a smudge on his tea towel except one. The 3 is spotless.",
+      "reply": "Montgomery lifts the top tag off a trunk at Ridge. The village tag stays put. “Three is the order to take one off. Imagine the queue if I had to stick it back on!”"
+    },
+    {
+      "id": "spec007:DISCOVERY-an-important-little-i",
+      "title": "An important little I",
+      "roomId": "spec007:W18",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-validity-semaphore",
+        "action": "Open the side hatch beneath the upright signal arm."
+      },
+      "fact": "The basic VXLAN header has an I flag. It must be set for the 24-bit network identifier to be valid.",
+      "source": {
+        "edition": "RFC 7348",
+        "section": "5",
+        "url": "https://www.rfc-editor.org/rfc/rfc7348.html#section-5"
+      },
+      "compendiumId": "spec007:COMPENDIUM-vex",
+      "target": "Validity semaphore",
+      "character": "Vex",
+      "station": "Vex",
+      "clue": "A little signal arm jumps upright over the baggage cradle. There is a row of shuttered windows underneath.",
+      "reply": "Twenty-four windows show the tenant number. “See the I?” Vex taps the single raised flag. “That tells me I can read this number as the network identifier.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-a-tie-at-twilight",
+      "title": "A tie at twilight",
+      "roomId": "spec007:W19",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-longest-night-sash",
+        "action": "Clip the ribbon over the first of two equal stretches of dark glass."
+      },
+      "fact": "When two longest runs of zero hextets tie and each has at least two groups, canonical IPv6 text shortens the leftmost run.",
+      "source": {
+        "edition": "RFC 5952",
+        "section": "4.2.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc5952.html#section-4.2.3"
+      },
+      "compendiumId": "spec007:COMPENDIUM-colonel-colon",
+      "target": "Longest night sash",
+      "character": "Colonel Colon",
+      "station": "runestones",
+      "clue": "The clasp fits two dark stretches of the Twilight stone equally well. Colonel Colon is holding his breath.",
+      "reply": "The clasp snaps shut over groups three and four. The two zeroes in groups six and seven stay in view. The Colonel sits down very slowly."
+    },
+    {
+      "id": "spec007:DISCOVERY-which-reflection-is-nearest-",
+      "title": "Which reflection is nearest?",
+      "roomId": "spec007:W20",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-andi",
+        "action": "Ask whether the closest pool must answer."
+      },
+      "fact": "IPv6 anycast uses ordinary unicast address space. Routing determines which assigned interface is nearest, even if another pool looks closer.",
+      "source": {
+        "edition": "RFC 4291",
+        "section": "2.6",
+        "url": "https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6"
+      },
+      "compendiumId": "spec007:COMPENDIUM-andi",
+      "target": "Andi",
+      "character": "Andi",
+      "station": "Andi’s mirrors",
+      "clue": "The nearer pool is close enough to splash your boots. A parcel marked for both towers is floating away from it.",
+      "reply": "“The towers share one address,” says Andi, waving from across the water. “Here the route to tower B costs less. The packet takes that road. Your boots may prefer the other one.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-more-than-one-listener",
+      "title": "More than one listener",
+      "roomId": "spec007:W21",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-listening-shoal",
+        "action": "Compare the matching tails of two fish with different crests."
+      },
+      "fact": "The solicited-node group uses only the last 24 bits of an IPv6 address. Different targets can share the group.",
+      "source": {
+        "edition": "RFC 4291",
+        "section": "2.7.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc4291.html#section-2.7.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-nadia-the-narwhal",
+      "target": "Listening shoal",
+      "character": "Nadia the Narwhal",
+      "station": "Listening shoal",
+      "clue": "Nadia tugs a pearl loop. Two fish with quite different crowns turn at the same call.",
+      "reply": "The last three bytes on both tails read cd, 12, 34 in hex. Both fish hear Nadia’s question. Only N owns the full address she asks for in this lookup."
+    },
+    {
+      "id": "spec007:DISCOVERY-a-lamp-on-borrowed-time",
+      "title": "A lamp on borrowed time",
+      "roomId": "spec007:W21",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-raymond-the-ra-anglerfish",
+        "action": "Ask why the prefix strip still has time after the big drop drains."
+      },
+      "fact": "A Router Advertisement with router lifetime zero takes the sender out of default-router service. Advertised prefixes have their own lifetimes.",
+      "source": {
+        "edition": "RFC 4861",
+        "section": "4.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc4861.html#section-4.2"
+      },
+      "compendiumId": "spec007:COMPENDIUM-raymond-the-ra-anglerfish",
+      "target": "Raymond the RA anglerfish",
+      "character": "Raymond the RA anglerfish",
+      "station": "Angler’s announcement canopy",
+      "clue": "Two little clocks hang from Raymond’s lantern. One counts drops. The other is stitched into the prefix strip.",
+      "reply": "“My router clock just hit zero,” says Raymond. “Take me off your list of default routers. The prefix still has time left on its own clock.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-a-surprisingly-small-name",
+      "title": "A surprisingly small name",
+      "roomId": "spec007:W22",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-router-identity-cube",
+        "action": "Count the switches behind the router’s identifier."
+      },
+      "fact": "OSPFv3 still uses 32-bit router and area identifiers even when the network carries 128-bit IPv6 addresses.",
+      "source": {
+        "edition": "RFC 5340",
+        "section": "2.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc5340.html#section-2.2"
+      },
+      "compendiumId": "spec007:COMPENDIUM-professor-osprey",
+      "target": "Router identity cube",
+      "character": "Professor Osprey",
+      "station": "identity cube",
+      "clue": "Professor Osprey’s address fills a long crystal rail. The nameplate beside it fits under a single wing.",
+      "reply": "Four rows of eight switches gleam under the plate. “Thirty-two bits for my router ID,” says Osprey. “My IPv6 source address travels elsewhere in the packet.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-the-smaller-outline",
+      "title": "The smaller outline",
+      "roomId": "spec007:W22",
+      "optional": true,
+      "trigger": {
+        "verb": "Look",
+        "targetId": "spec007:PROP-packet-too-big-prism",
+        "action": "Read the size beside the notch on the returning wedge."
+      },
+      "fact": "An ICMPv6 Packet Too Big message names the MTU of the next link. That is the link the router could not use for this packet.",
+      "source": {
+        "edition": "RFC 4443",
+        "section": "3.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc4443.html#section-3.2"
+      },
+      "compendiumId": "spec007:COMPENDIUM-echo-the-bat",
+      "target": "Packet Too Big prism",
+      "character": "Echo the Bat",
+      "station": "MTU prism",
+      "clue": "A wedge of light returns to Echo with a notch cut just shy of the parcel’s edge.",
+      "reply": "The notch reads 1,280 bytes. The parcel was one byte too big for that link. Echo carries the warning back so the sender can try smaller packets."
+    },
+    {
+      "id": "spec007:DISCOVERY-already-fluent",
+      "title": "Already fluent",
+      "roomId": "spec007:W23",
+      "optional": true,
+      "trigger": {
+        "verb": "Use",
+        "targetId": "spec007:PROP-native-answer-well",
+        "action": "Raise the sample native answer from the well."
+      },
+      "fact": "When a usable, non-excluded AAAA record exists, DNS64 returns it without inventing another address under the default rules.",
+      "source": {
+        "edition": "RFC 6147",
+        "section": "5.1.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc6147.html#section-5.1.1"
+      },
+      "compendiumId": "spec007:COMPENDIUM-janus-the-jaguar",
+      "target": "Native answer well",
+      "character": "Janus the Jaguar",
+      "station": "answer well",
+      "clue": "A bucket marked tower.example is tugging at its rope. The clay in Janus’s address mold is still smooth.",
+      "reply": "A usable AAAA record rides up in the bucket. Janus tips it straight into the return chute. “One native answer, just as it came. Save the mold for our IPv4-only friend.”"
+    },
+    {
+      "id": "spec007:DISCOVERY-a-knot-without-a-sound",
+      "title": "A knot without a sound",
+      "roomId": "spec007:W24",
+      "optional": true,
+      "trigger": {
+        "verb": "Talk",
+        "targetId": "spec007:CHAR-count-downula",
+        "action": "Ask whether the bare knot proves a router fell into the sea."
+      },
+      "fact": "An IPv4 router can limit its rate of ICMP Time Exceeded messages. A gap in a trace alone cannot prove the router stopped forwarding.",
+      "source": {
+        "edition": "RFC 1812",
+        "section": "4.3.2.8",
+        "url": "https://www.rfc-editor.org/rfc/rfc1812.html#section-4.3.2.8"
+      },
+      "compendiumId": "spec007:COMPENDIUM-count-downula",
+      "target": "Count Downula",
+      "character": "Count Downula",
+      "station": "Count Downula",
+      "clue": "A bare knot hangs between two lit wicks on the IPv4 trace rope. The Count has drawn a star beside it.",
+      "reply": "“All I know is that no reply reached us for that probe,” says the Count. “A router can ration its warnings. Leave the star and put away the wreath.”"
+    }
+  ]
+}

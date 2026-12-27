@@ -1,4 +1,4 @@
-# Network Quest web package · The Underworld and Iron City
+# Network Quest web package · The Underworld, Iron City and Endless Wilderness
 
 The package contains the browser game, its dedicated PHP service and locked production dependencies. The release ID in the nested `release.json` identifies a candidate build. The manifest records the exact game and service Git commit, editable media revision, API and stored data compatibility, both dependency locks, client build digest and packaging recipe digest.
 
@@ -22,7 +22,7 @@ npm run package:release -- --edition commercial-web --ref "$revision" --out .loc
 
 Manifest version 2 identifies the web edition, expected save generation and SHA-256 of each commerce migration in installation order. The commercial client opens the three-room preview at the ordinary game URL. The standard build remains available for prelaunch use. Each package includes the checkout logo and episode illustration when its source revision provides them. Extract the candidate into a private directory, verify it with `python3 tools/release-archive.py verify .` and exercise the extracted game with disposable accounts.
 
-The combined campaign has five game migrations and eight separately checksummed web migrations. Follow the [campaign upgrade sequence](#campaign-service-parts-level-2-account-saves). Preserve generation 1 in both the SQLite file and the private configuration field `episodeOneLaunchGeneration`. The existing site has already had its one-time reset. Never repeat it, replace an existing slot or change a generation number to pass a check.
+The combined campaign has six game migrations and nine separately checksummed web migrations. Follow the [campaign upgrade sequence](#three-world-account-saves). Preserve generation 1 in both the SQLite file and the private configuration field `episodeOneLaunchGeneration`. The existing site has already had its one-time reset. Never repeat it, replace an existing slot or change a generation number to pass a check.
 
 Keep staging on isolated loopback HTTPS with dedicated test accounts and a sandbox-only integration. Keep all operator credentials, backups and the independent deletion ledger outside the release. Use the five-offer table below for commercial verification. Packaging does not authorize an upload, public release, real payment or configuration change.
 
@@ -49,7 +49,7 @@ The game-local `.htaccess` requires Apache-compatible rewrite rules, DirectoryIn
 | webp | image/webp |
 | svg | image/svg+xml |
 
-Verify both PDF responses, byte ranges, and the two plain-text FAQs. Revalidate the shell, release manifest and stable media names on use. Only the fingerprinted JS/CSS names can be cached immutably. Enable mod_headers or implement equivalent response headers. The HTML policy permits same-origin scripts, local media/texture blobs and inline layout styles. OAuth opens a separate window and navigates it to the provider. PHP owns callback-page script policy. Preserve the PHP service's no-store and cookie headers on every API response. Use HTTPS throughout. Limit the website detail entry to a link to the nested game and the integration changes to this game's paths.
+Verify every PDF response, byte ranges, and the plain-text FAQs in the [guide inventory](#player-guides). Revalidate the shell, release manifest and stable media names on use. Only the fingerprinted JS/CSS names can be cached immutably. Enable mod_headers or implement equivalent response headers. The HTML policy permits same-origin scripts, local media/texture blobs and inline layout styles. OAuth opens a separate window and navigates it to the provider. PHP owns callback-page script policy. Preserve the PHP service's no-store and cookie headers on every API response. Use HTTPS throughout. Limit the website detail entry to a link to the nested game and the integration changes to this game's paths.
 
 ## Connect the private service
 
@@ -61,17 +61,20 @@ With first-time operator provisioning, explicitly open the dedicated game file t
 
 Set up encrypted application and independent ledger backups, keys, monitoring, write drain, restore tests and planned rollback using the supplied operations guide and `private/server/bin/{backup,restore}.php`. Keep private state and keys out of both release directories and package archives. Public provider and host validation belongs to the staged candidate. [Operational commands](../docs/operations.md)
 
-## Five commercial web offers
+## Six commercial web offers
 
 Each offer has one active, operator-verified, one-time USD Price before any applicable tax. Both the product and its Price must match the approved catalog. A store can contain other prices. Bind only the verified one for each offer.
 
 | Required existing ownership | SKU | Price | Grants |
 |---|---|---:|---|
-| Neither | NQ-EP01 | US$4.99 | Level 1 |
-| Neither | NQ-EP02 | US$6.99 | Level 2 |
-| Neither | NQ-BUNDLE-EP01-EP02 | US$10.78 | Both |
-| Level 1 only | NQ-EP02-UPGRADE | US$5.79 | Level 2 |
-| Level 2 only | NQ-EP01-UPGRADE | US$3.79 | Level 1 |
+| Neither 1 nor 2 | NQ-EP01 | US$4.99 | Level 1 |
+| Neither 1 nor 2 | NQ-EP02 | US$6.99 | Level 2 |
+| Neither 1 nor 2 | NQ-BUNDLE-EP01-EP02 | US$10.78 | Levels 1 and 2 |
+| Level 1 without 2 | NQ-EP02-UPGRADE | US$5.79 | Level 2 |
+| Level 2 without 1 | NQ-EP01-UPGRADE | US$3.79 | Level 1 |
+| No Level 3 | NQ-EP03 | US$9.99 | Level 3 only |
+
+Level 3 has no bundle or upgrade requirement. Its first three rooms and W03 loan station are free. W04 through W24 are scenic without access. Configure `stripeEpisodeThreePriceId` with the independent `nq_ep03_usd` Price. The server checks the expanded Product, USD amount and tax behavior. The updated client asks for the six-offer catalog with `X-Quest-Levels: 3`. Earlier clients receive their five-offer response. This header only selects the response format.
 
 Either upgrade after the corresponding single totals US$10.78 before tax. Two independent full-price payments total US$11.98. Recheck the first grant before starting a second order. Compare subtotal, automatic tax, displayed and ledger totals, refunds and signed events for every offer. Verify the merchant’s intended no-collection behavior separately from tests with active tax registrations. Hold on a mismatch. Keep the browser, providers, identity and server order bound to one verified account throughout checkout.
 
@@ -83,21 +86,34 @@ A Spec001a checkout builds the manual, ASCII FAQ, Titan’s printable PDF and il
 
 In the extracted candidate, open **Guides** from an adventure, follow the current room into its atlas entry, open the foldout and check the FAQ in its own tab. Return to the original notebook and check its contents. Open **The inspection bench** from Contents to check the instrument plates and rotation. Owner review of the local build precedes packaging for public activation.
 
-### Both volumes
+### Earlier two-volume packages
 
 A checkout that contains the Iron City volume adds `manual/iron-city/`, `guides/iron-city-faq.txt`, `guides/iron-city-field-sheet.pdf` (two Letter landscape pages), the 12 atlas plates and 12 thumbnails in `guides/iron-city/`, the three bench stills in `guides/iron-city/bench/` and the registered Iron City media beneath `assets/spec002/`, including the bench models `props/C03/PR026.glb`, `props/C06/PR067.glb` and `props/C09/PR105.glb`. `release.json` then carries an `inventory` of 36 files (`volumes`, `faq`, `pdf`, `bench`, `atlas`) with path, SHA-256 and size, relative to the game path, and `hashes.inventory` binds that list into the release identity. The atlas, still and model digests must equal the checked-in guide registers. After extraction, `node tools/package-release.mjs --verify-inventory "$EMPTY_DIRECTORY"` rehashes every listed file in addition to the archive-wide check above (add `--game-base` for a non-default prefix).
 
 When that inventory is present the packager also names the release as the two-realm campaign. `release.json` gains `campaign` (`network-quest-underworld-iron-city`, realms `spec001` and `spec002`), the release ID begins `spec002-2.0.0-` instead of `spec001-1.0.0-`, and the archive is `network-quest-spec002-2.0.0-<revision>-<build>.tar.gz`. The campaign id also feeds the identity digest. A game-only checkout keeps the Spec001 name and digest, and `episode` stays `spec001` because the save schema, API and content versions are unchanged.
 
-## Campaign service parts (Level 2 account saves)
+### Three-volume edition
 
-The release manifest identifies three additional game migrations, campaign policy, campaign schema and `database.campaignCurrent` at 5. Keep the matching PHP service, generated policies and schemas together. The web ledger includes eight migrations named `004_web_orders.sql` through `011_web_reverse_upgrade.sql`. The web and game files with the same leading number belong to separate ledgers. Never apply a combined alphabetical sequence.
+The ordinary combined build also includes `manual/wilderness/`, its room bookmarks such as `#atlas/W21`, and three downloads in `guides/wilderness/`. Use `faq.txt` for the walkthrough and worksheet keys WS01–06, `route-ticket.pdf` for the map and return ticket, and `worksheets.pdf` for the exercises. The city reader uses `guides/combined/iron-city/C12-{plate,thumbnail}.webp` and `guides/combined/iron-city-field-sheet.pdf`. Keep both earlier C12 images and the earlier sheet at their original URLs.
 
-1. Drain writes and verify an encrypted game backup paired with the independently retained deletion ledger. Check integrity, foreign keys, both lists of migration digests and generation. Record counts and the last reconciled payment event. Stop on an unknown starting state.
-2. For the existing generation-one Level 1 store at game 2 and web 6, use the package’s `Database::migrate()` without arguments to check game migrations 1 and 2 and advance the independent web ledger to 8. Verify both histories again. For a previously migrated game 5 store, use `Database::migrateWeb()` for outstanding web migrations only. Never call the argument-less game method over a campaign store.
-3. For the game 2 upgrade, use reviewed campaign code under the write drain. Pass the packaged game SQL contents to `Database::migrate($sql)` as an integer-keyed array starting at 1. First check the reader through 4, then extend through 5 to enable campaign writes. The files in order are `001_game.sql`, `002_delete_reauth.sql`, `003_campaign_parts.sql`, `004_city_choices.sql` and `005_city_observation_freshness.sql`. Preserve old saves, orders, disputes, receipts, events and deletion markers.
-4. Confirm game 5, web 8 and generation 1. Verify the separate reverse-upgrade binding `stripeEpisodeOneUpgradePriceId`, the other four prices, both callbacks, the webhook, recovery and save compatibility before admitting traffic. An HTTP request cannot provision storage.
-5. On failure keep writes drained. A previous service may reject the new ledgers. Use a compatible service or perform the rehearsed recovery with newer writes, deletions and payments reconciled. Never overwrite a newer purchase or slot by switching back to an older database.
+This package uses the prefix `spec007-3.0.0-` and identifies the three realms in `campaign`. Its 144 entries cover three HTML readers, three FAQs, five PDFs, nine pairs of inspection models and stills, 49 pairs of room plates and thumbnails including both Postern versions, and 17 illustrations. The `illustrations` group includes all three covers, the thirteen Wilderness openers and the original Canopy preview. The packager binds all 135 guide files and the 540 Wilderness media files to the credited edition. Verify a fresh extraction from the development root with the pinned toolchain.
+
+```sh
+node tools/package-release.mjs --verify-inventory "$EMPTY_DIRECTORY" --game-base /arcade/play/network-quest/
+node tests/release/smoke-package.mjs "$EMPTY_DIRECTORY" /arcade/play/network-quest/
+```
+
+The `source-included` record points to the game repository. Check out the manifest's exact `codeRevision` for all three levels and consult `credits/media.html#field-guides`. Keep sources, build tools and private service files outside the document root.
+
+## Three-world account saves
+
+Keep the packaged PHP service, policies, schemas and migrations together. Version 6 of the game ledger adds multipart schema 3 and the Wilderness decision records. The separate web ledger now ends with step 9, `012_web_wilderness.sql`. The deletion ledger remains version 1.
+
+1. Drain writes, take encrypted game and ledger backups and verify both independently. Record migration checksums, generation, integrity, foreign keys, order state and the existing slot and receipt digests. Stop on an unknown starting state.
+2. On the existing generation-one two-world store, check game 5 and web 8. Use the issued `Database::migrateWeb()` to install web 9. Supply `Database::migrate($sql)` with files 001–005 unchanged and `wilderness/006_issued.sql` as the sixth entry in an integer-keyed array starting at 1. Each method runs its own transaction. No HTTP request can run a migration. Never use the local fixture chain or change an earlier checksum.
+3. With writes still drained, verify game 6, web 9, generation 1, all earlier slot bytes and receipts, order state, foreign keys and integrity. Install the new recovery command and a compatible reader before any new writer. Use private `wildernessRollout` value `read` on the issued chain. This permits authenticated reads of snapshots and decision overlays, including after an access change. Only earlier saves can be written. Check that an earlier client cannot replace a v3 slot. The default `off` expects the earlier game schema and is inappropriate after migration.
+4. After both provider restores, staged service checks and a rollback rehearsal, select `write` on the same service. Verify all six offer bindings, updated guides, active webhooks and recovery commands. An old slot upgrades only on the player's explicit Save. Opening an earlier adventure, signing in or signing a choice does not upgrade the save.
+5. For rollback after any v3 write, keep the compatible reader and service, switch back to `read` and hold new Level 3 purchases. Continue handling existing payment and reversal events. Retain the current database and every newer account, purchase, deletion, choice and receipt. Reconcile any encrypted recovery image with the independent ledger and live records before promotion. Never point an older writer at a new slot.
 
 ## Source and attribution
 

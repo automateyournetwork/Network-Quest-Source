@@ -1,0 +1,73 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-bridge {
+  position: relative;
+  min-height: 100%;
+  color: #fff5d6;
+  background: #0c262e;
+  overflow-wrap: anywhere;
+  font: 1em/1.32 Georgia, serif;
+}
+.nq-bridge:not([hidden]) { display: flex; flex-direction: column; }
+.nq-bridge-art { flex: 1; position: relative; min-height: 13em; overflow: hidden; }
+.nq-bridge-art svg { position: absolute; width: 100%; height: 100%; inset: 0; }
+.nq-bridge[data-fiber=true] .rift-cut, .nq-bridge[data-fiber=false] .rift-lit { display: none; }
+.nq-bridge header { padding: .35em; text-align: center; border-bottom: 1px solid #e2af6a; }
+.nq-bridge header h2 { font: bold 1.15em/1.25 Georgia, serif; color: #ffda91; margin: 0; }
+.nq-bridge header p { margin: .1em; }
+.nq-bridge-places, .nq-bridge-actions { display: flex; flex-wrap: wrap; gap: .42em; }
+.nq-bridge-places { padding: .55em; border-top: 1px solid #e2af6a; }
+.nq-game :is(.nq-bridge-places,.nq-bridge-actions) button {
+  min-height: 46px;
+  max-width: 100%;
+  min-width: 0;
+  font: bold 1em/1.2 Georgia, serif;
+  color: #fff5d9;
+  background: linear-gradient(#225751,#113337);
+  padding: .45em .72em;
+  border: 1px solid #e6b976;
+  border-radius: 4px 8px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.nq-game .nq-bridge-places button { flex: 1 1 8em; }
+.nq-game .nq-bridge-places button:first-child { flex-basis: 11em; }
+.nq-game .nq-bridge-places [data-place=bench], .nq-game :is(.nq-bridge-places,.nq-bridge-actions) button:is(:hover,:focus-visible) {
+  color: #251709;
+  background: linear-gradient(#ffeaaf,#edaf65);
+}
+.nq-game :is(.nq-bridge-places,.nq-bridge-actions) button:focus-visible, .nq-bridge-reader summary:focus-visible {
+  outline: 3px solid #fff4c4;
+  outline-offset: 2px;
+}
+.nq-bridge-reader { overflow-wrap: anywhere; line-height: 1.42; }
+.nq-bridge-reader p { margin: .45em 0; }
+.nq-bridge-reader :is(h3,summary,caption) { color: #ffda91; font-weight: bold; }
+.nq-bridge-reader h3 { margin: .5em 0; border-top: 1px solid #9ba97f; padding-top: .55em; }
+.nq-bridge-reader summary { cursor: pointer; min-height: 44px; padding: .62em .25em; }
+.nq-bridge-reader .nq-bridge-actions { margin-block: .65em; }
+.nq-bridge-reader table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; margin-block: .5em; }
+.nq-bridge-reader caption { margin-bottom: .3em; }
+.nq-bridge-reader :is(th,td) { text-align: start; padding: .32em .45em; border: 1px solid #839b88; white-space: pre-line; }
+.nq-bridge-reader th { color: #ffefbf; background: #194343; }
+.nq-bridge-reader tr > :first-child { width: 22%; }
+.nq-bridge-reader tr > :last-child { width: 46%; }
+.nq-bridge-reader tr > :last-child:nth-child(2) { width: 64%; }
+@container frame (width < 52em) {
+  .nq-bridge-places button:first-child { grid-column: 1 / -1; }
+  .nq-bridge-art { min-height: 6.5em; flex: none; height: clamp(6.5em, 27cqh, 52cqw); }
+  .nq-bridge-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9em, 100%), 1fr)); }
+  .nq-bridge-reader table { table-layout: auto; }
+  .nq-bridge-reader thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nq-bridge-reader :is(tbody,tr,th,td) { display: block; }
+  .nq-bridge-reader tr > * { width: 100% !important; }
+  .nq-bridge-reader tr { margin-block: .5em; }
+  .nq-bridge-reader .nq-hall-column::before { content: attr(data-column) ' · '; font-weight: bold; color: #ffda91; }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 27em)) {
+  .nq-bridge-places { order: -1; }
+}
+/* Five signs share one row. At 1280 the middle three need the slack beside them. */
+@container stage (width >= 57em) and (height >= 27em) {
+  .nq-bridge .nq-scenery-row > [data-stop=seal] { translate: -.35em; }
+  .nq-bridge .nq-scenery-row > [data-stop=deputy] { translate: .55em; }
+}

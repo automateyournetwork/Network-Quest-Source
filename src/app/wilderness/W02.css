@@ -1,0 +1,226 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-valley {
+  position: relative;
+  width: min(100%, 177.78cqh);
+  height: 100%;
+  min-height: 25em;
+  margin-inline: auto;
+  isolation: isolate;
+  font: 1em/1.3 Georgia, 'Times New Roman', serif;
+  color: #fff2cf;
+  text-align: center;
+}
+.nq-valley-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 0 0 2px #997545, 0 0 0 4px #102727, 0 0 25px 5px #000d;
+}
+.nq-valley-art svg { display: block; width: 100%; height: 100%; }
+.nq-valley-art [data-art] { cursor: pointer; }
+.nq-valley:not([data-phase=fences]) .vf-dispute,
+.nq-valley:not([data-phase=settled]) .vf-bunting { display: none; }
+.nq-valley:is([data-phase=bridge],[data-phase=settled]) .vf-light { fill: #ffea7a; }
+.nq-valley .nq-valley-sign {
+  position: absolute;
+  inset: .65em 0 auto;
+  width: fit-content;
+  max-width: 82%;
+  margin-inline: auto;
+  padding: .4em 1.6em;
+  border: 1px solid #f6c677;
+  border-radius: 2px 9px;
+  background: linear-gradient(#19464a, #0b272a);
+  box-shadow: 0 2px 5px #0009, inset 0 0 0 2px #061b1d;
+}
+.nq-game .nq-valley-sign h2 {
+  margin: 0;
+  font: bold .94em/1.4 Georgia, serif;
+  letter-spacing: .05em;
+  color: #ffd58c;
+}
+.nq-game .nq-valley-sign p { margin: .1em 0; font-weight: bold; font-size: 1.12em; }
+.nq-valley [data-place=maskwell] { left: 15%; top: 42%; }
+.nq-valley [data-place=fences] { left: 40%; top: 28%; }
+.nq-valley [data-place=quilt] { left: 49%; top: 61%; }
+.nq-valley [data-place=cottage] { left: 84%; top: 17%; }
+.nq-valley [data-place=bridge] { left: 85%; top: 45%; }
+.nq-game .nq-valley button {
+  position: absolute;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 28%;
+  text-align: center;
+  padding: .36em .8em;
+  font: bold 1em/1.18 Georgia, 'Times New Roman', serif;
+  color: #fff1cc;
+  border: 1px solid #edbc77;
+  border-radius: 2px 6px;
+  background: linear-gradient(#1e5552, #0a292b);
+  box-shadow: 0 0 0 2px #321f1d, inset 0 2px #65a99970, 0 4px 6px #22151596;
+}
+.nq-valley button::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% + 3px) 0 auto;
+  margin-inline: auto;
+  width: 24px;
+  height: 16px;
+  background: #ffe6a2;
+  clip-path: polygon(0 0, 50% 22%, 100% 0, 50% 100%);
+}
+.nq-valley [data-place=cottage]::after {
+  inset: 0 calc(100% + 4px) 0 auto;
+  margin-block: auto;
+  transform: rotate(90deg);
+}
+.nq-valley[data-at=maskwell] [data-place=maskwell],
+.nq-valley[data-at=fences] [data-place=fences],
+.nq-valley[data-at=quilt] [data-place=quilt],
+.nq-valley[data-at=cottage] [data-place=cottage],
+.nq-valley[data-at=bridge] [data-place=bridge] { text-decoration: underline double; text-underline-offset: .15em; }
+.nq-game .nq-valley button[data-next=true],
+.nq-game .nq-valley button:is(:hover,:focus-visible) {
+  color: #241a0e;
+  background: linear-gradient(#fff1b8, #efb25b);
+}
+.nq-game .nq-valley button:focus-visible {
+  outline: 3px solid #10282d;
+  outline-offset: -5px;
+  box-shadow: 0 0 0 3px #fff4bc, 0 0 0 6px #0a292b;
+}
+@container stage (width < 49em) {
+  .nq-valley {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: start;
+    gap: .6em;
+    height: auto;
+    min-height: 100%;
+    width: 100%;
+    padding: .6em;
+  }
+  .nq-valley .nq-valley-sign { position: static; order: -1; max-width: 100%; padding-inline: .6em; }
+  .nq-valley-art { position: static; order: 0; width: 100%; aspect-ratio: 2; }
+  .nq-game .nq-valley button {
+    position: static;
+    transform: none;
+    flex: 1 1 8em;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .nq-valley button::after { display: none; }
+}
+@container stage (width < 26em) and (height < 30em) {
+  .nq-valley { padding: .35em; gap: .35em; align-items: center; }
+  .nq-valley .nq-valley-sign { flex: 1 1 8em; padding: .3em; }
+  .nq-game .nq-valley-sign h2 { display: none; }
+  .nq-game .nq-valley-sign p { font-size: 1em; }
+  .nq-valley-art { width: 48%; }
+  .nq-game .nq-valley button { padding: .25em .35em; text-align: center; }
+}
+@container stage (width < 16em) {
+  .nq-valley-art { width: 100%; }
+  .nq-game .nq-valley button { flex-basis: 100%; }
+}
+
+.nq-survey { container: survey / inline-size; line-height: 1.38; }
+.nq-survey * { min-inline-size: 0; }
+.nq-survey p { margin: .55em 0; }
+.nq-survey p[role=status] { color: #bdebd7; font-weight: 600; }
+.nq-survey summary { min-height: 44px; padding-block: .65em; cursor: pointer; color: #a6e6d5; }
+.nq-survey-ip {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  overflow-wrap: normal;
+  word-break: normal;
+  user-select: text;
+  font-variant-numeric: tabular-nums;
+}
+.nq-survey label { display: block; }
+.nq-game .nq-survey :is(button, input, select, textarea) {
+  padding: .4em .6em;
+  min-height: 44px;
+  margin: 0;
+  max-width: 100%;
+  font: inherit;
+  color: #fff2ca;
+  background: #113e40;
+  border: 1px solid #d3ad72;
+  border-radius: .2em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.nq-game .nq-survey :is(input, select, textarea) {
+  width: 100%;
+  display: block;
+  background: #061f25;
+  margin-block-start: .22em;
+}
+.nq-game .nq-survey textarea { resize: vertical; }
+.nq-game .nq-survey button { font: bold 1em/1.24 Georgia, 'Times New Roman', serif; }
+.nq-game .nq-survey button:disabled { cursor: default; border-style: dashed; background: #223234; color: #cabda5; }
+.nq-game .nq-survey button:hover:where(:enabled) { background: #235a56; }
+.nq-game .nq-survey button:is([type=submit], [aria-pressed=true]) {
+  background: linear-gradient(#fce9b9, #daa356);
+  color: #221701;
+  box-shadow: inset 0 -3px #a16a39;
+}
+.nq-game .nq-survey :focus-visible { outline: 3px solid #fff2bd; outline-offset: 2px; }
+.nq-game .nq-survey > button { margin: .55em .6em 0 0; }
+.nq-survey-ruler {
+  display: flex;
+  justify-content: space-between;
+  margin-inline-start: 22.6em;
+  padding: .25em 0;
+  font-variant-numeric: tabular-nums;
+}
+.nq-survey-plots { display: grid; gap: .36em; }
+.nq-game .nq-survey-plots button {
+  display: grid;
+  grid-template-columns: 7.6em 12em minmax(0, 1fr);
+  align-items: center;
+  gap: .42em;
+  text-align: left;
+}
+.nq-survey-track {
+  position: relative;
+  block-size: 1.2em;
+  overflow: hidden;
+  border: 1px solid #9a8958;
+  background: repeating-linear-gradient(to right, #123031 0 calc(6.25% - 1px), #997e54 calc(6.25% - 1px) 6.25%);
+}
+.nq-survey-track::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--offset);
+  width: var(--extent);
+  background: repeating-linear-gradient(45deg, #f0b859 0 6px, #fde498 6px 9px);
+}
+.nq-survey-controls { display: flex; gap: .6em; align-items: end; flex-wrap: wrap; }
+.nq-survey-controls label { flex: 1 1 12em; }
+.nq-survey-quilt { display: grid; gap: .55em; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); }
+.nq-game .nq-survey-quilt button[aria-pressed=true]::before { content: '✓ ' / ''; }
+.nq-game .nq-survey-quilt button[aria-pressed=mixed]::before { content: '½ ' / ''; }
+.nq-survey table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-block: .6em; }
+.nq-survey caption { text-align: start; color: #ffdf9b; font: bold 1.15em/1.35 Georgia, serif; padding-block: .45em; }
+.nq-survey :is(th, td) { text-align: start; vertical-align: top; padding: .35em; border: 1px solid #9b825e; }
+.nq-survey th { color: #ffdf9b; background: #194143; }
+.nq-survey td { background: #0a2228; }
+.nq-survey-column { display: none; }
+@container survey (width < 46em) {
+  .nq-survey-ruler { margin-inline-start: 0; }
+  .nq-game .nq-survey-plots button { grid-template-columns: 1fr 1fr; }
+  .nq-survey-track { grid-column: 1 / -1; }
+  .nq-survey :is(table, tbody, caption, tr, th, td) { display: block; width: 100%; }
+  .nq-survey thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .nq-survey-column { display: block; font-weight: 600; color: #ffdf9b; }
+}
+@container survey (width < 21em) {
+  .nq-survey-ruler { display: none; }
+  .nq-game .nq-survey-plots button { grid-template-columns: 1fr; }
+  .nq-survey-controls > * { flex: 1 1 100%; }
+  .nq-game .nq-survey > button { margin-inline-end: 0; }
+}

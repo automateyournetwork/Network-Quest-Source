@@ -3,12 +3,10 @@
 import type { ManualChapter } from './chapters';
 import './reference.css';
 
-import type { Volume } from './room-address';
+import { books as addresses, type EarlierVolume as Volume } from './room-address';
+import { wildernessGuide } from './edition';
+import sources from './edition-sources.json' with { type: 'json' };
 const city = 'iron-city';
-// Media and the retrieval guide have separate immutable pins. The guide refers back to this media tree.
-const UNDERWORLD_SOURCE_REVISION = 'f153213a5de98b4d51c39afa4b03fb168d25da4b';
-// Immutable media tree indexed by assets-src/iron-city-source-index.json.
-const IRON_CITY_SOURCE_REVISION = 'fedd7a9cd569e0d1146b6cbb7a7b1a62275f8ad8';
 const underworld = 'underworld';
 
 // Shared contents avoid loading the other manuscript, atlas and bench.
@@ -54,6 +52,60 @@ export const index = {
   ],
 } as const;
 
+// Volume III's list, for the shelf in the earlier volumes. Its reader has the
+// original. wilderness-navigation.test.ts keeps the two the same.
+export const pathfinder = [
+  ['first-steps', 'A letter from Atlas'],
+  ['origins', 'Whose letter is it?'],
+  ['controls', 'How to ask a tortoise'],
+  ['atlas', 'The Illustrated Wilderness Atlas'],
+  ['fieldcraft', 'A ticket with two sides'],
+  ['bench', 'The trail inspection bench'],
+  ['roads', 'A road for boots, a route for letters'],
+  ['letter', 'Two envelopes, one letter'],
+  ['addressing', 'A cottage on the boundary'],
+  ['gateways', 'A crown and a borrowed shovel'],
+  ['tribunal', 'Who gets to draw the line?'],
+  ['static', 'Sir Static’s perfectly good sign'],
+  ['rip', 'What the frogs heard'],
+  ['ospf', 'A spider’s view of the forest'],
+  ['accord', 'The Cartographers’ Accord'],
+  ['dual', 'Eddie’s two needles'],
+  ['isis', 'A rubbing from the Lost Temples'],
+  ['bgp', 'An invitation and a treaty'],
+  ['ministry', 'Two readers at the same address'],
+  ['multicast', 'A seat at the concert'],
+  ['tunnels', 'The singing letter'],
+  ['labels', 'Montgomery punches a ticket'],
+  ['dominion', 'Eight groups under the northern lights'],
+  ['lanterns', 'The Seal keeps her chair'],
+  ['citadel', 'A skywalk and a return slip'],
+  ['company', 'Two places on the road'],
+  ['tickets', 'What’s on loan?'],
+  ['hearing', 'You can visit before you sign'],
+  ['verdict', 'What will you put your name to?'],
+  ['replay', 'Do you want another reading or another run?'],
+  ['saving', 'Where the book spends the night'],
+  ['walk-reading', 'How to use these walks'],
+  ['walk-start', 'Starting at Level 3'],
+  ['walk-tickets', 'The eight tickets'],
+  ['walk-practices', 'Twenty-four practices'],
+  ['walk-quests', 'Sixteen side quests'],
+  ['walk-discoveries', 'Small things in odd places'],
+  ['walk-recovery', 'When a trip goes wrong'],
+  ['walk-returns', 'What a return keeps'],
+  ['walk-return', 'Return to the Observatory'],
+  ['walk-replay', 'Replay the Wilderness'],
+  ['companions', 'Companions and guides'],
+  ['cast', 'The cast of the Wilderness'],
+  ['map-key', 'Notebook and map key'],
+  ['names', 'Names in the register'],
+  ['glossary', 'Words on the signposts'],
+  ['colophon', 'Edition & credits'],
+] as const;
+
+export const volumesTitle = wildernessGuide ? 'Three field guides' : 'Two field guides';
+
 export function node<K extends keyof HTMLElementTagNameMap>(tag: K, ...parts: (string | HTMLElement)[]) {
   const el = document.createElement(tag);
   el.append(...parts);
@@ -80,7 +132,7 @@ export function referenceBody(volume: Volume, ...parts: HTMLElement[]) {
 }
 
 export function volumes(volume: Volume): ManualChapter {
-  return { id: 'volumes', title: 'Two field guides', section: 'Contents', render() {
+  return { id: 'volumes', title: volumesTitle, section: 'Contents', render() {
     const books = node('nav');
     books.className = 'field-index';
     books.setAttribute('aria-label', 'Field guide chapters');
@@ -96,16 +148,26 @@ export function volumes(volume: Volume): ManualChapter {
         node('p', book === underworld ? 'Physical Layer · R01–R12' : 'Data Link Layer · C01–C12'),
         list));
     }
+    if (wildernessGuide) {
+      const third = (volume === city ? '../' : '') + 'wilderness/';
+      books.append(node('section', node('h3', 'III · The Pathfinder’s Field Guide'),
+        node('p', 'Network Layer · W01–W24'),
+        node('ul', ...pathfinder.map(([id, title]) => node('li', bookLink(third + '#' + id, title))))));
+    }
     const base = volume === city ? '../../' : '../';
     const opening = node('p', 'Open Volume II at ', bookLink((volume === city ? '' : 'iron-city/') + '#first-steps',
         'the Switchmaster’s letter'), '. You can read ahead. Your apprentice reaches the Iron City by finishing the Underworld repair and crossing the Iron Threshold, or by choosing Start Level 2 on the title screen. You do not need to own Level 1 to play Level 2.');
     return referenceBody(volume,
-      node('p', 'Follow one letter through two realms. The Titan asks whether its bits survived the journey. The Switchmaster wants to know who got a copy.'),
+      node('p', 'Follow one letter through ' + (wildernessGuide ? 'three' : 'two') + ' realms. The Titan asks whether its bits survived the journey. The Switchmaster wants to know who got a copy.'
+        + (wildernessGuide ? ' Atlas would like to know which way it went, and whether anyone wrote back.' : '')),
       opening, books,
+      ...(wildernessGuide ? [node('p', otherTab(base + addresses.wilderness.sheet, 'The Pathfinder’s route ticket (PDF)'),
+        ' · ', otherTab(base + addresses.wilderness.worksheets, 'Field engineering worksheets (PDF)'))] : []),
       node('h3', 'Looking for the worked answers?'),
-      node('p', 'Both plain-text books contain full spoilers and open in a new tab. Use Find, then Find Next to pass the index.'),
+      node('p', (wildernessGuide ? 'The three' : 'Both') + ' plain-text books contain full spoilers and open in a new tab. Use Find, then Find Next to pass the index.'),
       node('p', otherTab(base + 'guides/network-quest-faq.txt', 'Spoiler FAQ · The Underworld'), ' · Find [W12] for the original Threshold endings.'),
       node('p', otherTab(base + 'guides/iron-city-faq.txt', 'Spoiler FAQ · The Iron City'), ' · Find [KEY] for entry, [IC01] for Customs or [REPLAY] for a fresh run.'),
+      ...(wildernessGuide ? [node('p', otherTab(base + 'guides/wilderness/faq.txt', 'Spoiler FAQ · The Endless Wilderness'), ' · Find [EW01] for the first room or [TICKETS] for loans.')] : []),
       node('p', 'Check ', bookLink('#colophon', 'Edition & credits'), ' if an older printout ends at the Threshold.'),
     );
   } };
@@ -133,8 +195,10 @@ export function mapKey(volume: Volume): ManualChapter {
       ),
       node('h3', 'A closed job and an open street'),
       node('p', 'The guide shows both jobs. After the C09 dispatch, check the signed charter in your notebook. Span Works sends the crew to The Root Court (C07). Courier Escort sends it to The Seal’s Quay (C04). The other job closes for this run. Both ordinary lessons stay open.'),
-      node('p', 'The Wilderness Postern (C12) marks a future road. A local gateway receipt leaves onward delivery unknown.'),
-      node('p', bookLink(volume === city ? '#network' : 'iron-city/#network', 'Cables, districts and trees'), ' · ', bookLink('#fieldcraft', 'Try a notebook exercise'), ' · ', bookLink('#volumes', 'Find either field guide')),
+      node('p', wildernessGuide
+        ? 'The Wilderness Postern (C12) opens on the Outer Postern (W01) in Volume III. A local gateway receipt still leaves onward delivery unknown.'
+        : 'At the Wilderness Postern (C12), file a service handover and check Wilderness routes to reach Level 3. A local gateway receipt leaves onward delivery unknown.'),
+      node('p', bookLink(volume === city ? '#network' : 'iron-city/#network', 'Cables, districts and trees'), ' · ', bookLink('#fieldcraft', 'Try a notebook exercise'), ' · ', bookLink('#volumes', wildernessGuide ? 'Find any field guide' : 'Find either field guide')),
     );
   } };
 }
@@ -145,10 +209,10 @@ export function colophon(volume: Volume): ManualChapter {
     return referenceBody(volume,
       node('p', volume === city
         ? 'Volume II · The Switchmaster’s Field Guide. The Iron City, from Threshold Customs to the Wilderness Postern. December 2026 · Campaign data 2.0.0.'
-        : 'Volume I · The Underworld Field Guide. The Physical Layer, from the Arrival Lift to the Iron Threshold. December 2026 · Underworld content 1.0.0 in the two-realm campaign.'),
+        : 'Volume I · The Underworld Field Guide. The Physical Layer, from the Arrival Lift to the Iron Threshold. December 2026 · Underworld content 1.0.0 in the ' + (wildernessGuide ? 'three' : 'two') + '-realm campaign.'),
       node('h3', 'Which copy is on your desk?'),
       node('p', 'The Underworld FAQ marked Edition 1.2, 15 DEC 2026 covers Level 1 and the crossing into the city. Earlier printouts that end at R12 still describe the physical repair.'),
-      node('p', 'For the crossing and the two signatures, use Volume II or its Iron City FAQ marked Campaign data 2.0.0. Check ', bookLink('#volumes', 'both contents lists'), ' and ', bookLink('#saving', 'Keeping your place'), ' before following an old save instruction.'),
+      node('p', 'For the crossing and the two signatures, use Volume II or its Iron City FAQ marked Campaign data 2.0.0. Check ', bookLink('#volumes', wildernessGuide ? 'the contents lists' : 'both contents lists'), ' and ', bookLink('#saving', 'Keeping your place'), ' before following an old save instruction.'),
       node('h3', 'At the drawing board'),
       node('p', 'Game and guides © 2026 John Capobianco and Network Quest contributors. John Capobianco directed the project. OpenAI Codex assisted with writing, programming, modelling and sound design. Three.js draws the scenes.'),
       node('p', 'The team built the rooms, cast and props in Blender. Volume I’s atlas uses the room cameras and its field plates come from the adventure. OpenAI image generation produced the Underworld frontispiece, room layers, portraits and teaching illustrations. Photon and the Titan return from Volume I.'),
@@ -156,13 +220,19 @@ export function colophon(volume: Volume): ManualChapter {
       node('p', 'ACE-Step generated the Underworld music. Its mixes used Audacity. In the Iron City, Codex composed the score and designed the ambience and effects under project direction. The team synthesized them locally. Kokoro gave voice to selected Underworld lines and eight Canopy lines. Other city dialogue is available in text.'),
       node('h3', 'Credit and reuse'),
       node('p', 'Original code and build scripts use Apache-2.0. Original writing, art and audio use CC BY 4.0 to the extent the project controls the rights. Credit the named creators, link the project and licence, keep notices and describe changes. Third-party works retain their own terms.'),
-      node('p', 'The following references open in a new tab. The media register covers both realms. The original Underworld media sources are pinned at repository revision ', node('code', UNDERWORLD_SOURCE_REVISION), '.'),
-      ...(volume === city ? [node('p', 'The Iron City artwork and audio are indexed at revision ', node('code', IRON_CITY_SOURCE_REVISION), '. Source links require repository access.')] : []),
+      node('h3', 'Which sources match this copy?'),
+      node('p', 'The published two-realm edition lists Underworld media at ', node('code', sources.underworld),
+        ' and Iron City media at ', node('code', sources.ironCity), '.'),
+      node('p', 'The Wilderness artwork, sound and project files are indexed at ', node('code', sources.wilderness),
+        '. The media register lists the pictures, models and audio for this edition. Links open in a new tab.'),
       node('ul',
+        node('li', otherTab(base + 'credits/media.html#field-guides', 'Sources for all three field guides')),
         node('li', otherTab(base + 'credits/media.html', 'Media credits and editable sources')),
         node('li', otherTab(base + 'credits/notices.txt', 'Software notices and full license texts')),
         node('li', otherTab('https://creativecommons.org/licenses/by/4.0/', 'Creative Commons Attribution 4.0')),
-        node('li', otherTab('https://github.com/automateyournetwork/Network-Quest-Source', 'Network Quest source repository')),
+        node('li', otherTab(sources.project, 'Game source for all three worlds')),
+        node('li', otherTab(sources.project + '/tree/' + sources.wilderness + '/assets-src/spec007', 'Editable Wilderness artwork and sound')),
+        node('li', otherTab(sources.project + '/tree/' + sources.earlierRelease, 'Published source for the two-realm edition')),
       ),
     );
   } };

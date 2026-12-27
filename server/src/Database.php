@@ -16,7 +16,11 @@ use Throwable;
 final class Database
 {
     public const MIGRATIONS = [1 => '001_game.sql', 2 => '002_delete_reauth.sql'];
-    public const WEB_MIGRATIONS = [1 => '004_web_orders.sql', 2 => '005_web_checkout_branding.sql', 3 => '006_web_funding.sql', 4 => '007_web_launch_generation.sql', 5 => '008_web_catalog_verification.sql', 6 => '009_web_order_tax.sql', 7 => '010_web_sku_catalog.sql', 8 => '011_web_reverse_upgrade.sql'];
+    public const WEB_MIGRATIONS = [
+        1 => '004_web_orders.sql', 2 => '005_web_checkout_branding.sql', 3 => '006_web_funding.sql',
+        4 => '007_web_launch_generation.sql', 5 => '008_web_catalog_verification.sql', 6 => '009_web_order_tax.sql',
+        7 => '010_web_sku_catalog.sql', 8 => '011_web_reverse_upgrade.sql', 9 => '012_web_wilderness.sql',
+    ];
 
     private bool $transaction = false;
     private bool $usable = true;

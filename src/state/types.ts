@@ -378,6 +378,9 @@ export type AuthState =
  * and UI to title without a save; failed network logout is not confirmation.
  */
 export interface RuntimeState {
+  /** Admitted three-realm anchor parked during earlier play. Older writers
+   * must never serialize its incomplete one- or two-realm projection. */
+  readonly wilderness?: import('./wilderness/campaign-types').WildernessSnapshot | undefined;
   /** Current city scene's durable state while the Underworld renderer is suspended. */
   readonly cityCampaign?: CampaignState | undefined;
   /** The destination has not finished mounting. No snapshot is safe during this interval. */

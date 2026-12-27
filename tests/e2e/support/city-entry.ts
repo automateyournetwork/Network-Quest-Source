@@ -1,6 +1,7 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { expect, test as base, type Page, type Route } from '@playwright/test';
 import { resolve, sep } from 'node:path';
+import { staticBuild } from './candidate-root';
 import { closeFrame, revealControl, tabTo } from './adventure-controls';
 import type { CampaignState } from '../../../src/state/types';
 import { openTransferFixture } from '../../fixtures/spec002/transfer-fixture';
@@ -9,7 +10,7 @@ import campaign from '../../../specs/002-data-link-iron-city/contracts/examples/
 type Save = typeof campaign;
 type Run = Save['episodes']['spec002']['activeRun'];
 export const game = 'https://game.invalid/arcade/play/network-quest/';
-const build = resolve('dist');
+const build = staticBuild;
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
 export interface CityOptions {

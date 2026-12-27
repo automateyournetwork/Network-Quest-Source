@@ -1,0 +1,41 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-game .nq-guest-reader:has(> .nq-wild-tools) .nq-guest-reader-bar { position: static; }
+.nq-game .nq-guest-reader:has(> .nq-wild-tools) { scroll-padding-block: 1em; }
+.nq-wild-tools { line-height: 1.45; overflow-wrap: anywhere; }
+.nq-wild-tools p { margin: .5em 0; max-width: 66ch; }
+.nq-wild-tools .nq-tool-local {
+  padding: .55em .8em;
+  border-inline-start: 4px solid #91ddc8;
+  background: #091e24;
+}
+.nq-wild-tools h3 { margin: .75em 0 .25em; font: bold 1.25em/1.25 Georgia, serif; color: #ffe0a4; }
+.nq-wild-tools label { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .8em; }
+.nq-game .nq-wild-tools input {
+  min-width: 0;
+  width: min(100%,24em);
+  min-height: 44px;
+  padding: .35em .55em;
+  color: #fff5d7;
+  background: #091e24;
+  border: 1px solid #ceae71;
+  border-radius: 4px;
+  font: inherit;
+}
+.nq-wild-tools input::placeholder { color: #bbd1cd; opacity: 1; }
+.nq-tool-list { border-bottom: 1px solid #9b8050; }
+.nq-tool-list > details { border-top: 1px solid #9b8050; }
+.nq-tool-list > details[open] { background: #0a2226; padding: 0 .7em .4em; }
+.nq-tool-list summary {
+  box-sizing: border-box;
+  padding: .5em .3em;
+  cursor: pointer;
+  min-height: 44px;
+  color: #ffdb93;
+}
+.nq-tool-list summary span { display: block; margin-inline-start: 1em; color: #bceadf; }
+.nq-tool-list summary:hover { background: #21504d; }
+.nq-wild-tools :is(input,summary):focus-visible { outline: 3px solid #fff0a6; outline-offset: 2px; }
+.nq-tool-list details details p { padding-inline: .3em; }
+/* Wrap at the existing octet and hextet breaks. Let punctuation stay
+   with the final group at 320px and double-size text. */
+.nq-tool-address { overflow-wrap: normal; }

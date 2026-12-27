@@ -1,0 +1,105 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.w21-stage > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.w21-loading {
+  color: #fff7d8;
+  background: #102142;
+  border: 1px solid #b3f6db;
+  margin: 0 auto;
+  padding: .4em .6em;
+  text-align: center;
+  width: fit-content;
+  max-width: 95%;
+}
+.w21-loading:empty { display: none; }
+.w21-loading button {
+  color: #16234b;
+  background: #b3f6db;
+  border: 2px solid #fff0be;
+  font: inherit;
+  padding: .2em .55em;
+  min-height: 44px;
+  cursor: pointer;
+}
+.w21-loading button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.w21-room[data-art] .w21-stage:has(canvas) {
+  position: relative;
+  aspect-ratio: 12 / 5;
+  overflow: hidden;
+}
+.w21-contact { display: none; }
+/* Keep the dock's native stations over the same islands and sky. The
+   underlying gradient remains usable if either painting is missing. */
+.w21-room[data-art=low] .w21-stage:empty {
+  z-index: -1;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% auto, cover;
+}
+@container stage (width < 55em) or (height < 28em) {
+  .w21-room[data-art=low] .w21-stage {
+    position: relative;
+    inset: auto;
+    width: min(100%, 83cqh);
+    aspect-ratio: 12 / 5;
+    margin-inline: auto;
+  }
+}
+@container frame (width < 21em) {
+  .w21-room[data-art=low]:not([hidden]) { display: flex; flex-direction: column; }
+  .w21-room[data-art=low] .w21-stage { order: -2; }
+  .w21-room[data-art=low] .w21-map { order: -1; padding-block-start: .3em; }
+}
+@container stage (width >= 19em) and (height < 8em) {
+  .w21-room[data-art=low] .w21-stage {
+    position: absolute;
+    inset: 6px auto auto 0;
+    width: 21%;
+  }
+  .w21-room[data-art=low] .w21-map { margin-inline-start: 22%; }
+}
+@container stage (width >= 55em) and (height >= 28em) {
+  .w21-room[data-art] .w21-stage:has(canvas) { position: absolute; aspect-ratio: auto; }
+  .w21-loading {
+    position: absolute;
+    inset: auto 0 1% 0;
+    z-index: 3;
+  }
+  .nq-game .w21-room[data-art=ready] .w21-pin {
+    font-size: .92em;
+    min-height: 44px;
+    padding: .35em .7em;
+    width: max-content;
+    max-width: 17%;
+    line-height: 1.1;
+    text-align: center;
+    overflow: visible;
+    box-shadow: 0 0 0 2px #101332, 0 4px 6px #050718a6, inset 0 0 0 2px #09142c;
+  }
+  .w21-room[data-art=ready] .w21-contact {
+    display: block;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .nq-game .w21-room[data-art=ready] .w21-pin::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    top: -8px;
+    left: calc(50% - 6px);
+    width: 10px;
+    height: 10px;
+    background: #b3f6db;
+    border: 1px solid #1c2145;
+    box-shadow: 0 0 0 1px #f2c181;
+    transform: rotate(45deg);
+  }
+}

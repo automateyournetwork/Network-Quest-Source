@@ -1,0 +1,190 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* A text-first station map beneath the launched frame. A mounted scene covers
+   the entire field. Keep the semantic targets outside the media subtree. */
+.w21-room {
+  position: relative;
+  min-height: 100%;
+  isolation: isolate;
+  color: #fff1ce;
+  font: 1em/1.38 Georgia, serif;
+  background:
+    radial-gradient(ellipse 12% 83% at 50% 63%, #030d20 10%, #051328b8 58%, transparent 100%),
+    radial-gradient(ellipse at 10% 28%, #0d6467, transparent 46%),
+    radial-gradient(ellipse at 86% 52%, #183f69, transparent 56%),
+    linear-gradient(#062a3e, #0d2236 55%, #071425);
+  container: lantern / inline-size;
+}
+.w21-stage { position: absolute; inset: 0; }
+.w21-stage:empty {
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(113deg, transparent 27%, #82dbdc29 27.2%, transparent 40% 63%, #82dbdc17 63.2%, transparent 77%),
+    linear-gradient(-114deg, transparent 26%, #cae7ed16 26.2%, transparent 47% 66%, #40c0cf1a 66.3%, transparent 72%);
+}
+.w21-stage:empty::before,
+.w21-stage:empty::after {
+  content: '';
+  position: absolute;
+  inset: 13% 19%;
+  transform: rotate(-12deg);
+  border: 2px solid #69c9c14c;
+  border-radius: 50%;
+  box-shadow: inset 0 0 25px #5eeed815, 0 0 23px #73fad716;
+}
+.w21-stage:empty::after { inset: 11% 20%; transform: rotate(15deg); }
+.w21-title {
+  position: relative;
+  padding: 1.2em .5em .6em;
+  text-align: center;
+  color: #ffdd9d;
+  text-shadow: 0 2px 3px #050b16;
+  background: radial-gradient(ellipse 23em 120% at 50% 45%, #031620, #031620ba 40%, transparent 86%);
+  pointer-events: auto;
+}
+.w21-title span {
+  font: 700 .81em/1.4 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #a4fff5;
+}
+.w21-title h2 { margin: .16em 0 0; color: inherit; font: bold 1.7em/1.15 Georgia, serif; }
+.w21-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+  gap: .65em;
+  padding: 1em;
+  pointer-events: none;
+}
+.nq-game .w21-pin {
+  display: block;
+  position: relative;
+  padding: .52em .8em;
+  min-height: 44px;
+  border: 1px solid #f2c181;
+  border-radius: .15em .8em;
+  color: #fff4d4;
+  background: linear-gradient(170deg, #174548, #0a202e);
+  box-shadow: 0 0 0 2px #041622, 0 5px 12px #041628ba, inset 0 0 0 3px #041c25;
+  font: bold 1em/1.22 Georgia, serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+.nq-game .w21-pin::before {
+  content: attr(data-verb) ' ';
+  display: block;
+  margin-bottom: .12em;
+  color: #a9f1f0;
+  font: 700 .81em/1.2 system-ui, sans-serif;
+}
+.nq-game .w21-pin[data-place=dock] { border: 2px solid #ffd894; background: linear-gradient(#26505b, #14373d); }
+.nq-game .w21-pin:is(:focus-visible,:hover) { color: #171009; background: #ffe2a8; z-index: 2; }
+.nq-game .w21-pin:is(:focus-visible,:hover)::before { color: #34403b; }
+.nq-game .w21-pin:focus-visible { outline: 3px solid #fff8bd; outline-offset: 4px; }
+
+@container stage (width >= 55em) and (height >= 28em) {
+  .w21-room { height: 100%; }
+  .w21-map { position: absolute; inset: 0; display: block; padding: 0; }
+  .nq-game .w21-pin {
+    position: absolute;
+    left: var(--w21-x, 50%); top: var(--w21-y, 50%);
+    width: min(15em, 23%);
+    transform: translate(-50%, -50%);
+  }
+  .nq-game .w21-pin[data-place=shoal] { --w21-x: 23%; --w21-y: 29%; }
+  .nq-game .w21-pin[data-place=shell] { --w21-x: 16%; --w21-y: 57%; }
+  .nq-game .w21-pin[data-place=buoy] { --w21-x: 77%; --w21-y: 29%; }
+  .nq-game .w21-pin[data-place=canopy] { --w21-x: 84%; --w21-y: 57%; }
+  .nq-game .w21-pin[data-place=sewing] { --w21-x: 72%; --w21-y: 80%; }
+  .nq-game .w21-pin[data-place=mirror] { --w21-x: 28%; --w21-y: 80%; }
+  .w21-stage:empty ~ .w21-map .w21-pin::after {
+    content: '';
+    position: absolute;
+    top: -1.55em;
+    left: calc(50% - .4em);
+    width: .8em;
+    height: .8em;
+    transform: rotate(45deg);
+    border: 1px solid #b0ffef;
+    background: #4fd3cd;
+    box-shadow: 0 0 .72em #5ecabc;
+    pointer-events: none;
+  }
+  .w21-stage:empty ~ .w21-map .w21-pin[data-place=dock]::after { background: #ffd890; border-color: #fff4bd; }
+  .w21-stage:empty ~ .w21-map .w21-pin[data-read=true]::after { background: transparent; border-width: 2px; }
+}
+.w21-stage:not(:empty) + .w21-title { display: none; }
+
+.w21-reader { line-height: 1.45; }
+@container frame (width < 18em) {
+  .nq-guest-reader:has(.w21-comparison) .nq-guest-reader-bar h2 { font-size: 1.125em; }
+}
+.w21-sheet { container: sheet / inline-size; }
+.w21-sheet :is(p,h3,h4) { margin-block: .8em .45em; line-height: 1.4; }
+.w21-sheet h3, .w21-sheet h4, .w21-sheet [role=status] { color: #ffe09c; font-family: Georgia, serif; }
+.w21-sheet [role=status] { font-size: 1.18em; font-weight: bold; }
+.w21-sheet details { margin: .65em 0; border-inline-start: 2px solid #adbc9c; padding-inline-start: .5em; }
+.w21-sheet summary { padding: .6em .3em; color: #a9fff0; font-weight: bold; cursor: pointer; min-height: 44px; }
+.w21-sheet details[open] > summary { background: #081f27; }
+.w21-sheet summary:hover { text-decoration: underline; }
+.w21-sheet code { color: #d6fff7; user-select: text; white-space: normal; font-size: .95em; overflow-wrap: anywhere; }
+.w21-sheet .w21-address details { border: none; margin: 0; padding: 0; }
+.w21-sheet .w21-address summary { padding-block: .28em; min-height: 28px; font-size: .92em; }
+.w21-sheet [role=img] { user-select: text; }
+.w21-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin: .65em 0; }
+.w21-fields > * { margin: 0; padding: .42em .5em; min-width: 0; border-bottom: 1px solid #527172; }
+.w21-fields dt { color: #ffe3ae; background: #09232a; }
+.w21-fields dd { background: #102d30; }
+.w21-questions, .w21-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55em 1.25em; margin-block: .8em; }
+.w21-pair > section { min-width: 0; }
+.w21-questions label { display: flex; flex-direction: column; justify-content: end; gap: .3em; }
+.w21-actions { display: flex; flex-wrap: wrap; gap: .55em; margin-block: .65em; }
+.nq-game .w21-sheet :is(button,select) {
+  color: #fff4d8;
+  background: #10383c;
+  border: 1px solid #daae70;
+  padding: .42em .75em;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.3;
+}
+.nq-game .w21-sheet select { display: block; width: 100%; min-width: 0; background: #081d25; }
+.nq-game .w21-sheet button:not(:disabled):hover { background: #235a5b; }
+.nq-game .w21-sheet button:disabled { background: #21353b; border-color: #7d9295; color: #b8cece; }
+.nq-game .w21-reader :is(button,select,summary):focus-visible { outline: 3px solid #ffe2a3; outline-offset: 2px; }
+.w21-legend { list-style: none; padding: 0; }
+.w21-legend li { display: flex; gap: .5em; align-items: baseline; margin-block: .3em; }
+.w21-legend li::before { content: ''; flex: 0 0 1em; height: .8em; background: #ffd890; }
+.w21-legend li:nth-child(1)::before { clip-path: polygon(0 0, 100% 45%, 15% 70%, 15% 100%, 0 100%); }
+.w21-legend li:nth-child(2)::before { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 25%,25% 50%,50% 75%,75% 50%,50% 25%); }
+.w21-legend li:nth-child(3)::before { clip-path: polygon(45% 100%, 0 25%, 30% 5%, 50% 42%, 74% 0, 100% 25%, 60% 100%); }
+.w21-legend li:nth-child(4)::before { height: .25em; }
+@container sheet (width < 36em) {
+  .w21-questions, .w21-pair, .w21-fields { grid-template-columns: minmax(0, 1fr); }
+  .w21-sheet .w21-fields { display: block; }
+  .w21-questions select { font-size: 1em; }
+  .w21-sheet details { padding-inline-start: .2em; }
+}
+/* At high zoom a native menu may elide the end of a long answer. Repeat
+   selected text below the control, outside its accessible name. */
+.w21-choice { display: none; }
+@container sheet (width < 27em) {
+  .w21-choice:not(:empty) { display: block; color: #d3fff6; margin-block: -.25em .5em; }
+}
+@container stage (width < 18em) {
+  .nq-game .w21-pin { padding: .25em .35em; }
+  .w21-map { padding: .35em; }
+  .nq-game .w21-pin::before { display: inline; }
+}
+@container stage (height < 15em) {
+  .w21-title { padding-block: .25em; }
+  .w21-title span { display: none; }
+  .w21-title h2 { font-size: 1.1em; }
+  .w21-map { padding-block: .45em; }
+  .nq-game .w21-pin { padding-block: .25em; }
+  .nq-game .w21-pin::before { display: inline; }
+}

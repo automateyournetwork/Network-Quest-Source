@@ -533,7 +533,7 @@ final class Level2CommerceTest extends TestCase
 
     public function testRouteGrammarRejectsUnknownSegments(): void
     {
-        foreach (['/commerce/episode-3','/commerce/episode-2/extra','/commerce/bundle/extra','/commerce/catalog/x'] as $path) {
+        foreach (['/commerce/episode-4','/commerce/episode-3-upgrade','/commerce/episode-2/extra','/commerce/bundle/extra','/commerce/catalog/x'] as $path) {
             self::assertSame(400,$this->call('GET',$path,$this->fixture->fields($this->buyer))['status'],$path);
         }
         self::assertSame(400,$this->call('POST','/commerce/catalog',$this->fixture->fields($this->buyer))['status']);

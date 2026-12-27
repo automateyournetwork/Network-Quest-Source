@@ -4,6 +4,7 @@ import { rooms, charters } from '../../../content/spec002/world.json';
 import type { ManualChapter } from '../chapters';
 import { webGuide } from '../edition';
 import { cityReturn } from '../city-return';
+import { webAccess } from '../web-access';
 import '../chapters.css';
 import './chapters.css';
 
@@ -90,16 +91,20 @@ export const chapters: readonly FieldChapter[] = [
   ),
 
   chapter('controls', 'Four verbs and a brass rail', 'At the gate',
+    p('Open Game and choose Return to title to keep your place in this tab. Choose Resume Level 2 to come back. After a direct city start, Play Level 1 keeps this city run. New Adventure starts over. Use Save before you close the tab.'),
+    p('On an account adventure, the Hall records a verdict as soon as you confirm it. Replaying the city preserves the original Wilderness dispatch. Use Save here or Game, then Expedition register in the Wilderness. If prompted, choose Update account save before the next Wilderness signature or restart.'),
+    p('In the Expedition register, keep the tab open if a reply goes missing. Resume first import or Retry same operation checks the original request. Review account instead reads the slot without loading or saving. If the read fails, choose Read account again. If sign-in expires, sign back in here with the same Google or GitHub account. Compare both copies before loading or replacing one.'),
     p('Choose a verb, then a target. Read the two together. “Look” and “Use” can take you to quite different pages of the same instrument.'),
     list(
-      ['Walk · W', 'Choose a named exit. Read the stamp on a closed one. At the Canopy, E opens Exits because the numbered keys belong to the branches.'],
+      ['Walk · W', 'Choose a stop to cross the room or a named exit to leave it. Read the stamp on a closed one. At the Canopy, E opens Exits because the numbered keys belong to the branches.'],
       ['Look · L', 'Inspect the object or a reading. At a bridge, look at both ends of a span. Each has its own report.'],
       ['Talk · T', 'Choose a speaker. Ask what they saw from their post. Two witnesses can tell the truth about different parts of a journey.'],
       ['Use · U', 'Work the instrument. Follow the labels beside its handles. A key inside an open book can have a different job from the same key on the street.'],
       ['Field notebook · N', 'Read ', see('fieldcraft', 'your observations'), ' and look for the next task. Open the Compendium with C to meet ', see('company', 'the residents'), ' and choose travelling companions.'],
     ),
     p('With focus in the room, use the letter keys outside text fields and menus. Tab and Shift+Tab move between controls. Enter opens a link. Enter or Space presses a button. Escape closes an open paper.'),
-    p('Use the Scene selector for Text scene or Low detail. In Sound and reading, enlarge the type, reduce motion, turn on captions or lower the volume. Take your time. No bell starts a countdown.'),
+    p('Scene lists your targets and the same exits as the street signs. Open Inventory with I, Compendium with C or Party to see who travels with you. In the Field notebook, choose Guides to consult the map without closing your notes. Evidence keeps captions. Choose Read for the full caption and station report. From a room target, press Q (for quote) to read the reply and Escape to return to the target.'),
+    p('Use the Scene selector for Text scene or Low detail. Illustrated brings back the full picture. In Sound and reading, enlarge the type, reduce motion, turn on captions or lower the volume. Take your time. No bell starts a countdown.'),
   ),
 
   chapter('fieldcraft', 'A page for the next shift', 'Fieldcraft',
@@ -203,7 +208,7 @@ export const chapters: readonly FieldChapter[] = [
     list(
       ['Ledger Moth', 'At ', place('C03'), ', speak to the Moth and bring evidence of a moved entry from Clock & register. Invite the Moth and try Bookmark tables to keep two snapshots together. Compare the same address across districts for a chance to learn Align rows.'],
       ['ARP Seal', 'At ', place('C04'), ', speak to the Seal and earn her stamp by filing a peer receipt and a gateway receipt (O03). You can then invite her. Annotate mapping marks a neighbour you actually observed. A peer receipt and a transfer case can earn Compare neighbours for a side-by-side reading.'],
-      ['Two travelling places', 'Invite adds a companion to your roster. Choose Travel with to use a skill. Your Underworld friends share the two places. If both are taken, choose Rest for one traveller first. Return to a city friend’s home station to check for Upgrade.'],
+      ['Two travelling places', 'Invite adds a companion to your roster. Choose Travel with to use a skill. Friends from all three levels share the two places. If both are taken, choose Rest for one traveller first. Return to a city friend’s home station to check for Upgrade.'],
     ),
     p('Prefer to travel alone? Open Solo evidence to read your observations yourself. A helper arranges the evidence. You still make the prediction and run the test.'),
     p('The party you choose leaves both ', see('dispatch', 'crew orders'), ' available. Your dispatch is a separate promise.'),
@@ -220,12 +225,13 @@ export const chapters: readonly FieldChapter[] = [
       ['Sign The Closed Postern', 'Either crew. “Isolate the segment” offers a deliberate shutdown. Signing leaves the messenger isolated without local service and closes the Postern. You give up The Quiet Crown under Span Works or One Good Branch under Courier Escort.'],
     ),
     p('An account signature stands even after Restore Save and leaves your manual save in place. A guest signs for this run in this tab. Changing any verdict requires ', see('replay', 'Replay Iron City'), ' from C01 and fresh work.'),
-    p('Choose Continue to the city debrief. You can revisit the city and read the signed verdict at the Hall. Shutdown ends with the Hall debrief. After either service verdict, visit ', place('C12'), '. At the Handover desk choose Send to the gateway. Check the fresh local receipt, then File the handover. The gateway is the last verified hop. The road beyond is a future realm.'),
+    p('Choose Continue to the city debrief. You can revisit the city and read the signed verdict at the Hall. Shutdown ends with the Hall debrief. After either service verdict, visit ', place('C12'), '. At the Handover desk choose Send to the gateway. Check the fresh local receipt, then File the handover. The gateway is the last verified hop. Choose Check Wilderness routes to follow the letter into Level 3. Across the gate, Atlas needs a next hop and a return route. At W01 you can check the way back to C12.'),
+    p('If you began in Iron City and chose Play Level 1 later, the clerk keeps your receipt. The way back changes. From the Wilderness choose Game → Resume earlier adventure. After a working repair or bypass, Walk from R12 to C01. The same city run continues at Threshold Customs.'),
     faq('the hearing and handover', '[IC11], [VERDICT] and [IC12]'),
   ),
 
   chapter('saving', 'Keeping your place', 'Reference',
-    p('The clerk keeps two things straight. A signature settles a choice. A save keeps your place in both realms. Signing a charter, a verdict or a replay leaves the manual save where it was.'),
+    p('The clerk keeps two things straight. A signature settles a choice. A save keeps your place across all three levels. Signing a charter, a verdict or a replay leaves the manual save where it was.'),
     list(
       ['Playing as a guest', 'Keep this tab open. Closing or reloading loses unsaved progress. Guest decisions bind the run in memory and leave any account adventure alone.'],
       ['One account slot', 'At a safe moment choose Save. Sign in with Google or GitHub and return with the same account and provider. Signing in alone saves nothing. Review both adventures before choosing. Saving this adventure binds its city choices to the account. Confirming replacement overwrites the single slot. Wait for the save confirmation.'],
@@ -234,7 +240,12 @@ export const chapters: readonly FieldChapter[] = [
       ['If a reply goes missing', 'Keep the tab open. Use Check this decision again for a pending signature or replay. Use Retry pending save for a save. Wait for the receipt. If another tab changed the slot, review the newer server save before deciding what to keep.'],
       ['Leaving', 'Cancel logout to keep playing unchanged. Confirming logout clears the adventure from this tab and returns to the title without saving. Save first to keep your latest work.'],
     ),
-    ...(webGuide ? cityReturn.map(line => p(line)) : []),
+    ...(webGuide ? [
+      p('For a tour past C03, follow the street signs. You can hear the city and read each scene. To carry the letter through C12, finish the investigation, sign a service verdict and file the handover. To meet Atlas directly, choose Start Level 3 at the title.'),
+      list(...webAccess),
+      faq('free rooms, prices and refunds', '[ACCESS]'),
+      ...cityReturn.map(line => p(line)),
+    ] : []),
     p('To change a signed choice, read ', see('replay', 'what a new run costs'), ' before you retire this one.'),
     faq('the account slot', '[SAVE]'),
   ),

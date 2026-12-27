@@ -1,5 +1,6 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { validateContent } from '../content/registry';
+import { validateWildernessCatalog } from '../content/wilderness-catalog';
 import type * as S from '../content/schema-types.generated';
 import type { QualifiedId } from '../domain/types';
 import { pointInWalkRegion, type NavigationEntry } from '../state/navigation';
@@ -78,7 +79,9 @@ export function loadIntroductionContent() {
     'content/spec001/quests/SQ04.json': maintenanceRecord,
   };
   const canonicalWorld = structuredClone(world) as S.world;
-  const result = validateContent({ world: canonicalWorld, sources, documents }, [ironCity]);
+  const wilderness = validateWildernessCatalog();
+  if (!wilderness.ok) throw new Error('The Wilderness catalog could not be validated. No adventure was started.');
+  const result = validateContent({ world: canonicalWorld, sources, documents }, [ironCity, wilderness.manifest]);
   if (!result.ok || !result.registry) throw new Error('The authored episode could not be validated. No adventure was started.');
   return { registry: result.registry, world: canonicalWorld };
 }

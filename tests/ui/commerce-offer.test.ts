@@ -11,11 +11,15 @@ const catalog = (own1: boolean, own2: boolean): CommerceCatalog => ({ currency: 
     { sku: 'NQ-BUNDLE-EP01-EP02', name: 'Both levels', episodes: [1, 2], unitAmount: 1078, listAmount: 1198, savingsAmount: 120,
       savingsPercent: 10, owned: own1 && own2, offered: !own1 && !own2 }] }) as CommerceCatalog;
 const labels = (c: CommerceCatalog | null) => offerRows(c).map(r => r.buttonLabel);
+const withThird = (earlier: CommerceCatalog, owned = false): CommerceCatalog => ({
+  ...earlier, entitlements: { ...earlier.entitlements, episode3: owned }, offers: [...earlier.offers,
+    { sku: 'NQ-EP03', name: 'Level 3 · The Endless Wilderness', episodes: [3], unitAmount: 999, owned, offered: !owned }],
+});
 
 describe('offer rows (server decides what is offered and its prices)', () => {
-  it('lists Level 1, Level 2 and Both levels with the bundle savings for a new buyer', () => {
+  it('lists Level 1, Level 2 and the named two-level bundle with the savings for a new buyer', () => {
     const rows = offerRows(catalog(false, false));
-    expect(labels(catalog(false, false))).toEqual(['Unlock Level 1 · US$4.99', 'Unlock Level 2 · US$6.99', 'Unlock both levels · US$10.78']);
+    expect(labels(catalog(false, false))).toEqual(['Unlock Level 1 · US$4.99', 'Unlock Level 2 · US$6.99', 'Unlock Levels 1 and 2 · US$10.78']);
     expect(rows[2]!.detail).toBe('Save US$1.20, 10% off compared with US$11.98 separately.');
   });
   it('shows a Level 1 owner only the Level 2 owner price, never US$6.99 or the bundle', () => {
@@ -37,17 +41,26 @@ describe('offer rows (server decides what is offered and its prices)', () => {
   });
   it('keeps guest information separate from unavailable account offers', () => {
     expect(labels(null)).toEqual([]);
-    expect(guestPrices).toEqual(offerRows(catalog(false, false)).map(row => row.name + ' · ' + row.price));
+    expect(guestPrices).toEqual(offerRows(withThird(catalog(false, false))).map(row => row.name + ' · ' + row.price));
+    expect(guestPrices).toContain('Level 3 · The Endless Wilderness · US$9.99');
   });
+  it.each([[false, false], [true, false], [false, true], [true, true]] as const)(
+    'preserves the existing offers for Level 1 %s, Level 2 %s with independent Level 3 access', (one, two) => {
+      const earlier = catalog(one, two);
+      expect(labels(withThird(earlier))).toEqual([...labels(earlier), 'Unlock Level 3 · US$9.99']);
+      expect(labels(withThird(earlier, true))).toEqual(labels(earlier));
+      expect(ownedSummary(withThird(earlier, true))).toContain(one && two ? 'All three levels' : 'Level 3');
+      expect(ownershipMessage(one, two, true)).toContain(one && two ? 'All three levels' : 'Level 3 is unlocked');
+    });
   it('explains the two-level ownership state after a successful check', () => {
-    expect(ownershipMessage(false, false)).toBe('Neither level is unlocked on this web account.');
+    expect(ownershipMessage(false, false)).toBe('Neither Level 1 nor Level 2 is unlocked on this web account. Level 3 access is unavailable here.');
     expect(ownershipMessage(false, true)).toMatch(/Level 2 is unlocked.*Level 1 sightseeing/);
     expect(ownershipMessage(true, false)).toMatch(/Level 1 is unlocked.*Level 2 sightseeing/);
-    expect(ownershipMessage(true, true)).toBe('Both levels are unlocked.');
+    expect(ownershipMessage(true, true)).toBe('Levels 1 and 2 are unlocked. Level 3 access is unavailable here.');
   });
   it('states tax and refund terms', () => {
     expect(taxNote).toMatch(/before applicable tax/);
     expect(refundNote('ptcapo@gmail.com')).toMatch(/full refunds only, within 7 days of purchase, contact ptcapo@gmail.com/);
-    expect(refundNote('x')).toMatch(/bundle removes both levels/);
+    expect(refundNote('x')).toMatch(/bundle removes Levels 1 and 2/);
   });
 });

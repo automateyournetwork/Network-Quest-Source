@@ -46,6 +46,9 @@ export function resolveRoomMedia(registry: ContentRegistry, value: unknown = aut
   for (const layer of data.layers) if (binding(layer.assetId, layer.plane, `/${layer.plane}.png`).contentId !== data.roomId) fail();
   const objects = [...room.hotspots.map(h => h.id), ...room.walkRegions.map(w => w.id), ...room.safePositions.map(p => p.id), ...room.exits.map(e => `exit:${room.id}:${e.toRoomId}`)];
   if (new Set(data.anchors.map(a => a.objectId)).size !== objects.length || data.anchors.some(a => !objects.includes(a.objectId) || !tuple(a.position, 3))) fail();
+  // The original lift predates walkStops. Use only its registered floor and
+  // entrance on the runtime copy, keeping the reviewed media catalog intact.
+  data.walkStops = [...room.walkRegions.map(region => region.id), data.safePositionId];
   for (const cue of data.audio) {
     const b = bindings.get(cue.assetId)!;
     if (typeof cue.loop !== 'boolean' || (cue.loop && (cue.trigger !== 'title' || cue.channel !== 'music')) || !cue.text?.trim() || !['voice', 'music', 'effects'].includes(cue.channel) || !['arrival', 'photon', 'title', 'control'].includes(cue.trigger)) fail();

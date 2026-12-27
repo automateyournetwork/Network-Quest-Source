@@ -1,6 +1,7 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { expect, test as base, type Locator, type Page, type Route } from '@playwright/test';
 import { resolve, sep } from 'node:path';
+import { staticBuild } from './support/candidate-root';
 import { tabTo } from './support/adventure-controls';
 import { expectReadableSigns } from './support/walk-signs';
 import { openTransferFixture } from '../fixtures/spec002/transfer-fixture';
@@ -9,7 +10,7 @@ import stable from '../fixtures/spec002/tree-stable.json' with { type: 'json' };
 import events from '../fixtures/spec002/tree-events.json' with { type: 'json' };
 
 const game = 'https://game.invalid/arcade/play/network-quest/';
-const build = resolve('dist');
+const build = staticBuild;
 const button = (scope: Page | Locator, name: string) => scope.getByRole('button', { name, exact: true });
 const pathOf = (hops: string[][]) => hops.map(pair => pair.join(' → ')).join(' · ');
 
@@ -134,7 +135,7 @@ test('wide notebook signs stay legible when the map changes columns at doubled t
   await page.keyboard.press('Escape');
   await expect(book.getByRole('button', { name: 'Walk map' })).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(button(page, 'Field notebook')).toBeFocused();
+  await expect(button(page, 'Notebook')).toBeFocused();
 });
 
 test('a live, discarding C2, a probe and a confirmed reply survive losses in the room and the table', async ({ page, enter }) => {
@@ -197,7 +198,7 @@ test('a live, discarding C2, a probe and a confirmed reply survive losses in the
   const notebook = page.getByRole('dialog', { name: 'Field notebook' });
   await expect(notebook).toContainText(returned);
   await key('Escape');
-  await expect(button(page, 'Field notebook')).toBeFocused();
+  await expect(button(page, 'Notebook')).toBeFocused();
 });
 
 test('a late missing leaf rig preserves the paused report, independent pin and root-loss return', async ({ page, enter }) => {
@@ -367,13 +368,13 @@ test('losing the engraving and the skyline leaves the model live through a late 
 
 // The compendium shares the verb rail. A second line on any one command
 // can shrink the whole stage, even if the selected port is still readable.
-test('the six shortcuts share one rail and leave the Canopy over three quarters of the frame', async ({ page, enter }) => {
+test('the seven shortcuts share one rail and leave the Canopy over three quarters of the frame', async ({ page, enter }) => {
   await enter(1280, 720);
   const game = page.locator('.canopy-room');
   const canvas = game.locator('canvas.canopy-model');
-  const commands = game.locator('.canopy-commands button');
+  const commands = game.locator('.nq-game-toolbar button');
   await expect(canvas).toHaveAttribute('data-art', 'ready');
-  await expect(commands).toHaveCount(6);
+  await expect(commands).toHaveCount(10);
   await page.keyboard.press('u');
   await page.keyboard.press('6');
   for (const [width, height] of [[1280, 720], [1440, 900]] as const) {
@@ -383,20 +384,20 @@ test('the six shortcuts share one rail and leave the Canopy over three quarters 
       .toBeGreaterThan(0.75);
     const labels = await commands.evaluateAll(actions => actions.map(action => {
       const box = action.getBoundingClientRect();
-      const label = action.querySelector('.canopy-command-name')!;
-      const key = label.querySelector('kbd')!;
-      const badge = key.getBoundingClientRect();
+      const label = action.querySelector('span') ?? action;
+      const key = action.querySelector('kbd:not([hidden])');
+      const badge = key?.getBoundingClientRect();
       const text = document.createRange();
-      text.selectNodeContents(label.firstChild!);
+      text.selectNodeContents(label.lastChild!);
       const name = text.getBoundingClientRect();
       return {
-        key: key.getAttribute('data-key'), top: Math.round(box.top),
+        key: key ? getComputedStyle(key, '::after').content.replaceAll('"', '') : null, top: Math.round(box.top),
         usable: box.width >= 44 && box.height >= 44 && box.bottom <= innerHeight + 1,
-        inline: name.height > 0 && badge.height > 0 && badge.top < name.bottom && badge.bottom > name.top,
-        inside: name.left >= box.left - 1 && badge.right <= box.right + 1 && action.scrollWidth <= action.clientWidth + 1,
+        inline: name.height > 0 && (!badge || (badge.height > 0 && badge.top < name.bottom && badge.bottom > name.top)),
+        inside: name.left >= box.left - 1 && (badge ?? name).right <= box.right + 1 && action.scrollWidth <= action.clientWidth + 1,
       };
     }));
-    expect(labels.map(value => value.key)).toEqual(['W','L','T','U','N','C']);
+    expect(labels.map(value => value.key)).toEqual(['W','L','T','U','I','N','C',null,null,null]);
     expect(new Set(labels.map(value => value.top)).size).toBe(1);
     for (const label of labels) expect(label).toMatchObject({usable:true, inline:true, inside:true});
     await expect(game.locator('.canopy-target')).toContainText('Cedar C2');

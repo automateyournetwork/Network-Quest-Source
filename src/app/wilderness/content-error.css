@@ -1,0 +1,32 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-content-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65em;
+  color: #fff1cd;
+  overflow-wrap: anywhere;
+}
+.nq-content-error :is(h2, p) { margin: 0; flex-basis: 100%; }
+.nq-content-error h2 { color: #ffd790; font: bold 1.5em/1.2 Georgia, 'Times New Roman', serif; }
+.nq-game .nq-content-error button {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.nq-guest-stage > .nq-content-error {
+  max-width: 38em;
+  margin: clamp(8px, 6vh, 3em) auto;
+  padding: 1em;
+  border-block: 2px solid #d0a469;
+  background: #102e30;
+}
+@container frame (width < 24em) {
+  .nq-guest-stage > .nq-content-error { margin-block: 0; padding: 7px; }
+  .nq-guest-stage > .nq-content-error button { line-height: 1.08; padding: 0 .12em; }
+}
+@container frame (width < 11em) {
+  .nq-game .nq-guest-reader:has(.nq-content-error) { width: calc(100% - 12px); }
+  .nq-guest-reader:has(.nq-content-error) h2 { letter-spacing: -.025em; }
+}

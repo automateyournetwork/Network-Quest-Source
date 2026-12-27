@@ -123,3 +123,17 @@
   .city-wayboard { padding:.5em; }
   .city-folio:not([data-kind="book"]) .canopy-pages { flex-direction:column-reverse; }
 }
+
+@container canopy (width <= 72em) {
+  .post-room:not([data-mode="text"]) .post-targets { row-gap:26px; padding-top:1.5em; }
+  .post-room:not([data-mode="text"]):has(.post-tray) .post-targets { padding-top:3.25em; }
+}
+@container canopy (width <= 64em) {
+  .brass-exchange:not([data-mode="text"]) .brass-instruments { row-gap:26px; padding-top:3em; }
+  .brass-exchange:not([data-mode="text"]) :is(.brass-post,.practice-key) { margin-top:18px; }
+}
+@container canopy (width <= 50em) {
+  .city-station:not([data-mode="text"]) .city-workbench { row-gap:26px; }
+  .iron-room.city-station:not([data-mode="text"]) .city-street > :is(.city-call,.city-watch,.hall-witness) { margin-top:20px; }
+  .city-station:not([data-mode="text"])[data-station="spec002:C07"] .court-leaves { row-gap:26px; padding-top:20px; }
+}

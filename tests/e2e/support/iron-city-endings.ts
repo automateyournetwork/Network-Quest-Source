@@ -1,5 +1,6 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { resolve, sep } from 'node:path';
+import { staticBuild } from './candidate-root';
 import { expect, test, type OutcomeJourney } from './outcome-journey';
 import { closeFrame } from './adventure-controls';
 import stable from '../../fixtures/spec002/tree-stable.json' with { type: 'json' };
@@ -31,7 +32,7 @@ export const other = (charter: Charter) => jobs[charter === 'span-works' ? 'cour
 // guest journeys. Keep an audit of mutations without retaining player data.
 export async function serveCity(j: OutcomeJourney) {
   await j.local.enableCampaignWrites();
-  const build = resolve('dist'), mutations: string[] = [];
+  const build = staticBuild, mutations: string[] = [];
   let crossed: 'IC-E1' | 'IC-E2' | undefined;
   await j.context.route('**/*', route => {
     const request = route.request(), url = request.url();

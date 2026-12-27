@@ -1,0 +1,29 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* A still beside a text record. It floats at the end of the line where there is room and sits above
+   the words in a narrow window. It never replaces a word, takes no click and does not move. */
+.nq-sprite {
+  float: inline-end;
+  inline-size: min(9em, 36%);
+  margin: .2em 0 .5em .9em;
+  padding: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.nq-sprite[hidden] { display: none; }
+.nq-sprite img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 480 / 450;
+  filter: drop-shadow(0 .3em .4em #02081188);
+}
+@media (max-width: 34em) {
+  .nq-sprite {
+    float: none;
+    inline-size: min(8em, 55%);
+    margin: 0 auto .6em;
+  }
+}
+/* Text scene shows the table and the words only. */
+.nq-game[data-text-scene=true] .nq-sprite,
+.nq-game:has(.nq-room-text) .nq-sprite { display: none; }

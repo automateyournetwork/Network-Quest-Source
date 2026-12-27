@@ -42,6 +42,21 @@ describe('T028 equivalent scene object/navigation projection', () => {
     expect(f.store.getState().runtime.game!.notebook.mapRoomIds).toEqual([q('R01'), q('R02')]);
     expect(f.store.getState().runtime.game!.notebook.factIds).toEqual([q('FACT-power')]);
   });
+  it('exposes a walk across the Workshop and back without changing the save or leaving the room', () => {
+    const f = fixture();
+    f.bus.dispatch(f.bus.capture(intent('R02')));
+    expect(f.bus.dispatch(f.bus.capture({ kind: 'select-verb', verb: 'walk' })).message).toContain('Clear workshop aisle');
+    const before = f.store.getState().runtime;
+    for (const [target, cue] of [['WALK-R02', 'available'], ['R02.entry', 'current']] as const) {
+      const stop = f.controller.objects().find(object => object.id === q(target))!;
+      expect(stop.verbTarget).toBe(cue);
+      expect(stop.actions[0]!.action).toEqual(intent(target));
+      expect(f.bus.dispatch(f.bus.capture(stop.actions[0]!.action)).status).toBe('handled');
+      expect(f.store.getState().runtime.game).toBe(before.game);
+      expect(f.store.getState().runtime.persistence).toBe(before.persistence);
+    }
+    expect(f.bus.dispatch(f.bus.capture(intent('R01'))).status).toBe('handled');
+  });
   it('projects all six workshop exits honestly and does not move through a locked or unavailable one', () => {
     const f = fixture(); f.bus.dispatch(f.bus.capture(intent('R02')));
     const objects = f.controller.objects(), exits = objects.filter(o => o.id.startsWith('exit:'));
@@ -90,9 +105,17 @@ describe('T028 equivalent scene object/navigation projection', () => {
       expect(f.bus.dispatch(f.bus.capture(intent('R02'))).status).toBe('unavailable'); expect(f.store.getState()).toBe(unsafe);
     }
   });
-  it('does not mutate or dirty on repeated floor/anchor/self-position actions', () => {
+  it('marks the landing and Entry as separate walk controls and keeps a single clean save position', () => {
     const f = fixture(), before = f.store.getState();
-    for (const target of ['WALK-R01', 'R01.entry']) expect(f.bus.dispatch(f.bus.capture(intent(target))).status).toBe('handled');
+    const hint = f.bus.dispatch(f.bus.capture({ kind: 'select-verb', verb: 'walk' })).message;
+    expect(hint).toContain('Clear lift landing');
+    expect(hint).toContain("Walk to The Titan's Workshop");
+    for (const [target, cue] of [['WALK-R01', 'available'], ['R01.entry', 'current']] as const) {
+      const stop = f.controller.objects().find(object => object.id === q(target))!;
+      expect(stop.verbTarget).toBe(cue);
+      expect(stop.actions[0]!.action).toEqual(intent(target));
+      expect(f.bus.dispatch(f.bus.capture(intent(target))).status).toBe('handled');
+    }
     expect(f.store.getState().runtime.game).toBe(before.runtime.game); expect(f.store.getState().runtime.persistence).toBe(before.runtime.persistence);
     expect(f.bus.dispatch(f.bus.capture({ ...intent('R02'), verb: 'look' })).reason).toBe('unsupported-verb');
     expect(f.store.getState().runtime.game).toBe(before.runtime.game);

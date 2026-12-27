@@ -47,6 +47,14 @@ test('T133 guest enters the camera-registered Copper Warrens and retains its con
   await expect(scene).toHaveAttribute('data-presentation', 'layered');
   await expect(scene).toHaveAttribute('data-model-count', String(composition.models.length));
   await expect(scene).toHaveAttribute('data-animated-actors', String(composition.models.filter(model => model.character).length));
+  await click('Walk');
+  const aisle = scene.locator('[data-graybox-object="spec001:WALK-R03"]');
+  await expect(aisle).toHaveAttribute('data-verb-target', 'available');
+  await aisle.tap();
+  await expect(scene).toHaveAttribute('data-player-foot', '5.550,0.000,5.460');
+  await expect(scene.locator('[data-safe-position]')).toHaveAttribute('data-safe-position', 'spec001:R03.entry');
+  await scene.locator('[data-graybox-object="spec001:R03.entry"]').tap();
+  await expect(scene).toHaveAttribute('data-player-foot', '5.000,0.000,3.000');
   const firstFrame = hash(await scene.locator('canvas').screenshot());
   await page.waitForTimeout(320);
   const secondFrame = hash(await scene.locator('canvas').screenshot());

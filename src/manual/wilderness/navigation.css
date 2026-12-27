@@ -1,0 +1,25 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* The cover and the room cards. The region drawing is wider than the leaf. */
+[data-volume="wilderness"] .title-block h1 { font-size: clamp(2.3rem, 5.4vw, 5.25rem); }
+[data-volume="wilderness"] .frontispiece { display: flex; flex-direction: column; justify-content: center; }
+[data-volume="wilderness"] .frontispiece img { position: static; height: auto; object-fit: contain; }
+.draft-note { color: #48493d; margin: 1.2rem 0 0; font-size: .92rem; }
+.room-finder .atlas-select-label { display: grid; gap: .3rem; max-width: 34rem; font-weight: 600; }
+.room-finder .atlas-select {
+  min-height: 44px; width: 100%; min-width: 0; padding: .4rem .5rem;
+  font: inherit; font-weight: 400; color: var(--ink); background: #fbf5e6; border: 1px solid #857a62; border-radius: 2px;
+}
+.room-finder .atlas-room-name { scroll-margin-top: max(1rem, var(--toolbar-space, 0px)); font-size: 1.7em; }
+.room-finder h4 { margin: 1.3rem 0 .2rem; font-size: 1.05em; color: var(--notes-emphasis); }
+.room-finder ul { margin: .2rem 0 1rem; }
+@container desk (width < 22rem) {
+  .room-finder .atlas-room-name { font-size: 1.15em; }
+}
+@media (max-width: 40rem) {
+  [data-volume="wilderness"] .title-block h1 { font-size: clamp(1.4rem, 11.5vw, 4.6rem); }
+}
+@media print {
+  .room-finder .atlas-select-label { display: none; }
+  [data-volume="wilderness"] .title-block h1 { font-size: 30pt; }
+  [data-volume="wilderness"] .frontispiece img { height: auto; }
+}

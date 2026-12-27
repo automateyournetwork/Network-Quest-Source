@@ -30,13 +30,14 @@ final class Commerce
         private readonly ?Closure $findSession = null, private readonly ?Closure $retrieveCharge = null,
         private readonly string $mode = 'test', private readonly ?Closure $checkPrice = null,
         private readonly bool $commercial = false, private readonly ?string $taxCode = null,
-        /** @var array<string,string> Stripe Price ID by SKU for NQ-EP02 and the bundle (NQ-EP01 uses $price). */
+        /** @var array<string,string> Additional Stripe Price IDs by SKU (NQ-EP01 uses $price). */
         private readonly array $prices = []) {
         Catalog::assertConsistent();
     }
 
     /** Route segment to SKU. */
-    private const ROUTES = ['episode-1'=>Catalog::EP01, 'episode-2'=>Catalog::EP02, 'episode-1-upgrade'=>Catalog::EP01_UPGRADE, 'episode-2-upgrade'=>Catalog::EP02_UPGRADE, 'bundle'=>Catalog::BUNDLE];
+    private const ROUTES = ['episode-1'=>Catalog::EP01, 'episode-2'=>Catalog::EP02, 'episode-3'=>Catalog::EP03,
+        'episode-1-upgrade'=>Catalog::EP01_UPGRADE, 'episode-2-upgrade'=>Catalog::EP02_UPGRADE, 'bundle'=>Catalog::BUNDLE];
     public const SUPPORT_CONTACT = 'ptcapo@gmail.com';
 
     private function priceFor(string $sku): ?string
@@ -99,11 +100,16 @@ final class Commerce
             $create = static fn(array $params,string $key): array =>
                 $client->checkout->sessions->create($params,['idempotency_key'=>$key])->toArray();
         }
+        // A read-only deployment can still settle previously opened sessions and apply reversals.
+        // Withhold just the new Price until the service accepts three-realm writes.
+        $sellWilderness = $create !== null && ($config->wildernessRollout === 'write' || (!$live && $config->wildernessSlot))
+            && (!$commercial || ($logo !== null && $config->stripeEpisodeOneTaxCode !== null));
         return new self($db,$sessions,$security,$accounts,$create === null ? null : $webhook,
             $config->stripeEpisodeOnePriceId,$config->origin.$config->gamePath,$create,$retrieve,
             $logo,$config->stripeCheckoutBackgroundColor,$find,$charge,$mode,$checkPrice,$commercial,$config->stripeEpisodeOneTaxCode,
             array_filter([Catalog::EP01_UPGRADE=>$config->stripeEpisodeOneUpgradePriceId,
                 Catalog::EP02=>$config->stripeEpisodeTwoPriceId, Catalog::EP02_UPGRADE=>$config->stripeEpisodeTwoUpgradePriceId,
+                Catalog::EP03=>$sellWilderness ? $config->stripeEpisodeThreePriceId : null,
                 Catalog::BUNDLE=>$config->stripeBundlePriceId]));
     }
 
@@ -118,7 +124,7 @@ final class Commerce
                 if (isset($headers['origin'])) $this->security->exactOrigin($headers);
                 return $this->catalog($headers,$peer);
             }
-            if (preg_match('~^/commerce/(episode-1|episode-2|episode-1-upgrade|episode-2-upgrade|bundle)(/checkout)?$~D',$route,$match)) {
+            if (preg_match('~^/commerce/([^/]+)(/checkout)?$~D',$route,$match) && isset(self::ROUTES[$match[1]])) {
                 $sku = self::ROUTES[$match[1]];
                 if ($method === 'GET' && !isset($match[2])) {
                     if (isset($headers['origin'])) $this->security->exactOrigin($headers);
@@ -169,10 +175,15 @@ final class Commerce
         foreach (array_keys(Catalog::SKUS) as $sku) $this->skuOwned($headers,$peer,$sku);
         $entitlements = $this->accountOperation($headers,$peer,false,fn(PDO $pdo, SessionContext $current): array =>
             ($this->commercial || $this->createSession !== null)
-                ? StripeOrders::entitlements($pdo,$current->accountId,$this->mode) : [1=>false,2=>false]);
+                ? StripeOrders::entitlements($pdo,$current->accountId,$this->mode,includeWilderness:true) : [1=>false,2=>false,3=>false]);
+        // Already-open two-world clients validate exactly five offers. This hint
+        // selects response shape only. No header can supply a price or grant.
+        if (($headers['x-quest-levels'] ?? null) !== '3'
+            || (!$entitlements[3] && $this->priceFor(Catalog::EP03) === null)) unset($entitlements[3]);
+        $ownership = ['episode1'=>$entitlements[1],'episode2'=>$entitlements[2]];
+        if (isset($entitlements[3])) $ownership['episode3'] = $entitlements[3];
         return self::json(['currency'=>'usd','pricesIncludeTax'=>false,'supportContact'=>self::SUPPORT_CONTACT,
-            'entitlements'=>['episode1'=>$entitlements[1],'episode2'=>$entitlements[2]],
-            'offers'=>Catalog::offers($entitlements)]);
+            'entitlements'=>$ownership,'offers'=>Catalog::offers($entitlements)]);
     }
 
     private function recheck(array $headers, string $peer, bool $mutation, array $order, array $session): bool
@@ -204,7 +215,7 @@ final class Commerce
     /** Inside the account transaction. Only a currently eligible offer may proceed to Checkout. */
     private function eligibilityResponse(PDO $pdo, SessionContext $current, string $sku): ?array
     {
-        $grants = StripeOrders::entitlements($pdo,$current->accountId,$this->mode);
+        $grants = StripeOrders::entitlements($pdo,$current->accountId,$this->mode,includeWilderness:true);
         if (Catalog::eligible($sku,$grants)) return null;
         if (array_all(Catalog::episodes($sku),static fn(int $episode): bool => $grants[$episode])) {
             return self::json(['status'=>'owned']);

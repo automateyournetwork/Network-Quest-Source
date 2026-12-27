@@ -1,0 +1,61 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-face {
+  display: block;
+  flex: none;
+  inline-size: min(120px, 40%);
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid #d9b478;
+  border-radius: 3px 9px;
+  background: #0b262a;
+}
+.nq-faceless { display: contents; }
+.nq-speaker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5em 1em;
+  margin-block: .4em;
+  inline-size: 100%;
+  & > :not(.nq-face) { flex: 1 1 9em; min-inline-size: 0; }
+}
+/* In the Party book the picture stands at the end of the first few rows and
+   adds no height, so Travel solo stays in reach above a long exercise. */
+.nq-game .nq-trail-party section:has(> .nq-speaker) {
+  position: relative;
+  & > .nq-speaker { display: contents; }
+  & > .nq-speaker > .nq-face { position: absolute; inset: 0 0 auto auto; inline-size: min(120px, 26%); }
+  & > :nth-child(-n + 4), & > .nq-speaker > div { max-inline-size: calc(100% - min(120px, 26%) - 1em); }
+}
+/* Beside the caption strip. portraits.ts sets its place and its width. */
+.nq-game .nq-game-stage > .nq-face { position: absolute; z-index: 6; bottom: 8px; pointer-events: none; }
+/* Inside the strip on a phone, where the scene's width sets its size. */
+.nq-game .nq-game-stage > .nq-shell-status:has(> .nq-face) {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  text-align: start;
+  & > .nq-face { inline-size: auto; block-size: min(68px, 11cqh); }
+  & > .nq-guest-line { min-inline-size: 0; }
+}
+.nq-game .nq-faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
+  gap: .8em;
+  margin: .5em 0 1em;
+  padding: 0;
+  list-style: none;
+  & li { min-inline-size: 0; overflow-wrap: anywhere; line-height: 1.3; }
+  & .nq-face { inline-size: min(120px, 100%); margin-block-end: .3em; }
+}
+/* The Voices list is long and narrow. Words flow around a smaller picture. */
+.nq-game .nq-room-voices .nq-speaker {
+  display: flow-root;
+  margin-block: 0;
+  & > .nq-face { float: inline-start; inline-size: min(84px, 26%); margin: .2em .7em .3em 0; }
+}
+/* With large text on a small screen every line of height counts. */
+@container frame (width < 13em) {
+  .nq-game .nq-room-voices .nq-speaker > .nq-face { display: none; }
+}

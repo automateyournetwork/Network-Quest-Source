@@ -49,7 +49,7 @@ const verbs = ['Walk', 'Look', 'Talk', 'Use'] as const;
 type Verb = typeof verbs[number];
 
 /** Travel and inspection only. Lesson controllers own their evidence and awards. */
-export function mountIronStation(host: HTMLElement, travel: CityTravel, controller?: QuayPress | DyersBench | TagLoom | RootCourt | Aviary | (HearingDocket & { protection: ProtectionDesk }) | Ferry | Postern, orders?: CrewOrders, reviewService?: ReviewService) {
+export function mountIronStation(host: HTMLElement, travel: CityTravel, controller?: QuayPress | DyersBench | TagLoom | RootCourt | Aviary | (HearingDocket & { protection: ProtectionDesk }) | Ferry | Postern, orders?: CrewOrders, reviewService?: ReviewService, connected = false) {
   const { run, view } = travel, place = station(run.roomId), crew = crewAccess(run);
   const doc = host.ownerDocument;
   const verdict = place.id === 'spec002:C11' && serviceRecord(run);
@@ -202,7 +202,8 @@ export function mountIronStation(host: HTMLElement, travel: CityTravel, controll
   if (place.id === wilderness.roomId) {
     const closed = run.choices['IC-B2']?.option === 'IC-E3';
     if (closed) description.textContent = 'The Postern is closed. The messenger segment is isolated. The return stair leads to the Hall.';
-    const road = part(stage, 'p', 'city-boundary', (closed ? 'Shutdown · No local service. ' : '') + wilderness.name + ' · ' + wilderness.notice);
+    const notice = !connected ? wilderness.notice : closed ? 'Crossing sealed' : 'Level 3 routes';
+    const road = part(stage, 'p', 'city-boundary', (closed ? 'Shutdown · No local service. ' : '') + wilderness.name + ' · ' + notice);
     postern?.sign(road,description);
   }
   const protection = controller?.kind === 'docket' ? inspectorDesk(controller.protection) : undefined;
@@ -254,7 +255,7 @@ export function mountIronStation(host: HTMLElement, travel: CityTravel, controll
       };
       write(prompt[name]);
     });
-    b.setAttribute('aria-label', name === 'Notebook' ? 'Field notebook' : name);
+    b.setAttribute('aria-label', name);
     b.append(commandIcon(doc, name));
     cityKey(b, name[0]!, part(b, 'span', 'canopy-command-name', name));
     return b;
@@ -422,7 +423,8 @@ export function mountIronStation(host: HTMLElement, travel: CityTravel, controll
     panel.showModal();
     if (kind === 'speech') {
       const source = controller?.kind === 'quay' || controller?.kind === 'court' ? controller : undefined;
-      speakingTube(panel, stationCalls(orders?.current() ?? travel.run, label, source), view.mode);
+      const calls = stationCalls(orders?.current() ?? travel.run, label, source);
+      speakingTube(panel, connected ? calls.filter(line => line.key !== 'C12/the-road-ahead') : calls, view.mode);
       if (label === hearing?.speaker) demonstration?.open(panel);
     }
     panel.scrollTop = 0;

@@ -7,6 +7,50 @@ import type { EncounterStore, PreparedEncounterChange } from '../state/encounter
 import type { OutcomeFeedback } from '../state/outcomes';
 import type { ReducerState } from '../state/reducer';
 import { riftPreparationBoundary } from '../state/rift-encounter';
+import { isPlainShortcut, preventHeldActivation } from './accessibility';
+
+/** A run that began in Iron City has no balcony to walk back to. This door at Customs leads to Level 1
+ * through the same switch as the title's Play Level 1, so no menu is needed. Level 1 begins fresh and
+ * the city run is kept, which the confirmation says before anything changes. */
+export function createUnderworldDoor(doc: Document, note: string, go: () => boolean) {
+  const group = doc.createElement('div'), open = doc.createElement('button'), panel = doc.createElement('div');
+  const text = doc.createElement('p'), confirm = doc.createElement('button'), stay = doc.createElement('button');
+  const status = doc.createElement('p');
+  group.className = 'city-underworld-door';
+  open.type = confirm.type = stay.type = 'button';
+  open.textContent = 'Walk to the Underworld · Level 1';
+  open.setAttribute('aria-expanded', 'false');
+  text.textContent = note;
+  confirm.textContent = 'Begin Level 1';
+  stay.textContent = 'Stay in Iron City';
+  panel.hidden = true;
+  panel.setAttribute('role', 'group');
+  panel.setAttribute('aria-label', 'Walk to the Underworld');
+  status.setAttribute('role', 'status');
+  const show = (visible: boolean) => {
+    status.textContent = '';
+    panel.hidden = !visible;
+    open.setAttribute('aria-expanded', String(visible));
+    (visible ? confirm : open).focus();
+  };
+  group.onkeydown = event => {
+    preventHeldActivation(event);
+    if (!panel.hidden && event.key === 'Escape' && isPlainShortcut(event)) {
+      event.preventDefault();
+      event.stopPropagation();
+      show(false);
+    }
+  };
+  open.onclick = () => show(!!panel.hidden);
+  stay.onclick = () => show(false);
+  confirm.onclick = () => {
+    if (!group.isConnected || confirm.closest('[inert],[hidden]')) return;
+    if (!go()) status.textContent = 'Level 1 could not open from here. Your Iron City progress is unchanged.';
+  };
+  panel.append(text, confirm, stay);
+  group.append(open, panel, status);
+  return group;
+}
 
 /** Keep the live Customs room usable during loading. Leaving it retires this
  * particular exit, even if the player walks straight back to the same room. */

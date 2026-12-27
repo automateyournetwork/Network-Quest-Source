@@ -1,6 +1,6 @@
 // Copyright 2026 John Capobianco and Network Quest contributors.
 // SPDX-License-Identifier: Apache-2.0
-// node assets-src/spec002/guides/render-atlas.mjs FRESH_OUTPUT_DIRECTORY
+// node assets-src/spec002/guides/render-atlas.mjs FRESH_OUTPUT_DIRECTORY [--combined]
 // Never replace a reviewed edition in place. See atlas.md for the workflow.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -12,7 +12,8 @@ import { build } from 'vite';
 
 const folder = 'assets-src/spec002/guides/';
 const root = resolve(import.meta.dirname,'../../..');
-assert.equal(process.argv.length,3,'Specify a new staging directory.');
+const combined=process.argv[3]==='--combined';
+assert.equal(process.argv.length,combined?4:3,'Specify a new staging directory, optionally followed by --combined.');
 const output = resolve(process.argv[2]);
 mkdirSync(output);
 process.chdir(root);
@@ -80,7 +81,7 @@ const webp=execFileSync('cwebp',['-version'],{encoding:'utf8'}).trim();
 const encode=['-quiet','-q','95','-m','6','-sharp_yuv'];
 const browser=await chromium.launch({headless:true,args:['--mute-audio','--enable-gpu','--use-angle=metal']});
 
-async function expose(code,pose,pins,paths) {
+async function expose(code,pose,pins,paths,boundary) {
   const page=await browser.newPage({viewport:{width:2560,height:1440},deviceScaleFactor:1,
     reducedMotion:'reduce',serviceWorkers:'block'});
   const failures=[], seen=new Set();
@@ -101,7 +102,7 @@ async function expose(code,pose,pins,paths) {
     });
     await page.goto(origin);
     assert.deepEqual(failures,[]);
-    const shot=await page.evaluate(args=>window.expose(...args),[code,pose,pins,{...fields[code],boundary:world.boundary.roomId==='spec002:'+code ? world.boundary : null}]);
+    const shot=await page.evaluate(args=>window.expose(...args),[code,pose,pins,{...fields[code],boundary}]);
     const png=await page.screenshot({animations:'disabled',omitBackground:true});
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[2560,1440]);
     assert.deepEqual(failures,[]);
@@ -120,7 +121,7 @@ function passages(roomId,pins) {
   });
 }
 
-async function render({id:roomId,name,instrument}) {
+async function render({id:roomId,name,instrument},crossing) {
   const code=roomId.slice(-3);
   const camera=rooms.cameras.find(row=>row.roomId===roomId);
   const pose=views[code];
@@ -150,7 +151,8 @@ async function render({id:roomId,name,instrument}) {
     return {assetId,title,slot:runtime.slot,original:verify(original.path,original.sha256),
       painting:verify(output.path,output.sha256)};
   });
-  const {shot,png}=await expose(code,pose,keys,paths);
+  const boundary=roomId===world.boundary.roomId?world.boundary:null;
+  const {shot,png}=await expose(code,pose,keys,paths,crossing?{...boundary,notice:crossing.sign}:boundary);
   const maxError=Math.max(...keys.map(key=>Math.hypot(...shot.anchors[key].map((v,i)=>v-pins[key][i]))));
   assert(maxError<.01,code+' Blender/GLB projection error '+maxError);
   const cast=[...companions,...actors].map(actor=>{
@@ -196,7 +198,9 @@ async function render({id:roomId,name,instrument}) {
     const bytes=execFileSync('cwebp',[...encode,'-resize',String(width),String(height),'-o','-','--','-'],
       {input:png,maxBuffer:8*1024*1024});
     assert.equal(bytes.subarray(8,16).toString(),'WEBPVP8 ',code+' requires an opaque still');
-    exports.push({assetId:entry.assetId,kind:entry.kind,derivedFrom:entry.derivedFrom,title:entry.title,
+    if (crossing) exports.push({derivedFrom:entry.assetId,
+      ...stage(path.replace('guides/','guides/combined/'),bytes),width,height});
+    else exports.push({assetId:entry.assetId,kind:entry.kind,derivedFrom:entry.derivedFrom,title:entry.title,
       ...stage(path,bytes),width,height});
   }
   console.log(code,cast.length+' actors',fittings.filter(item=>item.pixels).length+' visible props',exports[0].bytes+' bytes');
@@ -226,5 +230,29 @@ try {
     inputs:[...records.values()].sort((a,b)=>a.path<b.path?-1:1),
     ownerReview:'pending',rooms:plates,
   };
-  stage(folder+'room-plates.json',Buffer.from(JSON.stringify(register,null,2)+'\n'));
+  const reference=stage(folder+'room-plates.json',Buffer.from(JSON.stringify(register,null,2)+'\n'));
+  if (combined) {
+    // A second exposure uses the same set and camera. The reviewed standalone
+    // signs and artwork keep their original files, hashes and decisions.
+    const crossing={to:'spec007:W01',sign:'Level 3 routes',
+      context:'The Quiet Crown example awaits a local receipt. W01 needs a signed service ruling and a filed handover. IC-E3 seals it.'};
+    const room=world.rooms.find(entry=>entry.id===world.boundary.roomId);
+    const approved=plates.find(entry=>entry.roomId===room.id);
+    const proof=await render(room,crossing);
+    for (const field of ['camera','cast','props','layers','doors','pose','landmarks','triangles']) {
+      assert.deepEqual(proof[field],approved[field],field);
+    }
+    const signs=proof.labels.map(({text,rect:[x,y,w,h]})=>({name:text.replaceAll('\n',' '),x:x+w/2,y:y+h/2}));
+    const index=stage('src/manual/iron-city/postern-signs.json',Buffer.from(JSON.stringify(signs,null,2)+'\n'));
+    const receipt={
+      date:'2026-12-26',license:register.license,credit:register.credit,ownerReview:'pending',
+      changes:'Combined campaign Postern lettering and two-way route guidance. No new media credit.',
+      roomId:room.id,crossing,reference,labels:proof.labels,index,
+      inputs:[file(folder+'render-field-sheet.py'),file('assets-src/spec007/guides/render-city-sheet.py'),
+        file('content/spec002/world.json'),file('content/spec002/canopy-tree.json'),file('content/spec002/topologies.json')],
+      exports:[...proof.exports,{derivedFrom:'spec002:ASSET-GUIDE-two-sided-field-sheet',
+        ...file('public/guides/combined/iron-city-field-sheet.pdf')}],
+    };
+    stage('assets-src/spec007/guides/city-postern.json',Buffer.from(JSON.stringify(receipt,null,2)+'\n'));
+  }
 } finally { await browser.close(); }

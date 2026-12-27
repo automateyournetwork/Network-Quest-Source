@@ -19,6 +19,28 @@ final readonly class CampaignChoicePolicy
         $this->policy = json_decode(file_get_contents(__DIR__ . '/../content/campaign-policy.generated.json'), flags: JSON_THROW_ON_ERROR);
     }
 
+    /** EW-B1 runs after native v3 admission and the server's segment comparison.
+     * A reference carried across a return cannot stand in for the new O09. */
+    public static function wildernessAccord(stdClass $image, string $operationId): stdClass
+    {
+        $run = $image->episodes->spec007->activeRun;
+        $segment = $run?->activeSegment;
+        $accord = $segment?->choices->{'spec007:EW-B1'};
+        if ($image->episodeId !== 'spec007' || !$accord || $run->roomId !== 'spec007:W09'
+            || $segment->choices->{'spec007:EW-B2'} !== null
+            || !in_array($accord->warningVersion, [1, 1.0], true) || !in_array($accord->option, ['Link-State', 'DUAL'], true)
+            || strcasecmp($accord->operationId, $operationId) !== 0
+            || strcasecmp($segment->proofs->{'spec007:O09'} ?? '', $accord->proofId) !== 0) {
+            throw new RequestRejected('invalid-choice');
+        }
+        foreach ($segment->journal->evidence as $row) {
+            if (strcasecmp($row->id, $accord->proofId) === 0 && $row->subjectId === 'spec007:O09'
+                && $row->roomId === 'spec007:W09' && $row->kind === 'proof' && $row->scope === 'core'
+                && $row->staleReason === null) return $accord;
+        }
+        throw new RequestRejected('invalid-choice');
+    }
+
     /** Only signatures under the same breakpoint are compared. Keep opaque text, list order,
      * repair and caveats exact. UUIDs identify the same operation regardless of letter case. */
     public static function sameSignature(?stdClass $a, ?stdClass $b, bool $verdict = false): bool

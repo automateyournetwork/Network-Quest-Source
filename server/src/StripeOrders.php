@@ -81,10 +81,15 @@ final class StripeOrders
         return $query->fetchColumn() !== false;
     }
 
-    /** @return array{1:bool,2:bool} */
-    public static function entitlements(PDO $pdo, string $accountId, string $mode = 'test'): array
+    /**
+     * The two-level recovery readers rely on the original pair of grants.
+     * @return array{1:bool,2:bool,3?:bool}
+     */
+    public static function entitlements(PDO $pdo, string $accountId, string $mode = 'test', bool $includeWilderness = false): array
     {
-        return [1=>self::ownsEpisode($pdo,$accountId,$mode,1), 2=>self::ownsEpisode($pdo,$accountId,$mode,2)];
+        $grants = [1=>self::ownsEpisode($pdo,$accountId,$mode,1), 2=>self::ownsEpisode($pdo,$accountId,$mode,2)];
+        if ($includeWilderness) $grants[3] = self::ownsEpisode($pdo,$accountId,$mode,3);
+        return $grants;
     }
 
     /** A SKU is owned when every episode it grants is currently unlocked. */
@@ -284,6 +289,7 @@ final class Catalog
 {
     public const EP01 = 'NQ-EP01';
     public const EP02 = 'NQ-EP02';
+    public const EP03 = 'NQ-EP03';
     public const BUNDLE = 'NQ-BUNDLE-EP01-EP02';
     /** Each owner price is the bundle minus the other level’s list price. */
     public const EP01_UPGRADE = 'NQ-EP01-UPGRADE';
@@ -298,9 +304,10 @@ final class Catalog
         self::EP02_UPGRADE => ['amount'=>579, 'lookup'=>'nq_ep02_upgrade_usd', 'episodes'=>[2], 'prefix'=>'nq-ep02u-', 'name'=>'Level 2 · Iron City (Level 1 owner price)'],
         self::EP01_UPGRADE => ['amount'=>379, 'lookup'=>'nq_ep01_upgrade_usd', 'episodes'=>[1], 'prefix'=>'nq-ep01u-', 'name'=>'Level 1 · The Underworld (Level 2 owner price)'],
         self::BUNDLE => ['amount'=>1078, 'lookup'=>'nq_bundle_ep01_ep02_usd', 'episodes'=>[1,2], 'prefix'=>'nq-bundle-', 'name'=>'Both levels'],
+        self::EP03 => ['amount'=>999, 'lookup'=>'nq_ep03_usd', 'episodes'=>[3], 'prefix'=>'nq-ep03-', 'name'=>'Level 3 · The Endless Wilderness'],
     ];
     /** Episode number to its single-episode SKU. */
-    public const EPISODE_SKU = [1=>self::EP01, 2=>self::EP02];
+    public const EPISODE_SKU = [1=>self::EP01, 2=>self::EP02, 3=>self::EP03];
 
     public static function known(mixed $sku): bool { return is_string($sku) && isset(self::SKUS[$sku]); }
     public static function amount(string $sku): int { return self::SKUS[$sku]['amount'] ?? throw new LogicException('Unknown SKU.'); }
@@ -316,21 +323,25 @@ final class Catalog
     }
 
     /**
-     * Bundle rule: 90% of the sum of the single-episode prices the buyer LACKS, in integer cents,
-     * rounded half up. With one episode lacked, no bundle exists (the single SKU is the offer).
+     * The bundle requires both of its levels to be missing. Level 3 stays independent.
+     * Apply the discount in integer cents, rounded half up.
      */
     public static function bundleAmount(array $lackedEpisodes): ?int
     {
-        $lacked = array_values(array_unique($lackedEpisodes));
-        if (count($lacked) < 2) return null;
         $sum = 0;
-        foreach ($lacked as $episode) $sum += self::amount(self::EPISODE_SKU[$episode] ?? throw new LogicException('Unknown episode.'));
+        foreach (self::episodes(self::BUNDLE) as $episode) {
+            if (!in_array($episode,$lackedEpisodes,true)) return null;
+            $sum += self::amount(self::EPISODE_SKU[$episode]);
+        }
         return intdiv($sum * (100 - self::BUNDLE_PERCENT_OFF) + 50, 100);
     }
 
     /** Refuse to run with a catalog whose bundle constant drifts from the rule. */
     public static function assertConsistent(): void
     {
+        if (self::amount(self::EP03) !== 999 || self::episodes(self::EP03) !== [3] || self::grantingEpisode(3) !== [self::EP03]) {
+            throw new LogicException('Level 3 must be a standalone purchase.');
+        }
         if (self::bundleAmount([1,2]) !== self::BUNDLE_AMOUNT || self::amount(self::BUNDLE) !== self::BUNDLE_AMOUNT
             || self::amount(self::EP01) + self::amount(self::EP02) !== 1198
             || self::amount(self::EP01_UPGRADE) !== self::BUNDLE_AMOUNT - self::amount(self::EP02)
@@ -340,7 +351,7 @@ final class Catalog
     /**
      * Whether the buyer may start a checkout for the SKU. The server alone decides the price from this:
      * Level 2 costs 6.99 with neither level, 5.79 (the upgrade SKU) for a Level 1 owner; the bundle needs both lacked.
-     * @param array{1:bool,2:bool} $entitlements
+     * @param array{1:bool,2:bool,3?:bool} $entitlements
      */
     public static function eligible(string $sku, array $entitlements): bool
     {
@@ -350,22 +361,25 @@ final class Catalog
             self::EP02 => !$entitlements[1] && !$entitlements[2],
             self::EP02_UPGRADE => $entitlements[1] && !$entitlements[2],
             self::BUNDLE => !$entitlements[1] && !$entitlements[2],
+            self::EP03 => ($entitlements[3] ?? null) === false,
             default => false,
         };
     }
 
     /**
-     * @param array{1:bool,2:bool} $entitlements
+     * @param array{1:bool,2:bool,3?:bool} $entitlements
      * @return list<array<string,mixed>>
      */
     public static function offers(array $entitlements): array
     {
         $rows = [];
         foreach (self::SKUS as $sku => $row) {
+            if ($sku === self::EP03 && !isset($entitlements[3])) continue;
             $owned = !array_diff($row['episodes'], array_keys(array_filter($entitlements)));
             $offer = ['sku'=>$sku, 'name'=>$row['name'], 'episodes'=>$row['episodes'], 'unitAmount'=>$row['amount'],
                 'owned'=>$owned, 'offered'=>!$owned && self::eligible($sku, $entitlements)];
             if ($sku === self::BUNDLE) {
+                if (isset($entitlements[3])) $offer['name'] = 'Levels 1 and 2';
                 $offer['listAmount'] = self::amount(self::EP01) + self::amount(self::EP02);
                 $offer['savingsAmount'] = $offer['listAmount'] - $row['amount'];
                 $offer['savingsPercent'] = self::BUNDLE_PERCENT_OFF;

@@ -19,6 +19,23 @@ final class RecoveryAccountAccess implements AccountAccess
     public function __construct(private readonly Database $database, private readonly DeletionLedger $ledger, ?callable $clock = null)
     { $this->clock = Closure::fromCallable($clock ?? time(...)); }
 
+    /** Live access and isolated restoration must replay both pending and
+     * completed intents before inspecting a recovered player's records.
+     * The caller holds the external ledger lock and a game transaction.
+     * Only live access completes an intent, after its own commit. */
+    public static function applyMarkers(PDO $db, DeletionLedger $ledger, int $now): void
+    {
+        if (!$db->inTransaction() || !$db->query('PRAGMA foreign_keys')->fetchColumn()) {
+            throw new LogicException('Recovery requires transactional account cascades.');
+        }
+        $delete = $db->prepare('DELETE FROM accounts WHERE id=?');
+        foreach ($ledger->markers() as $marker) {
+            if ($marker['intentAt'] > $now) throw new RuntimeException('Recovery clock precedes an authorized intent.');
+            // Account -> segments -> observations. Receipts belong directly to the account.
+            $delete->execute([$marker['accountId']]);
+        }
+    }
+
     /**
      * One global external barrier precedes game transactions and remains held through their
      * commit/rollback. No network/provider work or recursive run in the trusted callback.
@@ -34,15 +51,7 @@ final class RecoveryAccountAccess implements AccountAccess
             if ($markers !== []) {
                 $now = ($this->clock)();
                 if (!is_int($now) || $now < 0 || $now > 253402300799) { throw new LogicException('Recovery clock is outside supported UTC bounds.'); }
-                foreach ($markers as $marker) {
-                    if ($marker['intentAt'] > $now) { throw new RuntimeException('Recovery clock precedes an authorized intent.'); }
-                }
-                // External DB has NO active transaction here. Cascades remove all identities,
-                // sessions, pending auth/reauth, preferences, saves and save receipts atomically.
-                $this->database->immediate(function (PDO $pdo) use ($markers): void {
-                    $delete = $pdo->prepare('DELETE FROM accounts WHERE id=?');
-                    foreach ($markers as $marker) { $delete->execute([$marker['accountId']]); }
-                });
+                $this->database->immediate(fn (PDO $db) => self::applyMarkers($db, $this->ledger, $now));
                 // Live COMMIT has returned before ANY durable external completion write.
                 $pending = array_column(array_filter($markers, fn (array $marker): bool => $marker['completedAt'] === null), 'accountId');
                 $this->ledger->completeMany($pending, $now);

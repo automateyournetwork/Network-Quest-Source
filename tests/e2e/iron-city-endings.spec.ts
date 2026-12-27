@@ -261,7 +261,7 @@ async function play(j: OutcomeJourney, account: boolean, branch: Branch, first: 
       await expect(panel).toContainText(word);
     }
     await c.close();
-    await expect(button('Field notebook')).toBeFocused();
+    await expect(button('Notebook')).toBeFocused();
     await c.walk(hall);
     for (const { order, service } of Object.values(jobs)) {
       await expect(button('Inspect order · ' + order)).toHaveCount(0);

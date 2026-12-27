@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:network-quest:spec007:cases:1",
+  "title": "Spec007 independent case deck, edition 1",
+  "$comment": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "task", "sources", "cases"],
+  "properties": {
+    "$schema": { "$ref": "#/$defs/text" },
+    "schemaVersion": { "const": 1 },
+    "task": { "type": "string", "pattern": "^T0(0[89]|1[0-9]|2[0-7])$" },
+    "sources": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "edition", "section", "reference"],
+        "properties": {
+          "id": { "$ref": "#/$defs/key" },
+          "edition": { "$ref": "#/$defs/text" },
+          "section": { "$ref": "#/$defs/text" },
+          "reference": { "$ref": "#/$defs/text" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "profiles": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/key" },
+      "additionalProperties": { "$ref": "#/$defs/record" }
+    },
+    "cases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/case" } },
+    "evidence": { "$ref": "#/$defs/record" }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "key": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "record": { "type": "object", "minProperties": 1 },
+    "step": {
+      "type": "object", "required": ["type"],
+      "properties": { "type": { "$ref": "#/$defs/key" } },
+      "additionalProperties": true
+    },
+    "case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "model", "version", "scope", "variant", "kind", "sources", "initial", "action", "expected"],
+      "properties": {
+        "id": { "$ref": "#/$defs/key" },
+        "model": { "type": "string", "pattern": "^NW(0[1-9]|1[0-9]|2[0-4])$" },
+        "version": { "const": 1 },
+        "scope": { "enum": ["core", "station"] },
+        "variant": { "$ref": "#/$defs/key" },
+        "kind": { "enum": ["positive", "negative", "boundary", "equivalent", "authoring-error"] },
+        "sources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/key" } },
+        "profile": { "$ref": "#/$defs/key" },
+        "initial": { "$ref": "#/$defs/record" },
+        "action": { "$ref": "#/$defs/step" },
+        "expected": { "$ref": "#/$defs/expected" },
+        "evidence": { "$ref": "#/$defs/record" }
+      },
+      "if": { "properties": { "kind": { "const": "authoring-error" } } },
+      "then": { "properties": { "expected": {
+        "type": "object", "required": ["reason"],
+        "properties": {
+          "reason": { "$ref": "#/$defs/text" },
+          "outcome": { "const": "authoring-error" }
+        }
+      } } },
+      "else": { "properties": { "expected": { "type": "object", "properties": { "outcome": { "not": { "const": "authoring-error" } } } } } }
+    },
+    "expected": {
+      "type": "object", "additionalProperties": false,
+      "required": ["outcome", "events", "residual", "alternatives"],
+      "properties": {
+        "outcome": { "enum": ["accepted", "rejected", "observed", "authoring-error"] },
+        "events": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } },
+        "residual": { "$ref": "#/$defs/record" },
+        "alternatives": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/record" } },
+        "reason": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

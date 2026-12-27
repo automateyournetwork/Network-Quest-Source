@@ -2,7 +2,7 @@
 // Reader code: Apache-2.0. Original writing: CC BY 4.0.
 import { rooms } from '../../../content/spec002/world.json';
 import type { ManualChapter } from '../chapters';
-import { bookLink, colophon, mapKey, node, referenceBody, volumes } from '../reference';
+import { bookLink, colophon, mapKey, node, referenceBody, volumes, volumesTitle } from '../reference';
 import { chapters as manuscript } from './chapters';
 
 // A comparison belongs beside an actual observation. Some terms describe a
@@ -175,7 +175,7 @@ const terms: ManualChapter = {
         list.append(node('div', node('dt', term), node('dd', meaning, example)));
       }
     }
-    body.append(node('p', 'Back to ', bookLink('#ethernet', 'Two bytes in an envelope'), ' or ', bookLink('#volumes', 'Two field guides'), '.'));
+    body.append(node('p', 'Back to ', bookLink('#ethernet', 'Two bytes in an envelope'), ' or ', bookLink('#volumes', volumesTitle), '.'));
     return body;
   },
 };

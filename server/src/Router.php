@@ -26,6 +26,8 @@ final class Router
         '/commerce/episode-1/checkout' => ['POST'],
         '/commerce/episode-2' => ['GET'],
         '/commerce/episode-2/checkout' => ['POST'],
+        '/commerce/episode-3' => ['GET'],
+        '/commerce/episode-3/checkout' => ['POST'],
         '/commerce/episode-1-upgrade' => ['GET'],
         '/commerce/episode-1-upgrade/checkout' => ['POST'],
         '/commerce/episode-2-upgrade' => ['GET'],
@@ -47,16 +49,26 @@ final class Router
         '/account/deletion-status' => ['POST'],
     ];
 
+    /** Registered only when the local/test three-realm slot is composed. Otherwise these paths stay unknown (404). */
+    private const WILDERNESS_ROUTES = [
+        '/wilderness/decisions' => ['GET'],
+        '/wilderness/choice' => ['POST'],
+        '/wilderness/replay' => ['POST'],
+    ];
+
     private readonly string $apiBase;
     private readonly ?string $proxyToken;
+    /** Early admission only: the Application says the three-realm routes are composed. */
+    private readonly bool $wildernessRouting;
 
     /** Narrow public routing options, NOT the future private service configuration. */
     public function __construct(array $options = [], private readonly ?Auth $auth = null, private readonly ?Save $save = null,
         private readonly ?Preferences $preferences = null, private readonly ?Account $account = null,
         private readonly ?DeletionStatus $deletionStatus = null, private readonly ?Commerce $commerce = null,
-        private readonly ?Routes\CityChoice $cityChoice = null)
+        private readonly ?Routes\CityChoice $cityChoice = null, private readonly ?Routes\Wilderness $wilderness = null,
+        bool $wildernessReader = false)
     {
-        if (array_diff(array_keys($options), ['environment', 'game_base', 'api_base', 'proxy_token']) !== []) {
+        if (array_diff(array_keys($options), ['environment', 'game_base', 'api_base', 'proxy_token', 'wilderness']) !== []) {
             throw new InvalidArgumentException('Unsupported routing configuration.');
         }
         $environment = $options['environment'] ?? 'production';
@@ -72,6 +84,10 @@ final class Router
             && ($environment !== 'local' || !is_string($token) || !preg_match('/^[a-f0-9]{64}$/D', $token))) {
             throw new InvalidArgumentException('Invalid local proxy configuration.');
         }
+        if (($options['wilderness'] ?? false) !== false && ($options['wilderness'] !== true || $environment === 'production')) {
+            throw new InvalidArgumentException('Invalid routing configuration.');
+        }
+        $this->wildernessRouting = $wildernessReader || ($options['wilderness'] ?? false) === true;
         $this->apiBase = $apiBase;
         $this->proxyToken = $token;
     }
@@ -137,7 +153,7 @@ final class Router
             return self::problem(400, 'invalid_request_target', 'The API request target is invalid.', $method);
         }
         $route = str_starts_with($path, $this->apiBase . '/') ? substr($path, strlen($this->apiBase)) : '';
-        $allowed = self::ROUTES[$route] ?? null;
+        $allowed = self::ROUTES[$route] ?? ($this->wilderness !== null || $this->wildernessRouting ? self::WILDERNESS_ROUTES[$route] ?? null : null);
         if ($allowed === null) {
             return self::problem(404, 'not_found', 'No API route matches this request.', $method);
         }
@@ -153,7 +169,9 @@ final class Router
         $handler = match ($route) {
             '/save', '/save/part' => $this->save,
             '/city/choice' => $this->cityChoice,
+            '/wilderness/decisions', '/wilderness/choice', '/wilderness/replay' => $this->wilderness,
             '/commerce/episode-1', '/commerce/episode-1/checkout', '/commerce/episode-2', '/commerce/episode-2/checkout',
+            '/commerce/episode-3', '/commerce/episode-3/checkout',
             '/commerce/episode-1-upgrade', '/commerce/episode-1-upgrade/checkout',
             '/commerce/episode-2-upgrade', '/commerce/episode-2-upgrade/checkout', '/commerce/bundle', '/commerce/bundle/checkout', '/commerce/catalog', '/commerce/stripe/webhook' => $this->commerce,
             '/preferences' => $this->preferences,

@@ -1,0 +1,2979 @@
+{
+  "schemaVersion": 1,
+  "task": "T009",
+  "sources": [
+    {"id": "model", "edition": "Spec007 NW02 v1", "section": "NW02, W02, O02 and EW-A02", "reference": "specs/007-network-endless-wilderness/spec.md"},
+    {
+      "id": "register",
+      "edition": "Spec007 model register v1",
+      "section": "NW02 core, stations, alternatives and limits",
+      "reference": "specs/007-network-endless-wilderness/contracts/models.json"
+    },
+    {
+      "id": "iana",
+      "edition": "IANA IPv4 Special-Purpose Address Registry, 2026-12-08",
+      "section": "Private-Use, Shared Address Space, Loopback and Link Local",
+      "reference": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml"
+    },
+    {
+      "id": "cidr",
+      "edition": "RFC 4632",
+      "section": "3.1, CIDR notation and prefix sizes",
+      "reference": "https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1"
+    },
+    {
+      "id": "masks",
+      "edition": "RFC 1812",
+      "section": "2.2.5.2, contiguous masks and 5.3.5, directed and limited broadcasts",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1812.html#section-2.2.5.2"
+    },
+    {
+      "id": "hosts",
+      "edition": "RFC 1878",
+      "section": "Mask table and Table 1-2, historical ordinary subnet examples only",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1878.html"
+    },
+    {
+      "id": "bridge",
+      "edition": "RFC 3021",
+      "section": "2.1 and 2.2, addressing and broadcasts on point-to-point links",
+      "reference": "https://www.rfc-editor.org/rfc/rfc3021.html#section-2.1"
+    },
+    {
+      "id": "decimal",
+      "edition": "RFC 3986",
+      "section": "3.2.2 IPv4address grammar, adopted for dotted quads in this exercise",
+      "reference": "https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.2"
+    },
+    {"id": "private", "edition": "RFC 1918", "section": "3, private address space", "reference": "https://www.rfc-editor.org/rfc/rfc1918.html#section-3"},
+    {"id": "loopback", "edition": "RFC 1122", "section": "3.2.1.3(g), internal loopback, p. 31", "reference": "https://www.rfc-editor.org/rfc/rfc1122.html#page-31"},
+    {
+      "id": "local",
+      "edition": "RFC 3927",
+      "section": "2.1, IPv4 link-local selection range",
+      "reference": "https://www.rfc-editor.org/rfc/rfc3927.html#section-2.1"
+    },
+    {"id": "shared", "edition": "RFC 6598", "section": "7, shared address space", "reference": "https://www.rfc-editor.org/rfc/rfc6598.html#section-7"},
+    {
+      "id": "registry",
+      "edition": "RFC 6890",
+      "section": "2.2.2, IPv4 special-purpose blocks",
+      "reference": "https://www.rfc-editor.org/rfc/rfc6890.html#section-2.2.2"
+    },
+    {"id": "update", "edition": "RFC 8190", "section": "2.1 and 2.2, registry update", "reference": "https://www.rfc-editor.org/rfc/rfc8190.html#section-2.1"}
+  ],
+  "profiles": {
+    "fences": {
+      "family": "ipv4",
+      "version": 1,
+      "observer": "spec007:W02",
+      "vrf": "valley",
+      "timeMs": 0,
+      "topology": {
+        "parents": ["10.20.0.0/24"],
+        "links": [
+          {"name": "Badgers", "kind": "lan", "need": 100},
+          {"name": "Herons", "kind": "lan", "need": 50},
+          {"name": "Voles", "kind": "lan", "need": 25},
+          {"name": "Wrens", "kind": "lan", "need": 10},
+          {"name": "Bridge", "kind": "point-to-point", "need": 2}
+        ]
+      },
+      "tables": {
+        "bridgeEnds": ["west", "east"],
+        "probe": "10.20.0.127",
+        "boundary31": "Try the first aligned pair of this bridge as a separate point-to-point /31. The trial consumes no additional space.",
+        "comparison": {"fences": "by-name", "unused": "address-set", "endpoints": "unordered-pair"}
+      },
+      "allowedActions": ["submit-plan", "inspect-plan"]
+    },
+    "input": {
+      "family": "ipv4",
+      "version": 1,
+      "observer": "spec007:W02",
+      "vrf": "valley",
+      "timeMs": 0,
+      "topology": {"board": "address-entry"},
+      "tables": {
+        "modes": ["network", "interface", "address"],
+        "forms": ["address", "address/length", "address netmask", "address/netmask"],
+        "octets": "RFC 3986 decimal IPv4address",
+        "mask": "contiguous leading ones with trailing zeros",
+        "prefixLength": [0, 32],
+        "padding": "Discard surrounding ASCII spaces."
+      },
+      "allowedActions": ["enter-prefix", "enter-address"]
+    },
+    "capacity": {
+      "family": "ipv4",
+      "version": 1,
+      "observer": "spec007:W02",
+      "vrf": "valley",
+      "timeMs": 0,
+      "topology": {"board": "single-block"},
+      "tables": {"units": "hosts", "ineligible": "A /31 proposed for a LAN cannot be used under this profile. Show zero assignable hosts and no allocation."},
+      "allowedActions": ["predict-fit"]
+    },
+    "host": {
+      "family": "ipv4",
+      "version": 1,
+      "observer": "spec007:W02",
+      "vrf": "valley",
+      "timeMs": 0,
+      "topology": {"board": "loopback-interface", "peerLink": "point-to-point"},
+      "tables": {"units": "addresses"},
+      "allowedActions": ["compare-addresses"]
+    },
+    "ranges": {
+      "family": "ipv4",
+      "version": 1,
+      "observer": "spec007:W02",
+      "vrf": "valley",
+      "timeMs": 0,
+      "topology": {"board": "special-ranges"},
+      "tables": {"purposes": ["private-use", "loopback", "link-local", "shared"], "test": "Range membership only. No host assignment or reachability claim."},
+      "allowedActions": ["classify"]
+    },
+    "summary": {
+      "family": "ipv4",
+      "version": 1,
+      "observer": "spec007:W02",
+      "vrf": "valley",
+      "timeMs": 0,
+      "topology": {"board": "cidr-relay"},
+      "tables": {"target": "One aligned CIDR covering exactly the original address set."},
+      "allowedActions": ["summarize"]
+    },
+    "content": {
+      "family": "ipv4",
+      "version": 1,
+      "observer": "spec007:W02",
+      "vrf": "valley",
+      "timeMs": 0,
+      "topology": {"board": "definition-check"},
+      "tables": {"exercise": "initial.definition"},
+      "allowedActions": ["open-exercise"]
+    }
+  },
+  "cases": [
+    {
+      "id": "NW02.plan.classic",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "positive",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/30", "mask": "255.255.255.252", "usable": ["10.20.0.241", "10.20.0.242"], "capacity": 2, "directedBroadcast": "10.20.0.243"}
+            },
+            "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.126", "role": "host", "directedBroadcast": "10.20.0.127"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.pair",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"},
+        "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.1", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/31", "mask": "255.255.255.254", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.1", "role": "host", "directedBroadcast": "10.20.0.127"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.larger29",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.248/29"},
+        "unused": ["10.20.0.240/29"],
+        "cottage": {"family": "Herons", "address": "10.20.0.190", "directedBroadcast": "10.20.0.191"},
+        "bridge31": {"prefix": "10.20.0.248/31", "endpoints": ["10.20.0.248", "10.20.0.249"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.248/29", "mask": "255.255.255.248", "usable": ["10.20.0.249", "10.20.0.254"], "capacity": 6, "directedBroadcast": "10.20.0.255"}
+            },
+            "unused": ["10.20.0.240/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Herons", "address": "10.20.0.190", "role": "host", "directedBroadcast": "10.20.0.191"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.248/31", "endpoints": ["10.20.0.248", "10.20.0.249"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.248/29"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.full28",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/28"},
+        "unused": [],
+        "cottage": {"family": "Wrens", "address": "10.20.0.225", "directedBroadcast": "10.20.0.239"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {
+                "prefix": "10.20.0.240/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.241", "10.20.0.254"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.255"
+              }
+            },
+            "unused": [],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Wrens", "address": "10.20.0.225", "role": "host", "directedBroadcast": "10.20.0.239"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/28"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.endpoint127",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Bridge": "10.20.0.126/31", "Wrens": "10.20.0.96/28", "Voles": "10.20.0.64/27", "Herons": "10.20.0.0/26", "Badgers": "10.20.0.128/25"},
+        "unused": ["10.20.0.112/29", "10.20.0.120/30", "10.20.0.124/31"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.129", "directedBroadcast": "10.20.0.255"},
+        "bridge31": {"prefix": "10.20.0.126/31", "endpoints": ["10.20.0.127", "10.20.0.126"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {
+                "prefix": "10.20.0.128/25",
+                "mask": "255.255.255.128",
+                "usable": ["10.20.0.129", "10.20.0.254"],
+                "capacity": 126,
+                "directedBroadcast": "10.20.0.255"
+              },
+              "Herons": {"prefix": "10.20.0.0/26", "mask": "255.255.255.192", "usable": ["10.20.0.1", "10.20.0.62"], "capacity": 62, "directedBroadcast": "10.20.0.63"},
+              "Voles": {"prefix": "10.20.0.64/27", "mask": "255.255.255.224", "usable": ["10.20.0.65", "10.20.0.94"], "capacity": 30, "directedBroadcast": "10.20.0.95"},
+              "Wrens": {"prefix": "10.20.0.96/28", "mask": "255.255.255.240", "usable": ["10.20.0.97", "10.20.0.110"], "capacity": 14, "directedBroadcast": "10.20.0.111"},
+              "Bridge": {"prefix": "10.20.0.126/31", "mask": "255.255.255.254", "usable": ["10.20.0.126", "10.20.0.127"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.112/29", "10.20.0.120/30", "10.20.0.124/31"],
+            "probe": {"address": "10.20.0.127", "role": "endpoint", "owner": "Bridge"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.129", "role": "host", "directedBroadcast": "10.20.0.255"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.126/31", "endpoints": ["10.20.0.126", "10.20.0.127"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.128/25", "Herons": "10.20.0.0/26", "Voles": "10.20.0.64/27", "Wrens": "10.20.0.96/28", "Bridge": "10.20.0.126/31"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.unused127",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.128/25", "Herons": "10.20.0.0/26", "Voles": "10.20.0.64/27", "Wrens": "10.20.0.96/28", "Bridge": "10.20.0.112/30"},
+        "unused": ["10.20.0.116/30", "10.20.0.120/29"],
+        "cottage": {"family": "Wrens", "address": "10.20.0.110", "directedBroadcast": "10.20.0.111"},
+        "bridge31": {"prefix": "10.20.0.112/31", "endpoints": ["10.20.0.112", "10.20.0.113"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {
+                "prefix": "10.20.0.128/25",
+                "mask": "255.255.255.128",
+                "usable": ["10.20.0.129", "10.20.0.254"],
+                "capacity": 126,
+                "directedBroadcast": "10.20.0.255"
+              },
+              "Herons": {"prefix": "10.20.0.0/26", "mask": "255.255.255.192", "usable": ["10.20.0.1", "10.20.0.62"], "capacity": 62, "directedBroadcast": "10.20.0.63"},
+              "Voles": {"prefix": "10.20.0.64/27", "mask": "255.255.255.224", "usable": ["10.20.0.65", "10.20.0.94"], "capacity": 30, "directedBroadcast": "10.20.0.95"},
+              "Wrens": {"prefix": "10.20.0.96/28", "mask": "255.255.255.240", "usable": ["10.20.0.97", "10.20.0.110"], "capacity": 14, "directedBroadcast": "10.20.0.111"},
+              "Bridge": {"prefix": "10.20.0.112/30", "mask": "255.255.255.252", "usable": ["10.20.0.113", "10.20.0.114"], "capacity": 2, "directedBroadcast": "10.20.0.115"}
+            },
+            "unused": ["10.20.0.116/30", "10.20.0.120/29"],
+            "probe": {"address": "10.20.0.127", "role": "unused", "owner": null}
+          },
+          {"type": "cottage.shown", "family": "Wrens", "address": "10.20.0.110", "role": "host", "directedBroadcast": "10.20.0.111"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.112/31", "endpoints": ["10.20.0.112", "10.20.0.113"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.128/25", "Herons": "10.20.0.0/26", "Voles": "10.20.0.64/27", "Wrens": "10.20.0.96/28", "Bridge": "10.20.0.112/30"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.herons127",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.128/25", "Herons": "10.20.0.64/26", "Voles": "10.20.0.0/27", "Wrens": "10.20.0.32/28", "Bridge": "10.20.0.48/30"},
+        "unused": ["10.20.0.52/30", "10.20.0.56/29"],
+        "cottage": {"family": "Herons", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.48/31", "endpoints": ["10.20.0.48", "10.20.0.49"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {
+                "prefix": "10.20.0.128/25",
+                "mask": "255.255.255.128",
+                "usable": ["10.20.0.129", "10.20.0.254"],
+                "capacity": 126,
+                "directedBroadcast": "10.20.0.255"
+              },
+              "Herons": {"prefix": "10.20.0.64/26", "mask": "255.255.255.192", "usable": ["10.20.0.65", "10.20.0.126"], "capacity": 62, "directedBroadcast": "10.20.0.127"},
+              "Voles": {"prefix": "10.20.0.0/27", "mask": "255.255.255.224", "usable": ["10.20.0.1", "10.20.0.30"], "capacity": 30, "directedBroadcast": "10.20.0.31"},
+              "Wrens": {"prefix": "10.20.0.32/28", "mask": "255.255.255.240", "usable": ["10.20.0.33", "10.20.0.46"], "capacity": 14, "directedBroadcast": "10.20.0.47"},
+              "Bridge": {"prefix": "10.20.0.48/30", "mask": "255.255.255.252", "usable": ["10.20.0.49", "10.20.0.50"], "capacity": 2, "directedBroadcast": "10.20.0.51"}
+            },
+            "unused": ["10.20.0.52/30", "10.20.0.56/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Herons"}
+          },
+          {"type": "cottage.shown", "family": "Herons", "address": "10.20.0.126", "role": "host", "directedBroadcast": "10.20.0.127"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.48/31", "endpoints": ["10.20.0.48", "10.20.0.49"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.128/25", "Herons": "10.20.0.64/26", "Voles": "10.20.0.0/27", "Wrens": "10.20.0.32/28", "Bridge": "10.20.0.48/30"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.endpoint255",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.254/31"},
+        "unused": ["10.20.0.240/29", "10.20.0.248/30", "10.20.0.252/31"],
+        "cottage": {"family": "Voles", "address": "10.20.0.222", "directedBroadcast": "10.20.0.223"},
+        "bridge31": {"prefix": "10.20.0.254/31", "endpoints": ["10.20.0.254", "10.20.0.255"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.254/31", "mask": "255.255.255.254", "usable": ["10.20.0.254", "10.20.0.255"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.240/29", "10.20.0.248/30", "10.20.0.252/31"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Voles", "address": "10.20.0.222", "role": "host", "directedBroadcast": "10.20.0.223"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.254/31", "endpoints": ["10.20.0.254", "10.20.0.255"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 1}
+        ],
+        "residual": {
+          "attempt": 1,
+          "plan": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.254/31"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.decomposed",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 2, "plan": null, "proof": null, "saveWrites": 0, "previousRejection": "NW02.unused.stale"},
+      "action": {
+        "type": "submit-plan",
+        "fences": {
+          "Badgers": "10.20.0.0 255.255.255.128",
+          "Herons": "10.20.0.128 255.255.255.192",
+          "Voles": "10.20.0.192 255.255.255.224",
+          "Wrens": "10.20.0.224 255.255.255.240",
+          "Bridge": "10.20.0.240 255.255.255.254"
+        },
+        "unused": ["10.20.0.252/30", "10.20.0.242/32", "10.20.0.248/30", "10.20.0.243/32", "10.20.0.244/30"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/31", "mask": "255.255.255.254", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.126", "role": "host", "directedBroadcast": "10.20.0.127"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null},
+          {"type": "proof.recorded", "objective": "spec007:O02", "attempt": 2}
+        ],
+        "residual": {
+          "attempt": 2,
+          "plan": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"},
+          "proof": "spec007:O02",
+          "saveWrites": 0
+        },
+        "alternatives": [
+          {
+            "fences": "any-disjoint-aligned-sufficient-subnets-in-parent",
+            "unused": "exact-complement",
+            "cottage": "any-usable-host-and-actual-lan-broadcast",
+            "bridge31": "both-endpoints-no-directed-broadcast"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW02.plan.inspect",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "read-only",
+      "kind": "positive",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "inspect-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"}
+      },
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/31", "mask": "255.255.255.254", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          }
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.overlap",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.64/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "submission.rejected", "field": "fences.Herons", "reason": "overlap", "withFamily": "Badgers", "intersection": "10.20.0.64/26"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.unaligned",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.100/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "submission.rejected", "field": "fences.Herons", "reason": "host-bits-set", "containing": "10.20.0.64/26", "blockSize": 64},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.outside",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.1.0/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "submission.rejected", "field": "fences.Bridge", "reason": "outside-parent", "parent": "10.20.0.0/24"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.undersized",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/29", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "submission.rejected", "field": "fences.Wrens", "reason": "insufficient-capacity", "need": 10, "capacity": 6},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.host-link",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/32"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "submission.rejected", "field": "fences.Bridge", "reason": "insufficient-capacity", "need": 2, "capacity": 1},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.lan31",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/31", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "fences.Wrens", "reason": "point-to-point-only", "linkKind": "lan"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.missing",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "fences.Voles", "reason": "missing-fence", "need": 25}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.fence.invalid-mask",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128 255.255.255.160", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "submission.rejected", "field": "fences.Herons", "reason": "noncontiguous-mask", "mask": "255.255.255.160"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.unused.stale",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/31", "mask": "255.255.255.254", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "submission.rejected", "field": "unused", "reason": "missing-addresses", "missing": ["10.20.0.242/31"]},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.unused.overclaim",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/30", "mask": "255.255.255.252", "usable": ["10.20.0.241", "10.20.0.242"], "capacity": 2, "directedBroadcast": "10.20.0.243"}
+            },
+            "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "submission.rejected", "field": "unused", "reason": "extra-addresses", "extra": ["10.20.0.242/31"]},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.unused.same-count",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.240/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/30", "mask": "255.255.255.252", "usable": ["10.20.0.241", "10.20.0.242"], "capacity": 2, "directedBroadcast": "10.20.0.243"}
+            },
+            "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "submission.rejected", "field": "unused", "reason": "different-addresses", "extra": ["10.20.0.240/30"], "missing": ["10.20.0.244/30"]},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.unused.misaligned",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.245/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/30", "mask": "255.255.255.252", "usable": ["10.20.0.241", "10.20.0.242"], "capacity": 2, "directedBroadcast": "10.20.0.243"}
+            },
+            "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "submission.rejected", "field": "unused[0]", "reason": "host-bits-set", "containing": "10.20.0.244/30", "blockSize": 4},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.cottage.broadcast",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.127", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/30", "mask": "255.255.255.252", "usable": ["10.20.0.241", "10.20.0.242"], "capacity": 2, "directedBroadcast": "10.20.0.243"}
+            },
+            "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.127", "role": "directed-broadcast", "directedBroadcast": "10.20.0.127"},
+          {"type": "submission.rejected", "field": "cottage.address", "reason": "directed-broadcast", "usable": ["10.20.0.1", "10.20.0.126"]},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.cottage.network",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.0", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/30", "mask": "255.255.255.252", "usable": ["10.20.0.241", "10.20.0.242"], "capacity": 2, "directedBroadcast": "10.20.0.243"}
+            },
+            "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.0", "role": "network", "directedBroadcast": "10.20.0.127"},
+          {"type": "submission.rejected", "field": "cottage.address", "reason": "network", "usable": ["10.20.0.1", "10.20.0.126"]},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.cottage.outside",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/30"},
+        "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.129", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/30", "mask": "255.255.255.252", "usable": ["10.20.0.241", "10.20.0.242"], "capacity": 2, "directedBroadcast": "10.20.0.243"}
+            },
+            "unused": ["10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.129", "role": "outside", "directedBroadcast": "10.20.0.127"},
+          {"type": "submission.rejected", "field": "cottage.address", "reason": "outside", "usable": ["10.20.0.1", "10.20.0.126"]},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.cottage.stale127",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.128/25", "Herons": "10.20.0.0/26", "Voles": "10.20.0.64/27", "Wrens": "10.20.0.96/28", "Bridge": "10.20.0.126/31"},
+        "unused": ["10.20.0.112/29", "10.20.0.120/30", "10.20.0.124/31"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.129", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.126/31", "endpoints": ["10.20.0.126", "10.20.0.127"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {
+                "prefix": "10.20.0.128/25",
+                "mask": "255.255.255.128",
+                "usable": ["10.20.0.129", "10.20.0.254"],
+                "capacity": 126,
+                "directedBroadcast": "10.20.0.255"
+              },
+              "Herons": {"prefix": "10.20.0.0/26", "mask": "255.255.255.192", "usable": ["10.20.0.1", "10.20.0.62"], "capacity": 62, "directedBroadcast": "10.20.0.63"},
+              "Voles": {"prefix": "10.20.0.64/27", "mask": "255.255.255.224", "usable": ["10.20.0.65", "10.20.0.94"], "capacity": 30, "directedBroadcast": "10.20.0.95"},
+              "Wrens": {"prefix": "10.20.0.96/28", "mask": "255.255.255.240", "usable": ["10.20.0.97", "10.20.0.110"], "capacity": 14, "directedBroadcast": "10.20.0.111"},
+              "Bridge": {"prefix": "10.20.0.126/31", "mask": "255.255.255.254", "usable": ["10.20.0.126", "10.20.0.127"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.112/29", "10.20.0.120/30", "10.20.0.124/31"],
+            "probe": {"address": "10.20.0.127", "role": "endpoint", "owner": "Bridge"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.129", "role": "host", "directedBroadcast": "10.20.0.255"},
+          {"type": "submission.rejected", "field": "cottage.directedBroadcast", "reason": "incorrect-broadcast", "actual": "10.20.0.255"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.bridge.lost-low",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"},
+        "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.241"], "directedBroadcast": null}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/31", "mask": "255.255.255.254", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.126", "role": "host", "directedBroadcast": "10.20.0.127"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null},
+          {"type": "submission.rejected", "field": "bridge31.endpoints", "reason": "incorrect-endpoints", "actual": ["10.20.0.240", "10.20.0.241"]},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.bridge.broadcast",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"},
+        "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": "10.20.0.241"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/31", "mask": "255.255.255.254", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.126", "role": "host", "directedBroadcast": "10.20.0.127"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null},
+          {"type": "submission.rejected", "field": "bridge31.directedBroadcast", "reason": "no-directed-broadcast", "actual": null},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.bridge.missing",
+      "model": "NW02",
+      "version": 1,
+      "profile": "fences",
+      "scope": "core",
+      "variant": "settlement",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+      "action": {
+        "type": "submit-plan",
+        "fences": {"Badgers": "10.20.0.0/25", "Herons": "10.20.0.128/26", "Voles": "10.20.0.192/27", "Wrens": "10.20.0.224/28", "Bridge": "10.20.0.240/31"},
+        "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+        "cottage": {"family": "Badgers", "address": "10.20.0.126", "directedBroadcast": "10.20.0.127"},
+        "bridge31": null
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "layout.shown",
+            "rows": {
+              "Badgers": {"prefix": "10.20.0.0/25", "mask": "255.255.255.128", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127"},
+              "Herons": {
+                "prefix": "10.20.0.128/26",
+                "mask": "255.255.255.192",
+                "usable": ["10.20.0.129", "10.20.0.190"],
+                "capacity": 62,
+                "directedBroadcast": "10.20.0.191"
+              },
+              "Voles": {
+                "prefix": "10.20.0.192/27",
+                "mask": "255.255.255.224",
+                "usable": ["10.20.0.193", "10.20.0.222"],
+                "capacity": 30,
+                "directedBroadcast": "10.20.0.223"
+              },
+              "Wrens": {
+                "prefix": "10.20.0.224/28",
+                "mask": "255.255.255.240",
+                "usable": ["10.20.0.225", "10.20.0.238"],
+                "capacity": 14,
+                "directedBroadcast": "10.20.0.239"
+              },
+              "Bridge": {"prefix": "10.20.0.240/31", "mask": "255.255.255.254", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null}
+            },
+            "unused": ["10.20.0.242/31", "10.20.0.244/30", "10.20.0.248/29"],
+            "probe": {"address": "10.20.0.127", "role": "directed-broadcast", "owner": "Badgers"}
+          },
+          {"type": "cottage.shown", "family": "Badgers", "address": "10.20.0.126", "role": "host", "directedBroadcast": "10.20.0.127"},
+          {"type": "bridge31.shown", "prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null},
+          {
+            "type": "submission.rejected",
+            "field": "bridge31",
+            "reason": "missing-proof",
+            "actual": {"prefix": "10.20.0.240/31", "endpoints": ["10.20.0.240", "10.20.0.241"], "directedBroadcast": null}
+          },
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.address",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "address-entry",
+      "kind": "positive",
+      "sources": ["model", "register", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "address"},
+      "action": {"type": "enter-address", "text": "10.20.0.0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "address.normalized", "address": "10.20.0.0", "octets": [10, 20, 0, 0]}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"outerSpaces": "optional"}]
+      }
+    },
+    {
+      "id": "NW02.input.address-trim",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "address-entry",
+      "kind": "equivalent",
+      "sources": ["model", "register", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "address"},
+      "action": {"type": "enter-address", "text": "  10.20.0.0 "},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "address.normalized", "address": "10.20.0.0", "octets": [10, 20, 0, 0]}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"outerSpaces": "optional"}]
+      }
+    },
+    {
+      "id": "NW02.input.address-high",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "address-entry",
+      "kind": "boundary",
+      "sources": ["model", "register", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "address"},
+      "action": {"type": "enter-address", "text": "192.0.2.255"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "address.normalized", "address": "192.0.2.255", "octets": [192, 0, 2, 255]}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"outerSpaces": "optional"}]
+      }
+    },
+    {
+      "id": "NW02.input.address-empty",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "address-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "address"},
+      "action": {"type": "enter-address", "text": "10.20..31"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-address"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.prefix",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "positive",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.128/26"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "10.20.0.128", "length": 26, "mask": "255.255.255.192", "network": "10.20.0.128/26"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["10.20.0.128/26", "10.20.0.128 255.255.255.192", "10.20.0.128/255.255.255.192"]}]
+      }
+    },
+    {
+      "id": "NW02.input.dotted",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": " 10.20.0.128 255.255.255.192 "},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "10.20.0.128", "length": 26, "mask": "255.255.255.192", "network": "10.20.0.128/26"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["10.20.0.128/26", "10.20.0.128 255.255.255.192", "10.20.0.128/255.255.255.192"]}]
+      }
+    },
+    {
+      "id": "NW02.input.slash-mask",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.128/255.255.255.192"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "10.20.0.128", "length": 26, "mask": "255.255.255.192", "network": "10.20.0.128/26"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["10.20.0.128/26", "10.20.0.128 255.255.255.192", "10.20.0.128/255.255.255.192"]}]
+      }
+    },
+    {
+      "id": "NW02.input.host-bits",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "interface"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.100/26"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "10.20.0.100", "length": 26, "mask": "255.255.255.192", "network": "10.20.0.64/26"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["10.20.0.100/26", "10.20.0.100 255.255.255.192", "10.20.0.100/255.255.255.192"]}]
+      }
+    },
+    {
+      "id": "NW02.input.unaligned",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.100/26"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "host-bits-set", "containing": "10.20.0.64/26"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.default",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "0.0.0.0/0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "0.0.0.0", "length": 0, "mask": "0.0.0.0", "network": "0.0.0.0/0"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["0.0.0.0/0", "0.0.0.0 0.0.0.0", "0.0.0.0/0.0.0.0"]}]
+      }
+    },
+    {
+      "id": "NW02.input.zero-mask",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "0.0.0.0 0.0.0.0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "0.0.0.0", "length": 0, "mask": "0.0.0.0", "network": "0.0.0.0/0"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["0.0.0.0/0", "0.0.0.0 0.0.0.0", "0.0.0.0/0.0.0.0"]}]
+      }
+    },
+    {
+      "id": "NW02.input.all-ones",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "192.0.2.7 255.255.255.255"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "192.0.2.7", "length": 32, "mask": "255.255.255.255", "network": "192.0.2.7/32"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["192.0.2.7/32", "192.0.2.7 255.255.255.255", "192.0.2.7/255.255.255.255"]}]
+      }
+    },
+    {
+      "id": "NW02.input.cross-octet",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "interface"},
+      "action": {"type": "enter-prefix", "text": "172.31.255.254/12"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "prefix.normalized", "address": "172.31.255.254", "length": 12, "mask": "255.240.0.0", "network": "172.16.0.0/12"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"forms": ["172.31.255.254/12", "172.31.255.254 255.240.0.0", "172.31.255.254/255.240.0.0"]}]
+      }
+    },
+    {
+      "id": "NW02.input.holes",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0 255.0.255.0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "noncontiguous-mask"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.wildcard",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0 0.0.0.255"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "noncontiguous-mask"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.bad-mask-octet",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0 255.255.256.0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-mask"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.long",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0/33"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-length"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.negative",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0/-1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-length"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.fraction",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0/24.5"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-length"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.extra",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0/24/26"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-form"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.absent",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-form"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.overflow",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "interface"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.256/24"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-address"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.short",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0/24"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-address"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.padded-octet",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "010.20.0.0/24"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-address"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.input.trailing",
+      "model": "NW02",
+      "version": 1,
+      "profile": "input",
+      "scope": "core",
+      "variant": "prefix-entry",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "decimal"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "mode": "network"},
+      "action": {"type": "enter-prefix", "text": "10.20.0.0/24junk"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [{"type": "submission.rejected", "field": "text", "reason": "invalid-length"}, {"type": "retry.offered", "inspect": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.capacity.normal",
+      "model": "NW02",
+      "version": 1,
+      "profile": "capacity",
+      "scope": "station",
+      "variant": "capacity",
+      "kind": "positive",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "prefix": "10.20.0.0/25", "linkKind": "lan", "need": 100},
+      "action": {"type": "predict-fit", "fits": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "capacity.shown", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127", "fits": true, "eligible": true},
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.capacity.exact",
+      "model": "NW02",
+      "version": 1,
+      "profile": "capacity",
+      "scope": "station",
+      "variant": "capacity",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "prefix": "10.20.0.0/25", "linkKind": "lan", "need": 126},
+      "action": {"type": "predict-fit", "fits": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "capacity.shown", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127", "fits": true, "eligible": true},
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.capacity.high",
+      "model": "NW02",
+      "version": 1,
+      "profile": "capacity",
+      "scope": "station",
+      "variant": "capacity",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "prefix": "10.20.0.128 255.255.255.128", "linkKind": "lan", "need": 126},
+      "action": {"type": "predict-fit", "fits": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "capacity.shown",
+            "usable": ["10.20.0.129", "10.20.0.254"],
+            "capacity": 126,
+            "directedBroadcast": "10.20.0.255",
+            "fits": true,
+            "eligible": true
+          },
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.capacity.excess",
+      "model": "NW02",
+      "version": 1,
+      "profile": "capacity",
+      "scope": "station",
+      "variant": "capacity",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "prefix": "10.20.0.0/25", "linkKind": "lan", "need": 127},
+      "action": {"type": "predict-fit", "fits": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "capacity.shown", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127", "fits": false, "eligible": true},
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.capacity.include-broadcast",
+      "model": "NW02",
+      "version": 1,
+      "profile": "capacity",
+      "scope": "station",
+      "variant": "capacity",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "prefix": "10.20.0.0/25", "linkKind": "lan", "need": 127},
+      "action": {"type": "predict-fit", "fits": true},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "capacity.shown", "usable": ["10.20.0.1", "10.20.0.126"], "capacity": 126, "directedBroadcast": "10.20.0.127", "fits": false, "eligible": true},
+          {"type": "submission.rejected", "field": "fits", "reason": "insufficient-capacity"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.capacity.pair-lan",
+      "model": "NW02",
+      "version": 1,
+      "profile": "capacity",
+      "scope": "station",
+      "variant": "capacity",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "prefix": "10.20.0.240/31", "linkKind": "lan", "need": 2},
+      "action": {"type": "predict-fit", "fits": true},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "capacity.shown", "usable": [], "capacity": 0, "directedBroadcast": null, "fits": false, "eligible": false},
+          {"type": "submission.rejected", "field": "fits", "reason": "point-to-point-only"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.capacity.pair-link",
+      "model": "NW02",
+      "version": 1,
+      "profile": "capacity",
+      "scope": "station",
+      "variant": "capacity",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "prefix": "10.20.0.240/31", "linkKind": "point-to-point", "need": 2},
+      "action": {"type": "predict-fit", "fits": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "capacity.shown", "usable": ["10.20.0.240", "10.20.0.241"], "capacity": 2, "directedBroadcast": null, "fits": true, "eligible": true},
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.host.loopback",
+      "model": "NW02",
+      "version": 1,
+      "profile": "host",
+      "scope": "station",
+      "variant": "single-host",
+      "kind": "positive",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "hostRoute": "10.20.0.7/32", "pointToPoint": "10.20.0.240/31"},
+      "action": {"type": "compare-addresses", "hostAddresses": ["10.20.0.7"], "endpoints": ["10.20.0.240", "10.20.0.241"], "limitedBroadcast31": "255.255.255.255"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "addresses.shown",
+            "hostAddresses": ["10.20.0.7"],
+            "endpoints": ["10.20.0.240", "10.20.0.241"],
+            "directedBroadcast": null,
+            "limitedBroadcast31": "255.255.255.255"
+          },
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"endpointOrder": "either"}]
+      }
+    },
+    {
+      "id": "NW02.host.mask",
+      "model": "NW02",
+      "version": 1,
+      "profile": "host",
+      "scope": "station",
+      "variant": "single-host",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "hostRoute": "10.20.0.7 255.255.255.255", "pointToPoint": "10.20.0.240/31"},
+      "action": {"type": "compare-addresses", "hostAddresses": ["10.20.0.7"], "endpoints": ["10.20.0.240", "10.20.0.241"], "limitedBroadcast31": "255.255.255.255"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "addresses.shown",
+            "hostAddresses": ["10.20.0.7"],
+            "endpoints": ["10.20.0.240", "10.20.0.241"],
+            "directedBroadcast": null,
+            "limitedBroadcast31": "255.255.255.255"
+          },
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"endpointOrder": "either"}]
+      }
+    },
+    {
+      "id": "NW02.host.none",
+      "model": "NW02",
+      "version": 1,
+      "profile": "host",
+      "scope": "station",
+      "variant": "single-host",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "hostRoute": "10.20.0.7/32", "pointToPoint": "10.20.0.240/31"},
+      "action": {"type": "compare-addresses", "hostAddresses": [], "endpoints": ["10.20.0.240", "10.20.0.241"], "limitedBroadcast31": "255.255.255.255"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "addresses.shown",
+            "hostAddresses": ["10.20.0.7"],
+            "endpoints": ["10.20.0.240", "10.20.0.241"],
+            "directedBroadcast": null,
+            "limitedBroadcast31": "255.255.255.255"
+          },
+          {"type": "submission.rejected", "field": "hostAddresses", "reason": "single-address"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.host.limited",
+      "model": "NW02",
+      "version": 1,
+      "profile": "host",
+      "scope": "station",
+      "variant": "single-host",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "hostRoute": "10.20.0.7/32", "pointToPoint": "10.20.0.240/31"},
+      "action": {"type": "compare-addresses", "hostAddresses": ["10.20.0.7"], "endpoints": ["10.20.0.240", "10.20.0.241"], "limitedBroadcast31": null},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "addresses.shown",
+            "hostAddresses": ["10.20.0.7"],
+            "endpoints": ["10.20.0.240", "10.20.0.241"],
+            "directedBroadcast": null,
+            "limitedBroadcast31": "255.255.255.255"
+          },
+          {"type": "submission.rejected", "field": "limitedBroadcast31", "reason": "limited-broadcast-still-applies"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.host.two",
+      "model": "NW02",
+      "version": 1,
+      "profile": "host",
+      "scope": "station",
+      "variant": "single-host",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "hostRoute": "10.20.0.7/32", "pointToPoint": "10.20.0.240/31"},
+      "action": {
+        "type": "compare-addresses",
+        "hostAddresses": ["10.20.0.6", "10.20.0.7"],
+        "endpoints": ["10.20.0.240", "10.20.0.241"],
+        "limitedBroadcast31": "255.255.255.255"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "addresses.shown",
+            "hostAddresses": ["10.20.0.7"],
+            "endpoints": ["10.20.0.240", "10.20.0.241"],
+            "directedBroadcast": null,
+            "limitedBroadcast31": "255.255.255.255"
+          },
+          {"type": "submission.rejected", "field": "hostAddresses", "reason": "single-address"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.host.edge",
+      "model": "NW02",
+      "version": 1,
+      "profile": "host",
+      "scope": "station",
+      "variant": "single-host",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "hostRoute": "10.20.0.255/32", "pointToPoint": "10.20.0.240/31"},
+      "action": {"type": "compare-addresses", "hostAddresses": ["10.20.0.255"], "endpoints": ["10.20.0.240", "10.20.0.241"], "limitedBroadcast31": "255.255.255.255"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "addresses.shown",
+            "hostAddresses": ["10.20.0.255"],
+            "endpoints": ["10.20.0.240", "10.20.0.241"],
+            "directedBroadcast": null,
+            "limitedBroadcast31": "255.255.255.255"
+          },
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"endpointOrder": "either"}]
+      }
+    },
+    {
+      "id": "NW02.ranges.all",
+      "model": "NW02",
+      "version": 1,
+      "profile": "ranges",
+      "scope": "station",
+      "variant": "classification",
+      "kind": "positive",
+      "sources": ["model", "register", "private", "loopback", "local", "shared", "iana", "registry", "update"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "addresses": ["10.20.0.31", "172.31.255.254", "192.168.1.1", "127.12.34.56", "169.254.1.0", "100.64.0.1"]
+      },
+      "action": {
+        "type": "classify",
+        "purposes": {
+          "10.20.0.31": "private-use",
+          "172.31.255.254": "private-use",
+          "192.168.1.1": "private-use",
+          "127.12.34.56": "loopback",
+          "169.254.1.0": "link-local",
+          "100.64.0.1": "shared"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "ranges.shown",
+            "rows": [
+              {"address": "10.20.0.31", "block": "10.0.0.0/8", "purpose": "private-use"},
+              {"address": "172.31.255.254", "block": "172.16.0.0/12", "purpose": "private-use"},
+              {"address": "192.168.1.1", "block": "192.168.0.0/16", "purpose": "private-use"},
+              {"address": "127.12.34.56", "block": "127.0.0.0/8", "purpose": "loopback"},
+              {"address": "169.254.1.0", "block": "169.254.0.0/16", "purpose": "link-local"},
+              {"address": "100.64.0.1", "block": "100.64.0.0/10", "purpose": "shared"}
+            ]
+          },
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.ranges.transfer",
+      "model": "NW02",
+      "version": 1,
+      "profile": "ranges",
+      "scope": "station",
+      "variant": "classification",
+      "kind": "equivalent",
+      "sources": ["model", "register", "private", "loopback", "local", "shared", "iana", "registry", "update"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "addresses": ["100.110.0.7", "127.0.0.1", "192.168.19.9", "169.254.254.255", "172.23.1.2", "10.255.100.200"]
+      },
+      "action": {
+        "type": "classify",
+        "purposes": {
+          "100.110.0.7": "shared",
+          "127.0.0.1": "loopback",
+          "192.168.19.9": "private-use",
+          "169.254.254.255": "link-local",
+          "172.23.1.2": "private-use",
+          "10.255.100.200": "private-use"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "ranges.shown",
+            "rows": [
+              {"address": "100.110.0.7", "block": "100.64.0.0/10", "purpose": "shared"},
+              {"address": "127.0.0.1", "block": "127.0.0.0/8", "purpose": "loopback"},
+              {"address": "192.168.19.9", "block": "192.168.0.0/16", "purpose": "private-use"},
+              {"address": "169.254.254.255", "block": "169.254.0.0/16", "purpose": "link-local"},
+              {"address": "172.23.1.2", "block": "172.16.0.0/12", "purpose": "private-use"},
+              {"address": "10.255.100.200", "block": "10.0.0.0/8", "purpose": "private-use"}
+            ]
+          },
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.ranges.edges",
+      "model": "NW02",
+      "version": 1,
+      "profile": "ranges",
+      "scope": "station",
+      "variant": "classification",
+      "kind": "boundary",
+      "sources": ["model", "register", "private", "loopback", "local", "shared", "iana", "registry", "update"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "addresses": ["10.255.255.255", "172.16.0.0", "192.168.255.255", "127.255.255.255", "169.254.0.1", "100.127.255.255"]
+      },
+      "action": {
+        "type": "classify",
+        "purposes": {
+          "10.255.255.255": "private-use",
+          "172.16.0.0": "private-use",
+          "192.168.255.255": "private-use",
+          "127.255.255.255": "loopback",
+          "169.254.0.1": "link-local",
+          "100.127.255.255": "shared"
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "ranges.shown",
+            "rows": [
+              {"address": "10.255.255.255", "block": "10.0.0.0/8", "purpose": "private-use"},
+              {"address": "172.16.0.0", "block": "172.16.0.0/12", "purpose": "private-use"},
+              {"address": "192.168.255.255", "block": "192.168.0.0/16", "purpose": "private-use"},
+              {"address": "127.255.255.255", "block": "127.0.0.0/8", "purpose": "loopback"},
+              {"address": "169.254.0.1", "block": "169.254.0.0/16", "purpose": "link-local"},
+              {"address": "100.127.255.255", "block": "100.64.0.0/10", "purpose": "shared"}
+            ]
+          },
+          {"type": "answer.checked", "correct": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.ranges.shared",
+      "model": "NW02",
+      "version": 1,
+      "profile": "ranges",
+      "scope": "station",
+      "variant": "classification",
+      "kind": "negative",
+      "sources": ["model", "register", "private", "loopback", "local", "shared", "iana", "registry", "update"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "addresses": ["100.64.0.1"]},
+      "action": {"type": "classify", "purposes": {"100.64.0.1": "private-use"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "ranges.shown", "rows": [{"address": "100.64.0.1", "block": "100.64.0.0/10", "purpose": "shared"}]},
+          {"type": "submission.rejected", "field": "purposes.100.64.0.1", "reason": "incorrect-range"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.ranges.loopback",
+      "model": "NW02",
+      "version": 1,
+      "profile": "ranges",
+      "scope": "station",
+      "variant": "classification",
+      "kind": "negative",
+      "sources": ["model", "register", "private", "loopback", "local", "shared", "iana", "registry", "update"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "addresses": ["127.12.34.56"]},
+      "action": {"type": "classify", "purposes": {"127.12.34.56": "private-use"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "ranges.shown", "rows": [{"address": "127.12.34.56", "block": "127.0.0.0/8", "purpose": "loopback"}]},
+          {"type": "submission.rejected", "field": "purposes.127.12.34.56", "reason": "incorrect-range"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.ranges.link-local",
+      "model": "NW02",
+      "version": 1,
+      "profile": "ranges",
+      "scope": "station",
+      "variant": "classification",
+      "kind": "negative",
+      "sources": ["model", "register", "private", "loopback", "local", "shared", "iana", "registry", "update"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "addresses": ["169.254.1.0"]},
+      "action": {"type": "classify", "purposes": {"169.254.1.0": "private-use"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "ranges.shown", "rows": [{"address": "169.254.1.0", "block": "169.254.0.0/16", "purpose": "link-local"}]},
+          {"type": "submission.rejected", "field": "purposes.169.254.1.0", "reason": "incorrect-range"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.ranges.private",
+      "model": "NW02",
+      "version": 1,
+      "profile": "ranges",
+      "scope": "station",
+      "variant": "classification",
+      "kind": "negative",
+      "sources": ["model", "register", "private", "loopback", "local", "shared", "iana", "registry", "update"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "addresses": ["172.31.255.254"]},
+      "action": {"type": "classify", "purposes": {"172.31.255.254": "shared"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "ranges.shown", "rows": [{"address": "172.31.255.254", "block": "172.16.0.0/12", "purpose": "private-use"}]},
+          {"type": "submission.rejected", "field": "purposes.172.31.255.254", "reason": "incorrect-range"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.summary.pair",
+      "model": "NW02",
+      "version": 1,
+      "profile": "summary",
+      "scope": "station",
+      "variant": "exact-summary",
+      "kind": "positive",
+      "sources": ["model", "register", "cidr", "masks"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "members": ["10.20.0.0/26", "10.20.0.64/26"]},
+      "action": {"type": "summarize", "prefix": "10.20.0.0/25"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "summary.shown", "prefix": "10.20.0.0/25", "addresses": 128}, {"type": "answer.checked", "correct": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"samePrefixByNetmask": true}]
+      }
+    },
+    {
+      "id": "NW02.summary.mixed",
+      "model": "NW02",
+      "version": 1,
+      "profile": "summary",
+      "scope": "station",
+      "variant": "exact-summary",
+      "kind": "equivalent",
+      "sources": ["model", "register", "cidr", "masks"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "members": ["10.20.0.96/27", "10.20.0.0/26", "10.20.0.64/27"]},
+      "action": {"type": "summarize", "prefix": "10.20.0.0 255.255.255.128"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "summary.shown", "prefix": "10.20.0.0/25", "addresses": 128}, {"type": "answer.checked", "correct": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"samePrefixByNetmask": true}]
+      }
+    },
+    {
+      "id": "NW02.summary.hosts",
+      "model": "NW02",
+      "version": 1,
+      "profile": "summary",
+      "scope": "station",
+      "variant": "exact-summary",
+      "kind": "boundary",
+      "sources": ["model", "register", "cidr", "masks"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "members": ["10.20.0.240/32", "10.20.0.241/32"]},
+      "action": {"type": "summarize", "prefix": "10.20.0.240/31"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "summary.shown", "prefix": "10.20.0.240/31", "addresses": 2}, {"type": "answer.checked", "correct": true}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": [{"samePrefixByNetmask": true}]
+      }
+    },
+    {
+      "id": "NW02.summary.broad",
+      "model": "NW02",
+      "version": 1,
+      "profile": "summary",
+      "scope": "station",
+      "variant": "exact-summary",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "members": ["10.20.0.0/26", "10.20.0.64/26"]},
+      "action": {"type": "summarize", "prefix": "10.20.0.0/24"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "summary.shown", "prefix": "10.20.0.0/25", "addresses": 128},
+          {"type": "submission.rejected", "field": "prefix", "reason": "extra-addresses"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.summary.narrow",
+      "model": "NW02",
+      "version": 1,
+      "profile": "summary",
+      "scope": "station",
+      "variant": "exact-summary",
+      "kind": "negative",
+      "sources": ["model", "register", "cidr", "masks"],
+      "initial": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "members": ["10.20.0.0/26", "10.20.0.64/26"]},
+      "action": {"type": "summarize", "prefix": "10.20.0.0/26"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "summary.shown", "prefix": "10.20.0.0/25", "addresses": 128},
+          {"type": "submission.rejected", "field": "prefix", "reason": "missing-addresses"},
+          {"type": "retry.offered", "inspect": true}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW02.author.parents",
+      "model": "NW02",
+      "version": 1,
+      "profile": "content",
+      "scope": "core",
+      "variant": "invalid-definition",
+      "kind": "authoring-error",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "definition": {
+          "exercise": "fences",
+          "parents": ["10.20.0.0/24", "10.20.1.0/24"],
+          "links": [
+            {"name": "Badgers", "kind": "lan", "need": 100},
+            {"name": "Herons", "kind": "lan", "need": 50},
+            {"name": "Voles", "kind": "lan", "need": 25},
+            {"name": "Wrens", "kind": "lan", "need": 10},
+            {"name": "Bridge", "kind": "point-to-point", "need": 2}
+          ]
+        }
+      },
+      "action": {"type": "open-exercise"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.refused", "field": "parents", "reason": "ambiguous-parent"}, {"type": "return.offered", "room": "spec007:W02"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "opened": false, "learnerFailures": 0},
+        "alternatives": [],
+        "reason": "ambiguous-parent"
+      }
+    },
+    {
+      "id": "NW02.author.mask",
+      "model": "NW02",
+      "version": 1,
+      "profile": "content",
+      "scope": "core",
+      "variant": "invalid-definition",
+      "kind": "authoring-error",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "definition": {
+          "exercise": "fences",
+          "parents": ["10.20.0.0 255.0.255.0"],
+          "links": [
+            {"name": "Badgers", "kind": "lan", "need": 100},
+            {"name": "Herons", "kind": "lan", "need": 50},
+            {"name": "Voles", "kind": "lan", "need": 25},
+            {"name": "Wrens", "kind": "lan", "need": 10},
+            {"name": "Bridge", "kind": "point-to-point", "need": 2}
+          ]
+        }
+      },
+      "action": {"type": "open-exercise"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.refused", "field": "parents[0]", "reason": "noncontiguous-mask"}, {"type": "return.offered", "room": "spec007:W02"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "opened": false, "learnerFailures": 0},
+        "alternatives": [],
+        "reason": "noncontiguous-mask"
+      }
+    },
+    {
+      "id": "NW02.author.duplicate",
+      "model": "NW02",
+      "version": 1,
+      "profile": "content",
+      "scope": "core",
+      "variant": "invalid-definition",
+      "kind": "authoring-error",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "definition": {
+          "exercise": "fences",
+          "parents": ["10.20.0.0/24"],
+          "links": [
+            {"name": "Badgers", "kind": "lan", "need": 100},
+            {"name": "Herons", "kind": "lan", "need": 50},
+            {"name": "Voles", "kind": "lan", "need": 25},
+            {"name": "Wrens", "kind": "lan", "need": 10},
+            {"name": "Bridge", "kind": "point-to-point", "need": 2},
+            {"name": "Herons", "kind": "lan", "need": 50}
+          ]
+        }
+      },
+      "action": {"type": "open-exercise"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [
+          {"type": "exercise.refused", "field": "links[5].name", "reason": "duplicate-family", "name": "Herons"},
+          {"type": "return.offered", "room": "spec007:W02"}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "opened": false, "learnerFailures": 0},
+        "alternatives": [],
+        "reason": "duplicate-family"
+      }
+    },
+    {
+      "id": "NW02.author.kind",
+      "model": "NW02",
+      "version": 1,
+      "profile": "content",
+      "scope": "core",
+      "variant": "invalid-definition",
+      "kind": "authoring-error",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "definition": {
+          "exercise": "fences",
+          "parents": ["10.20.0.0/24"],
+          "links": [
+            {"name": "Badgers", "kind": "lan", "need": 100},
+            {"name": "Herons", "kind": "lan", "need": 50},
+            {"name": "Voles", "kind": "lan", "need": 25},
+            {"name": "Wrens", "kind": "lan", "need": 10},
+            {"name": "Bridge", "need": 2}
+          ]
+        }
+      },
+      "action": {"type": "open-exercise"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.refused", "field": "links[4].kind", "reason": "missing-link-kind"}, {"type": "return.offered", "room": "spec007:W02"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "opened": false, "learnerFailures": 0},
+        "alternatives": [],
+        "reason": "missing-link-kind"
+      }
+    },
+    {
+      "id": "NW02.author.impossible",
+      "model": "NW02",
+      "version": 1,
+      "profile": "content",
+      "scope": "core",
+      "variant": "invalid-definition",
+      "kind": "authoring-error",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "definition": {
+          "exercise": "fences",
+          "parents": ["10.20.0.0/24"],
+          "links": [
+            {"name": "Badgers", "kind": "lan", "need": 127},
+            {"name": "Herons", "kind": "lan", "need": 50},
+            {"name": "Voles", "kind": "lan", "need": 25},
+            {"name": "Wrens", "kind": "lan", "need": 10},
+            {"name": "Bridge", "kind": "point-to-point", "need": 2}
+          ]
+        }
+      },
+      "action": {"type": "open-exercise"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [
+          {"type": "exercise.refused", "field": "links", "reason": "impossible-requirements", "minimum": 370, "available": 256},
+          {"type": "return.offered", "room": "spec007:W02"}
+        ],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "opened": false, "learnerFailures": 0},
+        "alternatives": [],
+        "reason": "impossible-requirements"
+      }
+    },
+    {
+      "id": "NW02.author.summary",
+      "model": "NW02",
+      "version": 1,
+      "profile": "content",
+      "scope": "station",
+      "variant": "invalid-definition",
+      "kind": "authoring-error",
+      "sources": ["model", "register", "cidr", "masks", "hosts", "bridge"],
+      "initial": {
+        "attempt": 1,
+        "plan": null,
+        "proof": null,
+        "saveWrites": 0,
+        "definition": {"exercise": "summary", "members": ["10.20.0.0/26", "10.20.0.128/26"], "exactPrefixes": 1}
+      },
+      "action": {"type": "open-exercise"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.refused", "field": "members", "reason": "no-exact-single-prefix", "required": 2}, {"type": "return.offered", "room": "spec007:W02"}],
+        "residual": {"attempt": 1, "plan": null, "proof": null, "saveWrites": 0, "opened": false, "learnerFailures": 0},
+        "alternatives": [],
+        "reason": "no-exact-single-prefix"
+      }
+    }
+  ],
+  "evidence": {
+    "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+    "verification": "docs/evidence/spec007/T009/verification.md",
+    "allLayouts": "python3 -IB docs/evidence/spec007/T009/verify.py --layouts",
+    "location": "spec007:W02",
+    "objective": "spec007:O02",
+    "clock": "Each isolated action and all its observations occur at 0 ms. Array position breaks ties.",
+    "fields": "Read a prefix as its network and length. Usable ranges include both ends. A null directedBroadcast leaves limited broadcast rules intact.",
+    "ordering": "Read profile topology first. Check entries in family order, then the unused set, cottage and trial pair. Stop at the first refusal.",
+    "state": "Each case starts independently. Only an accepted submit-plan records O02. Input controls and optional stations have no story effect. Feedback remains inspectable on retry."
+  }
+}

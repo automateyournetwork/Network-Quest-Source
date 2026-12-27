@@ -74,8 +74,12 @@ test('neighbor delivery: wrong stamps, an abandoned desk and five correct parcel
   await button(page, 'Neighbor delivery').press('Enter');
   await deliver(page);
   await page.keyboard.press('Escape');
+  await expect(button(page, 'Neighbor delivery')).toBeFocused();
   async function deliveryLog() {
-    await button(page, 'Field notebook').press('Enter');
+    // Every level now has a Notebook. Wait for the restored Exchange before opening it.
+    const exchange = page.locator('.nq-city-visit');
+    await expect(exchange.getByRole('heading', { name: 'Brass Address Exchange' })).toBeVisible();
+    await exchange.getByRole('button', { name: 'Notebook', exact: true }).press('Enter');
     const notes = page.getByRole('region', { name: 'Delivery notes', exact: true });
     await expect(notes).toContainText('Optional · 5 of 5 stamped');
     const receipts = await notes.locator('p').filter({ hasText: / at \d+ s\./ }).allTextContents();

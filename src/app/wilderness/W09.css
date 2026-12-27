@@ -1,0 +1,114 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-observatory {
+  position: relative; width: min(100%,235cqh); height: 100%; min-height: 26em; margin: auto;
+  isolation: isolate; background: #102b2f; text-align: center; font: 1em/1.25 Georgia,serif; color: #fff4d2;
+}
+.nq-silk-art { position: absolute; inset: 0; z-index: -1; }
+.nq-silk-art svg { display: block; width: 100%; height: 100%; }
+.nq-observatory:not([data-web=whole]) .nq-silk-whole,
+.nq-observatory:not([data-web=split]) .nq-silk-split { display: none; }
+.nq-observatory header {
+  display: inline-block; max-width: 95%; margin: .55em auto; padding: .45em 1.28em;
+  background: linear-gradient(#214033,#112831); border: 1px solid #f5cd79; border-radius: .3em 1em;
+  box-shadow: 0 3px 6px #041a1cb0,inset 0 0 0 2px #07191e;
+}
+.nq-observatory header h2 { color: #ffdf92; font: bold 1.08em/1.15 Georgia,serif; margin: 0; }
+.nq-observatory header p { margin: .14em 0 0; font-weight: bold; }
+.nq-game .nq-silk-actions button {
+  position: absolute; transform: translate(-50%,-50%); max-width: 23%; min-height: 46px; padding: .3em .84em;
+  text-wrap: balance; overflow-wrap: anywhere; font: bold 1em/1.15 Georgia,serif;
+  border-radius: .35em; border: 1px solid #ffc771; color: #fff7d9; background: linear-gradient(#285343,#0c2828);
+  box-shadow: 0 4px 10px #081718d6,inset 0 0 0 2px #081d20;
+}
+.nq-game .nq-silk-actions button:is(:hover,:focus-visible), .nq-game .nq-silk-actions [data-place=spider] {
+  background: linear-gradient(#fff6cb,#ffb65f); color: #22130a;
+}
+.nq-game .nq-silk-actions button:focus-visible { outline: 3px solid #fff3bf; outline-offset: 3px; }
+.nq-silk-actions [data-place=spider] { left: 50%; top: 82%; }
+.nq-silk-actions [data-place=orrery] { left: 23%; top: 47%; }
+.nq-silk-actions [data-place=osprey] { left: 77%; top: 47%; }
+.nq-silk-actions [data-place=roost] { left: 16%; top: 86%; }
+.nq-silk-actions [data-place=prism] { left: 84%; top: 86%; }
+.nq-web-map { margin-block: .6em; }
+.nq-web-map svg { display: block; margin: auto; width: min(100%,26em); height: auto; }
+.nq-web-map line { stroke: #84ada7; stroke-width: 2; }
+.nq-web-map [data-state=thread] { stroke: #edffff; stroke-width: 7; }
+.nq-web-map [data-state=down] { stroke: #ffb693; stroke-dasharray: 5 5; }
+.nq-web-map circle { fill: #0e2731; stroke: #ffcf7a; stroke-width: 2; }
+.nq-web-map .nq-silk-hop { stroke: #fff; stroke-width: 6; }
+.nq-web-map text {
+  fill: #fff2b8; font: bold 23px Georgia,serif; stroke: #0e2731; stroke-width: 10; stroke-linejoin: round;
+  paint-order: stroke; dominant-baseline: central; text-anchor: middle;
+}
+.nq-web-form fieldset { margin: .65em 0; padding: .5em; min-inline-size: 0; border: 1px solid #9bc3af; }
+.nq-web-form legend { font-weight: bold; color: #ffdb9d; }
+.nq-web-form fieldset > div {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9em),1fr)); gap: .25em;
+}
+.nq-web-form fieldset > div:last-child { grid-template-columns: repeat(3,1fr); }
+.nq-web-form label {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45em; max-width: 100%; min-height: 44px;
+  padding: .25em; cursor: pointer;
+}
+.nq-web-form input:not([type=checkbox]) {
+  font: inherit; max-width: 100%; width: 4em; min-height: 44px; padding: .15em; color: #fff4d2;
+  background: #061e25; border: 1px solid #ffca78; border-radius: .2em;
+}
+.nq-web-form input[type=checkbox] { margin: .05em; width: 24px; height: 24px; accent-color: #ffca78; }
+.nq-web-form label:focus-within { outline: 2px solid #ffcf7a; }
+.nq-game .nq-web-form button, .nq-game .nq-web-map button[aria-pressed=true] {
+  min-height: 46px; background: #ffd98a; color: #24140b; font-weight: bold;
+}
+@container frame (width < 54em) {
+  .nq-observatory { min-height: 100%; height: auto; padding-block-end: .8em; }
+  .nq-silk-art { position: static; }
+  .nq-silk-actions { display: grid; gap: .5em; margin: .4em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-silk-actions button { position: static; max-width: 100%; transform: none; }
+  .nq-game .nq-silk-actions [data-place=spider] { grid-column: 1 / -1; }
+  .nq-web-form fieldset > div:last-child { grid-template-columns: repeat(auto-fit,minmax(min(100%,13em),1fr)); }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 26em)) {
+  .nq-observatory:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-silk-actions { order: -1; }
+}
+.nq-silk-progress {
+  display: flex; flex-wrap: wrap; gap: .45em; padding: 0; margin: .7em 0; list-style-position: inside;
+}
+.nq-silk-progress li {
+  color: #e7fffd; background: #0e2731; font-weight: bold; padding: .38em .55em;
+  border: 1px solid #8fcabb; border-radius: .2em .9em;
+}
+.nq-silk-progress li:last-child { color: #1a2923; background: #ffe595; }
+.nq-accord-panel {
+  margin: .7em 0; padding: .5em .8em; border-left: .24em solid #ffcf7a; background: #0a2628;
+}
+.nq-game .nq-accord-warning {
+  margin: auto; padding: .85em 1.15em; width: min(44em,96%); max-width: calc(100% - .5em);
+  max-height: calc(100dvh - 1em); overflow: auto; overscroll-behavior: contain;
+  font: inherit; line-height: 1.36; overflow-wrap: anywhere; color: #fff2d2;
+  background: linear-gradient(145deg,#1c4543,#092327); border: 2px solid #f2be77;
+  border-radius: .45em; box-shadow: inset 0 0 0 3px #0b1b1b,inset 0 0 0 4px #a77e4e,0 .75em 3em #000b;
+}
+.nq-accord-warning::backdrop { background: #020d13cf; }
+.nq-accord-warning header {
+  display: flex; flex-wrap: wrap; gap: .65em; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #dcac70; padding-bottom: .65em; margin-bottom: .75em;
+}
+.nq-accord-warning h2 { margin: 0; color: #ffdc98; font: bold 1.4em/1.15 Georgia,serif; }
+.nq-accord-warning h3 { margin: .75em 0 .25em; font: bold 1.12em/1.25 Georgia,serif; }
+.nq-accord-warning p:last-of-type { border-top: 1px solid #a77e4e; padding-top: .65em; color: #c2f1de; }
+.nq-game .nq-accord-warning button {
+  min-height: 46px; padding: .45em .8em; background: #194946; color: #fff2d5;
+  border: 1px solid #ffcf83; font-weight: bold; overflow-wrap: anywhere;
+}
+/* A short screen scrolls the signature to the same bottom row as Review.
+ * Keep the deliberate second touch on the opposite side of the page. */
+.nq-game .nq-accord-warning > button { display: block; margin-inline-start: auto; }
+.nq-game .nq-accord-warning header button { color: #231807; background: #ffdd94; }
+.nq-game .nq-accord-warning button:focus { outline: 3px solid #fff7ce; outline-offset: 3px; }
+@media (max-width: 32em) {
+  .nq-game .nq-accord-warning { padding: .75em; }
+  .nq-accord-warning h2 { font-size: 1.1em; }
+}
+
+.nq-scenery > .nq-silk-actions { display: none; }

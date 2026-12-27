@@ -127,7 +127,7 @@ export function createVerbController({ bus, registry, store, bindings, walk, pan
       const verb = action.input.verb;
       const room = roomOf(before);
       let message = `${title(verb)} selected.`;
-      if (verb === 'walk') message = arrivalWalkHint(room) ?? message;
+      if (verb === 'walk') message = arrivalWalkHint(room, before.runtime.activity?.kind === 'active-encounter') ?? message;
       else if (room && !room.hotspots.some(hotspot => hotspot.verbs.includes(verb))) message += ` No ${verb === 'talk' ? 'character here offers dialogue' : 'target here uses this verb'}.`;
       return uiPlan(store, before, { selectedVerb: verb }, message);
     });
@@ -188,7 +188,11 @@ export function createVerbController({ bus, registry, store, bindings, walk, pan
           id: `walk:${room.id}:${exit.toRoomId}`, label: exit.label, action: { kind: 'interact' as const, targetId: exit.toRoomId as QualifiedId, verb: ui.selectedVerb, itemId },
         }] })),
       ];
-      return door ? objects.map(object => object.id === door.hotspotId ? { ...object, description: door.description } : object) : objects;
+      // The stage supplies “Walk to”. Apply the destination after the room
+      // projection so Look can still identify the gate itself.
+      return door ? objects.map(object => object.id === door.hotspotId ? { ...object,
+        label: ui.selectedVerb === 'walk' ? door.label.replace(/^Walk to /i, '') : object.label,
+        description: door.description } : object) : objects;
     },
     dispose() { registrations.forEach(off => off()); },
   };

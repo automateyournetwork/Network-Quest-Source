@@ -64,6 +64,9 @@ describe('actual R01 media admission', () => {
   it('rejects unbound replacements, missing anchors, duplicate geometry and fictional audio metadata', () => {
     const bad = structuredClone(authored); bad.models[1]!.assetId = 'spec001:unregistered'; expect(() => resolveRoomMedia(registry,bad)).toThrow();
     const anchor = structuredClone(authored); anchor.anchors[0]!.objectId = 'spec001:invented'; expect(() => resolveRoomMedia(registry,anchor)).toThrow();
+    const other = { ...authored, walkStops: ['spec001:R01.entry', 'spec001:HOTSPOT-link'] };
+    expect(resolveRoomMedia(registry, other).composition.walkStops).toEqual(['spec001:WALK-R01', 'spec001:R01.entry']);
+    expect(other.walkStops).toEqual(['spec001:R01.entry', 'spec001:HOTSPOT-link']);
     const audio = structuredClone(authored); audio.audio[0]!.text = 'A changed line'; expect(() => resolveRoomMedia(registry,audio)).toThrow();
     const loop = structuredClone(authored); loop.audio.find(cue => cue.channel === 'voice')!.loop = true; expect(() => resolveRoomMedia(registry,loop)).toThrow();
     expect(() => publicMediaUrl({ ...resolveRoomMedia(registry).bindings.values().next().value!, exportPath: 'public/assets/../../private.json' }, '/')).toThrow();

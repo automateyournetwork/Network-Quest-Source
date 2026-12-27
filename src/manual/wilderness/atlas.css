@@ -1,0 +1,30 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.room-finder { container-type: inline-size; overflow-wrap: anywhere; }
+.trail-map {
+  position: relative; margin-block: 1em; border: 4px double #8a6436;
+  background: radial-gradient(ellipse, #fff7de, #eed7a9);
+}
+.trail-map svg { display: block; width: 100%; stroke-linecap: round; stroke-linejoin: round; }
+.room-finder .trail-map a {
+  display: grid; place-items: center; position: absolute; transform: translate(-50%, -50%);
+  font: bold max(14px, 1.9cqi) Georgia, serif; width: max(44px, 7cqi); height: max(44px, 6cqi);
+  color: #183c37; background: #fff5d9; border: 2px solid; border-radius: 50%; text-decoration: none;
+}
+.room-finder .trail-map a:is([aria-current], :hover, :focus-visible) {
+  background: #163f3e; color: #fff3ce; box-shadow: 0 0 0 3px #8b421e; text-decoration: underline;
+}
+.trail-plate { margin: 1em auto; break-inside: avoid; }
+.trail-plate figcaption { padding: .45em 0; font-style: italic; }
+.trail-plate img, .trail-regions img {
+  display: block; max-width: 100%; height: auto; box-sizing: border-box; border: 4px double #8a6436;
+}
+.trail-regions section { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10em),1fr)); gap: .8em; }
+.trail-regions h4 { grid-column: 1/-1; }
+.trail-regions img { margin-block-end: .35em; }
+.trail-regions a[aria-current] img { outline: 3px solid #183c37; }
+@container (width < 600px) {
+  .room-finder .trail-map { display: none; }
+}
+@media print {
+  .trail-map, .trail-regions section { break-inside: avoid; }
+}

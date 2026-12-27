@@ -1,0 +1,273 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* The outer grid, crest, command rail and banner finishes belong to the
+   shared frame. Only the work inside the lift is laid out here. */
+.nq-city-visit:has(.iron-room) > section {
+  min-height:0;
+  flex:1;
+}
+.nq-city-visit > section:has(.nq-city-scenic) {
+  height:100%; display:flex; flex-direction:column;
+}
+.nq-game .nq-game-stage:has(.nq-city-scenic) {
+  display:flex; flex-direction:column;
+}
+.nq-game .nq-game-stage:has(.nq-city-scenic) > .nq-media-caption {
+  order:-1; position:static; transform:none; margin:.4em auto;
+}
+.nq-city-scenic {
+  position:relative; overflow:auto; padding:1em; margin:0 auto;
+  max-width:54em; display:flex; flex-direction:column; gap:.8em;
+  background:#0d282bf5; color:#fff0cb;
+}
+.nq-city-visit .iron-room:has(.city-scroll) {
+  flex:1;
+  min-height:0;
+  min-width:0;
+  line-height:inherit;
+}
+.city-scroll {
+  position:absolute;
+  inset:0;
+  overflow:auto;
+  scroll-padding-block:6px;
+  overscroll-behavior:contain;
+  scrollbar-color:#c9a566 #0d282b;
+}
+.city-surface {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  margin-inline:auto;
+  width:min(100%, 177.778cqh);
+  min-height:100%;
+  line-height:1.25;
+  box-shadow:0 0 0 1px #0c1515,0 0 0 2px #997545,0 0 0 4px #102727,0 0 25px 5px #000d;
+}
+.city-surface .city-journey:empty { display:none; }
+.city-surface .city-journey {
+  position:absolute; right:.6em; top:.5em; z-index:3; max-width:39%;
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:end; gap:.3em;
+}
+.city-surface .city-journey > p {
+  margin:0; padding:.3em .6em; background:#0d282bf5; border:1px solid #d19c58;
+  font-size:.92em; max-height:7em; overflow:auto;
+}
+.city-surface .city-journey > div:has([aria-expanded=true]) {
+  padding:.5em; background:#0d282bf7; border:1px solid #d19c58; max-height:55dvh; overflow:auto;
+}
+.city-surface .city-journey:has([aria-expanded=true], details[open]) { z-index:7; }
+.city-journey details { max-width:100%; background:#0c272af7; color:#ffefcc; }
+.city-journey summary { min-height:44px; padding:.55em; cursor:pointer; }
+.city-journey details[open] { width:100%; max-height:55dvh; overflow:auto; padding:.4em; }
+.nq-game .iron-room .nq-game-stage > .nq-media-caption {
+  max-width:clamp(21em, 177.778cqh - 34em, 58%);
+  z-index:6;
+}
+.nq-game .iron-room .nq-game-stage > .canopy-output {
+  display:flex; gap:.35em .8em; align-items:center; justify-content:center;
+  flex-wrap:wrap; max-width:min(95%, 74em); text-align:center;
+}
+.city-surface .city-legend, .city-surface .post-header { padding-inline:.6em; }
+.iron-room .canopy-output .canopy-target { font-size:1em; }
+.iron-room .canopy-output .canopy-indicators {
+  font:inherit; margin:0; justify-content:center; font-size:.9em; color:#ffefcb;
+}
+.iron-room .canopy-output .post-caption {
+  padding:0; border:0; box-shadow:none; background:none; font:inherit; font-size:.92em; margin:0;
+}
+.iron-room .canopy-output:has(.post-caption) .canopy-indicators,
+.iron-room .canopy-output .post-caption::before,.iron-room .canopy-output .post-caption::after { display:none; }
+.iron-room .nq-game-toolbar { font-family:Georgia,'Times New Roman',serif; }
+.iron-room .nq-game-toolbar .nq-shell-control button { min-width:44px; }
+.iron-room .nq-game-toolbar kbd::after { content:attr(data-key); }
+.iron-room .city-window {
+  margin:auto; width:min(52em, calc(100% - 28px)); max-height:calc(100% - 28px);
+  padding:1em; overflow:auto; background:#172b33; color:#fff0cb;
+  border:4px ridge #c6a367; border-radius:2px; font:1em/1.45 system-ui,sans-serif;
+}
+.city-window::backdrop { background:#071018b8; }
+.city-window :is(h2,h3) { margin:.25em 0; color:#ffe4ab; }
+.city-window .nq-window-bar > button { margin-left:auto; }
+.city-window .nq-window-bar h2 { flex-basis:max-content; max-width:100%; }
+.city-choices { display:flex; flex-wrap:wrap; gap:.5em; }
+.city-receipt {
+  padding: .8em;
+  margin-block: .5em 1em;
+  color: #fff0d3;
+  background: #061f23;
+  border: 1px solid var(--trim);
+  container-type: inline-size;
+  & dl { margin: .35em 0; }
+  & dt { color: var(--subhead); font-weight: 600; }
+  & dd { min-width: 0; margin: 0 0 .4em; }
+  & details { border-top: 1px solid var(--trim); }
+  & .city-frame-bytes { font-family: ui-monospace, monospace; }
+  @container (width >= 27em) {
+    & dl { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: .25em .7em; }
+    & dd { margin-bottom: 0; }
+  }
+}
+/* In the narrow Canopy the two travellers ride the engraved footboard.
+   Only an illustrated move between stations should slide the board. */
+@media (prefers-reduced-motion:no-preference) {
+  .nq-city-visit:not([data-motion=on]) { --catwalk-slide:left .8s ease-in-out, top .8s ease-in-out; }
+}
+.nq-city-visit[data-motion=off] { --catwalk-slide:left .8s ease-in-out, top .8s ease-in-out; }
+.canopy-room[data-mode=illustrated] .canopy-walker:not([data-place=entry]) {
+  transition:var(--catwalk-slide,none);
+}
+@container canopy (width > 72em) {
+  .city-surface > :is(.post-stage,.brass-stage,.city-street) > .city-passages,
+  .city-surface .post-tray { bottom:3.25em; }
+  .city-surface .post-targets { top:10%; height:59%; }
+  .city-surface .brass-stage .brass-instruments { top:58%; }
+  .city-surface .city-workbench { top:66%; }
+  .canopy-room:not([data-mode=text]) .city-surface > .canopy-tray {
+    position:absolute; inset:auto 1% 3.2em; z-index:2;
+  }
+  .city-surface .canopy-chain { border:1px solid #dab177; padding:.2em .5em; }
+  .canopy-room:not([data-mode=text]) .city-surface:has(.canopy-dispatch) .canopy-stage { min-height:35em; }
+  .canopy-room[data-mode=text] .city-surface > .canopy-tray { padding-bottom:3.2em; }
+  .brass-exchange .city-surface .brass-stage :is(.brass-post,.practice-key) { top:71%; }
+  .city-surface .city-scenery { max-width:55%; }
+  .nq-game-stage:has(> .nq-media-caption:not(:empty):not([hidden])) .brass-name {
+    clip-path:inset(50%); width:1px; height:1px; padding:0; overflow:hidden;
+  }
+  .iron-room:not([data-mode=text]) .nq-game-stage:has(> .nq-media-caption:not(:empty):not([hidden])) .city-scenery {
+    position:absolute; clip-path:inset(50%); width:1px; height:1px; padding:0; overflow:hidden;
+  }
+  .city-surface .city-legend .practice-key, .city-surface .city-legend .city-protection { margin-left:auto; }
+  .city-surface .city-legend .practice-key { order:2; }
+  .city-surface .city-street > .city-passages:has(button:nth-child(4)) {
+    left:1%; right:1%; flex-wrap:nowrap; gap:.4em;
+  }
+  .city-surface .city-street > .city-passages:has(button:nth-child(4)) button {
+    flex:1; padding:.25em; font-size:1em; gap:.3em;
+  }
+  .city-station[data-hearing] .city-surface .city-legend .city-call {
+    position:absolute; left:auto; right:.6em; top:4em;
+  }
+  .city-surface:not([data-room=C01]) .city-journey {
+    top:4.1em; left:.6em; right:auto; justify-content:start;
+  }
+  .post-room .city-surface .post-object { align-self:end; min-height:45px; }
+  .post-room .city-surface .post-object::before {
+    content:''; position:absolute; width:28%; top:0; bottom:0;
+  }
+  .city-surface[data-room=C07] .city-legend { justify-content:space-between; }
+  .city-surface[data-room=C11] .city-legend { padding-inline:.6em; }
+  .city-surface .city-journey > p { max-width:19em; }
+  .city-surface .post-stage .post-tray, .city-surface .post-stage > .city-passages { bottom:4.5em; }
+  /* The signed Underworld handover occupies the right corner at Customs. */
+  .city-surface[data-room=C01] .post-stage .iron-recast { left:.6em; right:auto; }
+
+  /* Leave the apron open for the walk. The same real buttons stay over
+     their instruments and the street signs keep their ordinary positions. */
+  .iron-room:has(.nq-game-toolbar [aria-keyshortcuts=W][aria-pressed=true]) .city-surface:has([data-model=ready]) {
+    & .post-targets { height:43%; }
+    & .brass-instruments { top:47%; }
+    & .brass-stage :is(.brass-post,.practice-key) { top:50%; max-width:18%; }
+    & .brass-stage .brass-post { left:1%; right:auto; }
+    & .brass-stage .practice-key { left:auto; right:1%; }
+    & .city-street .city-workbench { top:47%; }
+    &[data-room=C11] .city-street :is(.city-instrument,.city-job,.hall-witness,.city-call) { top:47%; }
+    & :is(.post-object,.brass-instruments button,.city-instrument)::before { pointer-events:none; }
+    /* The dispatch board otherwise hides the Alder landing. Leave the
+       six leaves and their port readings in the registered positions. */
+    @media (min-height:720px) {
+      & .canopy-dispatch { bottom:calc(100cqh - 14.5em); max-width:67%; }
+    }
+  }
+}
+@container canopy (width <= 72em) {
+  .city-surface { width:100%; }
+  .iron-room:not([data-mode=text]) .city-surface .city-print { order:-2; }
+  .iron-room:not([data-mode=text]) .city-surface .post-view { order:-2; }
+  .iron-room:not([data-mode=text]) .city-surface .brass-art { order:-2; }
+  .city-surface .city-journey { position:static; max-width:none; justify-content:center; padding:.4em; }
+  .nq-game .iron-room .nq-game-stage > .nq-media-caption { max-width:calc(100% - 24px); }
+  .iron-room .nq-game-stage { display:flex; flex-direction:column; }
+  .iron-room .city-scroll { position:relative; min-height:0; flex:1; }
+  .nq-game .iron-room .nq-game-stage > :is(.nq-media-caption,.nq-shell-status) {
+    position:static; transform:none; width:100%; max-width:100%; margin:0 auto;
+    flex:none; padding:.26em .7em; max-height:max(4.5em,20%); font-size:.94em;
+  }
+  .nq-game .iron-room .nq-game-stage > .nq-media-caption { order:-1; }
+  .iron-room .canopy-output { font-size:.94em; }
+  .iron-room .canopy-output .canopy-target { font-size:.95em; }
+}
+
+/* The pointing tip and caption use the same artwork as the lift. The
+   transparent layer never takes a click outside a real illustrated target. */
+.city-pointers { position:absolute; inset:0; overflow:clip; pointer-events:none; z-index:5; }
+[inert] .city-pointers { visibility:hidden; }
+.city-marker { position:absolute; width:0; height:0; }
+.city-marker[data-art] { pointer-events:auto; cursor:pointer; }
+.city-marker[data-art]::before { content:''; position:absolute; inset:-22px; }
+.city-pointers .city-pointer { inset:auto; width:22px; height:15px; translate:-50% -100%; }
+.city-pointer[data-edge=bottom] { translate:-50% 0; rotate:180deg; }
+.city-pointer[data-edge=left] { translate:-50% -50%; rotate:-90deg; }
+.city-pointer[data-edge=right] { translate:-50% -50%; rotate:90deg; }
+.city-marker[data-art] .city-pointer { width:30px; height:21px; background-size:contain; }
+.nq-game .city-marker .nq-verb-label {
+  position:absolute; top:auto; bottom:21px; transform:translateX(-50%); text-align:center;
+  pointer-events:auto; white-space:normal; overflow-wrap:anywhere;
+}
+.nq-game .city-marker:hover .nq-verb-label { background:#164948; border-color:#fff3b4; }
+.city-pointer-caption { position:absolute; z-index:2; translate:-50% -100%; width:max-content; max-width:min(18em,90%); padding:4px 9px;
+  border:1px solid #fff3b4; border-radius:2px 7px; background:#164948; color:#fff4d8; white-space:normal;
+  font:bold 14px/1.2 Georgia,'Times New Roman',serif; box-shadow:0 0 0 1px #171006,0 2px 4px #000a; }
+.city-pointer-caption b { color:#ffcd77; }
+@media (forced-colors:active) {
+  .city-pointers .city-pointer { background:none; color:CanvasText; text-align:center; line-height:15px; filter:none; }
+  .city-pointer::before { content:'▼'; }
+  .city-pointer-caption { border-color:CanvasText; background:Canvas; color:CanvasText; }
+}
+
+/* A pair of long readings must never squeeze the street to zero height.
+   Leave the original selections in place. Read opens both full lines. */
+@container canopy (width <= 72em) {
+  @container stage (width < 48em) or (height < 18em) {
+    .nq-game .iron-room .nq-game-stage:has(> .nq-room-read) {
+      & > :is(.nq-media-caption:not(:empty), .canopy-output:not(:empty)) {
+        box-sizing: border-box;
+        display: block;
+        order: 1;
+        width: calc(100% - 3.75em);
+        max-width: none;
+        max-height: 1.65em;
+        line-height: 1.25;
+        padding: .15em 16px;
+        margin: 0 auto 0 0;
+        text-align: start;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      & > .canopy-output:not(:empty) { order: 2; }
+      & > .canopy-output > :is(.canopy-target, .post-caption) { display: inline; }
+      & > .canopy-output > .post-caption::before { content: ' '; display: inline; }
+      & > .canopy-output > .canopy-target { font-size: 1em; }
+      & > .nq-room-read {
+        inset: auto 0 0 auto;
+        width: 3.35em;
+      }
+      &:has(> .nq-media-caption:not(:empty):not([hidden])) > .nq-room-read {
+        min-height: max(44px, 3.1em);
+      }
+    }
+  }
+  /* Short landscape screens put the readings beside each other. */
+  @container stage (height < 7em) {
+    .nq-game .iron-room .nq-game-stage:has(> .nq-room-read):has(> .nq-media-caption:not(:empty):not([hidden])) {
+      & > .city-scroll { margin-bottom: max(44px, 1.65em); }
+      & > :is(.nq-media-caption, .canopy-output) {
+        position: absolute;
+        inset: auto auto 0 0;
+        width: calc(50% - 1.88em);
+      }
+      & > .canopy-output { left: calc(50% - 1.88em); }
+      & > .nq-room-read { min-height: max(44px, 1.6em); }
+    }
+  }
+}

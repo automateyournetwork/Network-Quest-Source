@@ -219,6 +219,38 @@
     grid-row: 3;
   }
 }
+/* Allow the room and save status to share a line in short landscape
+   windows. Give the last two keys room for their emblems at 22em. */
+@media (orientation: landscape) and (max-height: 540px) {
+  @container frame (19em <= width < 40em) {
+    .nq-game[data-playing=true] > .nq-game-chrome {
+      padding-block: 2px;
+      row-gap: 0;
+      grid-template-columns: minmax(0, 2.04fr) minmax(0, 1fr) minmax(0, .9fr);
+    }
+    .nq-game[data-playing=true] .nq-game-location {
+      grid-area: 1 / 1;
+      margin: 0 0 0 4px;
+      justify-self: start;
+      font-size: 1em;
+      line-height: 1;
+    }
+    .nq-game[data-playing=true] .nq-save-indicator {
+      grid-area: 1 / 2 / 2 / 4;
+      padding-block: 1px;
+      justify-self: end;
+      text-align: end;
+    }
+  }
+  @container frame (19em <= width < 22em) {
+    .nq-game[data-playing=true] > .nq-game-chrome {
+      grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr) minmax(0, .85fr);
+    }
+    .nq-game[data-playing=true] .nq-game-chrome button:is(:first-of-type, .nq-guides-button, :last-of-type) {
+      grid-row: 2;
+    }
+  }
+}
 /* At 320 px and doubled text the longest label needs its own line. */
 @container frame (width < 11.5em) {
   .nq-game[data-playing=true] > .nq-game-chrome {
@@ -235,4 +267,24 @@
   .nq-game[data-playing=true] { border-image: none; }
   .nq-game[data-playing=true] .nq-game-chrome button { border: 1px solid ButtonText; }
   .nq-game[data-playing=true] :is(.nq-frame-key, .nq-lift-badge, .nq-lift-post) { visibility: hidden; }
+}
+
+/* A short reveal on arrival keeps the brass frame and the controls still.
+   The game installs its next room first. Nothing here delays input. */
+@keyframes nq-room-arrival {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+@keyframes nq-chapter-light {
+  from { color: #ffd483; text-shadow: 0 0 .5em #e19047; }
+  to { color: #fff2d1; text-shadow: none; }
+}
+.nq-game[data-playing=true][data-motion]:not([data-motion=on]) {
+  & .nq-game-stage { animation: nq-room-arrival .2s ease-out; }
+  & .nq-game-location { animation: nq-chapter-light .45s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nq-game[data-playing=true][data-motion=system]:not([data-motion=off]) :is(.nq-game-stage, .nq-game-location) {
+    animation: none;
+  }
 }

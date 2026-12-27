@@ -23,10 +23,15 @@ final readonly class Configuration
     public ?string $stripeEpisodeOnePriceId;
     public ?string $stripeEpisodeOneTaxCode;
     public ?string $stripeEpisodeTwoPriceId;
+    public ?string $stripeEpisodeThreePriceId;
     public ?string $stripeBundlePriceId;
     public ?string $stripeEpisodeOneUpgradePriceId;
     public ?string $stripeEpisodeTwoUpgradePriceId;
     public int $episodeOneLaunchGeneration;
+    /** Local/test only. Application refuses it in the production environment. */
+    public bool $wildernessSlot;
+    /** Explicit rollout phase for the three-realm service. Only write enables new Level 3 sales. */
+    public string $wildernessRollout;
     public string $origin;
     public string $gamePath;
     public string $apiPath;
@@ -86,6 +91,14 @@ final readonly class Configuration
             $keys[] = 'episodeOneLaunchGeneration';
             if (!in_array($values['episodeOneLaunchGeneration'],[0,1],true)) self::invalid();
         }
+        if (array_key_exists('wildernessSlot',$values)) {
+            $keys[] = 'wildernessSlot';
+            if (!is_bool($values['wildernessSlot'])) self::invalid();
+        }
+        if (array_key_exists('wildernessRollout',$values)) {
+            $keys[] = 'wildernessRollout';
+            if (($values['wildernessSlot'] ?? false) || !in_array($values['wildernessRollout'],['off','read','write'],true)) self::invalid();
+        }
         $mode = $values['stripeMode'] ?? 'test'; // Existing explicitly sandbox-named configurations.
         if (array_key_exists('stripeMode',$values)) {
             if (!in_array($mode,['test','live'],true)) self::invalid();
@@ -103,9 +116,10 @@ final readonly class Configuration
                 || !preg_match('/^whsec_[A-Za-z0-9]{12,240}$/D',$values[$webhook])
                 || !preg_match('/^price_[A-Za-z0-9]{4,240}$/D',$values['stripeEpisodeOnePriceId'])) self::invalid();
         }
-        // Level 2 and bundle Prices are optional. A missing one makes only that SKU unavailable.
+        // Additional Prices are optional. A missing one makes only that SKU unavailable.
         // The single configured tax code applies to every SKU.
         $optionalStripeFields = ['stripeEpisodeOneTaxCode'=>'/^txcd_[0-9]{8}$/D',
+            'stripeEpisodeThreePriceId'=>'/^price_[A-Za-z0-9]{4,240}$/D',
             'stripeEpisodeTwoPriceId'=>'/^price_[A-Za-z0-9]{4,240}$/D','stripeBundlePriceId'=>'/^price_[A-Za-z0-9]{4,240}$/D','stripeEpisodeOneUpgradePriceId'=>'/^price_[A-Za-z0-9]{4,240}$/D','stripeEpisodeTwoUpgradePriceId'=>'/^price_[A-Za-z0-9]{4,240}$/D',$logo=>'/^file_[A-Za-z0-9]{4,240}$/D',
             'stripeCheckoutBackgroundColor'=>'/^#[A-Fa-f0-9]{6}$/D'];
         foreach ($optionalStripeFields as $key => $pattern) {
@@ -114,7 +128,7 @@ final readonly class Configuration
             $keys[] = $key;
         }
         if (count($values) !== count($keys) || array_diff(array_keys($values), $keys) !== []) self::invalid();
-        foreach (array_diff($keys, ['rollbackRoots', 'backupSeconds', 'restorationSeconds', 'episodeOneLaunchGeneration']) as $key) {
+        foreach (array_diff($keys, ['rollbackRoots', 'backupSeconds', 'restorationSeconds', 'episodeOneLaunchGeneration', 'wildernessSlot']) as $key) {
             if (!is_string($values[$key]) || $values[$key] === '' || preg_match('/[\x00-\x1f\x7f]/', $values[$key])) self::invalid();
         }
         // Tokenize complete JSON strings after grammar validation; count object keys by
@@ -163,7 +177,8 @@ final readonly class Configuration
         $covered = false;
         foreach ($values['rollbackRoots'] as $root) if (self::under($values['databasePath'], $root)) $covered = true;
         if (!$covered) self::invalid();
-        return new self($values + ['stripeMode'=>$withStripe ? $mode : null, 'episodeOneLaunchGeneration'=>0]
+        return new self($values + ['stripeMode'=>$withStripe ? $mode : null, 'episodeOneLaunchGeneration'=>0,
+            'wildernessSlot'=>false, 'wildernessRollout'=>'off', 'stripeEpisodeThreePriceId'=>null]
             + array_fill_keys(['stripeLiveApiKey','stripeLiveWebhookSecret','stripeLiveLogoFileId','stripeSandboxApiKey',
                 'stripeSandboxWebhookSecret','stripeSandboxLogoFileId','stripeCheckoutBackgroundColor','stripeEpisodeOnePriceId','stripeEpisodeOneTaxCode','stripeEpisodeTwoPriceId','stripeBundlePriceId','stripeEpisodeOneUpgradePriceId','stripeEpisodeTwoUpgradePriceId'],null));
     }

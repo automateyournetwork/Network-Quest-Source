@@ -12,7 +12,8 @@
   box-shadow: none;
   font-size: 0;
 }
-.nq-game:not([data-hotspots=true]) .nq-graybox-pin[data-verb-target=available]::before {
+.nq-game:not([data-hotspots=true]) .nq-graybox-pin[data-verb-target=available]::before,
+.city-pointer {
   content: '';
   position: absolute;
   inset: -10px 0 auto;
@@ -63,7 +64,28 @@
 }
 .nq-game .nq-graybox-pin:hover .nq-verb-label[data-hint] { visibility: visible; }
 
+/* Enlarged reading strips leave little room for destination names on a
+   short stage. Keep the arrows and the full Scene list, with one pointer
+   hint at a time just as for Look in a crowded room. */
+@container stage (width < 500px) and (height < 12em) {
+  .nq-game .nq-graybox-pin:is([data-graybox-object^="spec001:WALK-R"], [data-graybox-object^="exit:spec001:R"]) .nq-verb-label {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .nq-game .nq-graybox-pin:is([data-graybox-object^="spec001:WALK-R"], [data-graybox-object^="exit:spec001:R"]):hover .nq-verb-label {
+    visibility: visible;
+  }
+}
+
 @container stage (width < 500px) or (height < 300px) {
+  /* The return mark and the aisle are only a few pixels apart on phones.
+     Center their ink on their own hit areas instead of shifting them together. */
+  .nq-game:not([data-hotspots=true]) .nq-graybox-pin:is([data-position-label=Entry], [data-position-label=Prep])::before {
+    transform: none;
+  }
+  .nq-game:not([data-hotspots=true]) .nq-graybox-pin[data-verb-target=available][data-graybox-object^="spec001:WALK-R"]::before {
+    top: 5px;
+  }
   .nq-game .nq-verb-label {
     font-size: 13px;
     line-height: 1.15;
@@ -192,5 +214,66 @@
   .nq-game:not([data-hotspots=true]) .nq-graybox-pin[data-verb-target=available]::before {
     content: '▼';
     font: 14px/1 system-ui, sans-serif;
+  }
+}
+
+/* One keyboard window for both the sound caption and the live action.
+   A change of font size must never remove the reader from the tab order. */
+.nq-game-stage > .nq-room-read { display: none; inset: 8px 6px auto auto; }
+.nq-game .nq-game-stage:has(> :where(.nq-media-caption, .nq-shell-status):not(:empty):not([hidden])) > .nq-room-read {
+  display: block;
+}
+.nq-game .nq-game-stage > :is(.nq-room-read, .nq-guest-expand) {
+  position: absolute;
+  z-index: 7;
+  width: 3.35em;
+  min-height: max(44px, 1.6em);
+  margin: 0;
+  padding: .15em;
+  border: 1px solid #e4b969;
+  border-radius: 5px;
+  color: #ffda92;
+  font: bold 1em/1.2 Georgia, serif;
+  background: linear-gradient(#195153, #0b292c);
+}
+/* At the Customs desk the top corner belongs to the return journey.
+   Leave it clear on every wide city stage. */
+@container canopy (width > 72em) {
+  .nq-game .iron-room .nq-game-stage > .nq-room-read { inset: auto 6px 8px auto; }
+  .nq-game .iron-room .nq-game-stage > .canopy-output:not(:empty) {
+    max-width: min(74em, calc(100% - 8em));
+  }
+}
+@container stage (width >= 48em) {
+  .nq-game .nq-game-stage:has(> .nq-shell-presentation):has(> .nq-room-read) > .nq-media-caption:not(:empty) {
+    max-width: min(63em, calc(100% - 8em));
+  }
+}
+@container stage (width <= 72em) {
+  .nq-game .nq-game-stage:has(> .nq-room-read) > .nq-media-caption:not(:empty) {
+    left: 6px;
+    right: auto;
+    max-width: calc(100% - 3.35em - 20px);
+    margin-inline: 0;
+    padding-inline: 14px;
+    text-align: start;
+  }
+}
+
+@container stage (height < 8em) and (aspect-ratio <= 3 / 1) {
+  .nq-game .nq-game-stage:has(> .nq-room-read) > .nq-media-caption:not(:empty) {
+    max-height: calc(1lh + 12px);
+  }
+}
+
+/* At a shallow camera angle the two margins carry the readings. Keep
+   the centre clear for Walk and leave the top of the right margin to Read. */
+@container stage (aspect-ratio > 3 / 1) and (height < 9em) {
+  .nq-game .nq-game-stage:has(> .nq-room-read):has(> .nq-shell-presentation) {
+    & > .nq-media-caption:not(:empty) {
+      max-width: calc(var(--side-space) - 12px);
+      padding-inline: 9px;
+    }
+    & > .nq-shell-status { --strip-height: calc(100% - max(44px, 1.6em) - 18px); }
   }
 }

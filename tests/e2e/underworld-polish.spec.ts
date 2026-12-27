@@ -184,7 +184,13 @@ for (const chapter of ['access', 'dispatches']) {
     await expect(bookmark).toHaveAttribute('rel', /\bnoopener\b/);
     const [book] = await Promise.all([page.context().waitForEvent('page'), enter(page, bookmark)]);
     await expect(book).toHaveURL(destination);
+    await expect(book.getByRole('article')).toContainText(
+      chapter === 'access' ? /guest/i : /Choose Start Level 2/, { useInnerText: true });
     await book.close();
+    // Check the return to the original tab before sending it a keystroke.
+    await expect(guides).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.visibilityState === 'visible' && document.hasFocus())).toBe(true);
+    await expect(bookmark).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(button(page, 'Guides')).toBeFocused();
   });
@@ -198,13 +204,14 @@ test('the free access bookmark explains guest play and the one-slot account save
   await expect(article.getByRole('button', { name: /^(?:buy|purchase|checkout)\b/i })).toHaveCount(0);
 });
 
-test('the dispatches bookmark distinguishes the playable city from five future realms and steps through the Canopy by keyboard', async ({ page }) => {
+test('the dispatches bookmark distinguishes the playable city and Wilderness from four future realms and steps through the Canopy by keyboard', async ({ page }) => {
   await page.goto('manual/#dispatches');
   const article = page.getByRole('article');
   await expect(article).toContainText('Choose Start Level 2');
-  await expect(article).toContainText('previews of Layers 3–7');
+  await expect(article).toContainText('choose Start Level 3');
+  await expect(article).toContainText('preview Layers 4–7');
   await expect(article.locator('a[href="iron-city/#atlas/C09"]')).toBeVisible();
-  await expect(article.getByRole('heading', { name: /preview/i })).toHaveCount(5);
+  await expect(article.getByRole('heading', { name: /preview/i })).toHaveCount(4);
   for (const realm of ['Iron City', 'Endless Wilderness', 'Great Crossing', 'Gateway Realm', 'Mirror Realm', 'Citadel']) {
     await expect(article.getByRole('heading', { name: new RegExp(realm, 'i') })).toBeVisible();
   }

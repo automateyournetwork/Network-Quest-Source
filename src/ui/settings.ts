@@ -1,5 +1,6 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import type { PresentationSettings } from '../state/types';
+import { readingSpace } from './accessibility';
 import './styles/accessibility.css';
 
 // With step="any" some engines jump the entire range on a single arrow.
@@ -56,25 +57,25 @@ export function createPresentationControls(doc: Document, actions: {
     slider.addEventListener('keydown', adjustRange, listener);
     slider.addEventListener('input', () => { describe(); actions.preview({ [key]: slider.valueAsNumber }); }, listener);
     slider.addEventListener('change', () => actions.change({ [key]: slider.valueAsNumber }), listener);
-    label.append(title, slider, value); group.append(label);
+    label.append(title, slider, value); group.append(readingSpace(doc), label);
     return { key, slider, describe };
   });
   const captionLabel = doc.createElement('label'), captions = doc.createElement('input');
-  captions.type = 'checkbox'; captionLabel.append(captions, 'Show sound captions'); group.append(captionLabel);
+  captions.type = 'checkbox'; captionLabel.append(captions, 'Show sound captions'); group.append(readingSpace(doc), captionLabel);
   captions.addEventListener('change', () => actions.change({ captions: captions.checked }), listener);
   const motionLabel = doc.createElement('label'), motion = doc.createElement('select');
   motion.setAttribute('aria-label', 'Reduced motion');
   for (const [value, name] of [['system', 'Follow system'], ['on', 'On'], ['off', 'Off']] as const) {
     const option = doc.createElement('option'); option.value = value; option.textContent = name; motion.append(option);
   }
-  motionLabel.append('Reduced motion', motion); group.append(motionLabel);
+  motionLabel.append('Reduced motion', motion); group.append(readingSpace(doc), motionLabel);
   motion.addEventListener('change', () => actions.change({ reducedMotion: motion.value as PresentationSettings['reducedMotion'] }), listener);
 
   const status = doc.createElement('p'), reload = doc.createElement('button');
   status.className = 'nq-media-preferences-status'; status.setAttribute('role', 'status');
   reload.type = 'button'; reload.textContent = 'Reload account presentation preferences';
   reload.addEventListener('click', actions.reload, listener);
-  group.append(status, reload);
+  group.append(readingSpace(doc), status, reload);
   type Control = HTMLInputElement | HTMLSelectElement | HTMLButtonElement;
   function lock(control: Control, unavailable: boolean) {
     // A native disabled input drops keyboard focus during the PATCH. Keep the

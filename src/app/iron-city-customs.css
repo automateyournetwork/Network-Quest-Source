@@ -13,7 +13,7 @@
 .iron-city-customs summary { cursor: pointer; padding-block: .5rem; }
 .iron-city-customs th, .iron-city-customs td { padding: .25rem; text-align: start; vertical-align: top; }
 
-.nq-city-visit { height: 100%; overflow: auto; }
+.nq-city-visit { position:relative; height:100%; overflow:auto; }
 .nq-city-visit .iron-city-customs { font-size: inherit; }
 .nq-city-visit > div { max-width: 52rem; margin: auto; padding-inline: 1rem; }
 
@@ -112,21 +112,16 @@
 .post-room[data-mode="text"] :is(.post-tray,.post-targets,.city-passages) { position:static; height:auto; }
 .post-room[data-mode="text"] .post-targets { max-width:53em; }
 .post-room[data-mode="text"] .city-passages { padding:.5em; gap:1em; justify-content:center; }
-.nq-city-visit:has(.post-room) > div:not(:empty) {
-  box-sizing:border-box; color:#fff0cb; font-family:Georgia,serif; padding:.18em .65em; border-top:1px solid #915937;
-  background:linear-gradient(#182e36,#0b2026);
-}
-.nq-city-visit:has(.post-room) > div > p { flex:1 0 20em; max-width:100%; text-align:center; font-size:.94em; }
-.nq-city-visit:has(.post-room) > div > div > p:empty { display:none; }
-.nq-city-visit:has(.post-room) > div > div { max-width:100%; }
-.nq-city-visit:has(.post-room) > div :is(button,summary) {
+.nq-city-visit:has(.post-room) .city-journey > div > p:empty { display:none; }
+.nq-city-visit:has(.post-room) .city-journey > div { max-width:100%; }
+.nq-city-visit:has(.post-room) .city-journey :is(button,summary) {
   display:inline-flex; max-width:100%; min-height:44px; align-items:center; color:#ffe6b3; cursor:pointer;
   background:#173d40; border:1px solid #c39154; padding:.3em .55em; font:bold .94em Georgia,serif;
 }
-.nq-city-visit:has(.post-room) > div summary::before { content:"▸"; margin-right:.45em; }
-.nq-city-visit:has(.post-room) > div details[open] { flex-basis:100%; }
-.nq-city-visit:has(.post-room) > div details[open] summary::before { content:"▾"; }
-.nq-city-visit:has(.post-room) > div :focus-visible { outline:3px solid #ffdf9a; outline-offset:-4px; }
+.nq-city-visit:has(.post-room) .city-journey summary::before { content:"▸"; margin-right:.45em; }
+.nq-city-visit:has(.post-room) .city-journey details[open] { flex-basis:100%; }
+.nq-city-visit:has(.post-room) .city-journey details[open] summary::before { content:"▾"; }
+.nq-city-visit:has(.post-room) .city-journey :focus-visible { outline:3px solid #ffdf9a; outline-offset:-4px; }
 
 .post-room .post-window { overflow-wrap:anywhere; }
 .post-window .canopy-pages section { position:relative; }

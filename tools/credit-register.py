@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
 # Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
-"""Build or verify the public, on-demand Spec001 media credits and distribution notices."""
+"""Build or verify the on-demand three-realm media credits and distribution notices."""
 import argparse
 import hashlib
 import json
 import os
 import re
+import runpy
 import subprocess
 import sys
 from collections import defaultdict
 from functools import cache
 from html import escape
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'https://github.com/automateyournetwork/Network-Quest-Source'
-MEDIA_REVISION = 'f153213a5de98b4d51c39afa4b03fb168d25da4b'
+CREDITS = json.loads((ROOT / 'assets-src/spec007/credits.json').read_bytes())
+SOURCES = CREDITS['sources']
+# Local production pins stay separate from the independently published source copies.
+MEDIA_REVISION = '1d8dc07ca4f5c74926f32c47e0e99ad9df04720e'
 # The guide and fetcher refer to the preceding immutable media snapshot.
-GUIDE_REVISION = 'fedd7a9cd569e0d1146b6cbb7a7b1a62275f8ad8'
+GUIDE_REVISION = '138511d0fa0f7887149e9d2470bdb36b2259cfb8'
 GUIDE = 'docs/source-retrieval.md'
 CANOPY = 'assets-src/spec004/canopy.json'
 DETAIL_MASTER = 'assets-src/spec004/Underworld.blend'
@@ -29,7 +33,7 @@ ART_NOTICE = 'specs/003-layer-one-monetization/checkout-art.md'
 SUPPLEMENTS = {DETAIL_MASTER, DETAIL_NOTICE, DETAIL_INDEX, ART_NOTICE, CANOPY}
 PUBLIC = Path('public/credits')
 MEDIA = Path('assets-src/manifest.json')
-CITY_REVISION = 'fedd7a9cd569e0d1146b6cbb7a7b1a62275f8ad8'
+CITY_REVISION = '0d69a63dd98c3831106d2b7f394b9ff1c25ba2af'
 CITY_MEDIA = Path('assets-src/spec002/asset-manifest.json')
 CITY_STATUS = Path('assets-src/spec002/asset-status.json')
 CITY_ASSETS = 'public/assets/spec002/'
@@ -70,7 +74,7 @@ def checked_file(path, roots):
 
 
 def project_link(path, label):
-    revision = CITY_REVISION if path.startswith('assets-src/spec002/') else GUIDE_REVISION if path == GUIDE else MEDIA_REVISION
+    revision = SOURCES['ironCity' if path == GUIDE or path.startswith('assets-src/spec002/') else 'underworld']
     url = f'{REPOSITORY}/blob/{revision}/{quote(path)}'
     return f'<a href="{escape(url)}">{escape(label)}</a>'
 
@@ -101,8 +105,7 @@ def rights_record(asset, public_links):
     return path
 
 # Iron City (Spec002) media. The allocation register keeps freeze-time rows and the T140 ledger carries
-# delivery state and the SHA-256 of each source and export. The city sources are not published at a public
-# revision, so entries name them as plain paths and never as links.
+# delivery state and the SHA-256 of each source and export. Links go to the published source edition.
 CITY_KINDS = {'room-model': 'Room architecture', 'character-model': 'Character models', 'prop-model': 'Props',
               'scene-layer': 'Room layers', 'portrait': 'Portraits', 'illustration': 'Illustrations',
               'sprite-sheet': 'Sprite sheets', 'guide-derivative': 'Guide art', 'music': 'Music',
@@ -211,7 +214,7 @@ def city_register():
     return '\n'.join(body), len(rows), exports
 
 
-def media_register(public_links):
+def media_register(public_links, wilderness_files):
     manifest = read_json(MEDIA)
     assets = manifest['assets'] + manifest['additionalRenditions']
     sections = defaultdict(list)
@@ -283,7 +286,7 @@ def media_register(public_links):
         art = checked_file(path, {'public'})
         require(any(name in line and digest(art) in line for line in notice.splitlines()), 'Changed Checkout art')
         exports.add(path)
-    require(read_json('assets-src/source-index.json')['revision'] == MEDIA_REVISION,
+    require(read_json('assets-src/source-index.json')['revision'] == SOURCES['underworld'],
             'Credit links must use the indexed media revision')
     city = read_json(checked_file(CANOPY, {'assets-src'}))
     require(city['author'] == 'John Capobianco' and city['license'] == 'CC-BY-4.0'
@@ -296,7 +299,7 @@ def media_register(public_links):
         file = checked_file(path, {'public'})
         require(file.stat().st_size == size and digest(file) == sha, f'Checkout art differs: {path}')
     exports |= set(COMMERCE)
-    require(exports | {p for p in city_exports if p.startswith(CITY_ASSETS)}
+    require(exports | {p for p in city_exports if p.startswith(CITY_ASSETS)} | wilderness_files
             == {p.as_posix() for p in Path('public/assets').rglob('*') if p.is_file()},
             'Public media inventory differs from the credited files; inspect additions and removals.')
     public_links.update(['assets-src/rooms/T063-NOTICE.md', 'assets-src/rooms/R01.blend'])
@@ -342,7 +345,7 @@ def media_register(public_links):
                    'Provenance record: specs/003-layer-one-monetization/checkout-art.md in the project checkout.</p></details>'
                    for path, (_, _, note) in COMMERCE.items()],
                  city_body, '</main></body></html>'])
-    return '\n'.join(body) + '\n', len(assets) + city_count, exports | set(city_exports)
+    return '\n'.join(body) + '\n', len(assets) + city_count, exports | set(city_exports) | wilderness_files
 
 
 def software_register():
@@ -350,11 +353,15 @@ def software_register():
     php_packages = {p['name']: p for p in read_json('server/vendor/composer/installed.json')['packages']}
     chunks = ['Network Quest — software and original-work notices\n'
               'Credit John Capobianco and contributors. Describe changes and preserve the applicable notice.\n'
-              'https://github.com/automateyournetwork/Network-Quest-Source\n'
+              f'{REPOSITORY}\n'
               'Media attribution, sources and generation methods accompany this file in media.html.\n'
               'Project-controlled works use the following licenses. Dependencies keep their terms.']
     for file in ('NOTICE', 'LICENSE', 'LICENSE-ASSETS'):
-        chunks += [file, Path(file).read_bytes().decode()]
+        text = Path(file).read_bytes().decode()
+        if file == 'NOTICE':
+            # Use the released project address without editing the historical source notice.
+            text = text.replace(REPOSITORY.removesuffix('-Source') + '\n', REPOSITORY + '\n')
+        chunks += [file, text]
     for ecosystem in ('npm', 'composer'):
         for package in inventory[ecosystem]:
             name = package['name']
@@ -393,24 +400,45 @@ def software_register():
     return '\n\n'.join(chunks) + '\n'
 
 
-def verify_public(paths, revision):
+def public_tree(revision):
     url = f'https://api.github.com/repos/automateyournetwork/Network-Quest-Source/git/trees/{revision}?recursive=1'
     with urlopen(url, timeout=45) as response:
         tree = json.load(response)
     require(tree['sha'] == revision and not tree['truncated'], 'Incomplete public source tree')
-    blobs = {item['path']: item['sha'] for item in tree['tree'] if item['type'] == 'blob'}
-    verify_links(blobs, paths, revision, 'public')
+    return {item['path']: item['sha'] for item in tree['tree']
+            if item['type'] == 'blob' and item['mode'] in ('100644', '100755')}
 
 
-def verify_committed(paths, revision):
-    tree = subprocess.check_output(['git', 'ls-tree', '-r', '-z', revision]).split(b'\0')
+def local_tree(revision, directory=ROOT):
+    tree = subprocess.check_output(['git', '--no-replace-objects', '-C', directory, 'ls-tree', '-r', '-z', revision],
+                                   env=dict(os.environ, GIT_NO_LAZY_FETCH='1', GIT_TERMINAL_PROMPT='0')).split(b'\0')
     blobs = {}
     for row in filter(None, tree):
         header, name = row.split(b'\t', 1)
         mode, typ, oid = header.split()
         if typ == b'blob' and mode in (b'100644', b'100755'):
             blobs[name.decode()] = oid.decode()
-    verify_links(blobs, paths, revision, 'committed')
+    return blobs
+
+
+def published_links(html, tree):
+    """Distributed sources include declared portability edits. Compare the exact public blobs."""
+    links = re.findall(r'href="' + re.escape(REPOSITORY) + r'/blob/([0-9a-f]{40})/([^"]+)"', html)
+    pins = dict(CREDITS['previous']['publicLinks'])
+    pins['wilderness'] = {
+        'references': 556, 'unique': 472,
+        'sha256': 'a7f46e4e64970494166fc1ce4ed4bfb3bb5d34f697eb34c5a3c954f0ab1eb00b',
+    }
+    require({rev for rev, _ in links} == {SOURCES[key] for key in pins}, 'Unexpected edition link')
+    for key, pin in pins.items():
+        revision = SOURCES[key]
+        paths = [unquote(path) for rev, path in links if rev == revision]
+        require(len(paths) == pin['references'] and len(set(paths)) == pin['unique'], 'Public link totals differ')
+        blobs = tree(revision)
+        rows = [[path, blobs[path]] for path in sorted(set(paths))]
+        require(hashlib.sha256(json.dumps(rows, separators=(',', ':')).encode()).hexdigest() == pin['sha256'],
+                'Published source files differ: ' + revision)
+        print(f'Verified {len(paths)} credit links to {len(rows)} files at {revision}.')
 
 
 def verify_links(blobs, paths, revision, scope):
@@ -424,24 +452,52 @@ def verify_links(blobs, paths, revision, scope):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='update the two checked-in distribution artifacts')
-    parser.add_argument('--public', action='store_true', help='compare linked local bytes with the anonymous immutable GitHub tree')
-    parser.add_argument('--committed', action='store_true', help='verify every linked source against local commits offline')
+    parser.add_argument('--public', action='store_true', help='check all three published media trees on GitHub')
+    parser.add_argument('--earlier-source', type=Path, help='check a local copy of the published source edition offline')
+    parser.add_argument('--committed', action='store_true', help='verify the three production inputs against local commits offline')
     args = parser.parse_args()
     os.chdir(ROOT)
     subprocess.run([sys.executable, 'tools/license-inventory.py'], check=True)
+    wilderness = runpy.run_path(str(ROOT / 'tools/wilderness_credits.py'))
+    checks, new_files, inputs = wilderness['audit'](CREDITS)
+    require(checks == CREDITS['checks'], 'Review differences against the three field guides')
+    original = CREDITS['previous']
+    require((original['originalUnderworld'], original['originalRetrievalGuide'], original['originalIronCity'])
+            == (MEDIA_REVISION, GUIDE_REVISION, CITY_REVISION), 'Original media revision differs')
     public_links = set()
-    media, count, exports = media_register(public_links)
-    for enabled, verify in [(args.committed, verify_committed), (args.public, verify_public)]:
-        if enabled:
-            verify(public_links - {GUIDE}, MEDIA_REVISION)
-            verify({GUIDE}, GUIDE_REVISION)
-            index = read_json('assets-src/iron-city-source-index.json')
-            require(index['revision'] == CITY_REVISION, 'Iron City source revision differs')
-            rows = read_json(CITY_MEDIA)
-            sources = {r['source'] for r in rows['assets'] + rows['additionalRenditions']}
-            require(sources <= {r['path'] for r in index['files']}, 'City source absent from index')
-            verify(sources, CITY_REVISION)
-    rendered = {'media.html': media.encode(), 'notices.txt': software_register().encode()}
+    media, count, exports = media_register(public_links, set(new_files))
+    notices = software_register().encode()
+    require(hashlib.sha256(media.encode()).hexdigest() == original['mediaRegisterSHA256'],
+            'Earlier credits differ from the independently published edition')
+    require(hashlib.sha256(notices).hexdigest() == original['softwareNoticesSHA256'],
+            'Software notices differ from the independently published edition')
+    if args.committed:
+        index = read_json('assets-src/iron-city-source-index.json')
+        require(index['revision'] == SOURCES['ironCity'], 'Iron City source revision differs')
+        rows = read_json(CITY_MEDIA)
+        sources = {r['source'] for r in rows['assets'] + rows['additionalRenditions']}
+        require(sources <= {r['path'] for r in index['files']}, 'City source absent from index')
+        for paths, revision in ((public_links - {GUIDE}, SOURCES['underworld']), ({GUIDE}, SOURCES['ironCity']),
+                                (sources, SOURCES['ironCity']), (inputs | set(wilderness['ADDENDA']), 'HEAD')):
+            verify_links(local_tree(revision), paths, revision, 'distribution')
+    # Keep a byte check of the two-realm register above. Its checkout description
+    # predates the new cover used for the standalone third level.
+    previous_offer = 'It is the only product image the project has: there is no separate Level 2 product image.'
+    require(media.count(previous_offer) == 1, 'Check the earlier checkout credit')
+    media = media.replace(previous_offer, 'Levels 1 and 2 share this picture. The Level 3 checkout uses a JPEG copy of '
+                          'The Kit and the Castle, the Arcade cover by John Capobianco and Network Quest contributors '
+                          'with OpenAI image generation. The Field guides section links to its artwork and credits.')
+    insert = '<nav aria-label="Media families">'
+    links = '<a href="#field-guides">Field guides</a> · <a href="#wilderness">Wilderness media</a> · '
+    media = media.replace('</head>', wilderness['STYLE'] + '</head>')
+    media = media.replace(insert, insert + links).replace('</main>', wilderness['section'](CREDITS, new_files) + '\n</main>')
+    if args.committed:
+        published_links(media, local_tree)
+    if args.earlier_source:
+        published_links(media, lambda revision: local_tree(revision, args.earlier_source))
+    if args.public:
+        published_links(media, public_tree)
+    rendered = {'media.html': media.encode(), 'notices.txt': notices}
     sensitive = re.compile(rb'/Users/|/root/loop|\.local/operator|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|'
                            rb'gh[pousr]_[A-Za-z0-9]{22,}|GOCSPX-[A-Za-z0-9_-]{15,}|ya29\.[A-Za-z0-9_-]{20,}')
     for name, data in rendered.items():
@@ -456,7 +512,8 @@ def main():
     require({p.name for p in PUBLIC.iterdir()} == set(rendered), 'Unexpected public credits file')
     for name, data in rendered.items():
         require((PUBLIC / name).read_bytes() == data, f'Stale or edited public/credits/{name}')
-    print(f'Verified {count} rights-backed renditions, {len(exports)} public media files and both credits registers.')
+    print(f'Verified {count} earlier renditions, {len(new_files)} Wilderness media files, '
+          f'{checks["guideFiles"]["files"]} guide files and both credit registers.')
 
 
 if __name__ == '__main__':

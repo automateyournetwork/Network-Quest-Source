@@ -10,6 +10,12 @@ const records: Entry[] = JSON.parse(bytes.toString('utf8')).files;
 const versions = new Map(records.map(entry => [entry.path, entry]));
 if (versions.size !== 416 || records.length !== 416) throw Error('Incomplete distribution register');
 
+const copies = readFileSync(new URL('../docs/wilderness-copies.json', import.meta.url));
+if (createHash('sha256').update(copies).digest('hex') !== '5d284ea15751b39a998ef0ffedaabca8bb3255ee936051bc528ece6fad357e69') throw Error('Wilderness register changed');
+const additions: Entry[] = JSON.parse(copies.toString('utf8')).files;
+for (const entry of additions) versions.set(entry.path, entry);
+if (additions.length !== 375 || versions.size !== records.length + additions.length) throw Error('Incomplete or repeated Wilderness record');
+
 // The production records and the owner's dated disposition still name the earlier source.
 // A record can be used only when the observed bytes match its registered distribution version.
 export function hashForEvidence(path: string, observed: string | undefined): string | undefined {

@@ -7,11 +7,16 @@ declare(strict_types=1);
 namespace NetworkQuest\Operations;
 
 use NetworkQuest\Database;
+use NetworkQuest\RecoveryAccountAccess;
 use PDO;
+
+require_once dirname(__DIR__).'/AccountAccess.php';
+require_once dirname(__DIR__).'/RecoveryAccountAccess.php';
 
 final readonly class Jobs
 {
-    public function __construct(private Settings $settings) {}
+    // Command never selects the optional local Wilderness schema.
+    public function __construct(private Settings $settings, private ?WildernessRecovery $wilderness = null) {}
 
     /** One operational writer covers verification, directory promotion, rotation and orphan cleanup. */
     public function run(callable $job, string $operation): array
@@ -78,7 +83,7 @@ final readonly class Jobs
         // is covered on either side by the separately authoritative live ledger.
         $captured = $kind === 'ledger' ? $ledger->exclusive($capture) : $capture();
         $snapshot = Database::open($stage, $this->settings->docs);
-        Snapshot::validate($snapshot, $kind, $this->settings);
+        Snapshot::validate($snapshot, $kind, $this->settings, $this->wilderness);
         unset($snapshot);
         $dir = $this->settings->archiveDir($kind);
         $name = 'nq-' . $kind . '-' . $captured . '-' . bin2hex(random_bytes(12)) . '.nqb';
@@ -208,7 +213,7 @@ final readonly class Jobs
         $db = $this->settings->game();
         $ledger = $this->settings->ledger();
         $ledger->exclusive(function () use ($db, $ledger): void {
-            Snapshot::checkSchema($db, 'game');
+            Snapshot::checkSchema($db, 'game', $this->wilderness);
             $now = time();
             $db->immediate(function (PDO $pdo) use ($now): void {
                 foreach (['write_receipts', 'operational_counters', 'auth_transactions'] as $table) {
@@ -249,17 +254,13 @@ final readonly class Jobs
             Snapshot::validate($candidate, $kind, $this->settings);
             $this->promote($stage, $destination);
         } else {
-            $version = Snapshot::checkStructure($candidate, 'game');
+            $version = Snapshot::checkStructure($candidate, 'game', $this->wilderness);
             $ledger = $this->settings->ledger();
             $ledger->exclusive(function () use ($ledger, $candidate, $mode, $stage, $destination, $version): void {
                 $now = time();
                 $markers = $ledger->markers();
-                $candidate->immediate(function (PDO $pdo) use ($now, $markers, $version): void {
-                    $delete = $pdo->prepare('DELETE FROM accounts WHERE id=?');
-                    foreach ($markers as $marker) {
-                        PrivatePaths::check($marker['intentAt'] <= $now);
-                        $delete->execute([$marker['accountId']]);
-                    }
+                $candidate->immediate(function (PDO $pdo) use ($now, $ledger, $version): void {
+                    RecoveryAccountAccess::applyMarkers($pdo, $ledger, $now);
                     if ($version >= 3) {
                         // Recovery publishes only complete logical revisions. An interrupted upload can restart.
                         $pdo->exec('DELETE FROM campaign_save_parts AS p WHERE NOT EXISTS
@@ -270,10 +271,10 @@ final readonly class Jobs
                     $pdo->exec('DELETE FROM sessions');
                     $pdo->prepare('DELETE FROM write_receipts WHERE expires_at<=?')->execute([$now]);
                 });
-                Snapshot::validate($candidate, 'game', $this->settings);
+                Snapshot::validate($candidate, 'game', $this->settings, $this->wilderness);
                 if ($mode === 'rollback') {
                     PrivatePaths::check($ledger->drained());
-                    Snapshot::matchesCurrent($this->settings->game(), $candidate, $markers, $now);
+                    Snapshot::matchesCurrent($this->settings->game(), $candidate, $markers, $now, $this->wilderness);
                 }
                 $this->promote($stage, $destination);
             });

@@ -49,7 +49,22 @@ final class ConfigurationTest extends TestCase
         self::assertSame('/arcade/play/network-quest/api/v1', $config->apiPath);
         self::assertSame($this->data['googleCallback'], $config->googleCallback);
         self::assertSame(str_repeat('s', 32), $config->rateKey);
+        self::assertSame('off',$config->wildernessRollout);
+        self::assertNull($config->stripeEpisodeThreePriceId);
         self::assertFileDoesNotExist($this->data['databasePath'], 'Reading configuration cannot open or migrate storage.');
+    }
+
+    public function testWildernessRolloutIsExplicitAndSeparateFromLocalSlots(): void
+    {
+        foreach (['off','read','write'] as $phase) {
+            $this->data['wildernessRollout'] = $phase;
+            $config = Configuration::load($this->file(),$this->roots);
+            self::assertSame($phase,$config->wildernessRollout);
+            self::assertFalse($config->wildernessSlot);
+        }
+        $this->data['wildernessSlot'] = true;
+        $this->expectException(InvalidArgumentException::class);
+        Configuration::load($this->file(),$this->roots);
     }
 
     #[DataProvider('mixedStripeConfiguration')]
@@ -71,6 +86,8 @@ final class ConfigurationTest extends TestCase
         yield 'cross-mode logo' => [['stripeSandboxLogoFileId'=>'file_TestLogo']];
         yield 'unknown mode' => [['stripeMode'=>'sandbox']];
         yield 'empty mode' => [['stripeMode'=>null]];
+        yield 'invalid Level 3 Price' => [['stripeEpisodeThreePriceId'=>'prod_Example']];
+        yield 'null Level 3 Price' => [['stripeEpisodeThreePriceId'=>null]];
     }
 
     public function testOptionalSandboxCheckoutBranding(): void
@@ -106,6 +123,8 @@ final class ConfigurationTest extends TestCase
         yield ['testAuth', false]; yield ['NQ_TEST_AUTH', '']; yield ['httpHandler', 'fake']; yield ['databasePath', '/tmp/../private/game.sqlite'];
         yield ['rollbackRoots', []]; yield ['backupSeconds', 0]; yield ['restorationSeconds', '604800'];
         yield ['retentionEvidence', '']; yield ['ledgerFile', '/tmp/../ledger.sqlite'];
+        yield ['wildernessRollout',true]; yield ['wildernessRollout','on']; yield ['wildernessRollout',null];
+        yield ['stripeEpisodeThreePriceId','price_NoProvider'];
         yield ['rateKey', str_repeat('a', 43)]; yield ['googleClientSecret', "synthetic\nsecret"]; yield ['githubClientId', []];
     }
 

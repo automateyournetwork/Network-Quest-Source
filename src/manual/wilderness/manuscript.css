@@ -1,0 +1,73 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* Load after reader.css and chapters.css. Keep the other volumes intact. */
+.chapter-sheet:has(> .wilderness-notes) > h2 {
+  text-wrap: balance;
+}
+.wilderness-notes .notes-plate img {
+  aspect-ratio: 1;
+}
+/* A chapter opener is a wide painting above the text, not a small side plate. */
+.wilderness-notes .notes-opener {
+  float: none;
+  width: min(100%, 47rem);
+  margin: 0 0 1.5rem;
+  padding: .45rem;
+}
+.wilderness-notes .notes-opener img {
+  aspect-ratio: 3 / 2;
+  background: #e8dcc0;
+}
+.wilderness-notes .notes-opener figcaption {
+  margin: .5em .2em .1em;
+  font-size: .85em;
+  letter-spacing: .02em;
+}
+
+@container desk (width < 22rem) {
+  .chapter-sheet:has(> .wilderness-notes) > h2 {
+    font-size: 1.3rem;
+    line-height: 1.12;
+  }
+  .chapter-sheet:has(> .wilderness-notes) .paper-head {
+    letter-spacing: .06em;
+    margin-bottom: .85rem;
+  }
+}
+
+@media print {
+  .chapter-sheet:has(> .wilderness-notes) {
+    padding: .4rem;
+    min-height: auto;
+    background: none;
+  }
+  .chapter-sheet:has(> .wilderness-notes) > h2 {
+    font-size: 22pt;
+    margin-bottom: .65rem;
+  }
+  .chapter-sheet:has(> .wilderness-notes) .paper-head {
+    margin-bottom: .8rem;
+  }
+  .wilderness-notes {
+    font-size: 11pt;
+    line-height: 1.36;
+  }
+  /* A printed copy keeps the cover painting and the portraits. The wide openers
+     would add about 2.4 MB each to a saved PDF and a page of dark ink. */
+  .wilderness-notes .notes-opener {
+    display: none;
+  }
+  .wilderness-notes .notes-plate {
+    width: 31%;
+    float: right;
+    margin: 0 0 .7rem 1rem;
+    background: none;
+  }
+  .wilderness-notes > p, .wilderness-notes > p:first-child,
+  .wilderness-notes dd, .wilderness-notes dl, .wilderness-notes dl > div {
+    max-width: none;
+    margin: 0 0 .52em;
+  }
+  .wilderness-notes dd {
+    margin: .08em 0 0;
+  }
+}

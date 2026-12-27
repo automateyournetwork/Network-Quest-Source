@@ -46,7 +46,7 @@ test('a failed room model keeps every action and observation, credits nothing an
   const retry = button(page, 'Model unavailable · Retry');
   await expect(retry).toBeVisible();
   // The same verbs, targets and exits remain without the scenery.
-  for (const name of ['Walk', 'Look', 'Talk', 'Use', 'Field notebook', 'Compendium', 'Neighbor delivery', 'Stamp Sort', 'Use · Envelope bench', 'Use · Clock & register']) {
+  for (const name of ['Walk', 'Look', 'Talk', 'Use', 'Notebook', 'Compendium', 'Neighbor delivery', 'Stamp Sort', 'Use · Envelope bench', 'Use · Clock & register']) {
     await expect(button(page, name)).toBeVisible();
   }
   await expect(button(page, 'Walk to Frame Foundry')).toBeEnabled();
@@ -253,25 +253,30 @@ for (const [room, completed, mutate] of rooms) {
       await expect(page.locator('.canopy-target')).toContainText('Look · Cedar C2');
       await expect(page.locator('.canopy-carrier')).toContainText('Carrier up');
     } else await expect(visit.getByRole('navigation', { name: 'City exits' }).getByRole('button').first()).toBeAttached();
-    for (const verb of ['Walk', 'Look', 'Talk', 'Use', 'Field notebook', 'Compendium']) await expect(button(page, verb)).toBeVisible();
+    for (const verb of ['Walk', 'Look', 'Talk', 'Use', 'Notebook', 'Compendium']) await expect(button(page, verb)).toBeVisible();
     // Every instrument, person and practice control opens real text, then Escape closes it.
     const opened: string[] = [];
     for (const target of await visit.locator('button[aria-keyshortcuts], button.city-instrument, button[aria-description]').all()) {
       if (!(await target.isVisible()) || !(await target.isEnabled())) continue;
       const label = (await target.innerText()).trim().replace(/\s+/g, ' ');
       if (!label || /^(Walk|Look|Talk|Use|Notebook|Compendium|Exits)$/.test(label)) continue;
+      // Q adds the frame's Read button to the controls above. It opens a
+      // role-based window, while the city's instruments use native dialogs.
+      const reader = await target.getAttribute('aria-label') === 'Read full caption';
       await target.press('Enter');
-      const panel = page.locator('dialog[open]');
+      const panel = page.locator('dialog[open], .nq-frame-window[role="dialog"]:visible');
+      if (reader) await expect(page.getByRole('dialog', { name: 'Full caption' })).toBeVisible();
       if (await panel.count()) {
         expect((await panel.first().innerText()).trim().length, label).toBeGreaterThan(20);
         await page.keyboard.press('Escape');
         await expect(panel).toHaveCount(0);
-        opened.push(label);
+        if (reader) await expect(target).toBeFocused();
+        else opened.push(label);
       }
     }
     expect(opened.length, 'at least one instrument or practice opened as text').toBeGreaterThan(0);
     // The Notebook records the room in words, and the chip still states the mandatory count.
-    await button(page, 'Field notebook').press('Enter');
+    await button(page, 'Notebook').press('Enter');
     await expect(page.getByRole('dialog', { name: 'Field notebook', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
     expect(city.writes).toEqual([]);
@@ -285,7 +290,7 @@ test('city restore stays loaded until a frame observation changes the run', asyn
   await exchange(city, { room: 3, completed: 1, noWebGL: true });
   const loaded = page.getByText('Save loaded', { exact: true });
   await expect(loaded).toBeVisible();
-  await button(page, 'Field notebook').press('Enter');
+  await button(page, 'Notebook').press('Enter');
   await page.keyboard.press('Escape');
   await expect(loaded).toBeVisible();
   await ring(page);

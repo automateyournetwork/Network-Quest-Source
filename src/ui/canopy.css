@@ -24,37 +24,6 @@
   position:absolute; top:0; left:0; clip-path:inset(50%);
   overflow:hidden; width:1px; height:1px; padding:0; margin:0;
 }
-.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-chrome {
-  background:repeating-linear-gradient(120deg,#26474a30 0 1px,transparent 1px 4px), linear-gradient(#204245,#0d282b);
-  border-bottom:3px ridge #c59657; display:flex; flex-wrap:wrap; overflow-wrap:anywhere;
-}
-/* The city uses its own network crest. The lift badge occupies 90% of a
-   grid cell in the Underworld but would take an entire row in this flex bar. */
-.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-lift-badge { display:none; }
-.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) :is(.nq-game-brand, .nq-save-indicator) {
-  align-self:center;
-}
-.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-location {
-  font:bold 1.25em/1.2 Georgia,serif; color:#fff0cb; text-shadow:0 2px 3px #08171c;
-  flex:1 1 max-content; max-width:100%;
-}
-.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-brand::before {
-  content:""; display:inline-block; width:2.2em; height:2.2em; margin-right:.65em; vertical-align:middle; border-radius:50%;
-  background:radial-gradient(circle at 50% 23%,#fff0cb 8%,#efb66e 9% 13%,transparent 14%),
-    radial-gradient(circle at 25% 65%,#fff0cb 8%,#efb66e 9% 13%,transparent 14%),
-    radial-gradient(circle at 75% 65%,#fff0cb 8%,#efb66e 9% 13%,transparent 14%),
-    linear-gradient(60deg,transparent 45%,#f0b469 46% 52%,transparent 53%) top 56% right 33% / 27% 40% no-repeat,
-    linear-gradient(-60deg,transparent 45%,#f0b469 46% 52%,transparent 53%) top 56% left 33% / 27% 40% no-repeat,
-    linear-gradient(#efb66e,#efb66e) center top 65% / 50% 8% no-repeat,#0d282b;
-  border:2px double #efb66e; box-shadow:0 0 0 2px #634120,0 0 0 3px #bd8750;
-}
-.nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-chrome button {
-  font:bold .94em Georgia,serif; color:#fff1d0; min-width:45px; max-width:100%; flex-basis:max-content;
-}
-@media (max-width:480px) {
-  .nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-game-location { font-size:1.04em; }
-  .nq-game:has(.nq-city-visit:not([hidden]) .iron-room) .nq-save-indicator { flex:1 1 max-content; }
-}
 .iron-room button, .iron-room select, .iron-room .canopy-folio button {
   min-height:45px; min-width:45px; max-width:100%; cursor:pointer;
   color:var(--ivory); background:linear-gradient(#265154,#122c32); font:inherit;

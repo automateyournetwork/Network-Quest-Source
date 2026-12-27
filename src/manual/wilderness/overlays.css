@@ -1,0 +1,20 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.trail-overlays { margin: 1em 0; border-block: 2px solid #8a6436; padding: .5em; }
+.trail-overlays summary { cursor: pointer; padding: .7em 0; min-height: 44px; color: #183c37; font-weight: bold; }
+:is(.trail-overlays, .trail-paper-overlays) svg { width: 100%; display: block; background: #f5e7c3; font: bold 16px Georgia, serif; }
+:is(.trail-overlays, .trail-paper-overlays) table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .94em; }
+:is(.trail-overlays, .trail-paper-overlays) :is(th,td,caption) { text-align: start; padding: .35em; overflow-wrap: anywhere; border-bottom: 1px solid #8a6436; }
+:is(.trail-overlays, .trail-paper-overlays) caption { font-weight: bold; }
+@container (min-width: 760px) {
+  .trail-overlays > div > div { display: grid; grid-template-columns: 42% 1fr; gap: 1em; align-items: center; }
+}
+
+.trail-paper-overlays { display: none; }
+@media print {
+  .trail-overlays { display: none; }
+  .trail-paper-overlays { display: block; break-before: page; }
+  .trail-paper-overlays > div { break-inside: avoid; margin-block: 1.4em; }
+  .trail-paper-overlays > div > div { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 1em; align-items: center; }
+  .trail-paper-overlays > div > div svg { print-color-adjust: exact; }
+  .trail-paper-overlays table { table-layout: auto; font-variant-numeric: tabular-nums; }
+}

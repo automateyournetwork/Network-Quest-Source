@@ -1,0 +1,181 @@
+<!-- Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.
+     W22 G4. Reuses the Dominion sky, lights, towers, jellyfish and travellers from W19 via W20. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="crystal-night" x2="0" y2="1"><stop stop-color="#080e38"/><stop offset=".5" stop-color="#50429e"/><stop offset="1" stop-color="#172350"/></linearGradient>
+  <linearGradient id="crystal-opal" x2=".4" y2="1"><stop stop-color="#fdfcff"/><stop offset=".45" stop-color="#b3f6db"/><stop offset=".6" stop-color="#39bdc7"/><stop offset="1" stop-color="#50429e"/></linearGradient>
+  <linearGradient id="crystal-ice" x2="1" y2=".32"><stop stop-color="#474285"/><stop offset=".3" stop-color="#9979d4"/><stop offset=".4" stop-color="#f8d8ff"/><stop offset=".58" stop-color="#61dbdb"/><stop offset="1" stop-color="#172350"/></linearGradient>
+  <linearGradient id="crystal-air" x2="0" y2="1"><stop stop-color="#39bdc7" stop-opacity="0"/><stop offset=".77" stop-color="#2cebd0" stop-opacity=".65"/><stop offset="1" stop-color="#b3f6db"/></linearGradient>
+  <radialGradient id="crystal-glow"><stop stop-color="#fffbca"/><stop offset=".31" stop-color="#aafcee"/><stop offset="1" stop-color="#39bdc7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="crystal-lamp"><stop stop-color="#fff1aa"/><stop offset="1" stop-color="#ff7734" stop-opacity="0"/></radialGradient>
+  <pattern id="crystal-stars" width="213" height="140" patternUnits="userSpaceOnUse" fill="#e1fff5">
+   <path d="M66 32l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"/><circle cx="155" cy="109" r="2"/><circle cx="18" cy="54" r="1.8"/><circle cx="114" cy="23" r="1.4"/><circle cx="91" cy="90" r="1"/>
+  </pattern>
+  <g id="crystal-home" stroke="#70ceea" stroke-width="2">
+   <path d="M-26 0V-74L0-136 26-74V0L0 84Z" fill="url(#crystal-ice)"/>
+   <path d="M0-136V84L26 0V-74Z" fill="#1f3060" opacity=".7"/>
+   <path d="M-39-56L0-70 39-56 29-42H-29ZM-35-9H35L26 4H-26Z" fill="#222456"/>
+   <path d="M-14-37V-18M0-37V-18M14-37V-18" stroke="#fffabe" stroke-width="6"/>
+  </g>
+  <g id="crystal-medusa" stroke="#dfbbff" stroke-width="2">
+   <g fill="none"><path d="M-37 9Q-48 40-22 64T-32 112M-18 9C18 51-50 64 7 134M8 9C-5 41 41 61 15 94M26 4Q18 33 49 47T39 118"/></g>
+   <path d="M-55 7C-43-69 43-69 55 7Q38 20 26 5Q0 27-26 5Q-38 20-55 7Z" fill="url(#crystal-ice)" fill-opacity=".74"/>
+   <path d="M-26 5Q-22-39 0-45Q22-39 26 5" fill="#fcbbe9" opacity=".42"/>
+   <circle cy="-13" r="32" fill="url(#crystal-glow)" stroke="none"/><path d="M-35-9Q-31-22-20-26" stroke="#fff" stroke-width="5" fill="none"/>
+  </g>
+  <g id="crystal-islet">
+   <use href="#crystal-home" transform="translate(-38 -35) scale(.55)"/>
+   <use href="#crystal-home" transform="translate(31 -38) scale(.73)"/>
+   <use href="#crystal-home" transform="translate(-7 -36)"/>
+   <path d="M-60-30L3-11 61-30 30 20 7 57-38 14Z" fill="url(#crystal-ice)" stroke="#b3f6db" stroke-width="2"/>
+   <path d="M-35-15L-7 6 31-11 7 57Z" fill="#312168"/>
+  </g>
+  <g id="pearl"><circle r="13" fill="url(#crystal-opal)" stroke="#233262" stroke-width="3"/><circle cx="-3" cy="-3" r="4" fill="#fff"/></g>
+  <radialGradient id="globe-glass" fx=".35" fy=".2"><stop stop-color="#a6fff6"/><stop offset=".33" stop-color="#409db6"/><stop offset=".85" stop-color="#252a78"/><stop offset=".97" stop-color="#37bab8"/><stop offset="1" stop-color="#b3f6db"/></radialGradient>
+  <linearGradient id="globe-brass" x2="0" y2="1"><stop stop-color="#fffacb"/><stop offset=".3" stop-color="#ffc56d"/><stop offset=".8" stop-color="#b46031"/><stop offset="1" stop-color="#ecab55"/></linearGradient>
+  <g id="crystal-star"><circle r="20" fill="url(#crystal-lamp)"/><circle r="7" fill="#ffe287" stroke="#a24425" stroke-width="2"/><circle cx="-2" cy="-2" r="3" fill="white"/></g>
+  <g id="crystal-switch"><rect x="-6" y="-7" width="12" height="14" rx="2" fill="#193364" stroke="#b8ebf1"/><path d="M-4 2L3-4" stroke="#ffe787" stroke-width="4"/></g>
+  <g id="crystal-cleat">
+   <path d="M-10 0L-15-35H-28L-33-46H32L29-35H16L10 0Z" fill="url(#crystal-ice)" stroke="#132a51" stroke-width="4"/>
+   <path d="M-21-24Q-6-32 21-18M-21-12Q3-21 20-26" fill="none" stroke="#fde38e" stroke-width="6"/>
+  </g>
+ </defs>
+ <path d="M0 0H1200V520H0Z" fill="url(#crystal-night)"/>
+ <path d="M0 0H1200V90C868-76 924 203 652 113S280-10 0 144Z" fill="url(#crystal-air)"/>
+ <path d="M0 0H1200V19Q1150 108 955 71T614 132T0 51Z" fill="url(#crystal-air)" opacity=".42"/>
+ <path d="M0 0H1200V520H0Z" fill="url(#crystal-stars)"/>
+ <ellipse cx="600" cy="260" rx="372" ry="294" fill="url(#crystal-glow)" opacity=".55"/>
+ <g opacity=".88">
+  <use href="#crystal-islet" transform="translate(42 155) scale(.82)"/><use href="#crystal-islet" transform="translate(267 171) scale(.72)"/>
+  <use href="#crystal-islet" transform="translate(455 253) scale(.61)"/><use href="#crystal-islet" transform="translate(782 190) scale(.76)"/>
+  <use href="#crystal-islet" transform="translate(969 245) scale(1.23)"/><use href="#crystal-islet" transform="translate(1170 142) scale(.73)"/>
+  <use href="#crystal-medusa" transform="translate(185 62) rotate(24) scale(.63)"/>
+  <use href="#crystal-medusa" transform="translate(696 82) rotate(-22) scale(.5)"/>
+  <use href="#crystal-medusa" transform="translate(1015 38) rotate(-14) scale(.43)"/>
+ </g>
+ <!-- End balconies and a gap over the shaft -->
+ <g stroke="#95efe7" stroke-width="3">
+  <path d="M0 248L325 209 562 269 449 326 318 312 195 498 0 494ZM1200 239L896 222 640 266 734 326 950 346 1021 502 1200 519Z" fill="#393580"/>
+  <path d="M0 248L325 209 562 269 528 280 311 237 0 278ZM1200 239L896 222 640 266 679 281 920 250 1200 276Z" fill="url(#crystal-ice)"/>
+  <path d="M0 387L300 397 503 365 715 368 916 397 1200 376V520H0Z" fill="#1f2451"/>
+  <path d="M0 419L308 441 547 405H713L936 439 1200 410M0 457L293 481 559 448H674L921 482 1200 444" fill="none" opacity=".46"/>
+ </g>
+ <!-- Relief globe with the old seven links and armillary rings -->
+ <g transform="translate(598 233)">
+  <path d="M-17 109L-28 172H-82L-100 192H100L82 172H28L17 109Z" fill="url(#globe-brass)" stroke="#522c43" stroke-width="5"/>
+  <ellipse cy="157" rx="53" ry="10" fill="#234470" stroke="#ffe294" stroke-width="4"/>
+  <circle r="132" fill="none" stroke="url(#globe-brass)" stroke-width="10"/>
+  <circle r="121" fill="url(#globe-glass)" stroke="#ecfffa" stroke-width="3"/>
+  <g fill="none" stroke="#adf7ea" stroke-width="2" opacity=".5" transform="rotate(-21)">
+   <ellipse rx="62" ry="120"/><ellipse rx="120" ry="29"/><path d="M0-120V120M-102-62Q0 11 102-62M-105 64Q0 115 105 64"/>
+  </g>
+  <path d="M-79-26L-16-75 75-16 40 54-30 17Z M-30 17L75-16M-30 17L-16-75" fill="none" stroke="#ffedb8" stroke-width="5"/>
+  <use href="#crystal-star" x="-79" y="-26"/><use href="#crystal-star" x="-16" y="-75"/>
+  <use href="#crystal-star" x="-30" y="17"/><use href="#crystal-star" x="75" y="-16"/><use href="#crystal-star" x="40" y="54"/>
+  <path d="M-108-13C-246 83 132 24 174-43Q183-65 107-49" fill="none" stroke="url(#globe-brass)" stroke-width="9"/>
+  <path d="M-108-13C-246 83 132 24 174-43" fill="none" stroke="#fff1bd" stroke-width="2"/>
+  <path d="M-96-56Q-65-110-8-111" fill="none" stroke="white" stroke-width="6" opacity=".68"/>
+ </g>
+ <g class="joined" stroke="#e9fffa" stroke-width="3"><path d="M405 288L597 328 783 278 798 306 598 368 398 315Z" fill="url(#crystal-ice)"/>
+  <path d="M437 296L438 324M485 309L482 338M543 317L543 353M598 328V368M649 313V352M710 299V333M749 287L752 319"/>
+ </g>
+ <g class="delivered" transform="translate(601 224) rotate(-9)" stroke="#663643" stroke-width="3">
+  <rect x="-43" y="-26" width="86" height="52" rx="4" fill="#ffeabd"/>
+  <path d="M-42-24L0 9 43-24M-43 25L-13 0M43 25L13 0" fill="none"/>
+  <circle cy="7" r="9" fill="#fd6154"/>
+ </g>
+ <!-- Osprey with outstretched wings, dark eye stripe and forked chalk -->
+ <g transform="translate(372 167) rotate(-9)" stroke="#131330" stroke-width="4" stroke-linejoin="round">
+  <path d="M-32-2Q-95-82-160-71L-186-55-157-59-181-32-138-45-172-17-112-32-144-5-98-12-119 4-78 1-95 13-37 38Z" fill="#292139"/>
+  <path d="M9 9Q69-80 143-77L176-65 150-62 173-44 133-47 163-25 123-31 143-6 97-18 123 5 83-5 98 15 45 13 33 31Z" fill="#292139"/>
+  <path d="M-18 12Q-114-64-150-51Q-104-71-46-29L12-2Q65-62 113-62L91-45 117-39 68-27 83-16 21 13Z" fill="#ffefd7" stroke="none"/>
+  <path d="M-27 22L-86 69-53 69-56 81-28 65-17 73 4 35Z" fill="#423045"/>
+  <path d="M-34-14Q-57 5-31 33L-8 57 28 36 37 6 7-21Z" fill="#fff1dd"/>
+  <path d="M-35-12L-7 22 28-5-6 4Z" fill="#623f45" stroke="none"/>
+  <path d="M-26-16Q-21-57 34-41L52-17 32 7-9 3-41-21Z" fill="#fff6e5"/>
+  <path d="M-33-23L-4-19 26-32 43-25 0-5Z" fill="#1b1636" stroke="none"/>
+  <circle cx="24" cy="-23" r="9" fill="#ffc34b" stroke-width="2"/><circle cx="27" cy="-23" r="4" fill="#211a36" stroke="none"/>
+  <path d="M38-22Q69-20 56 8L46-4 30-8Z" fill="#e49a3b"/>
+  <path d="M-18 44L-20 62M10 42L16 61M-25 61L-16 65M8 62H23" stroke="#efaa50" stroke-width="8"/>
+  <path d="M-14 67L49 54 64 39M49 54L68 63" stroke="white" stroke-width="7" fill="none"/>
+ </g>
+ <!-- Upper exhibits -->
+ <g transform="translate(110 139)" stroke="#c3feff" stroke-width="3">
+  <path d="M-56-52H-39V0H-56ZM-31-73H-14V0H-31ZM-8-107H9V0H-8ZM16-68H33V0H16ZM40-43H57V0H40Z" fill="url(#crystal-ice)"/>
+  <path d="M-72 0Q0-18 72 0L51 19H-51Z" fill="url(#globe-brass)"/>
+ </g>
+ <g transform="translate(862 91) rotate(-20)" stroke="#fff7c2" stroke-width="4">
+  <ellipse rx="47" ry="76" transform="rotate(58)" fill="none"/>
+  <path d="M-56-15H-7V-25L51-34V34L-7 25V15H-56Z" fill="url(#globe-brass)"/>
+  <ellipse cx="51" rx="18" ry="34" fill="url(#globe-glass)"/>
+  <ellipse rx="77" ry="34" transform="rotate(27)" fill="none" stroke="#9bf5ea"/>
+ </g>
+ <g transform="translate(1080 92)" stroke="#ffdda6" stroke-width="6">
+  <path d="M-54-44L0-72 55-44V49L0 74-54 49Z" fill="#693749"/>
+  <path d="M0-54L27-19 15 39 0 53-21 23-26-8Z" fill="url(#crystal-opal)" stroke="#8fedff"/>
+  <path d="M-28 4H28M-23 16H22" stroke="#594a92" stroke-width="4"/>
+ </g>
+ <!-- Lower instruments -->
+ <g transform="translate(118 386)">
+  <ellipse rx="98" ry="22" fill="#262450" stroke="#66ddd2" stroke-width="4"/>
+  <use href="#crystal-cleat" x="-41"/><use href="#crystal-cleat" x="41"/>
+  <path d="M-60-16Q-86-64-57-94T-104-111M59-22Q78-62 48-94T97-111" stroke="#ffdc8a" fill="none" stroke-width="6"/>
+ </g>
+ <g transform="translate(348 362)" stroke="#9cefe7" stroke-width="3">
+  <path d="M-67 41V-41L-40-64H92V23L68 41Z" fill="url(#crystal-ice)"/><rect x="-67" y="-41" width="135" height="82" fill="#253466"/>
+  <use href="#crystal-switch" x="-56" y="-27"/>
+  <use href="#crystal-switch" x="-40" y="-27"/>
+  <use href="#crystal-switch" x="-24" y="-27"/>
+  <use href="#crystal-switch" x="-8" y="-27"/>
+  <use href="#crystal-switch" x="8" y="-27"/>
+  <use href="#crystal-switch" x="24" y="-27"/>
+  <use href="#crystal-switch" x="40" y="-27"/>
+  <use href="#crystal-switch" x="56" y="-27"/>
+  <use href="#crystal-switch" x="-56" y="-9"/>
+  <use href="#crystal-switch" x="-40" y="-9"/>
+  <use href="#crystal-switch" x="-24" y="-9"/>
+  <use href="#crystal-switch" x="-8" y="-9"/>
+  <use href="#crystal-switch" x="8" y="-9"/>
+  <use href="#crystal-switch" x="24" y="-9"/>
+  <use href="#crystal-switch" x="40" y="-9"/>
+  <use href="#crystal-switch" x="56" y="-9"/>
+  <use href="#crystal-switch" x="-56" y="9"/>
+  <use href="#crystal-switch" x="-40" y="9"/>
+  <use href="#crystal-switch" x="-24" y="9"/>
+  <use href="#crystal-switch" x="-8" y="9"/>
+  <use href="#crystal-switch" x="8" y="9"/>
+  <use href="#crystal-switch" x="24" y="9"/>
+  <use href="#crystal-switch" x="40" y="9"/>
+  <use href="#crystal-switch" x="56" y="9"/>
+  <use href="#crystal-switch" x="-56" y="27"/>
+  <use href="#crystal-switch" x="-40" y="27"/>
+  <use href="#crystal-switch" x="-24" y="27"/>
+  <use href="#crystal-switch" x="-8" y="27"/>
+  <use href="#crystal-switch" x="8" y="27"/>
+  <use href="#crystal-switch" x="24" y="27"/>
+  <use href="#crystal-switch" x="40" y="27"/>
+  <use href="#crystal-switch" x="56" y="27"/>
+ </g>
+ <g transform="translate(865 350)" stroke="#aef6ec" stroke-width="4" fill="none">
+  <path d="M-70 48H66L79 65H-79Z" fill="url(#crystal-ice)"/>
+  <path d="M-48 48L-27-28 42 48 59-58-58 14 48-9-12 51"/>
+  <use href="#crystal-star" x="-27" y="-28"/><use href="#crystal-star" x="59" y="-58"/>
+  <use href="#crystal-star" x="-58" y="14"/><use href="#crystal-star" x="48" y="-9"/>
+ </g>
+ <g transform="translate(1080 358)" stroke="#91fff6" stroke-width="4" stroke-linejoin="round">
+  <path d="M-60 42L0-78 86 8 60 42Z" fill="url(#crystal-ice)"/>
+  <path d="M0-78L60 42M-35-5L-15 5M-24-28L-8-20M-49 18L-30 28" stroke="#fff6cb"/>
+  <path d="M-80 48H80L65 61H-65Z" fill="url(#globe-brass)"/>
+ </g>
+ <g class="travellers">
+  <g class="apprentice" transform="translate(748 385)" stroke="#151a26" stroke-width="3">
+   <ellipse cy="27" rx="33" ry="6" fill="#171827"/>
+   <path d="M-10 9L-17 24H-4L2 11 9 25H21L12 4" fill="#5b3030"/>
+   <path d="M-18 7Q-14-26 0-27Q19-17 18 8Z" fill="#35939a"/>
+   <path d="M-12-20Q-29-23-24 1L-15 0Z" fill="#a85439"/>
+   <circle cy="-36" r="15" fill="#fac182"/><path d="M14-44Q5-63-13-51Q-23-45-8-23L-4-41Z" fill="#472735"/>
+   <path d="M-13-22L12-25 11-17-15-15-34-7-28-18Z" fill="#ffc136"/><circle cx="10" cy="-36" r="2"/>
+  </g>
+  <g class="photon" transform="translate(703 364)"><circle r="27" fill="url(#crystal-lamp)"/><circle r="10" fill="#fff693" stroke="#bc6c22" stroke-width="3"/><circle cx="4" cy="-2" r="2" fill="#302439"/></g>
+ </g>
+</svg>

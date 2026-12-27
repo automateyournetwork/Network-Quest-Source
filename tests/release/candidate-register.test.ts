@@ -40,8 +40,15 @@ describe('frozen candidate register', () => {
     expect(blob(data), 'git blob').toBe(entry.gitBlob);
     expect(sha256(data), 'sha256').toBe(entry.sha256);
   });
-  it('binds the Volume II credit index to a descendant of the distribution’s frozen oracle copy', () => {
-    const pin = read('src/manual/reference.ts').toString('utf8').match(/IRON_CITY_SOURCE_REVISION = '([0-9a-f]{40})'/)?.[1];
+  it('binds the complete Volume II credit index to a descendant of the independent oracle snapshot', () => {
+    // Volume II now credits the independent published history in its
+    // colophon. The independent root preserves the same files.
+    const credits = JSON.parse(read('assets-src/spec007/credits.json').toString('utf8'));
+    const sources = JSON.parse(read('src/manual/edition-sources.json').toString('utf8'));
+    expect(read('src/manual/reference.ts').toString('utf8')).toContain("node('code', sources.ironCity)");
+    expect(sources.ironCity).toBe('fedd7a9cd569e0d1146b6cbb7a7b1a62275f8ad8');
+    expect(credits.sources.ironCity).toBe(sources.ironCity);
+    const pin = credits.sources.ironCity;
     const {revision} = JSON.parse(read('assets-src/iron-city-source-index.json').toString('utf8')) as {revision: string};
     expect(pin).toBe(revision);
     expect(register.frozen.creditedCommit).toBe('e10905e8195d5baad248ca6dc7d91764e329c81a');

@@ -1,0 +1,89 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-road {
+  position: relative;
+  width: min(100%, 234cqh);
+  height: 100%;
+  min-height: 27em;
+  margin: auto;
+  background: #13292a;
+  color: #fff4d1;
+  text-align: center;
+  font: 1em/1.25 Georgia,serif;
+  isolation: isolate;
+}
+.nq-road-art { position: absolute; inset: 0; z-index: -1; }
+.nq-road-art svg { display: block; width: 100%; height: 100%; }
+.nq-road[data-cut=true] .span-intact, .nq-road:not([data-cut=true]) .span-cut,
+.nq-road:not([data-phase=proven]) .keeper, .nq-road[data-phase=proven] .accused { display: none; }
+.nq-road header {
+  display: inline-block;
+  margin: .42em auto;
+  max-width: 96%;
+  padding: .38em 1.1em;
+  border: 1px solid #ffcd77;
+  border-radius: .3em;
+  background: linear-gradient(#194445,#0a282c);
+  box-shadow: 0 3px 7px #17112d8c,inset 0 0 0 2px #052329;
+}
+.nq-road header h2 { color: #ffdf9a; font: bold 1em/1.15 Georgia,serif; margin: 0; }
+.nq-road header p { font-weight: bold; margin: .12em 0 0; }
+.nq-game .nq-road-actions button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  max-width: 19%;
+  min-height: 46px;
+  padding: .28em .8em;
+  font: bold 1em/1.15 Georgia,serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: #fff2d3;
+  background: linear-gradient(#184b4f,#082629);
+  border: 1px solid #ffca72;
+  box-shadow: 0 3px 6px #120e2194,inset 0 0 0 2px #0e222b;
+  border-radius: .27em;
+}
+.nq-game .nq-road-actions button:is(:focus-visible,:hover), .nq-game .nq-road-actions [data-place=bridge] {
+  color: #241209; background: linear-gradient(#fff5cd,#ffb362);
+}
+.nq-game .nq-road-actions button:focus-visible { outline: 3px solid #ffedb2; outline-offset: 3px; }
+.nq-road-actions [data-place=bridge] { left: 50%; top: 61%; }
+.nq-road-actions [data-place=knight] { left: 21%; top: 88%; }
+.nq-road-actions [data-place=biff] { left: 9.5%; top: 38%; }
+.nq-road-actions [data-place=hole] { left: 78%; top: 88%; }
+.nq-road-actions [data-place=wheel] { left: 89%; top: 38%; }
+@container frame (width < 54em) {
+  .nq-road { min-height: 100%; height: auto; padding-block-end: .6em; }
+  .nq-road-art { position: static; }
+  .nq-road-actions { margin: .3em .6em; display: grid; gap: .5em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-road-actions button { position: static; transform: none; max-width: 100%; }
+  .nq-game .nq-road-actions [data-place=bridge] { grid-column: 1/-1; }
+}
+.nq-wan-circuit { min-width: 0; margin: .5em 0; padding: .4em; border: 1px solid #7c9684; }
+.nq-wan-circuit legend { color: #ffdb9d; padding-inline: .4em; }
+.nq-wan-circuit div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(14em,100%),1fr)); gap: .3em; }
+.nq-wan-circuit label {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  cursor: pointer;
+  min-height: 44px;
+  padding: .25em;
+  background: #123a3c;
+  border: 1px solid #7c9684;
+}
+.nq-wan-circuit label:has(:checked) { background: #255153; border-color: #f0bd7d; }
+.nq-wan-circuit label:focus-within { outline: 3px solid #fff4d1; }
+
+.nq-scenery > .nq-road-actions { display: none; }
+/* Leave room for both the retry notice and the optional funnel. */
+@container stage (width >= 57em) and (height >= 27em) {
+  .nq-road:is([data-scenery=loading],[data-scenery=fallback]) { min-height: 24em; }
+}
+/* Keep the long X8 status clear of the Lost. The near edge of the mist
+   is 2.59 m right of centre on the 20 m × 9.2 m picture. Short signs
+   remain centred. Narrow, text and illustrated views retain their layout. */
+@container stage (width >= 57em) and (height >= 27em) {
+  .nq-game .nq-guest-stage .nq-scenery.nq-road[data-scenery=ready] > header {
+    transform: translateX(min(-50%, calc(min(12.9cqw, 28cqh - 1.8em) - 100% - .9em)));
+  }
+}

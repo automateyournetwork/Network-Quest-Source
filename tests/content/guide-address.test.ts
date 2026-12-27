@@ -3,13 +3,15 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { rooms as physical } from '../../content/spec001/world.json';
 import { rooms as city } from '../../content/spec002/world.json';
+import { rooms as wilderness } from '../../content/spec007/map.json';
 import { roomAddress, roomAtHash } from '../../src/manual/room-address';
 
-describe('two-volume room bookmarks', () => {
+describe('three-volume room bookmarks', () => {
   it('resolves each qualified room against the published relative path and one actual FAQ heading', () => {
     for (const [volume, rooms, base, faq] of [
       ['underworld', physical, 'manual/', 'guides/network-quest-faq.txt'],
       ['iron-city', city, 'manual/iron-city/', 'guides/iron-city-faq.txt'],
+      ['wilderness', wilderness, 'manual/wilderness/', 'guides/wilderness/faq.txt'],
     ] as const) {
       const lines = readFileSync('public/' + faq, 'ascii').split('\n');
       for (const { id } of rooms) {
@@ -27,14 +29,15 @@ describe('two-volume room bookmarks', () => {
   });
 
   it('looks a room up only in its own volume: each FAQ holds its own headings and none of the other volume\'s', () => {
-    const faqs = { underworld: readFileSync('public/guides/network-quest-faq.txt', 'ascii'), 'iron-city': readFileSync('public/guides/iron-city-faq.txt', 'ascii') };
-    for (const { id } of [...physical, ...city]) {
+    const faqs = { wilderness: readFileSync('public/guides/wilderness/faq.txt', 'ascii'), underworld: readFileSync('public/guides/network-quest-faq.txt', 'ascii'), 'iron-city': readFileSync('public/guides/iron-city-faq.txt', 'ascii') };
+    for (const { id } of [...physical, ...city, ...wilderness]) {
       const address = roomAddress(id)!;
-      const other = address.volume === 'underworld' ? 'iron-city' : 'underworld';
       expect(faqs[address.volume].split('\n').some(line => line.startsWith(address.heading)), id).toBe(true);
-      expect(faqs[other].split('\n').some(line => line.startsWith(address.heading)), id + ' in the other volume').toBe(false);
-      // The other volume's bookmark for the same room number never resolves to this room.
-      expect(roomAtHash(address.hash, other)).toBeUndefined();
+      for (const other of ['underworld', 'iron-city', 'wilderness'] as const) {
+        if (other === address.volume) continue;
+        expect(faqs[other].split('\n').some(line => line.startsWith(address.heading)), id + ' in ' + other).toBe(false);
+        expect(roomAtHash(address.hash, other)).toBeUndefined();
+      }
     }
   });
 

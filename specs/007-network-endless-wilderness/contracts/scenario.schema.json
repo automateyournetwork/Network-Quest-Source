@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://automateyournetwork.com/arcade/play/network-quest/spec007/scenario.schema.json",
+  "$comment": "Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0",
+  "title": "Wilderness scenario declaration",
+  "description": "One isolated starting configuration. Learner actions, observations, answers and saved progress belong outside this document.",
+  "$ref": "#/$defs/WildernessScenario",
+  "$defs": {
+    "QualifiedId": { "type": "string", "maxLength": 128, "pattern": "^spec007:[A-Za-z0-9][A-Za-z0-9._-]*$" },
+    "Name": { "type": "string", "maxLength": 96, "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$" },
+    "Names": { "type": "array", "maxItems": 256, "uniqueItems": true, "items": { "$ref": "#/$defs/Name" } },
+    "Literal": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "TimeMs": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "WildernessScenario": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "id", "roomId", "modelId", "modelVersion", "scope", "profileId", "profileVersion",
+        "allowedActions", "allowedObservations", "observer", "atMs", "links", "snapshots"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "id": { "$ref": "#/$defs/QualifiedId" },
+        "roomId": { "$ref": "#/$defs/QualifiedId" },
+        "modelId": { "$ref": "#/$defs/QualifiedId" },
+        "modelVersion": { "const": 1 },
+        "scope": { "enum": ["core", "station"] },
+        "profileId": { "$ref": "#/$defs/QualifiedId" },
+        "profileVersion": { "const": 1 },
+        "allowedActions": { "$ref": "#/$defs/Names", "type": "array", "minItems": 1 },
+        "allowedObservations": { "$ref": "#/$defs/Names", "type": "array", "minItems": 1 },
+        "observer": { "$ref": "#/$defs/Name", "description": "Local snapshot ID, including its node, VRF and family." },
+        "atMs": { "$ref": "#/$defs/TimeMs" },
+        "links": { "$ref": "#/$defs/Names" },
+        "snapshots": { "type": "array", "minItems": 1, "maxItems": 128, "items": { "$ref": "#/$defs/Snapshot" } },
+        "allocation": { "$ref": "#/$defs/Allocation" }
+      }
+    },
+    "Allocation": {
+      "type": "object", "additionalProperties": false, "required": ["parents", "links"],
+      "description": "NW02 fence requirements before any proposal. These are unassigned demands, never connected subnets.",
+      "properties": {
+        "parents": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/Literal" } },
+        "links": { "type": "array", "minItems": 1, "maxItems": 128, "items": {
+          "type": "object", "additionalProperties": false, "required": ["name", "kind", "need"],
+          "properties": {
+            "name": { "$ref": "#/$defs/Name" },
+            "kind": { "enum": ["lan", "point-to-point"] },
+            "need": { "type": "integer", "minimum": 1, "maximum": 4294967294 }
+          }
+        } }
+      }
+    },
+    "Snapshot": {
+      "type": "object", "additionalProperties": false, "required": ["id", "node", "family", "vrf", "interfaces"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Name" },
+        "node": { "$ref": "#/$defs/Name" },
+        "asn": { "type": "integer", "anyOf": [
+          { "type": "integer", "minimum": 64496, "maximum": 64511 },
+          { "type": "integer", "minimum": 65536, "maximum": 65551 }
+        ] },
+        "family": { "enum": ["ipv4", "ipv6"] },
+        "vrf": { "$ref": "#/$defs/Name" },
+        "interfaces": { "type": "array", "maxItems": 128, "items": { "$ref": "#/$defs/Attachment" } },
+        "forwarding": { "$ref": "#/$defs/Forwarding" }
+      }
+    },
+    "Attachment": {
+      "type": "object", "additionalProperties": false, "required": ["name", "linkId", "prefix", "address", "link"],
+      "description": "An attached network in the owning snapshot. A forwarding interface also supplies peer, MAC and MTU. A null peer MAC models silence.",
+      "properties": {
+        "name": { "$ref": "#/$defs/Name" },
+        "linkId": { "$ref": "#/$defs/Name" },
+        "prefix": { "$ref": "#/$defs/Literal" },
+        "address": { "$ref": "#/$defs/Literal" },
+        "link": { "enum": ["up", "down"] },
+        "peer": { "$ref": "#/$defs/Literal" },
+        "mac": { "$ref": "#/$defs/Literal" },
+        "peerMac": { "anyOf": [{ "$ref": "#/$defs/Literal" }, { "type": "null" }] },
+        "mtuBytes": { "type": "integer", "minimum": 68, "maximum": 65535 }
+      }
+    },
+    "Forwarding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entryLifetimeMs", "maxNextHopLookups", "ospfMaximumPaths", "candidates", "cache", "pairs", "packets"],
+      "description": "One bounded router input. Candidates can overlap. Pair assignments are illustrative forwarding inputs.",
+      "properties": {
+        "ingress": { "$ref": "#/$defs/Name" },
+        "entryLifetimeMs": { "$ref": "#/$defs/TimeMs", "type": "integer", "minimum": 1 },
+        "maxNextHopLookups": { "type": "integer", "minimum": 1, "maximum": 256 },
+        "ospfMaximumPaths": { "type": "integer", "minimum": 1, "maximum": 128 },
+        "candidates": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/Candidate" } },
+        "cache": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/Binding" } },
+        "pairs": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/Pair" } },
+        "packets": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/Packet" } }
+      }
+    },
+    "Candidate": {
+      "type": "object", "additionalProperties": false, "required": ["id", "prefix", "source", "nextHop", "metric", "unit"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Name" },
+        "prefix": { "$ref": "#/$defs/Literal" },
+        "source": { "enum": ["connected", "static", "ospf", "ebgp", "eigrp-internal", "unknown"] },
+        "nextHop": { "anyOf": [{ "$ref": "#/$defs/Literal" }, { "type": "null" }] },
+        "metric": { "anyOf": [{ "type": "integer", "minimum": 1, "maximum": 9007199254740991 }, { "type": "null" }] },
+        "unit": { "enum": ["cost", "classic-composite", null] },
+        "interface": { "$ref": "#/$defs/Name" },
+        "distanceOverride": { "type": "integer", "minimum": 1, "maximum": 255 }
+      }
+    },
+    "Binding": {
+      "type": "object", "additionalProperties": false, "required": ["interface", "ip", "mac", "learnedMs", "expiresMs"],
+      "properties": {
+        "interface": { "$ref": "#/$defs/Name" },
+        "ip": { "$ref": "#/$defs/Literal" },
+        "mac": { "$ref": "#/$defs/Literal" },
+        "learnedMs": { "$ref": "#/$defs/TimeMs" },
+        "expiresMs": { "anyOf": [{ "$ref": "#/$defs/TimeMs" }, { "type": "null" }] }
+      }
+    },
+    "Pair": {
+      "type": "object", "additionalProperties": false, "required": ["source", "destination", "nextHop"],
+      "properties": {
+        "source": { "$ref": "#/$defs/Literal" },
+        "destination": { "$ref": "#/$defs/Literal" },
+        "nextHop": { "$ref": "#/$defs/Literal" },
+        "interface": { "$ref": "#/$defs/Name" }
+      }
+    },
+    "Packet": {
+      "type": "object", "additionalProperties": false, "required": ["source", "destination"],
+      "properties": {
+        "source": { "$ref": "#/$defs/Literal" },
+        "destination": { "$ref": "#/$defs/Literal" }
+      }
+    }
+  }
+}

@@ -35,10 +35,34 @@ final readonly class SaveValidationResult
     }
 }
 
+/** A historical policy may accept data a successor cannot safely translate.
+ * Preserve the entire image even on failure. A read never authorizes a write. */
+final readonly class HistoricalSaveRead
+{
+    public false $canReplace;
+    public false $canAutosave;
+    public ?string $migrationBlock;
+
+    public function __construct(
+        public string $originalBytes,
+        public SaveValidationResult $validation,
+        ?string $issue = null,
+    ) {
+        $this->canReplace = $this->canAutosave = false;
+        $this->migrationBlock = $validation->code ?? $issue;
+    }
+
+    /** A fresh source image in its original version. Null means preserve and stop. */
+    public function forMigration(): ?stdClass
+    {
+        return $this->migrationBlock === null ? $this->validation->candidate() : null;
+    }
+}
+
 /**
- * Only validates still-new writes. No HTTP, DB, session, configuration discovery,
- * migration or stored-version reader. T043 resolves an authorized receipt before
- * calling this, then reauthorizes and rechecks receipts in its final transaction
+ * No HTTP, DB, session, configuration discovery or migration. Historical reads
+ * have their own pinned policies. T043 resolves an authorized receipt before
+ * validating new writes, then reauthorizes and rechecks receipts in its final transaction
  * before using EITHER the success or the provisional error. Preserve original
  * request bytes for fingerprints; no normalization or reserialization occurs.
  * Policy objects must be trusted, reviewed, version-specific registry projections.
@@ -84,6 +108,78 @@ final class SaveValidator
     private static function fail(string $code, string $path = ''): SaveValidationResult
     {
         return new SaveValidationResult(false, $code, $path);
+    }
+
+    /** Read a complete stored image, after any transfer parts were verified.
+     * The original result validates claims only. It proves neither ownership
+     * nor a C12 filing, and never selects a newer schema or an empty game. */
+    public static function readHistorical(string $rawBody): HistoricalSaveRead
+    {
+        try {
+            $image = json_decode($rawBody, false, self::MAX_JSON_DEPTH, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            return new HistoricalSaveRead($rawBody, self::fail('json'));
+        }
+        // JSON Schema accepts the integer-valued numeric spellings 1.0 and 2.0.
+        $schema = match ($image->saveSchemaVersion ?? null) {
+            1, 1.0 => 1, 2, 2.0 => 2, default => null,
+        };
+        $content = $image->contentVersion ?? null;
+        unset($image);
+        if ($schema === null) return new HistoricalSaveRead($rawBody, self::fail('schema-version', '/saveSchemaVersion'));
+        if ($schema === 1 ? !in_array($content, ['0.9.1', '1.0.0'], true) : $content !== '2.0.0') {
+            return new HistoricalSaveRead($rawBody, self::fail('content-version', '/contentVersion'));
+        }
+        $reader = self::historicalValidator($content);
+        if ($reader === null) return new HistoricalSaveRead($rawBody, self::fail('policy-unavailable'));
+        if ($schema === 1) {
+            $checked = $reader->validatePhysical($reader->validateStructure($rawBody));
+            // v1 decoded duplicate names last-wins. Retain that verdict but
+            // never discard one of the values when translating a legacy slot.
+            $issue = $checked->ok && self::duplicateObjectKey($rawBody) ? 'duplicate-key' : null;
+            return new HistoricalSaveRead($rawBody, $checked, $issue);
+        }
+        require_once __DIR__ . '/CityRuns.php';
+        $checked = $reader->campaignCandidate($rawBody);
+        if (!$checked->ok) return new HistoricalSaveRead($rawBody, $checked);
+
+        // The old city policy checks specific relationships, allowing other
+        // qualified IDs in these lists. Do not silently drop or credit them.
+        $run = $checked->candidate()->episodes->spec002->activeRun;
+        if (array_any($run->completedObjectiveIds, static fn ($id) => !preg_match('/^spec002:O0[1-8]$/D', $id))) {
+            return new HistoricalSaveRead($rawBody, $checked, 'unknown-city-objective');
+        }
+        if (array_diff(array_column($run->issuedInventory, 'itemId'), ['spec002:ITEM-hearing-docket', 'spec002:ITEM-port-mirror'])) {
+            return new HistoricalSaveRead($rawBody, $checked, 'unknown-city-item');
+        }
+        return new HistoricalSaveRead($rawBody, $checked);
+    }
+
+    /** Only the selected pair needs its local resources. A missing or changed
+     * policy cannot fall through to the application's current write registry. */
+    private static function historicalValidator(string $content): ?self
+    {
+        static $readers = [];
+        if (isset($readers[$content])) return $readers[$content];
+        $physical = $content === '2.0.0' ? '1.0.0' : $content;
+        $policy = __DIR__ . "/../content/history/spec001-$physical.json";
+        $resources = [
+            $policy => $physical === '0.9.1'
+                ? 'a3ca07c045fd50485a42278b45c6c27fcb917f2ee84dd93c5f2ee91e7c52a432'
+                : '296b08aefa45161d592d5e21be7ca3460d71814218cabd12868281e75b37c787',
+            __DIR__ . '/../../specs/001-physical-layer-underworld/contracts/save.schema.json'
+                => '5323dfc5986f5a70ff7d331e3a756f434d6993ce19aecdfa04745156096fb710',
+        ];
+        if ($content === '2.0.0') {
+            $resources[__DIR__ . '/../../specs/002-data-link-iron-city/contracts/save-v2.schema.json']
+                = '5d0da9a10ab021f8e1032c757b78b423e74ef3f238d905655c3937789571b97d';
+            $resources[__DIR__ . '/../content/campaign-policy.generated.json']
+                = 'cc79384427995e6cca93111080b6a070b69c2c173327fe5c5fd421e6f13f0c93';
+        }
+        foreach ($resources as $path => $digest) {
+            if (!is_readable($path) || hash_file('sha256', $path) !== $digest) return null;
+        }
+        return $readers[$content] = new self([json_decode(file_get_contents($policy), false, 64, JSON_THROW_ON_ERROR)]);
     }
 
     /** Shared by both snapshot versions after schema validation. */
@@ -262,6 +358,15 @@ final class SaveValidator
             return self::fail('schema');
         }
         return new SaveValidationResult(true, null, '', $rawBody);
+    }
+
+    /** Complete images only. Reject ambiguity before version selection. Historical
+     * readers retain their own duplicate-key handling and transfer size limits. */
+    public static function decodeUniqueImage(string $json): mixed
+    {
+        $image = json_decode($json, false, self::MAX_JSON_DEPTH, JSON_THROW_ON_ERROR);
+        if (self::duplicateObjectKey($json)) throw new JsonException('Duplicate object member');
+        return $image;
     }
 
     /** json_decode has already verified syntax. Compare decoded names within each object. */

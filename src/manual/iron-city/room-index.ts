@@ -1,18 +1,21 @@
 // Copyright 2026 John Capobianco and Network Quest contributors.
 // Reader code: Apache-2.0. Original writing and cartography: CC BY 4.0.
 import { boundary, charters, door, rooms } from '../../../content/spec002/world.json';
-import { assignments, place, walkChart, walkKey, walkSurvey } from '../../ui/city-walk-map';
+import { assignments, place, posternNotice, walkChart, walkKey, walkSurvey } from '../../ui/city-walk-map';
 import { bookLink, node, referenceBody } from '../reference';
-import { roomAddress } from '../room-address';
-import { webGuide } from '../edition';
+import { books, roomAddress } from '../room-address';
+import { webGuide, wildernessGuide } from '../edition';
 import { fieldTicket } from '../field-ticket';
 import { plates } from './plate-index.json';
+import posternSigns from './postern-signs.json';
 import '../atlas.css';
 import './walk-atlas.css';
 
-const survey = walkSurvey();
+const survey = walkSurvey(undefined, wildernessGuide);
+const combinedPostern = (id: string) => wildernessGuide && id === boundary.roomId;
 const artwork = (id: string, size: 'plate' | 'thumbnail') =>
-  import.meta.env.BASE_URL + 'guides/iron-city/' + roomAddress(id)!.code + '-' + size + '.webp';
+  import.meta.env.BASE_URL + (combinedPostern(id) ? 'guides/combined/iron-city/' : 'guides/iron-city/') +
+    roomAddress(id)!.code + '-' + size + '.webp';
 
 function locationInWords(x: number, y: number) {
   const across = x < 426 ? 'left' : x < 854 ? 'centre' : 'right';
@@ -25,6 +28,7 @@ function locationInWords(x: number, y: number) {
 let showMarker = true;
 function roomPlate(id: string, seal: SVGSVGElement) {
   const plate = plates.find(p => p.id === id)!;
+  const marks = combinedPostern(id) ? { ...plate.stops, Signs: posternSigns } : plate.stops;
   const image = node('img');
   image.className = 'atlas-plate';
   image.width = 1280;
@@ -54,7 +58,7 @@ function roomPlate(id: string, seal: SVGSVGElement) {
   locate.className = 'atlas-select';
   locate.setAttribute('aria-label', 'Locate on the room plate');
   const entries = node('dl');
-  for (const [kind, stops] of Object.entries(plate.stops)) {
+  for (const [kind, stops] of Object.entries(marks)) {
     if (!stops.length) continue;
     const group = node('optgroup');
     group.label = kind;
@@ -68,7 +72,7 @@ function roomPlate(id: string, seal: SVGSVGElement) {
   const readout = node('p');
   readout.className = 'atlas-readout';
   readout.setAttribute('aria-live', 'polite');
-  const stops = Object.values(plate.stops).flat();
+  const stops = Object.values(marks).flat();
   function mark() {
     const { x, y, name } = stops[locate.selectedIndex]!;
     marker.style.left = x * 100 / 1280 + '%';
@@ -105,7 +109,7 @@ function streetList() {
   const heading = node('h3', 'Fourteen two-way streets');
   heading.tabIndex = -1;
   const streets = node('section', heading, list, node('p', 'Episode door · ' + place(door.from) + ' ↔ ' + place(door.to) + '.'),
-    node('p', 'C12 · ' + boundary.name + ' · ' + boundary.notice + '.'));
+    node('p', 'C12 · ' + boundary.name + ' · ' + posternNotice(survey)));
   streets.className = 'atlas-streets';
   return streets;
 }
@@ -117,7 +121,7 @@ export function createRoomIndex(initial: string, onRoomChange: (id: string) => v
     focusRoom();
   }, id => artwork(id, 'thumbnail'));
   const streets = streetList();
-  const sheet = bookLink(import.meta.env.BASE_URL + 'guides/iron-city-field-sheet.pdf', 'Switchmaster’s foldout field sheet (PDF)');
+  const sheet = bookLink(import.meta.env.BASE_URL + books['iron-city'].sheet, 'Switchmaster’s foldout field sheet (PDF)');
   sheet.target = '_blank';
   sheet.rel = 'noopener';
   const foldout = fieldTicket('iron-city', node('p', sheet, ' opens in a new tab. Print the map and blank ticket on US Letter in landscape, double-sided. Flip on the short edge and fold at the marks.'));
@@ -174,7 +178,8 @@ export function createRoomIndex(initial: string, onRoomChange: (id: string) => v
     const job = Object.values(charters).find(job => job.roomId === id);
     if (job) notes.append(node('p', job.name + ' · ' + job.job + '. ', job.jobNote, ' ',
       bookLink('#dispatch', 'Read before dispatching the crew')));
-    if (id === boundary.roomId) notes.append(node('p', boundary.name + ' · ' + boundary.notice + '.'));
+    if (id === boundary.roomId) notes.append(node('p', boundary.name + ' · ' + posternNotice(survey),
+      wildernessGuide ? ' After signing for service at C11, choose Send to the gateway. Check the local receipt, then File the handover and choose Check Wilderness routes.' : ''));
 
     const passages = node('ul');
     for (const edge of survey.streets) {
@@ -185,6 +190,8 @@ export function createRoomIndex(initial: string, onRoomChange: (id: string) => v
     }
     if (id === door.to) passages.append(node('li',
       bookLink('../' + roomAddress(door.from)!.hash, 'R12 · The Iron Threshold'), ' · Volume I'));
+    if (combinedPostern(id)) passages.append(node('li',
+      bookLink('../../' + roomAddress('spec007:W01')!.url, 'W01 · The Outer Postern'), ' · Volume III'));
     const exits = node('nav', node('strong', 'Passages from this room'), passages);
     exits.className = 'atlas-exits';
     exits.setAttribute('aria-label', 'Passages from ' + room.name);

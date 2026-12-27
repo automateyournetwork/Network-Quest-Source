@@ -1,0 +1,43 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-game .w21-talk {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.nq-game .w21-speaker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em;
+  margin-block: .8em;
+  padding: clamp(.6em, 2vw, 1.3em);
+  border: 3px double #7dd6d3;
+  background: linear-gradient(108deg, #111d38 5%, #113149 58%, #133942);
+}
+.w21-speaker img {
+  inline-size: min(100%, 7.5em);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: .35em;
+}
+.w21-speaker > div { flex: 1 1 17em; min-width: 0; }
+.nq-game .w21-speaker p { margin: 0; font: 1.12em/1.5 system-ui, sans-serif; color: #fff6dc; max-inline-size: 60ch; }
+.nq-game .w21-speaker h3 { color: #a1fff0; margin: 0 0 .4em; font: bold 1.35em/1.25 Georgia, serif; }
+.nq-game .w21-speaker h3:focus-visible { outline: 3px solid #ffdf9e; outline-offset: 3px; }
+.nq-game .w21-talk .w21-request { font: bold 1.16em/1.3 Georgia, serif; color: #ffdf9e; }
+.nq-game .w21-talk strong { color: #abfaef; }
+.nq-game .w21-talk button { min-width: 0; text-align: start; border-radius: .22em; }
+.nq-game .w21-talk button:hover { text-decoration: underline; }
+.nq-game .w21-topics button { flex: 1 1 15em; }
+.nq-game .w21-talk .w21-actions:not(.w21-topics) > button:first-child:not(:only-child) {
+  color: #112738;
+  background: #a1fff0;
+  font-weight: bold;
+}
+/* At high text zoom keep the first spoken words in view with the speaker. */
+@container sheet (width < 13em) {
+  .nq-game .w21-speaker { gap: .45em; padding: .4em; }
+  .nq-game .w21-speaker img { inline-size: 1.8em; }
+  .nq-game .w21-speaker p { font-size: 1em; }
+  .nq-game .w21-speaker h3 { font-size: 1.08em; }
+  .nq-game .w21-talk .w21-request { font-size: 1em; }
+}

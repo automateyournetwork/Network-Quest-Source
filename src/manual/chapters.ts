@@ -8,11 +8,12 @@ import { illustrationBindings as skywellPlates } from '../../content/spec001/roo
 import { illustrationBindings as marketPlates } from '../../content/spec001/rooms/R09.json';
 import { records as cast } from '../../content/spec001/characters.json';
 import { sources } from '../../content/spec001/sources.json';
-import { manualEdition, webGuide } from './edition';
+import { manualEdition, webGuide, wildernessGuide } from './edition';
 import { dispatches } from './dispatches';
 import './chapters.css';
 import { cityReturn } from './city-return';
-import { bookLink, colophon, mapKey, node, volumes } from './reference';
+import { webAccess } from './web-access';
+import { bookLink, colophon, mapKey, node, volumes, volumesTitle } from './reference';
 
 type Subheading = 'h2' | 'h3';
 
@@ -97,14 +98,17 @@ function firstSteps(subheading: Subheading = 'h2'): HTMLElement {
     crossReference('access', 'What can I play in this edition?'),
     element(subheading, 'A question to take along'),
     paragraph('If someone says “it works,” ask what they tried. A lamp can show power. A test between two endpoints can tell you whether a message arrived. Both answers belong in the notebook.'),
-    node('p', 'Carrying the letter upstairs? Read ', bookLink('#volumes', 'Two field guides'), ' for the way into Volume II.'),
+    node('p', 'Carrying the letter upstairs? Read ', bookLink('#volumes', volumesTitle), ' for the way into Volume II.'),
   );
 }
 
 function controls(subheading: Subheading = 'h2'): HTMLElement {
   return page(
     paragraph('Choose what you want to do, then choose the thing you want to do it to. If you can name an object more easily than you can spot it, open Scene for the list of objects and exits.'),
-    paragraph('Choose Guides for this room’s map, access and saving, the Canopy and Layers 3–7 or the spoiler walkthrough. The Game menu has the same links, even while you’re writing in the Notebook. ' + (manualEdition() === 'desktop'
+    paragraph('Open Game and choose Return to title to leave the room open in this tab. Resume Level 1 brings you back. Use Save to keep your place after closing the game. One account slot holds the adventure across all three levels.'),
+    paragraph('Back from Iron City? Continue can restore a newer city decision than the room you saved. Your expedition keeps its original dispatch. If asked, choose Update account save before signing or restarting in the Wilderness.'),
+    paragraph('In the Expedition register, keep the tab open if a reply goes missing. Resume first import or Retry same operation checks the original request. Review account instead reads the slot without loading or saving. If the read fails, choose Read account again. If sign-in expires, sign back in here with the same Google or GitHub account. Compare both copies before loading or replacing one.'),
+    paragraph('Choose Guides for this room’s map, access and saving, the Canopy and Layers 3–7 or the spoiler walkthrough. In Notebook, choose Guides to consult the map without closing your notes. The Game menu has the same links. If a caption runs long, choose Read to see the whole line. ' + (manualEdition() === 'desktop'
       ? 'Close the guide window to return to your adventure.'
       : 'Keep the original game tab open. Switch back to it to pick up where you left off.')),
     entries([
@@ -122,6 +126,7 @@ function controls(subheading: Subheading = 'h2'): HTMLElement {
     element(subheading, 'At the keyboard'),
     paragraph('Use Tab or Shift+Tab between controls and Enter or Space to activate a button. Use the arrow keys within grouped controls. The letter keys above work while focus is in the game controls and outside a text field. Escape closes the current panel or cancels a confirmation.'),
     element(subheading, 'Make yourself comfortable'),
+    paragraph('Choose Read for the full caption. From a room target, press Q (for quote) to read the reply and Escape to return to the target. In Scene, try Low detail scene for a lighter picture or Text scene for the same targets in words. Retry visual scene brings back the full picture.'),
     paragraph('Open Settings from the title or Sound and reading during play. Enlarge text up to 200%, turn on sound captions, choose reduced motion, and set music, effects and voice volumes separately.'),
     ...(manualEdition() === 'standard' ? [] : [
       element(subheading, 'On a scenic visit'),
@@ -296,19 +301,10 @@ function access(subheading: Subheading = 'h2'): HTMLElement {
   if (webGuide) {
     body.append(
       element(subheading, 'What the one-time purchase covers'),
-      paragraph('Level 1 unlocks the rest of the Underworld. Level 2 unlocks the Iron City. Each starts with three free rooms. Choose Start Level 2 at the title to visit Threshold Customs, even if you never played Level 1. Steam purchases are separate.'),
-      entries([
-        ['Neither level owned', 'Choose Level 1 for US$4.99, Level 2 for US$6.99 or both for US$10.78 in one order.'],
-        ['One level owned', 'Add Level 2 for US$5.79 if you own Level 1. Add Level 1 for US$3.79 if you own Level 2. Wait until the first unlock appears before opening another checkout. Two full-price orders cost US$11.98 before tax. Check the account and total before paying.'],
-        ['Both levels owned', 'Sign in with the account that bought them. You can play both adventures without buying again.'],
-      ]),
+      paragraph('Choose Start Level 2 at the title to visit Threshold Customs or Start Level 3 to meet Atlas at the Outer Postern. Neither needs a finished Underworld repair.'),
+      entries(webAccess),
       paragraph('The story still follows your work. If you’re at the Rift ahead of your investigation, walk back and check your Notebook. A visit or a purchase cannot complete a repair for you.'),
-      entries([
-        ['Before you pay', 'Sign in during a scenic visit and check the account shown in the game. Keep that tab open. If the new tab is blocked, use “Open secure checkout in a new tab”. Review the tax and total before paying.'],
-        ['If checkout closes or takes a while', 'Return to the game and choose Check purchase. If you lost the game tab, sign in to the same account and check again on a scenic visit. A canceled or declined payment leaves you free to explore. If payment is pending or you might have been charged, wait and check again. Don’t pay twice.'],
-        ['Coming back later', 'The game checks access when you sign in. Starting over, switching devices or restoring a save keeps your access. Ask for a full refund within 7 days of purchase. A full refund ends the access from that order, including both levels for a bundle. A separate purchase and your save stay intact.'],
-        ['The one-time web launch reset', 'On December 12, 2026, the paid web launch reset prelaunch Level 1 adventures. Accounts and settings stayed intact. The Iron City update keeps your current save and purchases. There is no second reset.'],
-      ]),
+      paragraph('The one-time web launch reset on December 12, 2026 cleared prelaunch Level 1 adventures. Accounts and settings stayed intact. The three-world update keeps your current save and purchases. There is no second reset.'),
       element(subheading, 'Returning from a locked city visit'),
       ...cityReturn.map(line => paragraph(line)),
     );
@@ -350,10 +346,11 @@ function saving(): HTMLElement {
       paragraph('Retry after a failed encounter, or Continue from the deliberate shutdown ending, returns you to encounter preparation. Equipment and inventory rewind together. Your clues, notes, hint history and outcome record stay in the tab. Earlier measurements become stale. Try a new plan and measure again. The account slot moves only through a later save.')),
     element('h3', 'Across the Iron Threshold'),
     paragraph('Choose Start Level 2 at the title for a recap and a direct start in Threshold Customs. To begin the Underworld later, choose Play Level 1 and confirm. You keep the same Iron City run.'),
-    paragraph('In the two-realm game, finish the physical repair and validation. After The Steady Light or The Borrowed Dawn, Continue and walk to the Iron Threshold (R12). Choose Walk to Threshold Customs. A borrowed installation still needs a permanent replacement and another test. After The Honest Shutdown, use Continue to try the repair again.'),
-    paragraph('One account slot holds both realms. The city also records a confirmed dispatch or verdict for that run, even with autosave off. Back to preparation or Escape cancels before you sign. Signing leaves the manual save in place. A guest signs for this run in this tab.'),
+    paragraph('Started in Iron City and took the lift later? Your city work waits at the other end of the line. If you return to the Wilderness mid-repair, choose Game → Resume earlier adventure to pick up your tools again. After a working repair or bypass, Walk from R12 to C01 to rejoin that city run.'),
+    paragraph('In the ' + (wildernessGuide ? 'three' : 'two') + '-realm game, finish the physical repair and validation. After The Steady Light or The Borrowed Dawn, Continue and walk to the Iron Threshold (R12). Choose Walk to Threshold Customs. A borrowed installation still needs a permanent replacement and another test. After The Honest Shutdown, use Continue to try the repair again.'),
+    paragraph('One account slot holds your progress across all three levels. The city also records a confirmed dispatch or verdict for that run, even with autosave off. Back to preparation or Escape cancels before you sign. Signing leaves the manual save in place. A guest signs for this run in this tab.'),
     paragraph('In the city, Continue after signing opens a debrief. Restore Save cannot reopen a signed choice. Changing it takes a separately confirmed Replay Iron City from C01. Repeat the city lessons and collect fresh proof. Your Underworld progress and obligations stay with you.'),
-    node('p', 'See ', bookLink('#volumes', 'Two field guides'), ' for the city orders, replay costs and the older edition’s scope.'),
+    node('p', 'See ', bookLink('#volumes', volumesTitle), ' for the city orders, replay costs and the older edition’s scope.'),
   );
 }
 

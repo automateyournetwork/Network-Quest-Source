@@ -101,13 +101,20 @@ final readonly class CampaignSaveParts
 
     /** Call after receipt, ownership, safe-state and choice checks in the final write transaction.
      * A later receipt insertion or any other failure in that transaction rolls the slot change back too. */
-    public function publish(PDO $db, string $account, int $expected, SaveValidationResult $validated, int $savedAt): int
+    public function publish(PDO $db, string $account, int $expected, SaveValidationResult $validated, int $savedAt,
+        int $schema = 2, string $content = '2.0.0', ?array $three = null): int
     {
         $revision = self::nextRevision($db, $account, $expected);
         $raw = $validated->candidateJson;
         if (!$validated->ok || $raw === null || strlen($raw) !== $this->bytes || !hash_equals($this->sha256, hash('sha256', $raw))) {
             throw new RequestRejected('invalid-request');
         }
+        if ($three !== null) {
+            // The three-realm writer supplies its own checked summary. Only schema 3 may take this branch.
+            if ($schema !== 3 || $content !== '3.0.0') throw new RequestRejected('invalid-request');
+            $candidate = $validated->candidate();
+            $summary = $three;
+        } else {
         $candidate = $validated->candidate();
         if ($candidate->saveSchemaVersion !== 2 || $candidate->contentVersion !== '2.0.0') throw new RequestRejected('invalid-request');
         $underworld = $candidate->episodes->spec001;
@@ -115,15 +122,16 @@ final readonly class CampaignSaveParts
         $summary = ['episodeId' => $candidate->episodeId,
             'roomId' => $inCity ? $candidate->episodes->spec002->activeRun->roomId : $underworld->roomId,
             'outcome' => $inCity ? null : $underworld->continueOutcome];
+        }
         // A transfer may have been replaced since provisional validation. Verify the stored bytes under the same lock as the pointer.
         $this->verifyImage($db, $account, $revision, false);
         $slot = $db->prepare("INSERT INTO saves(account_id,revision,saved_at,schema_version,content_version,adventure_id,
-                payload_json,payload_hash,summary_json,part_bytes) VALUES (?,?,?,2,'2.0.0',?,'{}',?,?,?)
+                payload_json,payload_hash,summary_json,part_bytes) VALUES (?,?,?,?,?,?,'{}',?,?,?)
             ON CONFLICT(account_id) DO UPDATE SET revision=excluded.revision,saved_at=excluded.saved_at,
                 schema_version=excluded.schema_version,content_version=excluded.content_version,adventure_id=excluded.adventure_id,
                 payload_json=excluded.payload_json,payload_hash=excluded.payload_hash,summary_json=excluded.summary_json,part_bytes=excluded.part_bytes
             WHERE saves.revision=?");
-        $slot->execute([$account, $revision, $savedAt, $candidate->adventureId, $this->sha256,
+        $slot->execute([$account, $revision, $savedAt, $schema, $content, $candidate->adventureId, $this->sha256,
             json_encode($summary, JSON_THROW_ON_ERROR), $this->bytes, $expected]);
         if ($slot->rowCount() !== 1) throw new RequestRejected('save-revision-changed');
         $db->prepare('DELETE FROM campaign_save_parts WHERE account_id=? AND revision<>?')->execute([$account, $revision]);

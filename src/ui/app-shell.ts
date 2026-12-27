@@ -2,7 +2,7 @@
 import type { illustrationBinding } from '../content/schema-types.generated';
 import { illustrationDetails } from './illustration';
 import { isEditingControl, isPlainShortcut } from './accessibility';
-import { commandArt } from './command-art';
+import { commandControl, commandEmblem } from './game-frame';
 import { copySemanticAction } from './action-bus';
 import type { ActionBus, ActionCapture, ActionContext, SemanticAction } from './action-bus';
 
@@ -147,9 +147,27 @@ export function createAppShell(host: HTMLElement, bus: Pick<ActionBus, 'captureS
     if (disposed) return;
     const changed = status.textContent !== message; text(status, message); status.tabIndex = message ? 0 : -1;
     const window = status.closest<HTMLElement>('.nq-window-active');
-    // Action feedback sits below the fixed window heading. Reveal it by scrolling
-    // only that window; notes/sliders keep their editing position and focus.
-    if (changed && message && window && !(document.activeElement instanceof Element && isEditingControl(document.activeElement))) window.scrollTop = 0;
+    if (!changed || !message || !window) return;
+    const focus = document.activeElement;
+    if (focus instanceof Element && isEditingControl(focus)) return;
+    // In a long Scene list the heading can be several screens away from the
+    // chosen object. Keep the single live response next to that object.
+    const row = focus instanceof HTMLButtonElement && scene.contains(focus) ? focus.closest('li') : null;
+    if (row && focus && window.contains(row)) {
+      row.append(status);
+      const bounds = window.getBoundingClientRect();
+      const header = window.querySelector('.nq-window-bar')?.getBoundingClientRect();
+      const top = (header?.bottom ?? bounds.top) + 8;
+      const bottom = bounds.bottom - 12;
+      const start = focus.getBoundingClientRect().top;
+      const end = status.getBoundingClientRect().bottom;
+      // If the whole response cannot fit, keep its beginning and the control
+      // in view. The rest stays in the natural scroll and tab order.
+      window.scrollTop += Math.min(start - top, Math.max(0, end - bottom));
+    } else {
+      if (scene.contains(status)) window.children[0]?.after(status);
+      window.scrollTop = 0;
+    }
   };
   const unsubscribe = bus.subscribe((_action, result) => { if (result.message) announce(result.message); });
 
@@ -207,16 +225,10 @@ export function createAppShell(host: HTMLElement, bus: Pick<ActionBus, 'captureS
   function renderControl(model: SemanticControl, allowShortcut: boolean): HTMLElement {
     let entry = controlNodes.get(model.id);
     if (!entry) {
-      const wrapper = node('div', 'nq-shell-control');
-      const button = node('button');
-      button.type = 'button';
-      const label = node('span');
-      const key = node('kbd');
-      key.setAttribute('aria-hidden', 'true');
+      const { wrapper, button, label, key } = commandControl(node('button'));
       const reason = node('span', 'nq-shell-unavailable');
       reason.id = `${prefix}-reason-${++index}`;
-      button.append(label, key);
-      wrapper.append(button, reason);
+      wrapper.append(reason);
       entry = { wrapper, button, label, key, reason, model };
       controlNodes.set(model.id, entry);
       buttons.set(button, entry);
@@ -224,12 +236,7 @@ export function createAppShell(host: HTMLElement, bus: Pick<ActionBus, 'captureS
     entry.model = model;
     const iconId = model.action.kind === 'select-verb' ? model.action.verb : model.action.kind === 'open-panel' ? model.action.panel : '';
     if (allowShortcut && shell.classList.contains('nq-framed-shell')) {
-      const current = entry.button.querySelector('svg');
-      if (current?.getAttribute('data-emblem') !== iconId) {
-        current?.remove();
-        const art = commandArt(document, iconId);
-        if (art) entry.button.prepend(art);
-      }
+      commandEmblem(entry.button, iconId);
     }
     text(entry.label, model.label);
     const key = allowShortcut ? shortcut(model.action) : undefined;

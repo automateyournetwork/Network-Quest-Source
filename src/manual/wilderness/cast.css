@@ -1,0 +1,60 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+/* Load after chapters.css and reference.css. Every rule stays inside the cast pages. */
+.wilderness-cast { container: cast / inline-size; }
+.wilderness-cast :is(h2, h3, h4, h5) { scroll-margin-top: 1rem; }
+
+.wilderness-cast .cast-index ul {
+  list-style: none; margin: .8rem 0 1.4rem; padding: 0; columns: 1; column-gap: 2rem;
+}
+.wilderness-cast .cast-index li { break-inside: avoid; padding: 0; }
+/* The padding makes each target 44 px tall without making the list longer to read. */
+.wilderness-cast .cast-index a { display: block; min-height: 44px; padding-block: .65rem; box-sizing: border-box; overflow-wrap: anywhere; }
+@container cast (width >= 34rem) { .wilderness-cast .cast-index ul { columns: 2; } }
+@container cast (width >= 56rem) { .wilderness-cast .cast-index ul { columns: 3; } }
+
+.wilderness-cast .cast-page {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem 1.4rem; align-items: start;
+  margin-block-start: 1.6rem; padding-block-start: .4rem; border-block-start: 1px solid var(--notes-rule);
+}
+.wilderness-cast .cast-page > :is(h2, h3, h4, h5) { margin-block: .6rem 0; }
+.wilderness-cast .cast-page > h3 + .cast-art, .wilderness-cast .cast-page > :is(h4, h5) + .cast-art { margin-block-start: .2rem; }
+.wilderness-cast .cast-art { display: grid; gap: .9rem; min-width: 0; }
+.wilderness-cast .cast-picture {
+  margin: 0; padding: .5rem; border: 1px solid var(--notes-rule); background: #f7eed8; break-inside: avoid; max-width: 22rem;
+}
+.wilderness-cast .cast-picture img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+/* Reframe one speaking prop in the same square as its neighbours. */
+.wilderness-cast .cast-detail { display: block; position: relative; overflow: clip; aspect-ratio: 1; }
+.wilderness-cast .cast-detail img { position: absolute; max-width: none; aspect-ratio: 16 / 9; }
+.wilderness-cast .cast-picture figcaption a { display: block; min-height: 44px; padding-block: .5em; box-sizing: border-box; overflow-wrap: anywhere; }
+.wilderness-cast .cast-picture figcaption {
+  margin: .5em .2em .1em; color: var(--notes-secondary); font-size: .93em; line-height: 1.4; font-style: italic;
+}
+.wilderness-cast .cast-page > :is(h4, h5) { font-size: 1.2em; line-height: 1.25; color: var(--notes-emphasis); }
+.wilderness-cast .cast-said { margin: .5em .2em 0; font-size: .93em; line-height: 1.4; overflow-wrap: anywhere; }
+.wilderness-cast .cast-said[hidden] { display: none; }
+/* Keep the portrait space when an illustration fails. Its description can
+   grow beyond the square at larger sizes. Retry restores the same frame. */
+.wilderness-cast .cast-picture[data-failed] { display: grid; grid-template-columns: minmax(0, 1fr); }
+.wilderness-cast .cast-picture[data-failed] > :is(img, .cast-detail, .cast-said) { grid-area: 1 / 1; align-self: center; }
+.wilderness-cast .cast-picture[data-failed] img { opacity: 0; pointer-events: none; }
+.wilderness-cast .cast-facts { min-width: 0; }
+.wilderness-cast .cast-facts dl { margin: 0; }
+.wilderness-cast .cast-facts dl > div { margin: 0 0 .8rem; }
+.wilderness-cast .cast-facts dd { margin-inline: 0; max-width: 68ch; overflow-wrap: break-word; }
+.wilderness-cast .cast-rooms { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0; padding: 0; }
+.wilderness-cast .cast-rooms li { padding: 0; min-width: 0; }
+.wilderness-cast .cast-rooms a { display: inline-block; min-height: 44px; padding-block: .65rem; box-sizing: border-box; overflow-wrap: anywhere; }
+
+/* The picture stands beside the words once the page is wide enough. */
+@container cast (width >= 40rem) {
+  .wilderness-cast .cast-page { grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); }
+  .wilderness-cast .cast-page > :is(h2, h3, h4, h5) { grid-column: 1 / -1; }
+}
+
+@media print {
+  .wilderness-cast .cast-page { break-inside: avoid; }
+  .wilderness-cast :is(h2, h3, h4, h5) { break-after: avoid; }
+  .wilderness-cast .cast-index { break-after: page; }
+  .wilderness-cast .cast-picture { background: none; }
+}

@@ -1,0 +1,4249 @@
+{
+  "schemaVersion": 1,
+  "task": "T022",
+  "sources": [
+    {
+      "id": "rfc4291",
+      "edition": "RFC 4291",
+      "section": "2, 2.1–2.4, 2.5.1–2.5.3, 2.5.6, 2.6–2.8, Appendix A",
+      "reference": "https://www.rfc-editor.org/rfc/rfc4291.html#section-2"
+    },
+    {
+      "id": "rfc5952",
+      "edition": "RFC 5952",
+      "section": "4.1–4.3 and 5",
+      "reference": "https://www.rfc-editor.org/rfc/rfc5952.html#section-4"
+    },
+    {
+      "id": "rfc8064",
+      "edition": "RFC 8064",
+      "section": "3",
+      "reference": "https://www.rfc-editor.org/rfc/rfc8064.html#section-3"
+    },
+    {
+      "id": "rfc8981",
+      "edition": "RFC 8981",
+      "section": "1 and 3.4–3.6",
+      "reference": "https://www.rfc-editor.org/rfc/rfc8981.html#section-3.4"
+    },
+    {"id": "rfc791", "edition": "RFC 791", "section": "3.1", "reference": "https://www.rfc-editor.org/rfc/rfc791.html#page-11"},
+    {
+      "id": "rfc4193",
+      "edition": "RFC 4193",
+      "section": "3.1, 3.3 and 4.1–4.3",
+      "reference": "https://www.rfc-editor.org/rfc/rfc4193.html#section-3.1"
+    },
+    {
+      "id": "rfc4007",
+      "edition": "RFC 4007",
+      "section": "5–9 and 11.1–11.2",
+      "reference": "https://www.rfc-editor.org/rfc/rfc4007.html#section-9"
+    },
+    {
+      "id": "rfc3849",
+      "edition": "RFC 3849",
+      "section": "2–3",
+      "reference": "https://www.rfc-editor.org/rfc/rfc3849.html#section-2"
+    },
+    {
+      "id": "iana",
+      "edition": "IANA IPv6 Global Unicast Address Assignments, 2025-10-10",
+      "section": "2000::/3 note and 2001:c00::/23 row",
+      "reference": "https://www.iana.org/assignments/ipv6-unicast-address-assignments/ipv6-unicast-address-assignments.xhtml"
+    },
+    {
+      "id": "rfc8200",
+      "edition": "RFC 8200",
+      "section": "3",
+      "reference": "https://datatracker.ietf.org/doc/html/rfc8200#section-3"
+    },
+    {
+      "id": "rfc4861",
+      "edition": "RFC 4861",
+      "section": "4.2 and 5.2",
+      "reference": "https://datatracker.ietf.org/doc/html/rfc4861#section-5.2"
+    },
+    {
+      "id": "rfc4443",
+      "edition": "RFC 4443",
+      "section": "2.2, 2.4, 3.1 and 4.1–4.2",
+      "reference": "https://datatracker.ietf.org/doc/html/rfc4443#section-3.1"
+    },
+    {
+      "id": "rfc6052",
+      "edition": "RFC 6052",
+      "section": "2.2–2.3",
+      "reference": "https://datatracker.ietf.org/doc/html/rfc6052#section-2.2"
+    },
+    {
+      "id": "rfc5737",
+      "edition": "RFC 5737",
+      "section": "3",
+      "reference": "https://www.rfc-editor.org/rfc/rfc5737.html#section-3"
+    }
+  ],
+  "profiles": {
+    "no-site-policy": {
+      "version": 1,
+      "family": "ipv6",
+      "timeMs": 0,
+      "clock": "untimed, ordered within one snapshot",
+      "initialState": {"assessed": false, "proof": null, "saveWrites": 0},
+      "observer": "Effie",
+      "vrf": "island",
+      "allowedActions": ["validate"],
+      "topology": {
+        "links": {"cove": ["Effie.eth0", "R.west"], "shore": ["R.east", "Inn.pier"]},
+        "assignments": {
+          "Effie.eth0": ["2001:db8:20:1::e1", "fd4b:7e23:91ac:1::e1", "fe80::e1"],
+          "R.west": ["fe80::1"],
+          "R.east": ["fe80::2"],
+          "Inn.pier": ["fd4b:7e23:91ac:2::7"]
+        }
+      },
+      "tables": {
+        "trips": {
+          "site": {
+            "destination": "fd4b:7e23:91ac:2::7",
+            "interface": "eth0",
+            "target": "Inn.pier",
+            "require": "sitePolicy and a working return"
+          }
+        },
+        "hostRoutes": {
+          "Effie": [{"prefix": "fd4b:7e23:91ac:2::/64", "interface": "eth0", "nextHop": "fe80::1"}],
+          "Inn": [{"prefix": "fd4b:7e23:91ac:1::/64", "interface": "pier", "nextHop": "fe80::2"}]
+        },
+        "routerConnected": {"2001:db8:20:1::/64": "west", "fd4b:7e23:91ac:1::/64": "west", "fd4b:7e23:91ac:2::/64": "east"}
+      }
+    },
+    "gates": {
+      "version": 1,
+      "family": "ipv6",
+      "timeMs": 0,
+      "clock": "untimed, ordered within one snapshot",
+      "initialState": {"assessed": false, "proof": null, "saveWrites": 0},
+      "observer": "Colonel Colon",
+      "topology": "offline hexadecimal runestones",
+      "allowedActions": ["inspect", "classify", "compare", "render", "construct", "count", "match-methods", "validate"],
+      "tables": {"widthBits": 128, "groupBits": 16, "ethernetIidBits": 64, "ipv4Bits": 32},
+      "syntax": "Bare RFC 4291 hexadecimal literals only. Zone, prefix and IID fields are separate. Mixed IPv4 tails have parser probes outside the scored work.",
+      "comparison": "Syntax, bit equality and RFC 5952 hexadecimal output are distinct prompts. IID answers compare four 16-bit fields by value. Rendered addresses compare exactly."
+    },
+    "island": {
+      "version": 1,
+      "family": "ipv6",
+      "timeMs": 0,
+      "clock": "untimed, ordered within one snapshot",
+      "initialState": {"assessed": false, "proof": null, "saveWrites": 0},
+      "observer": "Effie",
+      "vrf": "island",
+      "allowedActions": ["inspect", "choose", "identify", "select-peer", "validate"],
+      "topology": {
+        "links": {"cove": ["Effie.eth0", "R.west"], "reef": ["Effie.eth1", "Ferry.jetty"], "shore": ["R.east", "Watch.quay", "Inn.pier"]},
+        "assignments": {
+          "Effie.eth0": ["fe80::e1", "2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1", "fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+          "Effie.eth1": ["fe80::e2"],
+          "R.west": ["fe80::1"],
+          "R.east": ["fe80::2"],
+          "Ferry.jetty": ["fe80::1"],
+          "Watch.quay": ["fe80::7", "2001:db8:20::7"],
+          "Inn.pier": ["fe80::8", "fd4b:7e23:91ac:2::7"]
+        },
+        "zoneIndex": {"eth0": 1, "eth1": 2},
+        "defaultZone": null,
+        "mtuBytes": 1500,
+        "anycastExhibit": {
+          "address": "2001:db8:20:7::a",
+          "assignments": ["Tower.a", "Tower.b"],
+          "configuredAsAnycast": true,
+          "routeCosts": {"Tower.a": 14, "Tower.b": 6},
+          "preference": "lower route cost wins"
+        }
+      },
+      "tables": {
+        "hostRoutes": {
+          "Effie": [
+            {"prefix": "2001:db8:20::/64", "interface": "eth0", "nextHop": "fe80::1"},
+            {"prefix": "fd4b:7e23:91ac:2::/64", "interface": "eth0", "nextHop": "fe80::1"}
+          ],
+          "Watch": [{"prefix": "2001:db8:20:1::/64", "interface": "quay", "nextHop": "fe80::2"}],
+          "Inn": [{"prefix": "fd4b:7e23:91ac:1::/64", "interface": "pier", "nextHop": "fe80::2"}]
+        },
+        "routerConnected": {
+          "2001:db8:20:1::/64": "west",
+          "fd4b:7e23:91ac:1::/64": "west",
+          "2001:db8:20:3::/64": "west",
+          "2001:db8:20::/64": "east",
+          "fd4b:7e23:91ac:2::/64": "east"
+        },
+        "linkLocal": "On-link within the selected zone. No default zone or default route.",
+        "sitePolicy": {
+          "inside": "fd4b:7e23:91ac::/48",
+          "allowPrivateSource": "fd4b:7e23:91ac:1::/64",
+          "exportULA": false,
+          "externalAgreements": []
+        },
+        "trips": {
+          "neighbor": {"destination": "fe80::1", "interface": "eth0", "target": "R.west", "require": "link-local pair on cove"},
+          "routed": {
+            "destination": "2001:db8:20::7",
+            "interface": "eth0",
+            "target": "Watch.quay",
+            "require": "any assigned source with a working return"
+          },
+          "site": {
+            "destination": "fd4b:7e23:91ac:2::7",
+            "interface": "eth0",
+            "target": "Inn.pier",
+            "require": "sitePolicy and a working return"
+          }
+        }
+      },
+      "probe": {
+        "ipVersion": 6,
+        "nextHeader": 58,
+        "hopLimit": 64,
+        "trafficClass": 0,
+        "flowLabel": 0,
+        "extensionHeaders": [],
+        "echo": {"request": 128, "reply": 129, "code": 0, "identifier": 20, "sequence": 1, "dataHex": "", "payloadBytes": 8},
+        "scopeError": {"type": 1, "code": 2, "quote": "entire invoking IPv6 packet", "payloadBytes": 56, "source": "fe80::1", "enabled": true}
+      },
+      "limits": "Fictional IPv6 exhibit. Listed routes and direct link-local peers only. Valid link delivery, headers and cached adjacencies are stipulated. No NAT, ACL, uRPF or PBR. Route lookups and scope checks precede forwarding. No unrelated traffic, default address algorithm or external access.",
+      "comparison": "Inputs compare by bits and interface. A zone is local metadata. Private-source policy is a trip requirement. The Watch has no return route to the third GUA. The separate anycast exhibit uses only its two declared alternatives."
+    }
+  },
+  "cases": [
+    {
+      "id": "NW19.syntax.one-zero",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8:19::200:5eff:fe00:530a"},
+      "action": {"type": "classify", "valid": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": false
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.padded",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329"},
+      "action": {"type": "classify", "valid": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.all-zero",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "::"},
+      "action": {"type": "classify", "valid": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "::",
+            "valid": true,
+            "hex128": "00000000000000000000000000000000",
+            "expanded": "0000:0000:0000:0000:0000:0000:0000:0000",
+            "canonical": "::",
+            "isCanonical": true
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.double",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8::1::1"},
+      "action": {"type": "classify", "valid": true},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "address.read", "text": "2001:db8::1::1", "valid": false, "reason": "multiple-compression"},
+          {"type": "submission.rejected", "reason": "syntax-mismatch"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.faint",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8::1::1"},
+      "action": {"type": "classify", "valid": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "address.read", "text": "2001:db8::1::1", "valid": false, "reason": "multiple-compression"},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.empty-gap",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8:0:1:1:1:1::1"},
+      "action": {"type": "classify", "valid": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "address.read", "text": "2001:db8:0:1:1:1:1::1", "valid": false, "reason": "empty-compression"},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.triple",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8:::1"},
+      "action": {"type": "classify", "valid": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [{"type": "address.read", "text": "2001:db8:::1", "valid": false, "reason": "empty-field"}, {"type": "submission.accepted"}],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.overflow",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8:10000::1"},
+      "action": {"type": "classify", "valid": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "address.read", "text": "2001:db8:10000::1", "valid": false, "reason": "field-width"},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.nonhex",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8::1g"},
+      "action": {"type": "classify", "valid": true},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "address.read", "text": "2001:db8::1g", "valid": false, "reason": "non-hex"},
+          {"type": "submission.rejected", "reason": "syntax-mismatch"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.short",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8:0:1:1:1:1"},
+      "action": {"type": "classify", "valid": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "address.read", "text": "2001:db8:0:1:1:1:1", "valid": false, "reason": "field-count"},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.long",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8:0:1:1:1:1:1:1"},
+      "action": {"type": "classify", "valid": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "address.read", "text": "2001:db8:0:1:1:1:1:1:1", "valid": false, "reason": "field-count"},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.colon",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": ":2001:db8:0:1:1:1:1:1"},
+      "action": {"type": "classify", "valid": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "address.read", "text": ":2001:db8:0:1:1:1:1:1", "valid": false, "reason": "empty-field"},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "syntax", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.syntax.preview",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "valid-syntax", "text": "2001:db8:19::200:5eff:fe00:530a"},
+      "action": {"type": "inspect"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": false
+          }
+        ],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.equal.upper",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "equal",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "equal-bits", "left": "2001:0DB8:0000:0000:0000:FF00:0042:8329", "right": "2001:db8::ff00:42:8329"},
+      "action": {"type": "compare", "equal": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::ff00:42:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": true
+          },
+          {"type": "bits.compared", "equal": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "equal", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.equal.solo",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "equal",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "equal-bits", "left": "2001:db8:19:0:200:5eff:fe00:530a", "right": "2001:db8:19::200:5eff:fe00:530a"},
+      "action": {"type": "compare", "equal": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": false
+          },
+          {"type": "bits.compared", "equal": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "equal", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.equal.tie",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "equal",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "equal-bits", "left": "2001:db8:0:0:1:0:0:1", "right": "2001:db8:0:0:1::1"},
+      "action": {"type": "compare", "equal": true},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1:0:0:1",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000001",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0001",
+            "canonical": "2001:db8::1:0:0:1",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1::1",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000001",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0001",
+            "canonical": "2001:db8::1:0:0:1",
+            "isCanonical": false
+          },
+          {"type": "bits.compared", "equal": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "equal", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.equal.one-bit",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "equal",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "equal-bits", "left": "2001:0DB8:0000:0000:0000:FF00:0042:8329", "right": "2001:db8::ff00:42:8328"},
+      "action": {"type": "compare", "equal": true},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::ff00:42:8328",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428328",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8328",
+            "canonical": "2001:db8::ff00:42:8328",
+            "isCanonical": true
+          },
+          {"type": "bits.compared", "equal": false},
+          {"type": "submission.rejected", "reason": "different-bits"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.equal.distinct",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "equal",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "equal-bits", "left": "::", "right": "::1"},
+      "action": {"type": "compare", "equal": false},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "::",
+            "valid": true,
+            "hex128": "00000000000000000000000000000000",
+            "expanded": "0000:0000:0000:0000:0000:0000:0000:0000",
+            "canonical": "::",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "::1",
+            "valid": true,
+            "hex128": "00000000000000000000000000000001",
+            "expanded": "0000:0000:0000:0000:0000:0000:0000:0001",
+            "canonical": "::1",
+            "isCanonical": true
+          },
+          {"type": "bits.compared", "equal": false},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "equal", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.case",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {
+        "prompt": "exact-canonical",
+        "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+        "referenceHex128": "20010db8000000000000ff0000428329"
+      },
+      "action": {"type": "render", "answer": "2001:db8::ff00:42:8329"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::ff00:42:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.part",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:DB8:0::ff00:042:8329", "referenceHex128": "20010db8000000000000ff0000428329"},
+      "action": {"type": "render", "answer": "2001:db8::ff00:42:8329"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:DB8:0::ff00:042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::ff00:42:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.leading",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {
+        "prompt": "exact-canonical",
+        "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+        "referenceHex128": "20010db8000000000000ff0000428329"
+      },
+      "action": {"type": "render", "answer": "2001:db8::ff00:0042:8329"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::ff00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": false},
+          {"type": "submission.rejected", "reason": "noncanonical"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.upper",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {
+        "prompt": "exact-canonical",
+        "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+        "referenceHex128": "20010db8000000000000ff0000428329"
+      },
+      "action": {"type": "render", "answer": "2001:DB8::ff00:42:8329"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:DB8::ff00:42:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": false},
+          {"type": "submission.rejected", "reason": "noncanonical"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.wrong-bits",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {
+        "prompt": "exact-canonical",
+        "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+        "referenceHex128": "20010db8000000000000ff0000428329"
+      },
+      "action": {"type": "render", "answer": "2001:db8::ff00:42:8328"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428329",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8329",
+            "canonical": "2001:db8::ff00:42:8329",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::ff00:42:8328",
+            "valid": true,
+            "hex128": "20010db8000000000000ff0000428328",
+            "expanded": "2001:0db8:0000:0000:0000:ff00:0042:8328",
+            "canonical": "2001:db8::ff00:42:8328",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": false, "exact": false},
+          {"type": "submission.rejected", "reason": "different-bits"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.first",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:0:0:1:0:0:1", "referenceHex128": "20010db8000000000001000000000001"},
+      "action": {"type": "render", "answer": "2001:db8::1:0:0:1"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1:0:0:1",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000001",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0001",
+            "canonical": "2001:db8::1:0:0:1",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::1:0:0:1",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000001",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0001",
+            "canonical": "2001:db8::1:0:0:1",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.later",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:0:0:1:0:0:1", "referenceHex128": "20010db8000000000001000000000001"},
+      "action": {"type": "render", "answer": "2001:db8:0:0:1::1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1:0:0:1",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000001",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0001",
+            "canonical": "2001:db8::1:0:0:1",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1::1",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000001",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0001",
+            "canonical": "2001:db8::1:0:0:1",
+            "isCanonical": false
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": false},
+          {"type": "submission.rejected", "reason": "noncanonical"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.longest",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:0:0:1:0:0:0", "referenceHex128": "20010db8000000000001000000000000"},
+      "action": {"type": "render", "answer": "2001:db8:0:0:1::"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1:0:0:0",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000000",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0000",
+            "canonical": "2001:db8:0:0:1::",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1::",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000000",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0000",
+            "canonical": "2001:db8:0:0:1::",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.shorter",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:0:0:1:0:0:0", "referenceHex128": "20010db8000000000001000000000000"},
+      "action": {"type": "render", "answer": "2001:db8::1:0:0:0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1:0:0:0",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000000",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0000",
+            "canonical": "2001:db8:0:0:1::",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::1:0:0:0",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000000",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0000",
+            "canonical": "2001:db8:0:0:1::",
+            "isCanonical": false
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": false},
+          {"type": "submission.rejected", "reason": "noncanonical"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.keep",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:0:1:1:1:1:1", "referenceHex128": "20010db8000000010001000100010001"},
+      "action": {"type": "render", "answer": "2001:db8:0:1:1:1:1:1"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:1:1:1:1:1",
+            "valid": true,
+            "hex128": "20010db8000000010001000100010001",
+            "expanded": "2001:0db8:0000:0001:0001:0001:0001:0001",
+            "canonical": "2001:db8:0:1:1:1:1:1",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:1:1:1:1:1",
+            "valid": true,
+            "hex128": "20010db8000000010001000100010001",
+            "expanded": "2001:0db8:0000:0001:0001:0001:0001:0001",
+            "canonical": "2001:db8:0:1:1:1:1:1",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.compress",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:0:1:1:1:1:1", "referenceHex128": "20010db8000000010001000100010001"},
+      "action": {"type": "render", "answer": "2001:db8::1:1:1:1:1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:1:1:1:1:1",
+            "valid": true,
+            "hex128": "20010db8000000010001000100010001",
+            "expanded": "2001:0db8:0000:0001:0001:0001:0001:0001",
+            "canonical": "2001:db8:0:1:1:1:1:1",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8::1:1:1:1:1",
+            "valid": true,
+            "hex128": "20010db8000000010001000100010001",
+            "expanded": "2001:0db8:0000:0001:0001:0001:0001:0001",
+            "canonical": "2001:db8:0:1:1:1:1:1",
+            "isCanonical": false
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": false},
+          {"type": "submission.rejected", "reason": "noncanonical"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.repair",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {
+        "prompt": "exact-canonical",
+        "text": "2001:db8:19::200:5eff:fe00:530a",
+        "referenceHex128": "20010db80019000002005efffe00530a"
+      },
+      "action": {"type": "render", "answer": "2001:db8:19:0:200:5eff:fe00:530a"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.double",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:0:0:1:0:0:1", "referenceHex128": "20010db8000000000001000000000001"},
+      "action": {"type": "render", "answer": "2001:db8::1::1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:0:0:1:0:0:1",
+            "valid": true,
+            "hex128": "20010db8000000000001000000000001",
+            "expanded": "2001:0db8:0000:0000:0001:0000:0000:0001",
+            "canonical": "2001:db8::1:0:0:1",
+            "isCanonical": false
+          },
+          {"type": "address.read", "text": "2001:db8::1::1", "valid": false, "reason": "multiple-compression"},
+          {"type": "spelling.compared", "sameBits": false, "exact": false},
+          {"type": "submission.rejected", "reason": "invalid-syntax"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.loopback",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "0:0:0:0:0:0:0:1", "referenceHex128": "00000000000000000000000000000001"},
+      "action": {"type": "render", "answer": "::1"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "0:0:0:0:0:0:0:1",
+            "valid": true,
+            "hex128": "00000000000000000000000000000001",
+            "expanded": "0000:0000:0000:0000:0000:0000:0000:0001",
+            "canonical": "::1",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "::1",
+            "valid": true,
+            "hex128": "00000000000000000000000000000001",
+            "expanded": "0000:0000:0000:0000:0000:0000:0000:0001",
+            "canonical": "::1",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.render.unspecified",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "0:0:0:0:0:0:0:0", "referenceHex128": "00000000000000000000000000000000"},
+      "action": {"type": "render", "answer": "::"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "0:0:0:0:0:0:0:0",
+            "valid": true,
+            "hex128": "00000000000000000000000000000000",
+            "expanded": "0000:0000:0000:0000:0000:0000:0000:0000",
+            "canonical": "::",
+            "isCanonical": false
+          },
+          {
+            "type": "address.read",
+            "text": "::",
+            "valid": true,
+            "hex128": "00000000000000000000000000000000",
+            "expanded": "0000:0000:0000:0000:0000:0000:0000:0000",
+            "canonical": "::",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "render", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW19.modified.derive",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "modified",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "iid-value-and-exact-address", "prefix": "2001:db8:19::/64", "mac": "00:00:5e:00:53:0a"},
+      "action": {"type": "construct", "iid": "0200:5eff:fe00:530a", "address": "2001:db8:19:0:200:5eff:fe00:530a"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "iid.derived", "firstOctet": "02", "inserted": "fffe", "iidHex": "02005efffe00530a", "iid": "0200:5eff:fe00:530a"},
+          {"type": "iid.compared", "sameBits": true},
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "modified", "saveWrites": 0, "retry": false},
+        "alternatives": [{"iidHex": "02005efffe00530a", "iidComparison": "four-fields-by-value", "addressExact": "2001:db8:19:0:200:5eff:fe00:530a"}]
+      }
+    },
+    {
+      "id": "NW19.modified.short-iid",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "modified",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "iid-value-and-exact-address", "prefix": "2001:db8:19::/64", "mac": "00:00:5e:00:53:0a"},
+      "action": {"type": "construct", "iid": "200:5EFF:FE00:530A", "address": "2001:db8:19:0:200:5eff:fe00:530a"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "iid.derived", "firstOctet": "02", "inserted": "fffe", "iidHex": "02005efffe00530a", "iid": "0200:5eff:fe00:530a"},
+          {"type": "iid.compared", "sameBits": true},
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": true},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "modified", "saveWrites": 0, "retry": false},
+        "alternatives": [{"iidHex": "02005efffe00530a", "iidComparison": "four-fields-by-value", "addressExact": "2001:db8:19:0:200:5eff:fe00:530a"}]
+      }
+    },
+    {
+      "id": "NW19.modified.one-zero",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "modified",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "iid-value-and-exact-address", "prefix": "2001:db8:19::/64", "mac": "00:00:5e:00:53:0a"},
+      "action": {"type": "construct", "iid": "0200:5eff:fe00:530a", "address": "2001:db8:19::200:5eff:fe00:530a"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "iid.derived", "firstOctet": "02", "inserted": "fffe", "iidHex": "02005efffe00530a", "iid": "0200:5eff:fe00:530a"},
+          {"type": "iid.compared", "sameBits": true},
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": false
+          },
+          {"type": "spelling.compared", "sameBits": true, "exact": false},
+          {"type": "submission.rejected", "reason": "noncanonical"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [{"iidHex": "02005efffe00530a", "iidComparison": "four-fields-by-value", "addressExact": "2001:db8:19:0:200:5eff:fe00:530a"}]
+      }
+    },
+    {
+      "id": "NW19.modified.ul",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "modified",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "iid-value-and-exact-address", "prefix": "2001:db8:19::/64", "mac": "00:00:5e:00:53:0a"},
+      "action": {"type": "construct", "iid": "0000:5eff:fe00:530a", "address": "2001:db8:19::5eff:fe00:530a"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "iid.derived", "firstOctet": "02", "inserted": "fffe", "iidHex": "02005efffe00530a", "iid": "0200:5eff:fe00:530a"},
+          {"type": "iid.compared", "sameBits": false},
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000000005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0000:5eff:fe00:530a",
+            "canonical": "2001:db8:19::5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": false, "exact": false},
+          {"type": "submission.rejected", "reason": "iid-mismatch"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [{"iidHex": "02005efffe00530a", "iidComparison": "four-fields-by-value", "addressExact": "2001:db8:19:0:200:5eff:fe00:530a"}]
+      }
+    },
+    {
+      "id": "NW19.modified.insert",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "modified",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "iid-value-and-exact-address", "prefix": "2001:db8:19::/64", "mac": "00:00:5e:00:53:0a"},
+      "action": {"type": "construct", "iid": "0200:5eff:ff00:530a", "address": "2001:db8:19:0:200:5eff:ff00:530a"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "iid.derived", "firstOctet": "02", "inserted": "fffe", "iidHex": "02005efffe00530a", "iid": "0200:5eff:fe00:530a"},
+          {"type": "iid.compared", "sameBits": false},
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:fe00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005efffe00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:fe00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:fe00:530a",
+            "isCanonical": true
+          },
+          {
+            "type": "address.read",
+            "text": "2001:db8:19:0:200:5eff:ff00:530a",
+            "valid": true,
+            "hex128": "20010db80019000002005effff00530a",
+            "expanded": "2001:0db8:0019:0000:0200:5eff:ff00:530a",
+            "canonical": "2001:db8:19:0:200:5eff:ff00:530a",
+            "isCanonical": true
+          },
+          {"type": "spelling.compared", "sameBits": false, "exact": false},
+          {"type": "submission.rejected", "reason": "iid-mismatch"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [{"iidHex": "02005efffe00530a", "iidComparison": "four-fields-by-value", "addressExact": "2001:db8:19:0:200:5eff:fe00:530a"}]
+      }
+    },
+    {
+      "id": "NW19.space.sizes",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "space",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc5952", "rfc3849", "rfc791"],
+      "initial": {"prompt": "expand-and-count-all-bit-patterns", "prefix": "2001:db8:19::/64", "numbers": ["decimal", "power-of-two"]},
+      "action": {
+        "type": "count",
+        "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64",
+        "ipv4": "4294967296",
+        "iids": "18446744073709551616"
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::",
+            "valid": true,
+            "hex128": "20010db8001900000000000000000000",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000",
+            "canonical": "2001:db8:19::",
+            "isCanonical": true
+          },
+          {
+            "type": "space.shown",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64",
+            "prefixBits": 64,
+            "iidBits": 64,
+            "ipv4Bits": 32,
+            "iids": "18446744073709551616",
+            "ipv4": "4294967296"
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [
+          {
+            "expanded": "eight-padded-fields-case-insensitive-with-length",
+            "iids": ["18446744073709551616", "2^64"],
+            "ipv4": ["4294967296", "2^32"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.space.powers",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "space",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc5952", "rfc3849", "rfc791"],
+      "initial": {"prompt": "expand-and-count-all-bit-patterns", "prefix": "2001:db8:19::/64", "numbers": ["decimal", "power-of-two"]},
+      "action": {"type": "count", "expanded": "2001:0DB8:0019:0000:0000:0000:0000:0000/64", "ipv4": "2^32", "iids": "2^64"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::",
+            "valid": true,
+            "hex128": "20010db8001900000000000000000000",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000",
+            "canonical": "2001:db8:19::",
+            "isCanonical": true
+          },
+          {
+            "type": "space.shown",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64",
+            "prefixBits": 64,
+            "iidBits": 64,
+            "ipv4Bits": 32,
+            "iids": "18446744073709551616",
+            "ipv4": "4294967296"
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [
+          {
+            "expanded": "eight-padded-fields-case-insensitive-with-length",
+            "iids": ["18446744073709551616", "2^64"],
+            "ipv4": ["4294967296", "2^32"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.space.whole",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "space",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849", "rfc791"],
+      "initial": {"prompt": "expand-and-count-all-bit-patterns", "prefix": "2001:db8:19::/64", "numbers": ["decimal", "power-of-two"]},
+      "action": {"type": "count", "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64", "ipv4": "4294967296", "iids": "2^128"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::",
+            "valid": true,
+            "hex128": "20010db8001900000000000000000000",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000",
+            "canonical": "2001:db8:19::",
+            "isCanonical": true
+          },
+          {
+            "type": "space.shown",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64",
+            "prefixBits": 64,
+            "iidBits": 64,
+            "ipv4Bits": 32,
+            "iids": "18446744073709551616",
+            "ipv4": "4294967296"
+          },
+          {"type": "submission.rejected", "reason": "iid-width"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [
+          {
+            "expanded": "eight-padded-fields-case-insensitive-with-length",
+            "iids": ["18446744073709551616", "2^64"],
+            "ipv4": ["4294967296", "2^32"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.space.hosts",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "space",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc5952", "rfc3849", "rfc791"],
+      "initial": {"prompt": "expand-and-count-all-bit-patterns", "prefix": "2001:db8:19::/64", "numbers": ["decimal", "power-of-two"]},
+      "action": {
+        "type": "count",
+        "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64",
+        "ipv4": "4294967296",
+        "iids": "18446744073709551614"
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::",
+            "valid": true,
+            "hex128": "20010db8001900000000000000000000",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000",
+            "canonical": "2001:db8:19::",
+            "isCanonical": true
+          },
+          {
+            "type": "space.shown",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64",
+            "prefixBits": 64,
+            "iidBits": 64,
+            "ipv4Bits": 32,
+            "iids": "18446744073709551616",
+            "ipv4": "4294967296"
+          },
+          {"type": "submission.rejected", "reason": "counts-are-bit-patterns"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [
+          {
+            "expanded": "eight-padded-fields-case-insensitive-with-length",
+            "iids": ["18446744073709551616", "2^64"],
+            "ipv4": ["4294967296", "2^32"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.space.base",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "space",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc5952", "rfc3849", "rfc791"],
+      "initial": {"prompt": "expand-and-count-all-bit-patterns", "prefix": "2001:db8:19::/64", "numbers": ["decimal", "power-of-two"]},
+      "action": {"type": "count", "expanded": "2001:db8:19::/64", "ipv4": "4294967296", "iids": "18446744073709551616"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "address.read",
+            "text": "2001:db8:19::",
+            "valid": true,
+            "hex128": "20010db8001900000000000000000000",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000",
+            "canonical": "2001:db8:19::",
+            "isCanonical": true
+          },
+          {
+            "type": "space.shown",
+            "expanded": "2001:0db8:0019:0000:0000:0000:0000:0000/64",
+            "prefixBits": 64,
+            "iidBits": 64,
+            "ipv4Bits": 32,
+            "iids": "18446744073709551616",
+            "ipv4": "4294967296"
+          },
+          {"type": "submission.rejected", "reason": "not-fully-expanded"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [
+          {
+            "expanded": "eight-padded-fields-case-insensitive-with-length",
+            "iids": ["18446744073709551616", "2^64"],
+            "ipv4": ["4294967296", "2^32"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.methods.separate",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "methods",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc8064", "rfc8981"],
+      "initial": {
+        "prompt": "match-exhibit-stable-default-and-temporary-extension",
+        "labels": ["derive-from-mac", "opaque-per-network", "rotate-with-lifetimes"]
+      },
+      "action": {
+        "type": "match-methods",
+        "pairs": [
+          {"mode": "ethernet", "method": "derive-from-mac"},
+          {"mode": "stable", "method": "opaque-per-network"},
+          {"mode": "temporary", "method": "rotate-with-lifetimes"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "methods.shown",
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"},
+            "macRequiredForAllHosts": false,
+            "temporaryIsSeparateExtension": true
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [
+          {
+            "anyOrder": true,
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"}
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.methods.reorder",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "methods",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc8064", "rfc8981"],
+      "initial": {
+        "prompt": "match-exhibit-stable-default-and-temporary-extension",
+        "labels": ["derive-from-mac", "opaque-per-network", "rotate-with-lifetimes"]
+      },
+      "action": {
+        "type": "match-methods",
+        "pairs": [
+          {"mode": "temporary", "method": "rotate-with-lifetimes"},
+          {"mode": "stable", "method": "opaque-per-network"},
+          {"mode": "ethernet", "method": "derive-from-mac"}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "methods.shown",
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"},
+            "macRequiredForAllHosts": false,
+            "temporaryIsSeparateExtension": true
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [
+          {
+            "anyOrder": true,
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"}
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.methods.mandatory",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "methods",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc8064", "rfc8981"],
+      "initial": {
+        "prompt": "match-exhibit-stable-default-and-temporary-extension",
+        "labels": ["derive-from-mac", "opaque-per-network", "rotate-with-lifetimes"]
+      },
+      "action": {
+        "type": "match-methods",
+        "pairs": [
+          {"mode": "ethernet", "method": "derive-from-mac"},
+          {"mode": "stable", "method": "derive-from-mac"},
+          {"mode": "temporary", "method": "rotate-with-lifetimes"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "methods.shown",
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"},
+            "macRequiredForAllHosts": false,
+            "temporaryIsSeparateExtension": true
+          },
+          {"type": "submission.rejected", "reason": "stable-default-opaque"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [
+          {
+            "anyOrder": true,
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"}
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.methods.reuse",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "station",
+      "variant": "methods",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc8064", "rfc8981"],
+      "initial": {
+        "prompt": "match-exhibit-stable-default-and-temporary-extension",
+        "labels": ["derive-from-mac", "opaque-per-network", "rotate-with-lifetimes"]
+      },
+      "action": {
+        "type": "match-methods",
+        "pairs": [
+          {"mode": "ethernet", "method": "derive-from-mac"},
+          {"mode": "stable", "method": "opaque-per-network"},
+          {"mode": "temporary", "method": "opaque-per-network"}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "methods.shown",
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"},
+            "macRequiredForAllHosts": false,
+            "temporaryIsSeparateExtension": true
+          },
+          {"type": "submission.rejected", "reason": "temporary-regenerates"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [
+          {
+            "anyOrder": true,
+            "pairs": {"ethernet": "derive-from-mac", "stable": "opaque-per-network", "temporary": "rotate-with-lifetimes"}
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW19.invalid.bytes",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329", "referenceHex128": "20010db8"},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "reference-width", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "reference-width"
+      }
+    },
+    {
+      "id": "NW19.invalid.reference",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {
+        "prompt": "exact-canonical",
+        "text": "2001:0DB8:0000:0000:0000:FF00:0042:8329",
+        "referenceHex128": "20010db8000000000000ff0000428328"
+      },
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "reference-disagrees", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "reference-disagrees"
+      }
+    },
+    {
+      "id": "NW19.invalid.prefix",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "modified",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "iid-value-and-exact-address", "mac": "00:00:5e:00:53:0a", "prefix": "2001:db8:19::/63"},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "requires-64", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "requires-64"
+      }
+    },
+    {
+      "id": "NW19.invalid.ambiguous",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "syntax",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc5952", "rfc3849"],
+      "initial": {"prompt": "correct-ipv6", "text": "2001:db8:19::200:5eff:fe00:530a"},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "ambiguous-grading-mode", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "ambiguous-grading-mode"
+      }
+    },
+    {
+      "id": "NW19.invalid.mixed",
+      "model": "NW19",
+      "version": 1,
+      "profile": "gates",
+      "scope": "core",
+      "variant": "render",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc5952", "rfc3849", "rfc5737", "rfc6052"],
+      "initial": {"prompt": "exact-canonical", "text": "2001:db8:23:64::198.51.100.7", "referenceHex128": "20010db80023006400000000c6336407"},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "outside-hexadecimal-profile", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "outside-hexadecimal-profile"
+      }
+    },
+    {
+      "id": "NW20.trip.effie",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "fe80::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "fe80::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fe80::e1",
+            "destination": "2001:db8:20::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "2001:db8:20::/64",
+            "egress": "east",
+            "nextHop": "2001:db8:20::7"
+          },
+          {"type": "scope.drop", "node": "R", "sourceZone": "cove", "attemptedZone": "shore", "reason": "source-zone-crossing"},
+          {
+            "type": "error.sent",
+            "node": "R",
+            "interface": "west",
+            "source": "fe80::1",
+            "destination": "fe80::e1",
+            "icmpType": 1,
+            "code": 2,
+            "hopLimit": 64
+          },
+          {
+            "type": "error.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "icmpType": 1,
+            "code": 2,
+            "quotedIdentifier": 20,
+            "quotedSequence": 1
+          },
+          {"type": "submission.rejected", "reason": "source-zone-crossing"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 1,
+          "forwardedRequest": false,
+          "arrived": false,
+          "echoReply": false,
+          "scopeError": true,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.repair",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:db8:20:1::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "2001:db8:20:1::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "2001:db8:20:1::e1",
+            "destination": "2001:db8:20::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "2001:db8:20::/64",
+            "egress": "east",
+            "nextHop": "2001:db8:20::7"
+          },
+          {
+            "type": "echo.forwarded",
+            "node": "R",
+            "interface": "east",
+            "source": "2001:db8:20:1::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "echo.received",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "2001:db8:20:1::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.sent",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e1",
+            "nextHop": "fe80::2",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "east",
+            "prefix": "2001:db8:20:1::/64",
+            "egress": "west",
+            "nextHop": "2001:db8:20:1::e1"
+          },
+          {
+            "type": "reply.forwarded",
+            "node": "R",
+            "interface": "west",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e1",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e1",
+            "hopLimit": 63,
+            "identifier": 20,
+            "sequence": 1
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": "routed",
+          "saveWrites": 0,
+          "retry": false,
+          "probeCount": 1,
+          "forwardedRequest": true,
+          "arrived": true,
+          "echoReply": true,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.second",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:db8:20:1::e2", "interface": "eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "2001:db8:20:1::e2", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "2001:db8:20:1::e2",
+            "destination": "2001:db8:20::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "2001:db8:20::/64",
+            "egress": "east",
+            "nextHop": "2001:db8:20::7"
+          },
+          {
+            "type": "echo.forwarded",
+            "node": "R",
+            "interface": "east",
+            "source": "2001:db8:20:1::e2",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "echo.received",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "2001:db8:20:1::e2",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.sent",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e2",
+            "nextHop": "fe80::2",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "east",
+            "prefix": "2001:db8:20:1::/64",
+            "egress": "west",
+            "nextHop": "2001:db8:20:1::e2"
+          },
+          {
+            "type": "reply.forwarded",
+            "node": "R",
+            "interface": "west",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e2",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e2",
+            "hopLimit": 63,
+            "identifier": 20,
+            "sequence": 1
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": "routed",
+          "saveWrites": 0,
+          "retry": false,
+          "probeCount": 1,
+          "forwardedRequest": true,
+          "arrived": true,
+          "echoReply": true,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.expanded",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:0DB8:0020:0001:0000:0000:0000:00E1", "interface": "eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "2001:db8:20:1::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "2001:db8:20:1::e1",
+            "destination": "2001:db8:20::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "2001:db8:20::/64",
+            "egress": "east",
+            "nextHop": "2001:db8:20::7"
+          },
+          {
+            "type": "echo.forwarded",
+            "node": "R",
+            "interface": "east",
+            "source": "2001:db8:20:1::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "echo.received",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "2001:db8:20:1::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.sent",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e1",
+            "nextHop": "fe80::2",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "east",
+            "prefix": "2001:db8:20:1::/64",
+            "egress": "west",
+            "nextHop": "2001:db8:20:1::e1"
+          },
+          {
+            "type": "reply.forwarded",
+            "node": "R",
+            "interface": "west",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e1",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "2001:db8:20::7",
+            "destination": "2001:db8:20:1::e1",
+            "hopLimit": 63,
+            "identifier": 20,
+            "sequence": 1
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": "routed",
+          "saveWrites": 0,
+          "retry": false,
+          "probeCount": 1,
+          "forwardedRequest": true,
+          "arrived": true,
+          "echoReply": true,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.asymmetric",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:db8:20:3::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "2001:db8:20:3::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "2001:db8:20:3::e1",
+            "destination": "2001:db8:20::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "2001:db8:20::/64",
+            "egress": "east",
+            "nextHop": "2001:db8:20::7"
+          },
+          {
+            "type": "echo.forwarded",
+            "node": "R",
+            "interface": "east",
+            "source": "2001:db8:20:3::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "echo.received",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "2001:db8:20:3::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {"type": "reply.unroutable", "node": "Watch", "destination": "2001:db8:20:3::e1", "reason": "no-return-route"},
+          {"type": "submission.rejected", "reason": "no-return-route"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 1,
+          "forwardedRequest": true,
+          "arrived": true,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.private",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "fd4b:7e23:91ac:1::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "fd4b:7e23:91ac:1::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fd4b:7e23:91ac:1::e1",
+            "destination": "2001:db8:20::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "2001:db8:20::/64",
+            "egress": "east",
+            "nextHop": "2001:db8:20::7"
+          },
+          {
+            "type": "echo.forwarded",
+            "node": "R",
+            "interface": "east",
+            "source": "fd4b:7e23:91ac:1::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "echo.received",
+            "node": "Watch",
+            "interface": "quay",
+            "source": "fd4b:7e23:91ac:1::e1",
+            "destination": "2001:db8:20::7",
+            "hopLimit": 63
+          },
+          {"type": "reply.unroutable", "node": "Watch", "destination": "fd4b:7e23:91ac:1::e1", "reason": "no-return-route"},
+          {"type": "submission.rejected", "reason": "no-return-route"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 1,
+          "forwardedRequest": true,
+          "arrived": true,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.wrong-port",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:db8:20:1::e1", "interface": "eth1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth1", "source": "2001:db8:20:1::e1", "assigned": false},
+          {
+            "type": "choice.blocked",
+            "reason": "unassigned-on-interface",
+            "eligibleSources": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"],
+            "interface": "eth0"
+          },
+          {"type": "submission.rejected", "reason": "unassigned-on-interface"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 0,
+          "forwardedRequest": false,
+          "arrived": false,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.invented",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "routed",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "routed", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:db8:20:1::f", "interface": "eth0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "2001:db8:20:1::f", "assigned": false},
+          {
+            "type": "choice.blocked",
+            "reason": "unassigned-on-interface",
+            "eligibleSources": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"],
+            "interface": "eth0"
+          },
+          {"type": "submission.rejected", "reason": "unassigned-on-interface"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 0,
+          "forwardedRequest": false,
+          "arrived": false,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["2001:db8:20:1::e1", "2001:db8:20:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.guard",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "neighbor",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "neighbor", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "fe80::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "fe80::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fe80::e1",
+            "destination": "fe80::1",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {"type": "echo.received", "node": "R", "interface": "west", "source": "fe80::e1", "destination": "fe80::1", "hopLimit": 64},
+          {
+            "type": "reply.sent",
+            "node": "R",
+            "interface": "west",
+            "source": "fe80::1",
+            "destination": "fe80::e1",
+            "nextHop": "fe80::e1",
+            "hopLimit": 64
+          },
+          {
+            "type": "reply.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fe80::1",
+            "destination": "fe80::e1",
+            "hopLimit": 64,
+            "identifier": 20,
+            "sequence": 1
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": "neighbor",
+          "saveWrites": 0,
+          "retry": false,
+          "probeCount": 1,
+          "forwardedRequest": false,
+          "arrived": true,
+          "echoReply": true,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fe80::e1"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.zone",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "neighbor",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "neighbor", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "FE80:0:0:0:0:0:0:00E1", "interface": "eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "fe80::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fe80::e1",
+            "destination": "fe80::1",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {"type": "echo.received", "node": "R", "interface": "west", "source": "fe80::e1", "destination": "fe80::1", "hopLimit": 64},
+          {
+            "type": "reply.sent",
+            "node": "R",
+            "interface": "west",
+            "source": "fe80::1",
+            "destination": "fe80::e1",
+            "nextHop": "fe80::e1",
+            "hopLimit": 64
+          },
+          {
+            "type": "reply.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fe80::1",
+            "destination": "fe80::e1",
+            "hopLimit": 64,
+            "identifier": 20,
+            "sequence": 1
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": "neighbor",
+          "saveWrites": 0,
+          "retry": false,
+          "probeCount": 1,
+          "forwardedRequest": false,
+          "arrived": true,
+          "echoReply": true,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fe80::e1"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.global",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "neighbor",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "neighbor", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:db8:20:1::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "2001:db8:20:1::e1", "assigned": true},
+          {"type": "choice.blocked", "reason": "journey-constraint", "eligibleSources": ["fe80::e1"], "interface": "eth0"},
+          {"type": "submission.rejected", "reason": "journey-constraint"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 0,
+          "forwardedRequest": false,
+          "arrived": false,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fe80::e1"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.reef",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "neighbor",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "neighbor", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "fe80::e2", "interface": "eth1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth1", "source": "fe80::e2", "assigned": true},
+          {"type": "choice.blocked", "reason": "wrong-link", "eligibleSources": ["fe80::e1"], "interface": "eth0"},
+          {"type": "submission.rejected", "reason": "wrong-link"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 0,
+          "forwardedRequest": false,
+          "arrived": false,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fe80::e1"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.inside",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "site",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "site", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "fd4b:7e23:91ac:1::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "fd4b:7e23:91ac:1::e1", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fd4b:7e23:91ac:1::e1",
+            "destination": "fd4b:7e23:91ac:2::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "fd4b:7e23:91ac:2::/64",
+            "egress": "east",
+            "nextHop": "fd4b:7e23:91ac:2::7"
+          },
+          {
+            "type": "echo.forwarded",
+            "node": "R",
+            "interface": "east",
+            "source": "fd4b:7e23:91ac:1::e1",
+            "destination": "fd4b:7e23:91ac:2::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "echo.received",
+            "node": "Inn",
+            "interface": "pier",
+            "source": "fd4b:7e23:91ac:1::e1",
+            "destination": "fd4b:7e23:91ac:2::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.sent",
+            "node": "Inn",
+            "interface": "pier",
+            "source": "fd4b:7e23:91ac:2::7",
+            "destination": "fd4b:7e23:91ac:1::e1",
+            "nextHop": "fe80::2",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "east",
+            "prefix": "fd4b:7e23:91ac:1::/64",
+            "egress": "west",
+            "nextHop": "fd4b:7e23:91ac:1::e1"
+          },
+          {
+            "type": "reply.forwarded",
+            "node": "R",
+            "interface": "west",
+            "source": "fd4b:7e23:91ac:2::7",
+            "destination": "fd4b:7e23:91ac:1::e1",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fd4b:7e23:91ac:2::7",
+            "destination": "fd4b:7e23:91ac:1::e1",
+            "hopLimit": 63,
+            "identifier": 20,
+            "sequence": 1
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": "site",
+          "saveWrites": 0,
+          "retry": false,
+          "probeCount": 1,
+          "forwardedRequest": true,
+          "arrived": true,
+          "echoReply": true,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.another",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "site",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "site", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "fd4b:7e23:91ac:1::e2", "interface": "eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "fd4b:7e23:91ac:1::e2", "assigned": true},
+          {
+            "type": "echo.sent",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fd4b:7e23:91ac:1::e2",
+            "destination": "fd4b:7e23:91ac:2::7",
+            "nextHop": "fe80::1",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "west",
+            "prefix": "fd4b:7e23:91ac:2::/64",
+            "egress": "east",
+            "nextHop": "fd4b:7e23:91ac:2::7"
+          },
+          {
+            "type": "echo.forwarded",
+            "node": "R",
+            "interface": "east",
+            "source": "fd4b:7e23:91ac:1::e2",
+            "destination": "fd4b:7e23:91ac:2::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "echo.received",
+            "node": "Inn",
+            "interface": "pier",
+            "source": "fd4b:7e23:91ac:1::e2",
+            "destination": "fd4b:7e23:91ac:2::7",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.sent",
+            "node": "Inn",
+            "interface": "pier",
+            "source": "fd4b:7e23:91ac:2::7",
+            "destination": "fd4b:7e23:91ac:1::e2",
+            "nextHop": "fe80::2",
+            "hopLimit": 64
+          },
+          {
+            "type": "route.chosen",
+            "node": "R",
+            "ingress": "east",
+            "prefix": "fd4b:7e23:91ac:1::/64",
+            "egress": "west",
+            "nextHop": "fd4b:7e23:91ac:1::e2"
+          },
+          {
+            "type": "reply.forwarded",
+            "node": "R",
+            "interface": "west",
+            "source": "fd4b:7e23:91ac:2::7",
+            "destination": "fd4b:7e23:91ac:1::e2",
+            "hopLimit": 63
+          },
+          {
+            "type": "reply.received",
+            "node": "Effie",
+            "interface": "eth0",
+            "source": "fd4b:7e23:91ac:2::7",
+            "destination": "fd4b:7e23:91ac:1::e2",
+            "hopLimit": 63,
+            "identifier": 20,
+            "sequence": 1
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": "site",
+          "saveWrites": 0,
+          "retry": false,
+          "probeCount": 1,
+          "forwardedRequest": true,
+          "arrived": true,
+          "echoReply": true,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.policy",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "site",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "site", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "2001:db8:20:1::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "2001:db8:20:1::e1", "assigned": true},
+          {
+            "type": "choice.blocked",
+            "reason": "journey-constraint",
+            "eligibleSources": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "interface": "eth0"
+          },
+          {"type": "submission.rejected", "reason": "journey-constraint"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 0,
+          "forwardedRequest": false,
+          "arrived": false,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.trip.edge",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "site",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana", "rfc8200", "rfc4861", "rfc4443"],
+      "initial": {"prompt": "choose-and-test", "trip": "site", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "choose", "source": "fe80::e1", "interface": "eth0"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "source.checked", "interface": "eth0", "source": "fe80::e1", "assigned": true},
+          {
+            "type": "choice.blocked",
+            "reason": "journey-constraint",
+            "eligibleSources": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "interface": "eth0"
+          },
+          {"type": "submission.rejected", "reason": "journey-constraint"}
+        ],
+        "residual": {
+          "assessed": true,
+          "proof": null,
+          "saveWrites": 0,
+          "retry": true,
+          "probeCount": 0,
+          "forwardedRequest": false,
+          "arrived": false,
+          "echoReply": false,
+          "scopeError": false,
+          "interfaceAddressesChanged": false,
+          "keptLinkLocal": "fe80::e1"
+        },
+        "alternatives": [{"interface": "eth0", "eligibleSourceBits": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"], "comparison": "same-address"}]
+      }
+    },
+    {
+      "id": "NW20.role.exhibit",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "2001:db8:20::7",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "reservation", "publicReachabilityProved"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "documentation-gua-example", "block": "2000::/3", "reservation": "2001:db8::/32", "publicReachabilityProved": false}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "2001:db8:20::7",
+            "facts": {"kind": "documentation-gua-example", "block": "2000::/3", "reservation": "2001:db8::/32", "publicReachabilityProved": false}
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.public",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "2001:db8:20::7",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "reservation", "publicReachabilityProved"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "documentation-gua-example", "block": "2000::/3", "reservation": "2001:db8::/32", "publicReachabilityProved": true}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "2001:db8:20::7",
+            "facts": {"kind": "documentation-gua-example", "block": "2000::/3", "reservation": "2001:db8::/32", "publicReachabilityProved": false}
+          },
+          {"type": "submission.rejected", "reason": "documentation-only"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.local",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "fe80::7",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "assignedFormat", "forwardBeyondLink"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "link-local", "block": "fe80::/10", "assignedFormat": "fe80::/64", "forwardBeyondLink": false}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "fe80::7",
+            "facts": {"kind": "link-local", "block": "fe80::/10", "assignedFormat": "fe80::/64", "forwardBeyondLink": false}
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.cross",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "fe80::7",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "assignedFormat", "forwardBeyondLink"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "link-local", "block": "fe80::/10", "assignedFormat": "fe80::/64", "forwardBeyondLink": true}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "fe80::7",
+            "facts": {"kind": "link-local", "block": "fe80::/10", "assignedFormat": "fe80::/64", "forwardBeyondLink": false}
+          },
+          {"type": "submission.rejected", "reason": "link-local-destination"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.private",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "fd4b:7e23:91ac:1::e1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "localAssignment", "scope", "siteRoute", "publicRoute"],
+        "sitePolicy": "tables.sitePolicy"
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "unique-local",
+          "block": "fc00::/7",
+          "localAssignment": "fd00::/8",
+          "scope": "global",
+          "siteRoute": true,
+          "publicRoute": false
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "fd4b:7e23:91ac:1::e1",
+            "facts": {
+              "kind": "unique-local",
+              "block": "fc00::/7",
+              "localAssignment": "fd00::/8",
+              "scope": "global",
+              "siteRoute": true,
+              "publicRoute": false
+            }
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.internet",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "fd4b:7e23:91ac:1::e1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "localAssignment", "scope", "siteRoute", "publicRoute"],
+        "sitePolicy": "tables.sitePolicy"
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "unique-local",
+          "block": "fc00::/7",
+          "localAssignment": "fd00::/8",
+          "scope": "global",
+          "siteRoute": true,
+          "publicRoute": true
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "fd4b:7e23:91ac:1::e1",
+            "facts": {
+              "kind": "unique-local",
+              "block": "fc00::/7",
+              "localAssignment": "fd00::/8",
+              "scope": "global",
+              "siteRoute": true,
+              "publicRoute": false
+            }
+          },
+          {"type": "submission.rejected", "reason": "no-public-ula-route"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.confined",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "fd4b:7e23:91ac:1::e1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "localAssignment", "scope", "siteRoute", "publicRoute"],
+        "sitePolicy": "tables.sitePolicy"
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "unique-local",
+          "block": "fc00::/7",
+          "localAssignment": "fd00::/8",
+          "scope": "link",
+          "siteRoute": false,
+          "publicRoute": false
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "fd4b:7e23:91ac:1::e1",
+            "facts": {
+              "kind": "unique-local",
+              "block": "fc00::/7",
+              "localAssignment": "fd00::/8",
+              "scope": "global",
+              "siteRoute": true,
+              "publicRoute": false
+            }
+          },
+          {"type": "submission.rejected", "reason": "scope-and-routing-differ"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.l-zero",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "fc00::7",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "localAssignment", "lBit", "assignment"],
+        "sitePolicy": "tables.sitePolicy"
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "unique-local", "block": "fc00::/7", "localAssignment": false, "lBit": 0, "assignment": "undefined"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "fc00::7",
+            "facts": {"kind": "unique-local", "block": "fc00::/7", "localAssignment": false, "lBit": 0, "assignment": "undefined"}
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.l-one",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "fc00::7",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "localAssignment", "lBit", "assignment"],
+        "sitePolicy": "tables.sitePolicy"
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "unique-local", "block": "fc00::/7", "localAssignment": true, "lBit": 0, "assignment": "undefined"}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "fc00::7",
+            "facts": {"kind": "unique-local", "block": "fc00::/7", "localAssignment": false, "lBit": 0, "assignment": "undefined"}
+          },
+          {"type": "submission.rejected", "reason": "l-bit-clear"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.nodes",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "ff02::1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "recipients", "broadcastExists", "sourceAllowed"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "multicast",
+          "block": "ff00::/8",
+          "recipients": "all-nodes-on-link",
+          "broadcastExists": false,
+          "sourceAllowed": false
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "ff02::1",
+            "facts": {
+              "kind": "multicast",
+              "block": "ff00::/8",
+              "recipients": "all-nodes-on-link",
+              "broadcastExists": false,
+              "sourceAllowed": false
+            }
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.spelling",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "FF02:0000:0:0:0:0:0:0001",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "recipients", "broadcastExists", "sourceAllowed"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "multicast",
+          "block": "ff00::/8",
+          "recipients": "all-nodes-on-link",
+          "broadcastExists": false,
+          "sourceAllowed": false
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "ff02::1",
+            "facts": {
+              "kind": "multicast",
+              "block": "ff00::/8",
+              "recipients": "all-nodes-on-link",
+              "broadcastExists": false,
+              "sourceAllowed": false
+            }
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.broadcast",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "ff02::1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "recipients", "broadcastExists", "sourceAllowed"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "broadcast",
+          "block": "ff00::/8",
+          "recipients": "all-nodes-on-link",
+          "broadcastExists": true,
+          "sourceAllowed": false
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "ff02::1",
+            "facts": {
+              "kind": "multicast",
+              "block": "ff00::/8",
+              "recipients": "all-nodes-on-link",
+              "broadcastExists": false,
+              "sourceAllowed": false
+            }
+          },
+          {"type": "submission.rejected", "reason": "ipv6-has-no-broadcast"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.source",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "ff02::1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "recipients", "broadcastExists", "sourceAllowed"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "multicast",
+          "block": "ff00::/8",
+          "recipients": "all-nodes-on-link",
+          "broadcastExists": false,
+          "sourceAllowed": true
+        }
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "ff02::1",
+            "facts": {
+              "kind": "multicast",
+              "block": "ff00::/8",
+              "recipients": "all-nodes-on-link",
+              "broadcastExists": false,
+              "sourceAllowed": false
+            }
+          },
+          {"type": "submission.rejected", "reason": "multicast-source"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.routers",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "ff02::2",
+        "exhibit": "address-roles",
+        "fields": ["kind", "block", "recipients", "broadcastExists", "sourceAllowed"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {
+          "kind": "multicast",
+          "block": "ff00::/8",
+          "recipients": "all-routers-on-link",
+          "broadcastExists": false,
+          "sourceAllowed": false
+        }
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "ff02::2",
+            "facts": {
+              "kind": "multicast",
+              "block": "ff00::/8",
+              "recipients": "all-routers-on-link",
+              "broadcastExists": false,
+              "sourceAllowed": false
+            }
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.self",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "::1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "use", "wireAllowed"]
+      },
+      "action": {"type": "identify", "facts": {"kind": "loopback", "use": "same-node", "wireAllowed": false}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "role.shown", "address": "::1", "facts": {"kind": "loopback", "use": "same-node", "wireAllowed": false}},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.wire",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "::1",
+        "exhibit": "address-roles",
+        "fields": ["kind", "use", "wireAllowed"]
+      },
+      "action": {"type": "identify", "facts": {"kind": "loopback", "use": "same-node", "wireAllowed": true}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "role.shown", "address": "::1", "facts": {"kind": "loopback", "use": "same-node", "wireAllowed": false}},
+          {"type": "submission.rejected", "reason": "loopback-stays-on-host"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.initial",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "::",
+        "exhibit": "address-roles",
+        "fields": ["kind", "use", "assignable", "destinationAllowed"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "unspecified", "use": "initialization-source-only", "assignable": false, "destinationAllowed": false}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "::",
+            "facts": {"kind": "unspecified", "use": "initialization-source-only", "assignable": false, "destinationAllowed": false}
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.target",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "::",
+        "exhibit": "address-roles",
+        "fields": ["kind", "use", "assignable", "destinationAllowed"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "unspecified", "use": "initialization-source-only", "assignable": false, "destinationAllowed": true}
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "::",
+            "facts": {"kind": "unspecified", "use": "initialization-source-only", "assignable": false, "destinationAllowed": false}
+          },
+          {"type": "submission.rejected", "reason": "unspecified-destination"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.shared",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "2001:db8:20:7::a",
+        "exhibit": "topology.anycastExhibit",
+        "fields": ["kind", "basis", "delivery", "recipient"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "anycast", "basis": "configured-assignment", "delivery": "one-by-routing", "recipient": "Tower.b"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "2001:db8:20:7::a",
+            "facts": {"kind": "anycast", "basis": "configured-assignment", "delivery": "one-by-routing", "recipient": "Tower.b"}
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.same-assignment",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "2001:DB8:20:7:0:0:0:A",
+        "exhibit": "topology.anycastExhibit",
+        "fields": ["kind", "basis", "delivery", "recipient"]
+      },
+      "action": {
+        "type": "identify",
+        "facts": {"kind": "anycast", "basis": "configured-assignment", "delivery": "one-by-routing", "recipient": "Tower.b"}
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "2001:db8:20:7::a",
+            "facts": {"kind": "anycast", "basis": "configured-assignment", "delivery": "one-by-routing", "recipient": "Tower.b"}
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": "role", "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.guess",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "2001:db8:20:7::a",
+        "exhibit": "topology.anycastExhibit",
+        "fields": ["kind", "basis", "delivery", "recipient"]
+      },
+      "action": {"type": "identify", "facts": {"kind": "anycast", "basis": "prefix", "delivery": "one-by-routing", "recipient": "Tower.b"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "2001:db8:20:7::a",
+            "facts": {"kind": "anycast", "basis": "configured-assignment", "delivery": "one-by-routing", "recipient": "Tower.b"}
+          },
+          {"type": "submission.rejected", "reason": "assignment-required"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.role.fanout",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {
+        "prompt": "identify-role-and-limits",
+        "address": "2001:db8:20:7::a",
+        "exhibit": "topology.anycastExhibit",
+        "fields": ["kind", "basis", "delivery", "recipient"]
+      },
+      "action": {"type": "identify", "facts": {"kind": "anycast", "basis": "configured-assignment", "delivery": "all", "recipient": "both"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "role.shown",
+            "address": "2001:db8:20:7::a",
+            "facts": {"kind": "anycast", "basis": "configured-assignment", "delivery": "one-by-routing", "recipient": "Tower.b"}
+          },
+          {"type": "submission.rejected", "reason": "one-member-by-routing"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.interface.preview",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "inventory",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "list-assigned-unicast", "interface": "eth0"},
+      "action": {"type": "inspect"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {
+            "type": "interface.shown",
+            "interface": "eth0",
+            "linkLocal": ["fe80::e1"],
+            "documentation": ["2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1"],
+            "ula": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "replaced": []
+          }
+        ],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW20.interface.all",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "inventory",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "list-assigned-unicast", "interface": "eth0"},
+      "action": {
+        "type": "identify",
+        "addresses": ["fe80::e1", "2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1", "fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "interface.shown",
+            "interface": "eth0",
+            "linkLocal": ["fe80::e1"],
+            "documentation": ["2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1"],
+            "ula": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "replaced": []
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [
+          {
+            "sameAddressSet": ["fe80::e1", "2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1", "fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "order": "any"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW20.interface.order",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "inventory",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "list-assigned-unicast", "interface": "eth0"},
+      "action": {
+        "type": "identify",
+        "addresses": [
+          "fd4b:7e23:91ac:1::e2",
+          "fd4b:7e23:91ac:1::e1",
+          "2001:db8:20:3::e1",
+          "2001:db8:20:1::e2",
+          "2001:db8:20:1::e1",
+          "FE80:0:0:0:0:0:0:E1"
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {
+            "type": "interface.shown",
+            "interface": "eth0",
+            "linkLocal": ["fe80::e1"],
+            "documentation": ["2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1"],
+            "ula": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "replaced": []
+          },
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [
+          {
+            "sameAddressSet": ["fe80::e1", "2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1", "fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "order": "any"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW20.interface.single",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "inventory",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "list-assigned-unicast", "interface": "eth0"},
+      "action": {"type": "identify", "addresses": ["2001:db8:20:1::e1"]},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "interface.shown",
+            "interface": "eth0",
+            "linkLocal": ["fe80::e1"],
+            "documentation": ["2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1"],
+            "ula": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "replaced": []
+          },
+          {"type": "submission.rejected", "reason": "incomplete-set"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [
+          {
+            "sameAddressSet": ["fe80::e1", "2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1", "fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "order": "any"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW20.interface.other-link",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "inventory",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "list-assigned-unicast", "interface": "eth0"},
+      "action": {
+        "type": "identify",
+        "addresses": [
+          "fe80::e1",
+          "2001:db8:20:1::e1",
+          "2001:db8:20:1::e2",
+          "2001:db8:20:3::e1",
+          "fd4b:7e23:91ac:1::e1",
+          "fd4b:7e23:91ac:1::e2",
+          "fe80::e2"
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {
+            "type": "interface.shown",
+            "interface": "eth0",
+            "linkLocal": ["fe80::e1"],
+            "documentation": ["2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1"],
+            "ula": ["fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "replaced": []
+          },
+          {"type": "submission.rejected", "reason": "different-link"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [
+          {
+            "sameAddressSet": ["fe80::e1", "2001:db8:20:1::e1", "2001:db8:20:1::e2", "2001:db8:20:3::e1", "fd4b:7e23:91ac:1::e1", "fd4b:7e23:91ac:1::e2"],
+            "order": "any"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW20.zone.west",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "zone",
+      "kind": "positive",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "select-unique-peer", "target": "R.west", "available": {"eth0": "R.west", "eth1": "Ferry.jetty"}},
+      "action": {"type": "select-peer", "literal": "fe80::1%eth0"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "zone.resolved", "address": "fe80::1", "interface": "eth0", "zoneIsAddressBits": false},
+          {"type": "peer.shown", "peer": "R.west", "candidates": ["R.west"]},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [{"addressByValue": "fe80::1", "zoneOneOf": ["eth0", "1"]}]
+      }
+    },
+    {
+      "id": "NW20.zone.number",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "zone",
+      "kind": "equivalent",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "select-unique-peer", "target": "R.west", "available": {"eth0": "R.west", "eth1": "Ferry.jetty"}},
+      "action": {"type": "select-peer", "literal": "FE80:0:0:0:0:0:0:0001%1"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "zone.resolved", "address": "fe80::1", "interface": "eth0", "zoneIsAddressBits": false},
+          {"type": "peer.shown", "peer": "R.west", "candidates": ["R.west"]},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [{"addressByValue": "fe80::1", "zoneOneOf": ["eth0", "1"]}]
+      }
+    },
+    {
+      "id": "NW20.zone.reef",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "zone",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "select-unique-peer", "target": "Ferry.jetty", "available": {"eth0": "R.west", "eth1": "Ferry.jetty"}},
+      "action": {"type": "select-peer", "literal": "fe80::1%eth1"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "zone.resolved", "address": "fe80::1", "interface": "eth1", "zoneIsAddressBits": false},
+          {"type": "peer.shown", "peer": "Ferry.jetty", "candidates": ["Ferry.jetty"]},
+          {"type": "submission.accepted"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": false},
+        "alternatives": [{"addressByValue": "fe80::1", "zoneOneOf": ["eth1", "2"]}]
+      }
+    },
+    {
+      "id": "NW20.zone.wrong",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "zone",
+      "kind": "negative",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "select-unique-peer", "target": "R.west", "available": {"eth0": "R.west", "eth1": "Ferry.jetty"}},
+      "action": {"type": "select-peer", "literal": "fe80::1%eth1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "zone.resolved", "address": "fe80::1", "interface": "eth1", "zoneIsAddressBits": false},
+          {"type": "peer.shown", "peer": "Ferry.jetty", "candidates": ["Ferry.jetty"]},
+          {"type": "submission.rejected", "reason": "wrong-peer"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [{"addressByValue": "fe80::1", "zoneOneOf": ["eth0", "1"]}]
+      }
+    },
+    {
+      "id": "NW20.zone.omitted",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "zone",
+      "kind": "boundary",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "select-unique-peer", "target": "Ferry.jetty", "available": {"eth0": "R.west", "eth1": "Ferry.jetty"}},
+      "action": {"type": "select-peer", "literal": "fe80::1"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "zone.resolved", "address": "fe80::1", "interface": null, "zoneIsAddressBits": false},
+          {"type": "peer.shown", "peer": null, "candidates": ["R.west", "Ferry.jetty"]},
+          {"type": "submission.rejected", "reason": "no-default-zone"}
+        ],
+        "residual": {"assessed": true, "proof": null, "saveWrites": 0, "retry": true},
+        "alternatives": [{"addressByValue": "fe80::1", "zoneOneOf": ["eth1", "2"]}]
+      }
+    },
+    {
+      "id": "NW20.invalid.zone",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "station",
+      "variant": "zone",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "select-unique-peer", "target": "fe80::1", "available": {"eth0": "R.west", "eth1": "Ferry.jetty"}},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "ambiguous-authored-zone", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "ambiguous-authored-zone"
+      }
+    },
+    {
+      "id": "NW20.invalid.site",
+      "model": "NW20",
+      "version": 1,
+      "profile": "no-site-policy",
+      "scope": "core",
+      "variant": "site",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "choose-and-test", "trip": "site", "sitePolicy": "tables.sitePolicy", "probeCount": 0},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "missing-site-policy", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "missing-site-policy"
+      }
+    },
+    {
+      "id": "NW20.invalid.anycast",
+      "model": "NW20",
+      "version": 1,
+      "profile": "island",
+      "scope": "core",
+      "variant": "role",
+      "kind": "authoring-error",
+      "sources": ["rfc4291", "rfc4007", "rfc4193", "rfc3849", "iana"],
+      "initial": {"prompt": "identify-anycast-from-bits", "address": "2001:db8:20:7::a", "exhibit": "address-roles", "fields": ["kind"]},
+      "action": {"type": "validate"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "exercise.unavailable", "reason": "anycast-needs-assignments", "recoverable": true}],
+        "residual": {"assessed": false, "proof": null, "saveWrites": 0, "retry": false, "returnToRoom": true},
+        "alternatives": [],
+        "reason": "anycast-needs-assignments"
+      }
+    }
+  ],
+  "evidence": {
+    "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+    "derivation": "docs/evidence/spec007/T022/verification.md",
+    "state": "Each case starts afresh. Proof is one core observation, never full objective completion. Station results and inspections give no core proof. No address or route is edited. Every event is at timeMs 0.",
+    "inputLimits": "Only isolated teaching examples. 2001:db8::/32 plays the GUA role inside the simulation. No documentation address is assigned on a real link. ULA examples are fixed fictional inputs, not a prefix generator.",
+    "parserOnly": {
+      "sources": ["rfc4291", "rfc5952", "rfc5737", "rfc6052"],
+      "brief": "Unscored syntax checks for T034 and T024. Mixed dotted-decimal tails take two hextets. Hex values below are equality witnesses only. RFC 5952 section 5 output is outside the hexadecimal prompt.",
+      "mixed": [
+        {"input": "2001:db8:23:64::198.51.100.7", "valid": true, "hexEquivalent": "2001:db8:23:64::c633:6407"},
+        {"input": "2001:db8:23:64:0:0:198.51.100.7", "valid": true, "hexEquivalent": "2001:db8:23:64::c633:6407"},
+        {"input": "::ffff:192.0.2.1", "valid": true, "hexEquivalent": "::ffff:c000:201"},
+        {"input": "2001:db8:23:64:0:0::198.51.100.7", "valid": false},
+        {"input": "2001:db8:23:64::198.51.100.256", "valid": false},
+        {"input": "::ffff:192.0.2", "valid": false}
+      ],
+      "nextHop": {"address": "fe80::2", "sameBits": "FE80:0:0:0:0:0:0:2", "interface": "Gi0/1", "zoneIsAddressBits": false}
+    }
+  }
+}

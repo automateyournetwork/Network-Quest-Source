@@ -1,6 +1,7 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
 import { expect, test as base, type Locator, type Page } from '@playwright/test';
 import { rm } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { build, preview, type PreviewServer } from 'vite';
 import { revealControl, tabTo } from './support/adventure-controls';
 
@@ -11,14 +12,20 @@ type Input = 'keyboard' | 'pointer';
 const test = base.extend<{ guestEntry: string }>({
   guestEntry: async ({}, use, testInfo) => {
     const outDir = testInfo.outputPath('guest');
-    const config = { configFile: 'tests/fixtures/spec002/g1/vite.config.ts', build: { outDir }, logLevel: 'silent' } as const;
+    // Keep the registered G1 files intact. The preview wraps their guest entry in the current game frame.
+    const entry = 'tests/e2e/support/iron-city/index.html';
+    const config = {
+      configFile: 'tests/fixtures/spec002/g1/vite.config.ts',
+      build: { outDir, rolldownOptions: { input: resolve(entry) } },
+      logLevel: 'silent',
+    } as const;
     let server: PreviewServer | undefined;
     try {
       await build(config);
       server = await preview({ ...config, preview: { host: '127.0.0.1', port: 0, strictPort: true } });
       const address = server.httpServer.address();
       if (!address || typeof address === 'string') throw new Error('Guest preview has no TCP port');
-      await use(`http://127.0.0.1:${address.port}/arcade/play/network-quest/tests/fixtures/spec002/g1/index.html`);
+      await use(`http://127.0.0.1:${address.port}/arcade/play/network-quest/${entry}`);
     } finally {
       await server?.close();
       await rm(outDir, { recursive: true, force: true });
@@ -138,7 +145,7 @@ for (const input of ['keyboard', 'pointer'] as const) {
     const notebook = page.getByRole('region', { name: 'Exchange notebook' });
     const table = notebook.getByRole('table', { name: 'MAC address table before and after this send' });
     const row = async (name: string) => expect(table.getByRole('row', { name, exact: true })).toBeVisible();
-    const openBook = async () => { await press('Close'); await press('Field notebook'); };
+    const openBook = async () => { await press('Close'); await press('Notebook'); };
     const openBells = async () => { await press('Close'); await press('Use · Letter bells'); };
     await expect(button('Walk to The Seal’s Quay')).toBeDisabled();
     await expect(button('Walk to District Dyers')).toBeDisabled();
@@ -219,7 +226,7 @@ test('a signed guest revisits the opening, cancels replay, then starts at Custom
   await page.goto(guestEntry + '?visit=signed');
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   const notes = page.getByRole('region', { name: 'Exchange notebook' });
-  await button('Field notebook').click();
+  await button('Notebook').click();
   await expect(notes).toContainText('A-to-B-0 at tick 0 contradicts this hypothesis.');
   await expect(notes).toContainText('The clerk archived this configuration after the retest.');
   await page.getByLabel('My hypothesis').fill('Compare the next two door receipts.');
@@ -258,7 +265,7 @@ test('a signed guest revisits the opening, cancels replay, then starts at Custom
   await expect(button('Replay Iron City')).toBeFocused();
   await button('Walk to Frame Foundry').click();
   await button('Walk to Brass Address Exchange').click();
-  await button('Field notebook').click();
+  await button('Notebook').click();
   await expect(page.getByRole('list', { name: 'Pinned hypotheses' })).toContainText('Compare the next two door receipts.');
   await button('Close').click();
   await button('Replay Iron City').click();
@@ -301,7 +308,7 @@ test('a signed guest revisits the opening, cancels replay, then starts at Custom
   await button('Close').click();
   await expect(page.getByRole('status', { name: 'Investigation result' })).toContainText('O01 earned');
   await button('Walk to Brass Address Exchange').click();
-  await button('Field notebook').click();
+  await button('Notebook').click();
   await expect(page.getByRole('list', { name: 'Pinned hypotheses' })).toBeEmpty();
   await expect(page.getByRole('region', { name: 'Exchange notebook' })).toContainText('The clerk has recorded no sends.');
   expect(requests).toEqual([]);

@@ -2,6 +2,11 @@
 import type { openIronScene } from './iron-scene';
 import './iron-model.css';
 
+// Fractions of the registered camera's viewport. A room owns its last
+// projection, so a slow model cannot publish points into another room.
+export interface IronPoint { x: number; y: number }
+export const ironPoints = new WeakMap<HTMLElement, ReadonlyMap<string, IronPoint>>();
+
 export interface IronView {
   readonly mode: string;
   readonly walk: string;
@@ -48,6 +53,7 @@ export function mountIronModel(art: HTMLElement, room: string, failed: () => voi
     scene?.dispose();
     scene = undefined;
     detail.hidden = cameo.hidden = true;
+    ironPoints.delete(art);
     delete art.dataset['model'];
   }
   function fail() {

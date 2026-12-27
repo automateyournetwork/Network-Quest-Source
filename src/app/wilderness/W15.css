@@ -1,0 +1,50 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-ministry {
+  position: relative; width: min(100%,235cqh); height: 100%; min-height: 27em; margin: auto;
+  isolation: isolate; background: #241938; text-align: center; font: 1em/1.25 Georgia,serif; color: #fff4d2;
+}
+.nq-ministry-art { position: absolute; inset: 0; z-index: -1; }
+.nq-ministry-art svg { display: block; width: 100%; height: 100%; }
+.nq-ministry[data-red=false] .red-book, .nq-ministry[data-blue=false] .blue-book,
+.nq-ministry[data-settled=false] .seal { display: none; }
+.nq-ministry[data-stop=library] .travellers { transform: translate(68px,-57px); }
+.nq-ministry[data-stop=villages] .travellers { transform: translate(-84px,-70px); }
+.nq-ministry[data-stop=passport] .travellers { transform: translate(302px,-56px); }
+.nq-ministry[data-stop=quill] .travellers { transform: translate(-288px,-74px); }
+.nq-ministry[data-stop=polly] .travellers { transform: translate(-320px,-88px); }
+.nq-ministry[data-stop=rita] .travellers { transform: translate(602px,-68px); }
+.nq-ministry header {
+  display: inline-block; max-width: 96%; margin: .45em auto; padding: .43em 1.2em;
+  background: linear-gradient(#532844,#251939); border: 1px solid #ffd88a; border-radius: .4em 1.2em;
+  box-shadow: 0 3px 6px #150f24b0,inset 0 0 0 2px #181129;
+}
+.nq-ministry header h2 { color: #ffdf92; font: bold 1.08em/1.15 Georgia,serif; margin: 0; }
+.nq-ministry header p { margin: .16em 0 0; }
+.nq-game .nq-ministry-actions button {
+  position: absolute; transform: translate(-50%,-50%); max-width: 21%; min-height: 46px; padding: .3em .8em;
+  text-wrap: balance; overflow-wrap: anywhere; font: bold 1em/1.15 Georgia,serif;
+  border-radius: .45em .15em; border: 1px solid #ffd27c; color: #fff7d9; background: linear-gradient(#562d53,#201a37);
+  box-shadow: 0 4px 10px #160c2ad6,inset 0 0 0 2px #180c2a;
+}
+.nq-game .nq-ministry-actions button:is(:hover,:focus-visible), .nq-game .nq-ministry-actions [data-place=library] {
+  background: linear-gradient(#fff6cb,#ffb65f); color: #22130a;
+}
+.nq-game .nq-ministry-actions button:focus-visible { outline: 3px solid #fff3bf; outline-offset: 3px; }
+.nq-ministry-actions [data-place=library] { left: 50%; top: 87%; }
+.nq-ministry-actions [data-place=villages] { left: 24%; top: 85%; }
+.nq-ministry-actions [data-place=passport] { left: 82%; top: 85%; }
+.nq-ministry-actions [data-place=quill] { left: 8%; top: 85%; }
+.nq-ministry-actions [data-place=polly] { left: 8%; top: 41%; }
+.nq-ministry-actions [data-place=rita] { left: 92%; top: 41%; }
+@container frame (width < 54em) {
+  .nq-ministry { min-height: 100%; height: auto; padding-block-end: .65em; }
+  .nq-ministry-art { position: static; }
+  .nq-ministry-actions { display: grid; gap: .5em; margin: .4em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-ministry-actions button { position: static; max-width: 100%; transform: none; }
+  .nq-game .nq-ministry-actions [data-place=library] { grid-column: 1/-1; }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 27em)) {
+  .nq-ministry:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-ministry-actions { order: -1; }
+}
+.nq-scenery > .nq-ministry-actions { display: none; }

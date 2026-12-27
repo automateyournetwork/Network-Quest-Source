@@ -1,0 +1,2835 @@
+{
+  "schemaVersion": 1,
+  "task": "T008",
+  "sources": [
+    {
+      "id": "letter",
+      "edition": "Iron City C12, Spec002 T100",
+      "section": "Untagged gateway receipt",
+      "reference": "docs/evidence/spec002/T100/letter.json",
+      "sha256": "15490070d3c7efc2cbb683e738d590f91badca841a6b4cfc34bb3fce687de828"
+    },
+    {
+      "id": "baseline",
+      "edition": "Spec007 T003, b8b65da2",
+      "section": "spec002.postern",
+      "reference": "docs/evidence/spec007/T003/baseline.json",
+      "sha256": "86eff6fb86ea42a20afed7be9856d3d62a1337f7251b4e4d4544e5828fbdc8af"
+    },
+    {
+      "id": "scope",
+      "edition": "Spec007 model register, edition 1",
+      "section": "NW01 v1",
+      "reference": "specs/007-network-endless-wilderness/contracts/models.json",
+      "sha256": "98e6736062a64dc037c84fc356b42ab0323904edde20be1a64e97c919b99ebb7"
+    },
+    {
+      "id": "eth",
+      "edition": "Altera Triple-Speed Ethernet IP User Guide 683402 v25.3",
+      "section": "A.1 Basic Frame Format",
+      "reference": "https://docs.altera.com/r/docs/683402/25.3/triple-speed-ethernet-ip-user-guide/basic-frame-format"
+    },
+    {
+      "id": "fcs",
+      "edition": "AMD Tri-Mode Ethernet MAC PG051 v9.0",
+      "section": "FCS, Ethernet CRC coverage and generator",
+      "reference": "https://docs.amd.com/r/en-US/pg051-tri-mode-eth-mac/FCS"
+    },
+    {"id": "mask", "edition": "RFC 1122", "section": "3.3.1.1–2, local delivery and gateway choice", "reference": "https://www.rfc-editor.org/rfc/rfc1122.html#page-47"},
+    {"id": "cache", "edition": "RFC 1122", "section": "2.3.2.1, stale mapping invalidation", "reference": "https://www.rfc-editor.org/rfc/rfc1122.html#page-22"},
+    {"id": "arp", "edition": "RFC 826", "section": "Packet Format, Packet Generation and Packet Reception", "reference": "https://www.rfc-editor.org/rfc/rfc826.html"},
+    {"id": "proxy", "edition": "RFC 1027", "section": "2.1, 2.4, proxy reply and restrictions", "reference": "https://www.rfc-editor.org/rfc/rfc1027.html#section-2.1"},
+    {"id": "encap", "edition": "RFC 894", "section": "Frame Format", "reference": "https://www.rfc-editor.org/rfc/rfc894.html"},
+    {"id": "ip", "edition": "RFC 791", "section": "3.1, header layout and checksum", "reference": "https://www.rfc-editor.org/rfc/rfc791.html#section-3.1"},
+    {"id": "udp", "edition": "RFC 768", "section": "Format and Fields", "reference": "https://www.rfc-editor.org/rfc/rfc768.html"},
+    {"id": "increment", "edition": "RFC 1624", "section": "3, equation 3", "reference": "https://www.rfc-editor.org/rfc/rfc1624.html#section-3"},
+    {
+      "id": "forward",
+      "edition": "RFC 1812",
+      "section": "3.3.2, 5.2.1–2, 5.2.4, 5.3.1, forwarding and TTL",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.1"
+    },
+    {
+      "id": "error",
+      "edition": "RFC 1812",
+      "section": "4.3.2.3–8, 4.3.3.4 and 5.2.7.3, ICMP eligibility, source, quote and expiry",
+      "reference": "https://www.rfc-editor.org/rfc/rfc1812.html#section-4.3.2.3"
+    },
+    {"id": "time", "edition": "RFC 792", "section": "Time Exceeded Message, type 11 code 0", "reference": "https://www.rfc-editor.org/rfc/rfc792.html"}
+  ],
+  "profiles": {
+    "postern": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "medium": "Ethernet II",
+      "tagged": false,
+      "linkUp": true,
+      "clock": "virtual ms",
+      "eventOrder": "array",
+      "elapsedPerEventMs": 0,
+      "topology": {
+        "messenger": {"ip": "192.0.2.31", "mac": "02:00:00:00:10:31", "interface": "eth0", "prefix": 24, "gateway": "192.0.2.1"},
+        "localPeer": {"ip": "192.0.2.20", "mac": "02:00:00:00:10:20", "interface": "eth0"},
+        "ingress": {"ip": "192.0.2.1", "mac": "02:00:00:00:10:01", "interface": "Gi0/0", "network": "192.0.2.0/24", "vlan": 10, "access": "Alder A3", "mtuBytes": 1500},
+        "egress": {"ip": "203.0.113.1", "mac": "02:00:00:00:30:01", "interface": "Gi0/1", "network": "203.0.113.0/30", "mtuBytes": 1500},
+        "router": "Gary",
+        "farHostDistractor": {"ip": "198.51.100.7", "mac": "02:00:00:00:70:07", "link": "beyond next hop"}
+      },
+      "tables": {
+        "connected": [{"prefix": "192.0.2.0/24", "interface": "Gi0/0"}, {"prefix": "203.0.113.0/30", "interface": "Gi0/1"}],
+        "hostDefault": "192.0.2.1",
+        "ingressAcl": null,
+        "urpf": false,
+        "outsideNat": false,
+        "pbr": false,
+        "insideNat": false,
+        "egressAcl": null,
+        "proxyArp": false
+      },
+      "resolution": {
+        "entryLifetimeMs": 60000,
+        "validUntil": "exclusive",
+        "refreshOnRead": false,
+        "fictional": true,
+        "replyDelayMs": 0,
+        "track": "Gary dynamic entries only, except for the on-link host exercise"
+      },
+      "icmp": {"enabled": true, "rateLimited": false, "quote": "received IPv4 datagram", "ttl": 64, "identification": 2, "options": [], "dscp": 0, "ecn": 0, "flags": 0},
+      "contexts": {
+        "spare": {
+          "origin": "The Spare Road",
+          "entry": "filed IC-E1",
+          "link": "city",
+          "letter": "city receipt",
+          "obligation": "Test the distant failure at W06. The spare span establishes local resilience only."
+        },
+        "courier": {
+          "origin": "The Last Courier",
+          "entry": "filed IC-E2",
+          "link": "city",
+          "letter": "city receipt",
+          "obligation": "Use Birch. Prepare the courier at W05. The missing city span remains open work."
+        },
+        "archived": {
+          "origin": "The Dead Letter",
+          "entry": "title under IC-E3 with earlier signed IC-E1",
+          "link": "isolated replica",
+          "letter": "retained receipt and new test copy",
+          "oldReceipt": "prior service only",
+          "postern": "barred"
+        },
+        "compact": {
+          "origin": "The Dead Letter",
+          "entry": "title under IC-E3 with earlier signed IC-E2",
+          "link": "isolated replica",
+          "letter": "supplied example and new test copy",
+          "oldReceipt": null,
+          "postern": "barred"
+        },
+        "blank": {"origin": "The Blank Atlas", "entry": "independent direct start", "link": "isolated replica", "letter": "supplied unstamped example", "priorRealms": "unearned"},
+        "bench": {"origin": "technical rehearsal", "entry": "no campaign", "link": "isolated replica", "letter": "test packet"}
+      },
+      "allowedActions": ["hand-over", "retest", "observe-hop", "inspect-card", "inspect-frames", "compare-frames", "predict-cache", "send-local", "open-fixture"]
+    },
+    "proxyLab": {
+      "version": 1,
+      "family": "ipv4",
+      "vrf": "default",
+      "medium": "Ethernet II",
+      "tagged": false,
+      "linkUp": true,
+      "clock": "virtual ms",
+      "eventOrder": "array",
+      "elapsedPerEventMs": 0,
+      "topology": {
+        "host": {"ip": "10.20.0.31", "mac": "02:00:00:00:20:31", "interface": "eth0", "gateway": "10.20.0.1"},
+        "ingress": {"ip": "10.20.0.1", "mac": "02:00:00:00:20:01", "interface": "Gi0/0", "network": "10.20.0.0/24"},
+        "egress": {"ip": "10.20.1.1", "mac": "02:00:00:00:21:01", "interface": "Gi0/1", "network": "10.20.1.0/24"},
+        "router": "Gary",
+        "remote": {"ip": "10.20.1.7", "mac": "02:00:00:00:21:07", "interface": "eth0"},
+        "separateLinks": true
+      },
+      "tables": {"connected": [{"prefix": "10.20.0.0/24", "interface": "Gi0/0"}, {"prefix": "10.20.1.0/24", "interface": "Gi0/1"}], "hostDefault": "10.20.0.1"},
+      "resolution": {
+        "entryLifetimeMs": 60000,
+        "validUntil": "exclusive",
+        "refreshOnRead": false,
+        "fictional": true,
+        "replyDelayMs": 0,
+        "track": "host ARP only",
+        "probeLimit": 1,
+        "windowMs": 1000
+      },
+      "allowedActions": ["predict-resolution", "repair-mask", "inspect-resolution"]
+    }
+  },
+  "evidence": {
+    "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+    "room": "spec007:W01",
+    "objective": "spec007:O01",
+    "profileEdition": 1,
+    "conventions": [
+      "Only the arrival bytes have C12 capture provenance. All other frames are synthetic. Isolated replicas use the same labels without a city connection.",
+      "frameRef names the exact capture-order bytes in frames. Offsets count from the destination MAC. ARP requests have a zero target hardware field.",
+      "Each case is isolated. Read the profile and initial together. Connected routes plus the explicit route form the FIB. The peer, if present, supplies the ARP reply.",
+      "All events occur at initial.atMs unless an event advances atMs. Later events inherit that time. Tables show only dynamic entries in the stated observer scope.",
+      "A prediction never alters the measured packet. The fields in comparison are independent of the submission. Retry restores the stated test setup, retains clues and assistance and invalidates the prior measurement.",
+      "The Spare Road and Last Courier dispatch labels are observations only. W05 and W06 own their extra work. Supplied or retained bytes on the other two routes travel on the isolated replica.",
+      "Counts in residual are deltas for this case. A station or observation cannot earn O01. No city state, receipt, entitlement or save is written.",
+      "An ARP request targets an IPv4 address but uses Ethernet broadcast. The remote MAC is a distractor on a different link."
+    ],
+    "frames": {
+      "arrival": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b2 b9 48 2d",
+      "departure": "02 00 00 00 30 02 02 00 00 00 30 01 08 00 45 00 00 1e 00 01 00 00 3f 11 8f 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 32 1b 53 eb",
+      "ttl1": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 01 11 cd 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 2b 7d 9f 4c",
+      "timeExceeded": "02 00 00 00 10 31 02 00 00 00 10 01 08 00 45 00 00 3a 00 02 00 00 40 01 f6 a0 c0 00 02 01 c0 00 02 1f 0b 00 6e 22 00 00 00 00 45 00 00 1e 00 01 00 00 01 11 cd 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 6f 03 4c a9",
+      "onLink": "02 00 00 00 10 20 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 f6 9a c0 00 02 1f c0 00 02 14 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 61 59 af 8f",
+      "other40": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 28 00 01 00 00 40 11 8e 6a c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 14 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 93 80 48 90",
+      "farRequest": "ff ff ff ff ff ff 02 00 00 00 30 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 30 01 cb 00 71 01 00 00 00 00 00 00 cb 00 71 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 5d 6d 2d 07",
+      "farReply": "02 00 00 00 30 01 02 00 00 00 30 02 08 06 00 01 08 00 06 04 00 02 02 00 00 00 30 02 cb 00 71 02 02 00 00 00 30 01 cb 00 71 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 a0 33 a4 f6",
+      "localRequest": "ff ff ff ff ff ff 02 00 00 00 10 31 08 06 00 01 08 00 06 04 00 01 02 00 00 00 10 31 c0 00 02 1f 00 00 00 00 00 00 c0 00 02 14 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 d9 c4 61 e3",
+      "localReply": "02 00 00 00 10 31 02 00 00 00 10 20 08 06 00 01 08 00 06 04 00 02 02 00 00 00 10 20 c0 00 02 14 02 00 00 00 10 31 c0 00 02 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 c4 aa 3c 73",
+      "proxyRequest": "ff ff ff ff ff ff 02 00 00 00 20 31 08 06 00 01 08 00 06 04 00 01 02 00 00 00 20 31 0a 14 00 1f 00 00 00 00 00 00 0a 14 01 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 84 4e 81 42",
+      "proxyReply": "02 00 00 00 20 31 02 00 00 00 20 01 08 06 00 01 08 00 06 04 00 02 02 00 00 00 20 01 0a 14 01 07 02 00 00 00 20 31 0a 14 00 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 77 6f 91 a4",
+      "gatewayRequest": "ff ff ff ff ff ff 02 00 00 00 20 31 08 06 00 01 08 00 06 04 00 01 02 00 00 00 20 31 0a 14 00 1f 00 00 00 00 00 00 0a 14 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 d1 7e 3a ba",
+      "gatewayReply": "02 00 00 00 20 31 02 00 00 00 20 01 08 06 00 01 08 00 06 04 00 02 02 00 00 00 20 01 0a 14 00 01 02 00 00 00 20 31 0a 14 00 1f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 e6 5c 90 09",
+      "badChecksum": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 75 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7a ae d6 e2",
+      "badFcs": "02 00 00 00 10 01 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b2 b9 48 2c",
+      "otherMac": "02 00 00 00 10 20 02 00 00 00 10 31 08 00 45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07 9c 40 9c 41 00 0a 00 00 4e 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 24 7d 1b 94"
+    },
+    "headers": {
+      "arrival": {
+        "headerHex": "45 00 00 1e 00 01 00 00 40 11 8e 74 c0 00 02 1f c6 33 64 07",
+        "fields": [4, 5, 0, 0, 30, 1, 0, 0, 64, 17, "8e74", "192.0.2.31", "198.51.100.7", []],
+        "verify": "0000"
+      },
+      "departure": {
+        "headerHex": "45 00 00 1e 00 01 00 00 3f 11 8f 74 c0 00 02 1f c6 33 64 07",
+        "fields": [4, 5, 0, 0, 30, 1, 0, 0, 63, 17, "8f74", "192.0.2.31", "198.51.100.7", []],
+        "verify": "0000"
+      },
+      "ttl1": {
+        "headerHex": "45 00 00 1e 00 01 00 00 01 11 cd 74 c0 00 02 1f c6 33 64 07",
+        "fields": [4, 5, 0, 0, 30, 1, 0, 0, 1, 17, "cd74", "192.0.2.31", "198.51.100.7", []],
+        "verify": "0000"
+      },
+      "expired": {
+        "headerHex": "45 00 00 1e 00 01 00 00 00 11 ce 74 c0 00 02 1f c6 33 64 07",
+        "fields": [4, 5, 0, 0, 30, 1, 0, 0, 0, 17, "ce74", "192.0.2.31", "198.51.100.7", []],
+        "verify": "0000"
+      },
+      "onLink": {
+        "headerHex": "45 00 00 1e 00 01 00 00 40 11 f6 9a c0 00 02 1f c0 00 02 14",
+        "fields": [4, 5, 0, 0, 30, 1, 0, 0, 64, 17, "f69a", "192.0.2.31", "192.0.2.20", []],
+        "verify": "0000"
+      }
+    },
+    "udp": {
+      "offset": 34,
+      "sourcePort": 40000,
+      "destinationPort": 40001,
+      "lengthBytes": 10,
+      "checksum": "0000",
+      "meaning": "omitted in this IPv4 example",
+      "payloadHex": "4e 51",
+      "text": "NQ"
+    },
+    "offsets": {"destinationMac": 0, "sourceMac": 6, "etherType": 12, "ip": 14, "udp": 34, "payload": 42, "padding": 44, "fcs": 60, "endExclusive": 64},
+    "fieldOrder": [
+      "version",
+      "ihlWords",
+      "dscp",
+      "ecn",
+      "totalLength",
+      "identification",
+      "flags",
+      "fragmentOffset",
+      "ttl",
+      "protocol",
+      "checksum",
+      "source",
+      "destination",
+      "options"
+    ]
+  },
+  "cases": [
+    {
+      "id": "NW01.spare",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "positive",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "proof.earned", "id": "spec007:O01", "attempt": 1, "context": "spare"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": ["spec007:O01"],
+          "learnerFailures": 0,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          },
+          {"caseId": "NW01.warm", "same": "comparison only"}
+        ]
+      }
+    },
+    {
+      "id": "NW01.warm",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "equivalent",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 59999,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.hit", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "proof.earned", "id": "spec007:O01", "attempt": 1, "context": "spare"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": ["spec007:O01"],
+          "learnerFailures": 0,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 0,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          },
+          {"caseId": "NW01.spare", "same": "comparison only"}
+        ]
+      }
+    },
+    {
+      "id": "NW01.courier",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "equivalent",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "courier",
+        "atMs": 59999,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Seal", "obligation": "Birch courier at W05"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "0200.0000.1001", "departingDestinationMac": "02-00-00-00-30-02", "departingSourceMac": "0200.0000.3001", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "dispatch.shown", "context": "courier", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Seal", "obligation": "Birch courier at W05"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.hit", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "proof.earned", "id": "spec007:O01", "attempt": 1, "context": "courier"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": ["spec007:O01"],
+          "learnerFailures": 0,
+          "attempt": 1,
+          "context": "courier",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 0,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW01.direct",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "positive",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "blank",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "identify-origin", "sender": "192.0.2.31", "gateway": "192.0.2.1"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "dispatch.shown", "context": "blank", "link": "isolated replica", "record": {"type": "identify-origin", "sender": "192.0.2.31", "gateway": "192.0.2.1"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "proof.earned", "id": "spec007:O01", "attempt": 1, "context": "blank"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": ["spec007:O01"],
+          "learnerFailures": 0,
+          "attempt": 1,
+          "context": "blank",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW01.retained",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "positive",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "archived",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "separate-records", "oldReceipt": "prior service only", "transmission": "fresh isolated test"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "dispatch.shown", "context": "archived", "link": "isolated replica", "record": {"type": "separate-records", "oldReceipt": "prior service only", "transmission": "fresh isolated test"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "proof.earned", "id": "spec007:O01", "attempt": 1, "context": "archived"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": ["spec007:O01"],
+          "learnerFailures": 0,
+          "attempt": 1,
+          "context": "archived",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW01.supplied",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "compact",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "separate-records", "oldReceipt": null, "example": "supplied", "transmission": "fresh isolated test"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "dispatch.shown", "context": "compact", "link": "isolated replica", "record": {"type": "separate-records", "oldReceipt": null, "example": "supplied", "transmission": "fresh isolated test"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "proof.earned", "id": "spec007:O01", "attempt": 1, "context": "compact"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": ["spec007:O01"],
+          "learnerFailures": 0,
+          "attempt": 1,
+          "context": "compact",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW01.wrong-gateway",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "blank",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "identify-origin", "sender": "192.0.2.31", "gateway": "203.0.113.2"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "blank", "link": "isolated replica", "record": {"type": "identify-origin", "sender": "192.0.2.31", "gateway": "192.0.2.1"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "gateway-off-link", "fields": ["gateway"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "blank",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "gateway-off-link"
+      }
+    },
+    {
+      "id": "NW01.wrong-sender",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "blank",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "identify-origin", "sender": "192.0.2.1", "gateway": "192.0.2.1"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "blank", "link": "isolated replica", "record": {"type": "identify-origin", "sender": "192.0.2.31", "gateway": "192.0.2.1"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "gateway-is-not-sender", "fields": ["sender"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "blank",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "gateway-is-not-sender"
+      }
+    },
+    {
+      "id": "NW01.false-receipt",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "compact",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "separate-records", "oldReceipt": "prior service only", "transmission": "fresh isolated test"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "compact", "link": "isolated replica", "record": {"type": "separate-records", "oldReceipt": null, "example": "supplied", "transmission": "fresh isolated test"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "compact-verdict-has-no-receipt", "fields": ["oldReceipt"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "compact",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "compact-verdict-has-no-receipt"
+      }
+    },
+    {
+      "id": "NW01.sealed-city",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "archived",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "separate-records", "oldReceipt": "prior service only", "transmission": "live through city"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "archived", "link": "isolated replica", "record": {"type": "separate-records", "oldReceipt": "prior service only", "transmission": "fresh isolated test"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "city-still-isolated", "fields": ["transmission"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "archived",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "city-still-isolated"
+      }
+    },
+    {
+      "id": "NW01.skip-refusal",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "observe-remote-refusal", "fields": ["sealRefusalObserved"]},
+          {"type": "retry.offered", "inspect": ["envelopes"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": false,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "observe-remote-refusal"
+      }
+    },
+    {
+      "id": "NW01.wrong-arrival",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:31", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "arrival-addressed-to-gateway", "fields": ["arrivingDestinationMac"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "arrival-addressed-to-gateway"
+      }
+    },
+    {
+      "id": "NW01.remote-mac",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:70:07", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "egress-needs-next-hop-mac", "fields": ["departingDestinationMac"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "egress-needs-next-hop-mac"
+      }
+    },
+    {
+      "id": "NW01.old-source",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:10:31", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "egress-needs-outgoing-interface-mac", "fields": ["departingSourceMac"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "egress-needs-outgoing-interface-mac"
+      }
+    },
+    {
+      "id": "NW01.source-nat",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "203.0.113.1", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "source-unchanged-without-nat", "fields": ["sourceIp"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "source-unchanged-without-nat"
+      }
+    },
+    {
+      "id": "NW01.next-hop-ip",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": [],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "203.0.113.2", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "next-hop-is-not-ip-destination", "fields": ["destinationIp"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": [],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "next-hop-is-not-ip-destination"
+      }
+    },
+    {
+      "id": "NW01.ttl-kept",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 1,
+        "assistance": ["method"],
+        "retained": [],
+        "stale": []
+      },
+      "action": {
+        "type": "hand-over",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 64}}
+        ]
+      },
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "submission.rejected", "reason": "transit-costs-one-hop", "fields": ["ttl"]},
+          {"type": "retry.offered", "inspect": ["envelopes", "seal-limit"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "attempt": 1,
+          "context": "spare",
+          "assistance": ["method"],
+          "stale": [],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ],
+        "reason": "transit-costs-one-hop"
+      }
+    },
+    {
+      "id": "NW01.retry",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "counter",
+      "kind": "equivalent",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "attempt": 2,
+        "assistance": ["method"],
+        "retained": ["envelopes", "seal-limit"],
+        "stale": ["NW01.ttl-kept"],
+        "retryOf": "NW01.ttl-kept"
+      },
+      "action": {
+        "type": "retest",
+        "steps": [
+          {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"},
+          {"type": "look", "object": "letter"},
+          {"type": "use", "object": "letter", "target": "Gary"},
+          {"type": "talk", "actor": "Seal", "ask": "198.51.100.7", "interface": "Gi0/1"},
+          {"type": "use", "object": "Seal", "target": "203.0.113.2", "interface": "Gi0/1"},
+          {"type": "prepare-envelope", "prediction": {"arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63}}
+        ]
+      },
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "retry.prepared", "attempt": 2, "stale": ["NW01.ttl-kept"], "retained": ["envelopes", "seal-limit"], "assistance": ["method"]},
+          {"type": "dispatch.shown", "context": "spare", "link": "city", "record": {"type": "recognize-dispatch", "sender": "Root Bailiff", "obligation": "distant test at W06"}},
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "198.51.100.7", "onLink": false, "nextHop": "192.0.2.1"},
+          {"type": "letter.inspected", "observer": "Messenger", "frameRef": "arrival", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:01"},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "seal.refused", "observer": "Seal", "router": "Gary", "interface": "Gi0/1", "asked": "198.51.100.7", "reason": "outside-local-link", "gesture": "beach-chair", "requestsSent": 0},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "envelopes.compared", "arrival": "arrival", "departure": "departure", "arrivingDestinationMac": "02:00:00:00:10:01", "departingDestinationMac": "02:00:00:00:30:02", "departingSourceMac": "02:00:00:00:30:01", "sourceIp": "192.0.2.31", "destinationIp": "198.51.100.7", "ttl": 63},
+          {"type": "proof.earned", "id": "spec007:O01", "attempt": 2, "context": "spare"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": ["spec007:O01"],
+          "learnerFailures": 0,
+          "attempt": 2,
+          "context": "spare",
+          "assistance": ["method"],
+          "stale": ["NW01.ttl-kept"],
+          "retained": ["envelopes", "seal-limit"],
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"],
+          "sealRefusalObserved": true,
+          "endToEndProven": false
+        },
+        "alternatives": [
+          {
+            "fields": ["arrivingDestinationMac", "departingDestinationMac", "departingSourceMac"],
+            "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NW01.ttl-one",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "expiry",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache", "time", "error"],
+      "initial": {
+        "context": "bench",
+        "atMs": 0,
+        "frameRef": "ttl1",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [{"ip": "192.0.2.31", "mac": "02:00:00:00:10:31", "interface": "Gi0/0", "learnedMs": 0, "expiresMs": 60000}]
+      },
+      "action": {"type": "observe-hop"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "ttl1", "fcs": "2b 7d 9f 4c", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "ttl1", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 1, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 1, "after": 0},
+          {"type": "checksum.updated", "observer": "Gary", "before": "cd74", "after": "ce74", "headerRef": "expired"},
+          {"type": "ipv4.discarded", "observer": "Gary", "reason": "ttl-expired", "frameRef": "ttl1"},
+          {"type": "icmp.eligible", "observer": "Gary", "reason": "valid-unicast-initial-udp", "rateLimited": false},
+          {"type": "icmp.generated", "observer": "Gary", "icmpType": 11, "code": 0, "checksum": "6e22", "quoteFrame": "ttl1", "quoteOffset": 14, "quoteBytes": 30, "quoteTtl": 1},
+          {"type": "reply.routed", "observer": "Gary", "destination": "192.0.2.31", "prefix": "192.0.2.0/24", "vrf": "default", "family": "ipv4", "interface": "Gi0/0"},
+          {"type": "reply.originated", "observer": "Gary", "source": "192.0.2.1", "destination": "192.0.2.31", "ttl": 64, "protocol": 1, "checksum": "f6a0", "packetBytes": 58},
+          {"type": "reply.mtu-checked", "observer": "Gary", "packetBytes": 58, "mtuBytes": 1500, "result": "fits"},
+          {"type": "reply.adjacency-hit", "observer": "Gary", "ip": "192.0.2.31", "mac": "02:00:00:00:10:31", "interface": "Gi0/0", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "reply.sent", "observer": "Gary", "interface": "Gi0/0", "frameRef": "timeExceeded", "fcs": "6f 03 4c a9"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "arp": [{"ip": "192.0.2.31", "mac": "02:00:00:00:10:31", "interface": "Gi0/0", "learnedMs": 0, "expiresMs": 60000}],
+          "forwarded": [],
+          "replyFrames": ["timeExceeded"],
+          "farArpRequests": 0,
+          "drop": "ttl-expired",
+          "replyReceived": null
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.on-link",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "host-decision",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "bench",
+        "atMs": 0,
+        "hostArp": [],
+        "destination": "192.0.2.20",
+        "ipHex": "45 00 00 1e 00 01 00 00 40 11 f6 9a c0 00 02 1f c0 00 02 14 9c 40 9c 41 00 0a 00 00 4e 51"
+      },
+      "action": {"type": "send-local"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "host.selected", "observer": "Messenger", "source": "192.0.2.31", "prefix": 24, "destination": "192.0.2.20", "onLink": true, "nextHop": "192.0.2.20"},
+          {"type": "arp.miss", "observer": "Messenger", "interface": "eth0", "ip": "192.0.2.20"},
+          {"type": "arp.request", "observer": "Messenger", "interface": "eth0", "senderIp": "192.0.2.31", "senderMac": "02:00:00:00:10:31", "targetIp": "192.0.2.20", "frameRef": "localRequest"},
+          {"type": "arp.reply", "observer": "Messenger", "interface": "eth0", "senderIp": "192.0.2.20", "senderMac": "02:00:00:00:10:20", "targetIp": "192.0.2.31", "targetMac": "02:00:00:00:10:31", "frameRef": "localReply"},
+          {"type": "arp.learned", "observer": "Messenger", "ip": "192.0.2.20", "mac": "02:00:00:00:10:20", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Messenger", "interface": "eth0", "sourceMac": "02:00:00:00:10:31", "destinationMac": "02:00:00:00:10:20", "etherType": "0800", "paddingBytes": 16, "frameRef": "onLink", "fcs": "61 59 af 8f"},
+          {"type": "ethernet.sent", "observer": "Messenger", "interface": "eth0", "frameRef": "onLink", "nextHop": "192.0.2.20"},
+          {"type": "ipv4.received", "observer": "Local peer", "headerRef": "onLink", "ttl": 64, "destination": "192.0.2.20"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "hostArp": [{"ip": "192.0.2.20", "mac": "02:00:00:00:10:20", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}],
+          "hostFrames": ["onLink"],
+          "garyIpReceipts": 0,
+          "forwarded": [],
+          "farArpRequests": 0
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.corrupt-trailer",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "receive",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache", "time", "error"],
+      "initial": {
+        "context": "bench",
+        "atMs": 0,
+        "frameRef": "badFcs",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": []
+      },
+      "action": {"type": "observe-hop"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.discarded", "observer": "Gary", "reason": "bad-fcs", "supplied": "b2 b9 48 2c", "computed": "b2 b9 48 2d"}
+        ],
+        "residual": {"cityWrites": 0, "slotWrites": 0, "earned": [], "learnerFailures": 0, "arp": [], "drop": "bad-fcs", "forwarded": [], "replyFrames": [], "farArpRequests": 0},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.wrong-interface",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "receive",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache", "time", "error"],
+      "initial": {
+        "context": "bench",
+        "atMs": 0,
+        "frameRef": "otherMac",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": []
+      },
+      "action": {"type": "observe-hop"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "otherMac", "fcs": "24 7d 1b 94", "etherType": "0800"},
+          {"type": "ethernet.discarded", "observer": "Gary", "reason": "destination-mismatch", "destinationMac": "02:00:00:00:10:20", "interfaceMac": "02:00:00:00:10:01"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "arp": [],
+          "drop": "destination-mismatch",
+          "forwarded": [],
+          "replyFrames": [],
+          "farArpRequests": 0
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.corrupt-header",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "receive",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache", "time", "error"],
+      "initial": {
+        "context": "bench",
+        "atMs": 0,
+        "frameRef": "badChecksum",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": []
+      },
+      "action": {"type": "observe-hop"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "badChecksum", "fcs": "7a ae d6 e2", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.discarded", "observer": "Gary", "reason": "invalid-ipv4-checksum", "supplied": "8e75", "computed": "8e74"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "arp": [],
+          "drop": "invalid-ipv4-checksum",
+          "forwarded": [],
+          "replyFrames": [],
+          "farArpRequests": 0
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.read-cache",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "cache",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "bench",
+        "atMs": 59999,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]
+      },
+      "action": {"type": "inspect-card", "command": "show ip arp"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 59999, "filter": "dynamic", "rows": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "atMs": 59999,
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 0,
+          "forwarded": []
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.view-bytes",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "byte-bench",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {"context": "bench", "atMs": 0, "frameRefs": ["arrival", "departure"]},
+      "action": {"type": "inspect-frames"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "frames.inspected", "frameRefs": ["arrival", "departure"], "headerRefs": ["arrival", "departure"], "totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]}
+        ],
+        "residual": {"cityWrites": 0, "slotWrites": 0, "earned": [], "learnerFailures": 0, "forwarded": [], "frameRefs": ["arrival", "departure"]},
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.two-frames",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "byte-bench",
+      "kind": "positive",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {"context": "bench", "atMs": 0, "frameRefs": ["arrival", "departure"]},
+      "action": {"type": "compare-frames", "prediction": {"totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "frames.inspected", "frameRefs": ["arrival", "departure"], "headerRefs": ["arrival", "departure"], "totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]},
+          {"type": "station.checked", "result": "accepted"}
+        ],
+        "residual": {"cityWrites": 0, "slotWrites": 0, "earned": [], "learnerFailures": 0, "forwarded": [], "frameRefs": ["arrival", "departure"]},
+        "alternatives": [{"accept": "same hex octets, case and spaces immaterial"}]
+      }
+    },
+    {
+      "id": "NW01.byte-spelling",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "byte-bench",
+      "kind": "equivalent",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {"context": "bench", "atMs": 0, "frameRefs": ["arrival", "departure"]},
+      "action": {"type": "compare-frames", "prediction": {"totalLength": 30, "udpLength": 10, "payloadHex": "4E51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8E74", "8F74"], "fcs": ["B2B9482D", "321B53EB"], "city": ["arrival"]}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "frames.inspected", "frameRefs": ["arrival", "departure"], "headerRefs": ["arrival", "departure"], "totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]},
+          {"type": "station.checked", "result": "accepted"}
+        ],
+        "residual": {"cityWrites": 0, "slotWrites": 0, "earned": [], "learnerFailures": 0, "forwarded": [], "frameRefs": ["arrival", "departure"]},
+        "alternatives": [{"accept": "same hex octets, case and spaces immaterial"}]
+      }
+    },
+    {
+      "id": "NW01.padding-in-ip",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "byte-bench",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {"context": "bench", "atMs": 0, "frameRefs": ["arrival", "departure"]},
+      "action": {"type": "compare-frames", "prediction": {"totalLength": 46, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "frames.inspected", "frameRefs": ["arrival", "departure"], "headerRefs": ["arrival", "departure"], "totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]},
+          {"type": "submission.rejected", "reason": "padding-outside-ip"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {"cityWrites": 0, "slotWrites": 0, "earned": [], "learnerFailures": 1, "forwarded": [], "frameRefs": ["arrival", "departure"]},
+        "alternatives": [{"accept": "same hex octets, case and spaces immaterial"}],
+        "reason": "padding-outside-ip"
+      }
+    },
+    {
+      "id": "NW01.both-historical",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "byte-bench",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {"context": "bench", "atMs": 0, "frameRefs": ["arrival", "departure"]},
+      "action": {"type": "compare-frames", "prediction": {"totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival", "departure"]}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "frames.inspected", "frameRefs": ["arrival", "departure"], "headerRefs": ["arrival", "departure"], "totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]},
+          {"type": "submission.rejected", "reason": "only-arrival-from-city"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {"cityWrites": 0, "slotWrites": 0, "earned": [], "learnerFailures": 1, "forwarded": [], "frameRefs": ["arrival", "departure"]},
+        "alternatives": [{"accept": "same hex octets, case and spaces immaterial"}],
+        "reason": "only-arrival-from-city"
+      }
+    },
+    {
+      "id": "NW01.stale-fcs",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "byte-bench",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {"context": "bench", "atMs": 0, "frameRefs": ["arrival", "departure"]},
+      "action": {"type": "compare-frames", "prediction": {"totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "b2 b9 48 2d"], "city": ["arrival"]}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "frames.inspected", "frameRefs": ["arrival", "departure"], "headerRefs": ["arrival", "departure"], "totalLength": 30, "udpLength": 10, "payloadHex": "4e 51", "padding": 16, "frameBytes": [64, 64], "checksums": ["8e74", "8f74"], "fcs": ["b2 b9 48 2d", "32 1b 53 eb"], "city": ["arrival"]},
+          {"type": "submission.rejected", "reason": "recompute-frame-crc"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {"cityWrites": 0, "slotWrites": 0, "earned": [], "learnerFailures": 1, "forwarded": [], "frameRefs": ["arrival", "departure"]},
+        "alternatives": [{"accept": "same hex octets, case and spaces immaterial"}],
+        "reason": "recompute-frame-crc"
+      }
+    },
+    {
+      "id": "NW01.cache-live",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "cache",
+      "kind": "positive",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "bench",
+        "atMs": 59999,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]
+      },
+      "action": {"type": "predict-cache", "advanceMs": 0, "farArpRequests": 0, "departureMac": "02:00:00:00:30:02"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 59999, "filter": "dynamic", "rows": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "arp.hit", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 59999, "filter": "dynamic", "rows": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]},
+          {"type": "station.checked", "result": "accepted"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "atMs": 59999,
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}],
+          "farArpRequests": 0,
+          "forwarded": ["departure"]
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.cache-expires",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "cache",
+      "kind": "boundary",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "bench",
+        "atMs": 59999,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]
+      },
+      "action": {"type": "predict-cache", "advanceMs": 1, "farArpRequests": 1, "departureMac": "02:00:00:00:30:02"},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 59999, "filter": "dynamic", "rows": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]},
+          {"type": "clock.advanced", "atMs": 60000},
+          {"type": "arp.expired", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 60000, "filter": "dynamic", "rows": []},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 60000, "expiresMs": 120000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 60000, "filter": "dynamic", "rows": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 60000, "expiresMs": 120000}]},
+          {"type": "station.checked", "result": "accepted"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "atMs": 60000,
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 60000, "expiresMs": 120000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"]
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.cache-stale",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "station",
+      "variant": "cache",
+      "kind": "negative",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "bench",
+        "atMs": 59999,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]
+      },
+      "action": {"type": "predict-cache", "advanceMs": 1, "farArpRequests": 0, "departureMac": "02:00:00:00:30:02"},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 59999, "filter": "dynamic", "rows": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000}]},
+          {"type": "clock.advanced", "atMs": 60000},
+          {"type": "arp.expired", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 60000, "filter": "dynamic", "rows": []},
+          {"type": "physical.received", "observer": "Gary", "interface": "Gi0/0", "link": "up", "octets": 64},
+          {"type": "ethernet.verified", "observer": "Gary", "frameRef": "arrival", "fcs": "b2 b9 48 2d", "etherType": "0800"},
+          {"type": "ethernet.accepted", "observer": "Gary", "destinationMac": "02:00:00:00:10:01", "reason": "own-unicast"},
+          {"type": "ethernet.removed", "observer": "Gary", "headerBytes": 14, "paddingBytes": 16, "fcsBytes": 4, "totalIpBytes": 30},
+          {"type": "ipv4.validated", "observer": "Gary", "headerRef": "arrival", "packetBytes": 30, "source": "192.0.2.31", "destination": "198.51.100.7", "ttl": 64, "protocol": 17},
+          {"type": "vrf.selected", "observer": "Gary", "interface": "Gi0/0", "family": "ipv4", "vrf": "default"},
+          {"type": "ingress.checked", "observer": "Gary", "acl": "unset", "urpf": "off", "destinationNat": "off"},
+          {"type": "fib.selected", "observer": "Gary", "vrf": "default", "family": "ipv4", "destination": "198.51.100.7", "pbr": "off", "prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+          {"type": "route.resolved", "observer": "Gary", "connected": "203.0.113.0/30", "interface": "Gi0/1", "nextHop": "203.0.113.2"},
+          {"type": "ttl.decremented", "observer": "Gary", "before": 64, "after": 63},
+          {"type": "checksum.updated", "observer": "Gary", "before": "8e74", "after": "8f74", "headerRef": "departure"},
+          {"type": "mtu.checked", "observer": "Gary", "packetBytes": 30, "mtuBytes": 1500, "result": "fits"},
+          {"type": "egress.checked", "observer": "Gary", "sourceNat": "off", "acl": "unset"},
+          {"type": "arp.miss", "observer": "Gary", "interface": "Gi0/1", "ip": "203.0.113.2"},
+          {"type": "arp.request", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.1", "senderMac": "02:00:00:00:30:01", "targetIp": "203.0.113.2", "frameRef": "farRequest"},
+          {"type": "arp.reply", "observer": "Gary", "interface": "Gi0/1", "senderIp": "203.0.113.2", "senderMac": "02:00:00:00:30:02", "targetIp": "203.0.113.1", "targetMac": "02:00:00:00:30:01", "frameRef": "farReply"},
+          {"type": "arp.learned", "observer": "Gary", "ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 60000, "expiresMs": 120000},
+          {"type": "ethernet.built", "observer": "Gary", "interface": "Gi0/1", "sourceMac": "02:00:00:00:30:01", "destinationMac": "02:00:00:00:30:02", "etherType": "0800", "paddingBytes": 16, "frameRef": "departure", "fcs": "32 1b 53 eb"},
+          {"type": "ethernet.sent", "observer": "Gary", "interface": "Gi0/1", "frameRef": "departure", "nextHop": "203.0.113.2"},
+          {"type": "arp.card", "command": "show ip arp", "observer": "Gary", "vrf": "default", "family": "ipv4", "atMs": 60000, "filter": "dynamic", "rows": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 60000, "expiresMs": 120000}]},
+          {"type": "submission.rejected", "reason": "stale-binding-cannot-supply-rewrite"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "atMs": 60000,
+          "arp": [{"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "Gi0/1", "learnedMs": 60000, "expiresMs": 120000}],
+          "farArpRequests": 1,
+          "forwarded": ["departure"]
+        },
+        "alternatives": [],
+        "reason": "stale-binding-cannot-supply-rewrite"
+      }
+    },
+    {
+      "id": "NW01.proxy-on",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "positive",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {"atMs": 0, "hostPrefix": 16, "destination": "10.20.1.7", "proxyEnabled": true, "hostArp": []},
+      "action": {"type": "predict-resolution", "prediction": {"arpFor": "10.20.1.7", "replyMac": "02:00:00:00:20:01", "reason": "proxy-masks-wrong-prefix"}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 16, "destination": "10.20.1.7", "onLink": true, "nextHop": "10.20.1.7"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.1.7"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.1.7", "frameRef": "proxyRequest"},
+          {"type": "proxy.checked", "observer": "Gary", "enabled": true, "targetIp": "10.20.1.7", "ingress": "Gi0/0", "prefix": "10.20.1.0/24", "egress": "Gi0/1"},
+          {"type": "arp.reply", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.1.7", "senderMac": "02:00:00:00:20:01", "targetIp": "10.20.0.31", "targetMac": "02:00:00:00:20:31", "frameRef": "proxyReply"},
+          {"type": "arp.learned", "observer": "Field host", "ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "diagnosis.shown", "reason": "proxy-masks-wrong-prefix", "evidence": "ingress-mac-for-off-subnet-host", "correctPrefix": 24},
+          {"type": "station.checked", "result": "accepted"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "atMs": 0,
+          "hostPrefix": 16,
+          "hostArp": [{"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": true
+        },
+        "alternatives": [{"fields": ["replyMac"], "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"}]
+      }
+    },
+    {
+      "id": "NW01.proxy-bytes",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "equivalent",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {"atMs": 0, "hostPrefix": 16, "destination": "10.20.1.7", "proxyEnabled": true, "hostArp": []},
+      "action": {"type": "predict-resolution", "prediction": {"arpFor": "10.20.1.7", "replyMac": "0200.0000.2001", "reason": "proxy-masks-wrong-prefix"}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 16, "destination": "10.20.1.7", "onLink": true, "nextHop": "10.20.1.7"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.1.7"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.1.7", "frameRef": "proxyRequest"},
+          {"type": "proxy.checked", "observer": "Gary", "enabled": true, "targetIp": "10.20.1.7", "ingress": "Gi0/0", "prefix": "10.20.1.0/24", "egress": "Gi0/1"},
+          {"type": "arp.reply", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.1.7", "senderMac": "02:00:00:00:20:01", "targetIp": "10.20.0.31", "targetMac": "02:00:00:00:20:31", "frameRef": "proxyReply"},
+          {"type": "arp.learned", "observer": "Field host", "ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "diagnosis.shown", "reason": "proxy-masks-wrong-prefix", "evidence": "ingress-mac-for-off-subnet-host", "correctPrefix": 24},
+          {"type": "station.checked", "result": "accepted"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "atMs": 0,
+          "hostPrefix": 16,
+          "hostArp": [{"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": true
+        },
+        "alternatives": [{"fields": ["replyMac"], "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"}]
+      }
+    },
+    {
+      "id": "NW01.proxy-remote",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "negative",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {"atMs": 0, "hostPrefix": 16, "destination": "10.20.1.7", "proxyEnabled": true, "hostArp": []},
+      "action": {"type": "predict-resolution", "prediction": {"arpFor": "10.20.1.7", "replyMac": "02:00:00:00:21:07", "reason": "proxy-masks-wrong-prefix"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 16, "destination": "10.20.1.7", "onLink": true, "nextHop": "10.20.1.7"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.1.7"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.1.7", "frameRef": "proxyRequest"},
+          {"type": "proxy.checked", "observer": "Gary", "enabled": true, "targetIp": "10.20.1.7", "ingress": "Gi0/0", "prefix": "10.20.1.0/24", "egress": "Gi0/1"},
+          {"type": "arp.reply", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.1.7", "senderMac": "02:00:00:00:20:01", "targetIp": "10.20.0.31", "targetMac": "02:00:00:00:20:31", "frameRef": "proxyReply"},
+          {"type": "arp.learned", "observer": "Field host", "ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "diagnosis.shown", "reason": "proxy-masks-wrong-prefix", "evidence": "ingress-mac-for-off-subnet-host", "correctPrefix": 24},
+          {"type": "submission.rejected", "reason": "reply-uses-ingress-mac"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "atMs": 0,
+          "hostPrefix": 16,
+          "hostArp": [{"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": true
+        },
+        "alternatives": [{"fields": ["replyMac"], "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"}],
+        "reason": "reply-uses-ingress-mac"
+      }
+    },
+    {
+      "id": "NW01.proxy-egress",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "negative",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {"atMs": 0, "hostPrefix": 16, "destination": "10.20.1.7", "proxyEnabled": true, "hostArp": []},
+      "action": {"type": "predict-resolution", "prediction": {"arpFor": "10.20.1.7", "replyMac": "02:00:00:00:21:01", "reason": "proxy-masks-wrong-prefix"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 16, "destination": "10.20.1.7", "onLink": true, "nextHop": "10.20.1.7"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.1.7"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.1.7", "frameRef": "proxyRequest"},
+          {"type": "proxy.checked", "observer": "Gary", "enabled": true, "targetIp": "10.20.1.7", "ingress": "Gi0/0", "prefix": "10.20.1.0/24", "egress": "Gi0/1"},
+          {"type": "arp.reply", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.1.7", "senderMac": "02:00:00:00:20:01", "targetIp": "10.20.0.31", "targetMac": "02:00:00:00:20:31", "frameRef": "proxyReply"},
+          {"type": "arp.learned", "observer": "Field host", "ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "diagnosis.shown", "reason": "proxy-masks-wrong-prefix", "evidence": "ingress-mac-for-off-subnet-host", "correctPrefix": 24},
+          {"type": "submission.rejected", "reason": "reply-uses-ingress-mac"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "atMs": 0,
+          "hostPrefix": 16,
+          "hostArp": [{"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": true
+        },
+        "alternatives": [{"fields": ["replyMac"], "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"}],
+        "reason": "reply-uses-ingress-mac"
+      }
+    },
+    {
+      "id": "NW01.proxy-belief",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "negative",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {"atMs": 0, "hostPrefix": 16, "destination": "10.20.1.7", "proxyEnabled": true, "hostArp": []},
+      "action": {"type": "predict-resolution", "prediction": {"arpFor": "10.20.1.7", "replyMac": "02:00:00:00:20:01", "reason": "remote-host-on-link"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 16, "destination": "10.20.1.7", "onLink": true, "nextHop": "10.20.1.7"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.1.7"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.1.7", "frameRef": "proxyRequest"},
+          {"type": "proxy.checked", "observer": "Gary", "enabled": true, "targetIp": "10.20.1.7", "ingress": "Gi0/0", "prefix": "10.20.1.0/24", "egress": "Gi0/1"},
+          {"type": "arp.reply", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.1.7", "senderMac": "02:00:00:00:20:01", "targetIp": "10.20.0.31", "targetMac": "02:00:00:00:20:31", "frameRef": "proxyReply"},
+          {"type": "arp.learned", "observer": "Field host", "ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+          {"type": "diagnosis.shown", "reason": "proxy-masks-wrong-prefix", "evidence": "ingress-mac-for-off-subnet-host", "correctPrefix": 24},
+          {"type": "submission.rejected", "reason": "proxy-hides-mask-error"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "atMs": 0,
+          "hostPrefix": 16,
+          "hostArp": [{"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": true
+        },
+        "alternatives": [{"fields": ["replyMac"], "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"}],
+        "reason": "proxy-hides-mask-error"
+      }
+    },
+    {
+      "id": "NW01.proxy-repair",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "positive",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {
+        "atMs": 1,
+        "hostPrefix": 16,
+        "destination": "10.20.1.7",
+        "proxyEnabled": true,
+        "hostArp": [{"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}]
+      },
+      "action": {"type": "repair-mask", "prefix": 24, "prediction": {"arpFor": "10.20.0.1", "replyMac": "02:00:00:00:20:01", "reason": "gateway-resolved-directly"}},
+      "expected": {
+        "outcome": "accepted",
+        "events": [
+          {"type": "mask.changed", "observer": "Field host", "before": 16, "after": 24},
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 24, "destination": "10.20.1.7", "onLink": false, "nextHop": "10.20.0.1"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.0.1"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.0.1", "frameRef": "gatewayRequest"},
+          {"type": "arp.reply", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.1", "senderMac": "02:00:00:00:20:01", "targetIp": "10.20.0.31", "targetMac": "02:00:00:00:20:31", "frameRef": "gatewayReply"},
+          {"type": "arp.learned", "observer": "Field host", "ip": "10.20.0.1", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 1, "expiresMs": 60001},
+          {"type": "diagnosis.shown", "reason": "gateway-resolved-directly", "correctPrefix": 24},
+          {"type": "station.checked", "result": "accepted"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "atMs": 1,
+          "hostPrefix": 24,
+          "hostArp": [
+            {"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+            {"ip": "10.20.0.1", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 1, "expiresMs": 60001}
+          ],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": false
+        },
+        "alternatives": [{"fields": ["replyMac"], "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"}]
+      }
+    },
+    {
+      "id": "NW01.proxy-cached",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "negative",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {
+        "atMs": 1,
+        "hostPrefix": 16,
+        "destination": "10.20.1.7",
+        "proxyEnabled": true,
+        "hostArp": [{"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000}]
+      },
+      "action": {"type": "repair-mask", "prefix": 24, "prediction": {"arpFor": "10.20.1.7", "replyMac": "02:00:00:00:20:01", "reason": "gateway-resolved-directly"}},
+      "expected": {
+        "outcome": "rejected",
+        "events": [
+          {"type": "mask.changed", "observer": "Field host", "before": 16, "after": 24},
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 24, "destination": "10.20.1.7", "onLink": false, "nextHop": "10.20.0.1"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.0.1"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.0.1", "frameRef": "gatewayRequest"},
+          {"type": "arp.reply", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.1", "senderMac": "02:00:00:00:20:01", "targetIp": "10.20.0.31", "targetMac": "02:00:00:00:20:31", "frameRef": "gatewayReply"},
+          {"type": "arp.learned", "observer": "Field host", "ip": "10.20.0.1", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 1, "expiresMs": 60001},
+          {"type": "diagnosis.shown", "reason": "gateway-resolved-directly", "correctPrefix": 24},
+          {"type": "submission.rejected", "reason": "route-choice-before-cache"},
+          {"type": "retry.offered", "inspect": ["station-trace"], "restore": "same test setup"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 1,
+          "atMs": 1,
+          "hostPrefix": 24,
+          "hostArp": [
+            {"ip": "10.20.1.7", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 0, "expiresMs": 60000},
+            {"ip": "10.20.0.1", "mac": "02:00:00:00:20:01", "interface": "eth0", "learnedMs": 1, "expiresMs": 60001}
+          ],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": false
+        },
+        "alternatives": [{"fields": ["replyMac"], "accept": "same six octets in colon, hyphen or dotted groups, ignoring letter case"}],
+        "reason": "route-choice-before-cache"
+      }
+    },
+    {
+      "id": "NW01.proxy-off",
+      "model": "NW01",
+      "version": 1,
+      "profile": "proxyLab",
+      "scope": "station",
+      "variant": "proxy",
+      "kind": "boundary",
+      "sources": ["scope", "mask", "arp", "cache", "proxy", "eth", "fcs"],
+      "initial": {"atMs": 0, "hostPrefix": 16, "destination": "10.20.1.7", "proxyEnabled": false, "hostArp": []},
+      "action": {"type": "inspect-resolution"},
+      "expected": {
+        "outcome": "observed",
+        "events": [
+          {"type": "host.selected", "observer": "Field host", "source": "10.20.0.31", "prefix": 16, "destination": "10.20.1.7", "onLink": true, "nextHop": "10.20.1.7"},
+          {"type": "arp.miss", "observer": "Field host", "interface": "eth0", "ip": "10.20.1.7"},
+          {"type": "arp.request", "observer": "Field host", "interface": "eth0", "senderIp": "10.20.0.31", "senderMac": "02:00:00:00:20:31", "targetIp": "10.20.1.7", "frameRef": "proxyRequest"},
+          {"type": "proxy.refused", "observer": "Gary", "targetIp": "10.20.1.7", "reason": "proxy-disabled", "ingress": "Gi0/0"},
+          {"type": "arp.window-closed", "observer": "Field host", "atMs": 1000, "replies": 0, "reason": "no-local-responder"}
+        ],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "atMs": 1000,
+          "hostPrefix": 16,
+          "hostArp": [],
+          "forwarded": [],
+          "arpCrossedRouter": false,
+          "workaroundActive": false
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "id": "NW01.length-conflict",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "author",
+      "kind": "authoring-error",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "declaredIpBytes": 46,
+        "requires": "C12-successful-hop"
+      },
+      "action": {"type": "open-fixture"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "fixture.refused", "reason": "declared-ip-length-conflicts-with-header", "recoverable": true}],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "arp": [],
+          "forwarded": [],
+          "farArpRequests": 0,
+          "attemptsStarted": 0,
+          "recovery": "return-to-preparation"
+        },
+        "alternatives": [],
+        "reason": "declared-ip-length-conflicts-with-header"
+      }
+    },
+    {
+      "id": "NW01.historical-40",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "author",
+      "kind": "authoring-error",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "other40",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "declaredIpBytes": 40,
+        "requires": "C12-successful-hop"
+      },
+      "action": {"type": "open-fixture"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "fixture.refused", "reason": "wrong-c12-datagram", "recoverable": true}],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "arp": [],
+          "forwarded": [],
+          "farArpRequests": 0,
+          "attemptsStarted": 0,
+          "recovery": "return-to-preparation"
+        },
+        "alternatives": [],
+        "reason": "wrong-c12-datagram"
+      }
+    },
+    {
+      "id": "NW01.route-absent",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "author",
+      "kind": "authoring-error",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": null,
+        "peer": {"ip": "203.0.113.2", "mac": "02:00:00:00:30:02", "interface": "eth0"},
+        "arp": [],
+        "declaredIpBytes": 30,
+        "requires": "C12-successful-hop"
+      },
+      "action": {"type": "open-fixture"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "fixture.refused", "reason": "no-route-for-claimed-departure", "recoverable": true}],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "arp": [],
+          "forwarded": [],
+          "farArpRequests": 0,
+          "attemptsStarted": 0,
+          "recovery": "return-to-preparation"
+        },
+        "alternatives": [],
+        "reason": "no-route-for-claimed-departure"
+      }
+    },
+    {
+      "id": "NW01.rewrite-absent",
+      "model": "NW01",
+      "version": 1,
+      "profile": "postern",
+      "scope": "core",
+      "variant": "author",
+      "kind": "authoring-error",
+      "sources": ["scope", "letter", "baseline", "mask", "eth", "fcs", "encap", "ip", "udp", "forward", "increment", "arp", "cache"],
+      "initial": {
+        "context": "spare",
+        "atMs": 0,
+        "frameRef": "arrival",
+        "route": {"prefix": "198.51.100.0/24", "nextHop": "203.0.113.2"},
+        "peer": null,
+        "arp": [],
+        "declaredIpBytes": 30,
+        "requires": "C12-successful-hop"
+      },
+      "action": {"type": "open-fixture"},
+      "expected": {
+        "outcome": "authoring-error",
+        "events": [{"type": "fixture.refused", "reason": "missing-peer-for-cold-rewrite", "recoverable": true}],
+        "residual": {
+          "cityWrites": 0,
+          "slotWrites": 0,
+          "earned": [],
+          "learnerFailures": 0,
+          "arp": [],
+          "forwarded": [],
+          "farArpRequests": 0,
+          "attemptsStarted": 0,
+          "recovery": "return-to-preparation"
+        },
+        "alternatives": [],
+        "reason": "missing-peer-for-cold-rewrite"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-universes[data-joined=false] .joined, .nq-universes[data-native=false] .native-cab { display: none; }
+.nq-universes[data-stop=bridge] .travellers { transform: translate(-226px,-12px); }
+.nq-universes[data-stop=jar] .travellers { transform: translate(-512px,-6px); }
+.nq-universes[data-stop=well] .travellers { transform: translate(-534px,-75px); }
+.nq-universes[data-stop=wheel] .travellers { transform: translate(-270px,-13px); }
+.nq-universes[data-stop=crest] .travellers { transform: translate(-300px,-81px); }
+.nq-universes[data-stop=train] .travellers { transform: translate(300px,-70px); }
+.nq-universes[data-stop=arch] .travellers { transform: translate(75px,-4px); }
+.nq-universes[data-stop=caliper] .travellers { transform: translate(282px,-9px); }
+.nq-game .nq-universes .nq-runes-actions [data-place=bridge] {
+  left: 50%; top: 91%; grid-column: 1/-1;
+  color: #231336; background: linear-gradient(#fff2bf,#ffb353); border-color: #ffe0a7;
+}
+.nq-universes [data-place=jar] { left: 10%; top: 91%; }
+.nq-universes [data-place=wheel] { left: 29%; top: 91%; }
+.nq-universes [data-place=arch] { left: 71%; top: 91%; }
+.nq-universes [data-place=caliper] { left: 90%; top: 91%; }
+.nq-universes [data-place=well] { left: 10%; top: 39%; }
+.nq-universes [data-place=crest] { left: 29%; top: 36%; }
+.nq-universes [data-place=train] { left: 90%; top: 39%; }
+@container frame (width >= 52em) {
+  .nq-gate-reader .nq-universes-log tr > :first-child { width: 10%; }
+  .nq-gate-reader .nq-universes-log tr > :last-child { width: 90%; }
+}
+@container frame (width >= 56em) {
+  .nq-game .nq-universes .nq-runes-actions button {
+    width: max-content; max-width: 17%; text-align: center; justify-content: center;
+  }
+}
+@container frame (22em <= width < 30em) {
+  .nq-universes header { margin-block: .22em; padding-block: .24em; }
+  .nq-universes .nq-runes-actions { gap: .32em .5em; margin-block: .3em; }
+  .nq-game .nq-universes .nq-runes-actions button { min-height: 44px; padding-block: .14em; }
+}

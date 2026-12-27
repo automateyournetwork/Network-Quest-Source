@@ -345,6 +345,40 @@
   cursor: progress;
 }
 .nq-scenic footer a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; }
+dialog.nq-expedition-start.nq-chapter-intro.nq-level-access[open] {
+  container: price-sheet / inline-size;
+  & .nq-visit-offer { width: 100%; }
+  & .nq-visit-offer bdi, & .nq-visit-offer a { color: #ffdc95; }
+  & .nq-visit-offer a:not([hidden]) {
+    display: inline-flex;
+    padding-block: .6em;
+    min-height: 44px;
+    align-items: center;
+  }
+  & .nq-visit-offer ul {
+    margin: .5em 0;
+    padding: .25em .8em .25em 1.8em;
+    background: #061f23;
+    border-inline-start: 3px solid #cbaa6f;
+  }
+  & .nq-visit-offer li { margin-block: .4em; padding: 0; }
+  & .nq-visit-offer > p { grid-column: 1 / -1; border-top: 1px solid #94703e; padding-top: .6em; margin: 0; }
+  & .nq-visit-actions { display: flex; flex-wrap: wrap; gap: .5em; }
+  & .nq-visit-actions button { margin: 0; flex: 1 1 13em; }
+  & [hidden] { display: none; }
+  & [role=status] { color: #ffebbd; }
+  @container price-sheet (width >= 37em) {
+    & .nq-visit-offer:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(14em, .62fr);
+      gap: 1em;
+    }
+    & .nq-visit-account {
+      border-inline-start: 1px solid #94703e;
+      padding-inline-start: 1em;
+    }
+  }
+}
 @container visit (width >= 63em) {
   .nq-scenic footer { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1em; }
   .nq-scenic footer audio { grid-area: 1 / 2 / 3 / 3; }

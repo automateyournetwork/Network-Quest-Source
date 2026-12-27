@@ -36,6 +36,7 @@ export function createSteamSaves(host: HTMLElement, steam: SteamEdition, getStat
   })[code] ?? 'The Steam save could not be confirmed. Read the slot to check its contents.';
   function capture(state: ReducerState): { json: string } | null {
     const { runtime } = state;
+    if (runtime.wilderness) return null;
     if (runtime.activity?.kind === 'city-exploration' || runtime.game?.ironCity) {
       const campaign = captureSlotSnapshot(state, validator, true);
       return campaign.ok ? { json: new TextDecoder().decode(Uint8Array.from(campaign.capture.bodyBytes)) } : null;

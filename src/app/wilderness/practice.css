@@ -1,0 +1,36 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-practice { line-height: 1.42; overflow-wrap: anywhere; }
+.nq-practice h3 { margin: 0; font: bold 1.18em/1.35 Georgia, serif; color: #ffe2a6; }
+.nq-practice p { margin: .6em 0; max-width: 68ch; }
+.nq-practice p:last-child { color: #bfe6da; }
+.nq-practice :is(ol,div) { display: flex; flex-wrap: wrap; gap: .5em; padding: 0; }
+.nq-practice li {
+  flex: 1 1 8em;
+  padding: .45em .65em;
+  list-style-position: inside;
+  background: #082327;
+  border-block: 1px solid #b79761;
+  color: #ffdf9e;
+  font-variant-numeric: tabular-nums;
+}
+.nq-game :is(.nq-practice button,button.nq-practice-open) {
+  min-height: 44px;
+  padding: .55em .8em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: bold 1em/1.25 Georgia, serif;
+  color: #fff3cf;
+  background: #1a4948;
+  border: 1px solid #f0bc78;
+  border-radius: 4px 8px;
+}
+.nq-game :is(.nq-practice button,button.nq-practice-open):is(:hover,:focus-visible) {
+  color: #24170a;
+  background: #ffdfa1;
+  outline: 2px solid #fff9e8;
+  outline-offset: 2px;
+}
+@container frame (width < 26em) {
+  .nq-guest-reader:has(.nq-practice) :is(h2,h3) { font-size: 1.05em; }
+  .nq-practice li { flex-basis: 100%; }
+}

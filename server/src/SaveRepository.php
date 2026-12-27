@@ -13,6 +13,8 @@ use PDO;
 use stdClass;
 
 require_once __DIR__.'/EpisodeOneSavePolicy.php';
+require_once __DIR__.'/WildernessRecords.php';
+require_once __DIR__.'/WildernessSavePolicy.php';
 
 /** Internal service result. T044 adds a server correlation UUID and no-store HTTP headers. */
 final readonly class SaveWriteResult
@@ -48,6 +50,7 @@ final readonly class SaveWriteResult
             'city-conflict' => [409, 'The city run changed. Review its recorded choices.'],
             'invalid-save' => [422, 'The save is invalid, unsupported or outside a safe state.'],
             'stored-version-unsupported' => [422, 'The existing save requires a compatible version before replacement.'],
+            'wilderness-conflict' => [409, 'Review the current Wilderness run and decisions.'],
             default => throw new InvalidArgumentException('Unsupported save problem.'),
         };
         return new self($status, $code, $message, null, $code === 'save-conflict' ? $summary : null,
@@ -91,7 +94,10 @@ final class SaveRepository
         private readonly string $route = '/arcade/play/network-quest/api/v1/save',
         public readonly bool $campaignWrites = false,
         public readonly EpisodeOneSavePolicy $episodePolicy = new EpisodeOneSavePolicy(),
+        /** Separate switch from the reader. Off also prevents modifying the city ledger of a v3 slot. */
+        public readonly bool $wildernessWrites = false,
     ) {
+        if ($wildernessWrites && !$campaignWrites) { throw new InvalidArgumentException('Three-realm writes need campaign writes.'); }
         if (!array_is_list($replaceableVersions)) { throw new InvalidArgumentException('Expected explicit stored-version policy.'); }
         foreach ($replaceableVersions as $version) {
             if (!is_array($version) || count($version) !== 2 || !is_int($version['saveSchemaVersion'] ?? null)
@@ -147,6 +153,14 @@ final class SaveRepository
                     if ($error->reason !== 'invalid-request') throw $error;
                     $missingParts = $parts !== null;
                 }
+            }
+        }
+        if ($this->wildernessWrites && !$missingParts && ($parts !== null || (is_object($input) && ($input->saveSchemaVersion ?? null) === 3))) {
+            $read = WildernessImageReader::readNative($image);
+            // A schema-2 campaign assembled from parts is an ordinary campaign write.
+            if ($parts === null || $read->validation->code !== 'schema-version') {
+                return $this->writeWilderness($prior, $key, $mode, $confirmation, $reviewedRevision, $fingerprint,
+                    $clientGeneration, $rawBody, $read->validation, $parts);
             }
         }
         $campaign = $this->campaignWrites && ($parts !== null || ($input->saveSchemaVersion ?? null) === 2);
@@ -266,6 +280,197 @@ final class SaveRepository
                     ['requestId' => $key, 'committedRevision' => $revision, 'committedAt' => self::date($now)], false, $summary);
             });
         })); // Both receipt paths hold the recovery barrier until Database commits/rolls back.
+    }
+
+
+    /** Slot summary text for a three-realm image. The outcome is always null. */
+    private static function wildernessSummary(stdClass $c): array
+    {
+        $room = match ($c->episodeId) {
+            'spec001' => $c->episodes->spec001->roomId,
+            'spec002' => $c->episodes->spec002->activeRun->roomId,
+            'spec007' => $c->episodes->spec007->activeRun->roomId,
+        };
+        return ['episodeId' => $c->episodeId, 'roomId' => $room, 'outcome' => null];
+    }
+
+    /** Read an owner-scoped committed revision under the account lock, then
+     * validate away from the writer. The final transaction checks its identity
+     * again after receipt lookup. Never derive a previous image from the upload. */
+    private function wildernessPermissions(SessionContext $prior, ?int $revision, stdClass $candidate): array
+    {
+        $stored = $hash = null;
+        if ($revision !== null) {
+            $bytes = $this->access->run(fn () => $this->database->immediate(fn (PDO $pdo) =>
+                $this->sessions->within($pdo, $prior, function (SessionContext $current) use ($pdo, $revision, $candidate): ?string {
+                    $account = $current->accountId;
+                    $query = $pdo->prepare('SELECT payload_hash, payload_json, part_bytes FROM saves
+                        WHERE account_id=? AND revision=? AND adventure_id=? COLLATE NOCASE');
+                    $query->execute([$account, $revision, $candidate->adventureId]);
+                    $row = $query->fetch();
+                    if (!$row) return null;
+                    if ($row['part_bytes'] === null) {
+                        return hash_equals($row['payload_hash'], hash('sha256', $row['payload_json'])) ? $row['payload_json'] : null;
+                    }
+                    try {
+                        $parts = new CampaignSaveParts($row['part_bytes'], $row['payload_hash']);
+                        return $parts->verifiedBytes($pdo, $account, $revision);
+                    } catch (RequestRejected) {
+                        return null;
+                    }
+                })));
+            if ($bytes !== null) {
+                $read = WildernessImageReader::readNative($bytes);
+                if ($read->validation->code === 'schema-version') {
+                    $old = SaveValidator::readHistorical($bytes);
+                    if ($old->migrationBlock === null) $stored = $old->validation->candidate();
+                } else {
+                    $stored = $read->validation->candidate();
+                }
+                if ($stored !== null) $hash = hash('sha256', $bytes);
+            }
+        }
+        return ['hash'=>$hash, 'needs'=>WildernessSavePolicy::required($candidate, $stored)];
+    }
+
+    /**
+     * The three-realm writer. Same admission, receipts, preconditions and replacement
+     * rules as the ordinary writer; the lineage rules are WildernessRecords'. Nothing here
+     * authorizes a choice: a signed accord or verdict in the image must already be a recorded
+     * server decision, or be imported with the whole guest history into an empty or
+     * explicitly replaced slot. A v1 or v2 slot is only ever upgraded for the same adventure.
+     */
+    private function writeWilderness(SessionContext $prior, string $key, string $mode, ?string $confirmation, ?int $reviewedRevision,
+        string $fingerprint, ?string $clientGeneration, string $rawBody, SaveValidationResult $validation, ?CampaignSaveParts $parts): SaveWriteResult
+    {
+        $candidate = $validation->ok ? $validation->candidate() : null;
+        if ($candidate !== null && !($candidate->episodes->spec007->activeRun ?? null)) $candidate = null;
+        $needs = $this->episodePolicy->generation === 1 && $candidate !== null ? $this->wildernessPermissions($prior, $reviewedRevision, $candidate) : null;
+        $this->observe('validated');
+        try {
+            return $this->wildernessTransaction($prior, $key, $mode, $confirmation, $reviewedRevision, $fingerprint,
+                $clientGeneration, $rawBody, $validation, $candidate, $parts, $needs);
+        } catch (WildernessConflict) {
+            return SaveWriteResult::problem('wilderness-conflict');
+        }
+    }
+
+    private function wildernessTransaction(SessionContext $prior, string $key, string $mode, ?string $confirmation, ?int $reviewedRevision,
+        string $fingerprint, ?string $clientGeneration, string $rawBody, SaveValidationResult $validation, ?stdClass $candidate,
+        ?CampaignSaveParts $parts, ?array $needs): SaveWriteResult
+    {
+        return $this->access->run(fn () => $this->database->immediate(fn (PDO $pdo): SaveWriteResult =>
+            $this->sessions->within($pdo, $prior, function (SessionContext $current) use ($pdo, $key, $mode, $confirmation,
+                $reviewedRevision, $fingerprint, $clientGeneration, $rawBody, $validation, $candidate, $parts, $needs): SaveWriteResult {
+                $now = $this->now();
+                $account = $current->accountId;
+                $replay = $this->receipt($pdo, $account, $key, $fingerprint, $now, $clientGeneration);
+                if ($replay !== null) { return $replay; }
+                $query = $pdo->prepare('SELECT * FROM saves WHERE account_id=?');
+                $query->execute([$account]);
+                $row = $query->fetch() ?: null;
+                $slot = $row === null ? null : $this->slot($pdo, $account);
+                if (!$validation->ok && $validation->code === 'json') { return SaveWriteResult::problem('invalid-json'); }
+                if ($candidate === null) { return SaveWriteResult::problem('invalid-save'); }
+                $storedV3 = $row !== null && $row['schema_version'] === 3 && $row['content_version'] === '3.0.0';
+                if ($row !== null && !$storedV3 && !$this->replaceable($row)) { return SaveWriteResult::problem('stored-version-unsupported'); }
+                $adventure = $candidate->adventureId;
+                $same = $row !== null && strcasecmp($row['adventure_id'], $adventure) === 0;
+                if ($needs !== null && $same) {
+                    if ($row['revision'] !== $reviewedRevision) return SaveWriteResult::problem('save-conflict', $this->summary($slot));
+                    if ($needs['hash'] === null || !hash_equals($row['payload_hash'], $needs['hash'])) {
+                        return SaveWriteResult::problem('stored-version-unsupported');
+                    }
+                }
+                foreach ($needs['needs'] ?? [] as $episode) {
+                    if (!StripeOrders::ownsEpisode($pdo, $account, $this->episodePolicy->providerMode, $episode)) {
+                        return SaveWriteResult::problem('episode-access-required');
+                    }
+                }
+                $preference = $pdo->prepare('SELECT autosave_enabled FROM preferences WHERE account_id=?');
+                $preference->execute([$account]);
+                $autosave = $preference->fetchColumn();
+                if ($autosave === false) { throw new RequestRejected('unavailable'); }
+                if ($mode === 'automatic') {
+                    if ($autosave !== 1) { return SaveWriteResult::problem('autosave-disabled'); }
+                    // An upgrade of a v1 or v2 slot is the player's own manual Save, never a background write.
+                    if (!$same || !$storedV3) { return SaveWriteResult::problem('manual-adoption-required'); }
+                } elseif ($row !== null && !$same && $confirmation !== 'true') {
+                    return SaveWriteResult::problem('replacement-confirmation-required');
+                }
+                if (($reviewedRevision === null && $row !== null)
+                    || ($reviewedRevision !== null && ($row === null || $row['revision'] !== $reviewedRevision))) {
+                    return SaveWriteResult::problem('save-conflict', $slot === null ? null : $this->summary($slot));
+                }
+                if ($row !== null && $row['revision'] >= self::MAX_REVISION) { throw new RequestRejected('unavailable'); }
+                $revision = $row === null ? 1 : $row['revision'] + 1;
+                $claimed = CityRuns::claimed($candidate);
+                $known = CityRuns::load($pdo, $account, $adventure);
+                $segments = $pdo->prepare('SELECT 1 FROM wilderness_segments WHERE account_id=? AND adventure_id=? LIMIT 1');
+                $segments->execute([$account, $adventure]);
+                $recorded = $segments->fetchColumn() !== false;
+                if ($row !== null && !$same) {
+                    // A different adventure replaces the slot only from a fully reconciled one, and never
+                    // over an adventure this owner already has lineage for.
+                    $old = $row['adventure_id'];
+                    $oldWilderness = $storedV3 ? WildernessRecords::epoch($pdo, $account, $old) : 0;
+                    if (($row['city_epoch'] ?? 0) !== CityRuns::epoch($pdo, $account, $old)
+                        || ($storedV3 && $row['wilderness_epoch'] !== $oldWilderness)
+                        || $known !== null || $recorded) {
+                        return SaveWriteResult::problem('save-conflict', $this->summary($slot));
+                    }
+                }
+                if ($same && $storedV3) {
+                    // An update. History must already match the server's record, point by point.
+                    if ($known === null || !CityRuns::same($claimed, $known)) { return SaveWriteResult::problem('city-conflict'); }
+                    // A conflict throws out of the transaction, so even a partial observation update rolls back.
+                    WildernessRecords::check($pdo, $account, $candidate);
+                    WildernessRecords::observations($pdo, $account, $candidate);
+                    CityRuns::rememberObservations($pdo, $account, $candidate);
+                } else {
+                    // Import: a first save, an upgrade of the same v1 or v2 adventure, or a confirmed replacement.
+                    if ($recorded) { return SaveWriteResult::problem('wilderness-conflict'); }
+                    $expected = $known ?? ($same ? CityRuns::initial($adventure) : null);
+                    if ($expected !== null && !CityRuns::same($claimed, $expected)) { return SaveWriteResult::problem('city-conflict'); }
+                    if ($known === null) {
+                        foreach ([...$claimed->archivedRuns, $claimed->activeRun] as $i => $run) {
+                            CityRuns::append($pdo, $account, $adventure, $i + 1, $run);
+                        }
+                    }
+                    CityRuns::rememberObservations($pdo, $account, $candidate);
+                    foreach (WildernessRecords::segments($candidate) as $i => [$run, $segment]) {
+                        WildernessRecords::append($pdo, $account, $adventure, $i + 1, $run, $segment);
+                    }
+                }
+                $summary = self::wildernessSummary($candidate);
+                $digest = hash('sha256', $rawBody);
+                if ($parts !== null) {
+                    $parts->publish($pdo, $account, $reviewedRevision ?? 0, $validation, $now, 3, '3.0.0', $summary);
+                    $digest = $parts->sha256;
+                } else {
+                    $values = [$revision, $now, $adventure, $rawBody, $digest, json_encode($summary, JSON_THROW_ON_ERROR), $account];
+                    if ($row === null) {
+                        $write = $pdo->prepare("INSERT INTO saves(revision,saved_at,schema_version,content_version,adventure_id,payload_json,payload_hash,summary_json,account_id)
+                            VALUES(?,?,3,'3.0.0',?,?,?,?,?)");
+                    } else {
+                        $write = $pdo->prepare("UPDATE saves SET part_bytes=NULL,revision=?,saved_at=?,schema_version=3,content_version='3.0.0',adventure_id=?,payload_json=?,payload_hash=?,summary_json=?
+                            WHERE account_id=? AND revision=?");
+                        $values[] = $reviewedRevision;
+                    }
+                    $write->execute($values);
+                    if ($write->rowCount() !== 1) throw new RequestRejected('unavailable');
+                    $pdo->prepare('DELETE FROM campaign_save_parts WHERE account_id=?')->execute([$account]);
+                }
+                $pdo->prepare('UPDATE saves SET city_epoch=? WHERE account_id=?')
+                    ->execute([CityRuns::epoch($pdo, $account, $adventure), $account]);
+                WildernessRecords::attach($pdo, $account, $candidate, $revision, $digest);
+                $out = $this->summary($this->slot($pdo, $account));
+                $pdo->prepare('DELETE FROM write_receipts WHERE account_id=? AND request_id=? AND expires_at<=?')->execute([$account, $key, $now]);
+                $pdo->prepare('INSERT INTO write_receipts(account_id,request_id,fingerprint,committed_revision,committed_at,expires_at)
+                    VALUES(?,?,?,?,?,?)')->execute([$account, $key, $fingerprint, $revision, $now, $now + self::RECEIPT_SECONDS]);
+                return SaveWriteResult::acknowledged($row === null ? 201 : 200,
+                    ['requestId' => $key, 'committedRevision' => $revision, 'committedAt' => self::date($now)], false, $out);
+            })));
     }
 
     /** A provisional digest only. Reauthorize and recheck receipts, slot, grants and
@@ -389,10 +594,17 @@ final class SaveRepository
 
     /** Inside the owning transaction, after the city operation's receipt lookup.
      * Accept only slot versions this service can interpret, including historical v1. */
-    public function readableCityAdventure(PDO $pdo, string $account): ?string
+    public function readableCityAdventure(PDO $pdo, string $account, ?string $reviewed = null): ?string
     {
         $slot = $this->slot($pdo, $account);
-        return $this->campaignWrites && $slot !== null && $this->replaceable($slot) ? $slot['adventure_id'] : null;
+        if (!$this->campaignWrites || !$slot) return null;
+        // A newer client may record a city decision alongside a parked
+        // expedition. Never extend the v1/v2 writer's replacement policy.
+        if ($slot['schema_version'] === 3) {
+            return $this->wildernessWrites && $slot['content_version'] === '3.0.0'
+                && $reviewed === '"save-'.$slot['revision'].'"' ? $slot['adventure_id'] : null;
+        }
+        return $reviewed === null && $this->replaceable($slot) ? $slot['adventure_id'] : null;
     }
 
     private function replaceable(array $slot): bool

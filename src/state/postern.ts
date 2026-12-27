@@ -1,5 +1,5 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
-import room from '../../content/spec002/rooms/C12.json';
+import room from '../../content/spec002/rooms/C12.json' with { type: 'json' };
 import policy from '../services/campaign-policy.generated.json' with { type:'json' };
 import { readCanopy } from './canopy-reading';
 import { agrees } from './city-outcomes';
@@ -36,8 +36,7 @@ export function signedHallReceipt(run: CityRun | CityRunHistory) {
   return { ...proof, option, repair } as const;
 }
 
-/** Only active runs have objectives, flags and a desk that can file a letter. */
-function order(run: CityRun) {
+function order(run: CityRun | CityRunHistory) {
   const signed = signedHallReceipt(run);
   if (!signed) return null;
   const { option, repair, slip, fields, verdictId } = signed;
@@ -56,21 +55,31 @@ function receipt(job: Service, attempt: number) {
     fields:{ ...job.fields, ...readings, nextObserver:null, status:room.status } };
 }
 
-/** The desk and notebook recheck the persisted octets, actual route, observer
- * and signed order. Later practice at another station need not share a tick. */
+/** Recheck the persisted octets, route, observer and signed order. Archives
+ * keep the verdict attempt but have no current attempt or filing desk. */
+function verifiedLead(run: CityRunHistory, job: Service, currentAttempt: number | null) {
+  const latest = [...run.journal.evidence].reverse().find(e => e.roomId === roomId && e.profileId === profileId && e.stepId === stepId);
+  if (latest && run.journal.mapRoomIds.includes(roomId) && !latest.stale && !latest.staleReason &&
+      (currentAttempt === null || latest.attempt <= currentAttempt) && latest.attempt >= run.choices['IC-B2']!.attempt) {
+    const { id, ...observed } = latest;
+    const expected = receipt(job,latest.attempt);
+    if (expected && agrees(observed,expected)) return { id,...expected };
+  }
+  return null;
+}
+
+/** A surviving archived transmission can supply a copy, never a filing. */
+export function archivedPosternLead(run: CityRunHistory) {
+  const job = order(run);
+  return job?.kind === 'service' ? verifiedLead(run,job,null) : null;
+}
+
 export function posternReading(run: CityRun) {
   const job = order(run);
   const earned = run.completedObjectiveIds.includes(objectiveId);
   if (!job) return { kind:'waiting' as const, earned:false };
   if (job.kind === 'shutdown') return { ...job, earned };
-  const latest = [...run.journal.evidence].reverse().find(e => e.roomId === roomId && e.profileId === profileId && e.stepId === stepId);
-  if (latest && run.journal.mapRoomIds.includes(roomId) && !latest.stale && !latest.staleReason &&
-      latest.attempt <= run.attempt && latest.attempt >= run.choices['IC-B2']!.attempt) {
-    const { id, ...observed } = latest;
-    const expected = receipt(job,latest.attempt);
-    if (expected && agrees(observed,expected)) return { ...job, earned, lead:{ id,...expected } };
-  }
-  return { ...job, earned, lead:null };
+  return { ...job, earned, lead:verifiedLead(run,job,run.attempt) };
 }
 
 export function createPostern(current: () => CityRun | null, record: (entry:CityObservation) => void, award: () => void) {

@@ -147,7 +147,7 @@ try {
       await portButton('B1').focus(); await key('n');
       await expect(note).toContainText('VLAN 20');
       await press('Close notebook');
-      await expect(button('Field notebook')).toBeFocused();
+      await expect(button('Notebook')).toBeFocused();
       // A pin records a choice. It must never promise a letter in a
       // comparison, hide an observed route or ask for a disabled Step.
       const line = page.locator('.canopy-line');

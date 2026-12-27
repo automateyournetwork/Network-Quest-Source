@@ -1,0 +1,252 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-guest-stage[data-room=W05] {
+  container: hall / size;
+  background: #141826;
+}
+.nq-hall {
+  position: relative;
+  min-block-size: 29em;
+  height: 100%;
+  text-align: center;
+  color: #fff0c5;
+  background: #081d30 url('./W05-hall.svg') center / 100% 100% no-repeat;
+}
+.nq-hall header {
+  position: absolute;
+  top: 2.5%;
+  inset-inline: 12%;
+  z-index: 1;
+  margin-inline: auto;
+  inline-size: fit-content;
+  max-inline-size: 76%;
+  padding: .45em 1.4em;
+  border: 2px solid #e8b668;
+  border-radius: .5em;
+  background: linear-gradient(#1a4549, #071b23);
+  box-shadow: inset 0 0 0 3px #132227, inset 0 0 0 4px #997046, 0 6px 13px #02081188;
+  text-wrap: balance;
+}
+.nq-hall h2 {
+  color: #ffe3a8;
+  font: bold 1.25em/1.16 Georgia, 'Times New Roman', serif;
+  margin: 0;
+}
+.nq-hall header p { margin: .25em 0 0; line-height: 1.28; }
+.nq-hall-witnesses {
+  display: grid;
+  position: absolute;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  top: 63%;
+  inset-inline: 2.5%;
+  transform: translateY(-50%);
+}
+.nq-game .nq-hall .nq-guest-target {
+  position: relative;
+  min-height: 44px;
+  padding: .58em 1em;
+  max-inline-size: 96%;
+  font: bold 1.07em/1.18 Georgia, 'Times New Roman', serif;
+  color: #fff1cd;
+  border: 2px solid #f6c881;
+  border-radius: .42em;
+  background: linear-gradient(#225257, #09272f 60%, #091f2a);
+  box-shadow: inset 0 0 0 2px #0b1c27, 0 3px 0 #703c27, 0 5px 9px #040910a8;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.nq-hall-witnesses button::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: calc(50% - 9px);
+  border-top: .52em solid #ffda85;
+  border-inline: .6em solid transparent;
+  filter: drop-shadow(0 1px 2px black);
+}
+.nq-hall-desk {
+  position: absolute;
+  inset-inline: 5%;
+  top: 87%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  transform: translateY(-50%);
+}
+.nq-hall-desk > span {
+  display: grid;
+  place-items: center;
+  width: 3.3em;
+  height: 3.3em;
+  border-radius: 50%;
+  border: 3px double #f9bf79;
+  font: bold 1.13em/1 Georgia, 'Times New Roman', serif;
+  box-shadow: 0 3px 9px #02091a, inset 0 0 0 3px #572632;
+  background: radial-gradient(#bc5948, #7e1d3b);
+}
+.nq-hall[data-verdict=proof] .nq-hall-desk > span { background: #17664f; box-shadow: 0 0 1.25em #ffdd7f; }
+.nq-hall[data-verdict=failed] .nq-hall-desk > span { background: #962927; transform: rotate(-14deg); }
+.nq-game .nq-hall .nq-hall-desk button {
+  background: linear-gradient(#ffefb6, #e9a753);
+  color: #291b15;
+  border-color: #65391d;
+  box-shadow: inset 0 0 0 2px #ffe491, 0 3px 6px #0008;
+}
+.nq-game .nq-hall .nq-guest-target:is(:hover, :focus-visible),
+.nq-game .nq-hall[data-at=rib] [data-station=rib],
+.nq-game .nq-hall[data-at=fib] [data-station=fib],
+.nq-game .nq-hall[data-at=rack] [data-station=rack],
+.nq-game .nq-hall[data-at=desk] .nq-hall-desk button {
+  color: #1a1610;
+  background: #fff1c4;
+  box-shadow: inset 0 0 0 2px #183231, 0 0 1.2em #ffcc67;
+}
+.nq-game .nq-hall .nq-guest-target:focus-visible,
+.nq-game :is(.nq-hall-notes, .nq-hall-tables) :is(button, select, summary):focus-visible {
+  outline: 3px solid #fff0b9;
+  outline-offset: 3px;
+}
+.nq-hall-notes, .nq-hall-tables { line-height: 1.4; user-select: text; }
+.nq-hall-notes > p, .nq-hall-tables p { margin: .48em 0; }
+.nq-hall-notes .nq-hall-ruling { font: bold 1.2em/1.3 Georgia, 'Times New Roman', serif; color: #ffe6af; }
+.nq-hall-notes .nq-hall-path {
+  background: #08212a;
+  border-inline-start: 4px solid #dda661;
+  padding: .65em .85em;
+  color: #b7f7ec;
+  font-variant-numeric: tabular-nums;
+}
+.nq-hall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55em;
+  align-items: center;
+  margin-block: .7em;
+}
+.nq-hall-actions:empty { display: none; }
+.nq-hall-actions label { max-inline-size: 100%; }
+.nq-game .nq-hall-actions :is(button, select), .nq-game .nq-hall-notes > button {
+  color: #fff3d4;
+  background: #123e42;
+  border: 1px solid #efb469;
+  min-height: 44px;
+  padding: .45em .72em;
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.nq-game .nq-hall-actions button:hover, .nq-game .nq-hall-notes > button:hover {
+  background: #235452;
+  text-decoration: underline;
+}
+.nq-hall-tables details { margin: .4em 0; border-top: 1px solid #7b6746; }
+.nq-hall-tables summary {
+  cursor: pointer;
+  min-height: 44px;
+  font: bold 1.08em/1.3 Georgia, 'Times New Roman', serif;
+  color: #ffe8ae;
+  padding: .6em .2em;
+}
+.nq-hall-tables summary:hover { text-decoration: underline; }
+.nq-hall-tables table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #0b262b;
+  font-variant-numeric: tabular-nums;
+}
+.nq-hall-tables caption { padding: .35em 0; color: #92ead2; text-align: start; font-weight: bold; }
+.nq-hall-tables :is(th, td) {
+  padding: .35em .5em;
+  vertical-align: top;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid #806745;
+}
+.nq-hall-tables thead { background: #194649; }
+.nq-hall-tables th { color: #ffe7b0; }
+@container hall (width < 52em) {
+  .nq-hall {
+    min-block-size: 100%;
+    height: auto;
+    padding: .55em .55em 1em;
+    background: url('./W05-hall.svg') center 0 / 100% 46.67cqw no-repeat, linear-gradient(#091d2b, #1c4248);
+  }
+  .nq-hall header {
+    position: relative;
+    inset: auto;
+    padding: .6em;
+    margin-top: max(0px, calc(31cqw - .75em));
+    max-inline-size: 100%;
+  }
+  .nq-hall-witnesses, .nq-hall-desk {
+    position: relative;
+    inset: auto;
+    transform: none;
+    gap: .75em;
+    margin-top: 1em;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .nq-hall-witnesses button::before { display: none; }
+  .nq-hall-desk > span { display: none; }
+}
+@container frame (width < 46em) {
+  .nq-hall-tables :is(table, tbody, tr, th, td) { display: block; width: auto; }
+  .nq-hall-tables thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .nq-hall-tables caption { display: block; }
+  .nq-hall-tables tbody th { background: #194649; }
+  .nq-hall-tables .nq-hall-column::before { content: attr(data-column) ' · '; color: #ace0d0; }
+  .nq-hall-tables tbody tr { margin-block-end: .75em; }
+}
+@container hall (19em <= width < 29em) and (height < 30em) {
+  .nq-hall { padding-inline: .34em; }
+  .nq-hall header { padding: .3em .6em; }
+  .nq-hall h2 { font-size: .91em; }
+  .nq-hall header p { margin: .12em 0; font-size: .95em; }
+  .nq-hall-desk, .nq-hall-witnesses { margin-top: .55em; gap: .45em; }
+  .nq-hall-witnesses { display: grid; }
+  .nq-game .nq-hall .nq-guest-target { font-size: 1em; }
+  .nq-game .nq-hall-witnesses button[data-compact] { padding-inline: 2px; width: 100%; justify-content: center; text-align: center; }
+  .nq-hall-witnesses button[data-compact] span { display: none; }
+  .nq-hall-witnesses button[data-compact]::before {
+    display: block;
+    margin-inline: auto;
+    position: static;
+    content: attr(data-compact);
+    border: 0;
+    filter: none;
+  }
+}
+
+.nq-hall-tables [data-marker]::before {
+  display: inline-block;
+  content: '';
+  height: .7em;
+  width: .7em;
+  margin-right: .35em;
+  border: 2px solid #ffe8af;
+}
+.nq-hall-tables [data-marker=flag]::before {
+  height: .85em;
+  width: .76em;
+  background: #a1ead8;
+  border: 0;
+  clip-path: polygon(0 0, 100% 0, 76% 26%, 100% 56%, 16% 56%, 16% 100%, 0 100%);
+}
+@container hall (width >= 52em) {
+  /* Clicking a keeper and selecting their plaque both trigger the same native control. */
+  .nq-hall-witnesses button::after {
+    content: '';
+    position: absolute;
+    width: max(100%, 19cqw);
+    height: 31cqh;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

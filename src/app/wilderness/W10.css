@@ -1,0 +1,51 @@
+/* Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0 */
+.nq-council {
+  position: relative; isolation: isolate; width: min(100%,235cqh); height: 100%; min-height: 27em;
+  margin: auto; text-align: center; color: #fff1d9; background: #142b36; font: 1em/1.2 Georgia,serif;
+}
+.nq-council-art { position: absolute; inset: 0; z-index: -1; }
+.nq-council-art svg { display: block; width: 100%; height: 100%; }
+.nq-council[data-sealed=false] .ribbon, .nq-council[data-sifted=false] .sifted { display: none; }
+.nq-council[data-stop=conch] .travellers { transform: translate(-252px, -139px); }
+.nq-council[data-stop=easel] .travellers { transform: translate(-116px, 0); }
+.nq-council[data-stop=dora] .travellers { transform: translate(45px, -42px); }
+.nq-council[data-stop=ram] .travellers { transform: translate(292px, -6px); }
+.nq-council[data-stop=nessa] .travellers { transform: translate(-186px, 5px); }
+.nq-council[data-stop=toll] .travellers { transform: translate(603px, -135px); }
+.nq-council header {
+  display: inline-block; margin: .4em auto; padding: .42em 1em; max-width: 96%;
+  border: 1px solid #eab76f; border-radius: 1em .25em; background: linear-gradient(#283b48,#122736);
+  box-shadow: 0 3px 9px #041414a0, inset 0 0 0 2px #0f171c;
+}
+.nq-council header h2 { margin: 0; font: bold 1.08em Georgia,serif; color: #ffdf8a; }
+.nq-council header p { margin: .15em 0 0; }
+.nq-game .nq-council-actions button {
+  position: absolute; transform: translate(-50%,-50%); min-height: 46px; max-width: 18%;
+  padding: .3em .9em; text-wrap: balance; overflow-wrap: anywhere; font: bold 1em/1.16 Georgia,serif;
+  border: 1px solid #ffd379; border-radius: 1em .25em; background: linear-gradient(#27534b,#0c2c32); color: #fff5d2;
+  box-shadow: 0 3px 6px #111526bb,inset 0 0 0 2px #0d2329;
+}
+.nq-game .nq-council-actions button:is(:focus-visible,:hover), .nq-game .nq-council-actions [data-place=dora] {
+  color: #25160e; background: linear-gradient(#fff6cf,#ffb552);
+}
+.nq-game .nq-council-actions button:focus-visible { outline: 3px solid #ffedab; outline-offset: 3px; }
+.nq-council-actions [data-place=dora] { left: 50%; top: 84%; }
+.nq-council-actions [data-place=conch] { left: 12%; top: 39%; }
+.nq-council-actions [data-place=easel] { left: 27%; top: 68%; }
+.nq-council-actions [data-place=ram] { left: 75%; top: 76%; }
+.nq-council-actions [data-place=nessa] { left: 11%; top: 87%; }
+.nq-council-actions [data-place=toll] { left: 88%; top: 40%; }
+@container frame (width < 54em) {
+  .nq-council { min-height: 100%; height: auto; padding-block-end: .65em; }
+  .nq-council-art { position: static; }
+  .nq-council-actions { display: grid; gap: .5em; margin: .4em .6em; grid-template-columns: repeat(auto-fit,minmax(min(10em,100%),1fr)); }
+  .nq-game .nq-council-actions button { position: static; transform: none; max-width: 100%; }
+  .nq-game .nq-council-actions [data-place=dora] { grid-column: 1/-1; }
+}
+@container stage (width < 18em) or ((width < 52em) and (height < 27em)) {
+  .nq-council:not([hidden]) { display: flex; flex-direction: column; }
+  .nq-council-actions { order: -1; }
+}
+
+.nq-scenery > .nq-council-actions { display: none; }
+.nq-council.nq-scenery .nq-scenery-row { --label-width: min(14.6%, 28cqh); }

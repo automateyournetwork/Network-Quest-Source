@@ -158,7 +158,9 @@ export function mountCanopy(host: HTMLElement, dispatch?: HTMLElement, travel?: 
   notice.id = 'canopy-art-status';
   const retry = button(repair, 'retry', 'Retry artwork', () => {
     repair.hidden = true;
-    mode.value = 'illustrated';
+    // Retry from text explicitly reopens the picture. A failed low-detail
+    // model must keep its lighter rendering and immediate movement.
+    if (mode.value === 'text') mode.value = 'illustrated';
     etching.retry();
     showScene();
     // A select consumes the next letter. Return directly to the current
@@ -192,9 +194,12 @@ export function mountCanopy(host: HTMLElement, dispatch?: HTMLElement, travel?: 
     const text = element('span', b, 'reading');
     return { id, b, light, text };
   });
-  const board = element('div', room, 'dispatch-mount');
+  // Crew choices appear after a successful field test. Keep them and
+  // playback in one tray so neither can cover the other's buttons.
+  const tray = element('div', room, 'tray');
+  const board = element('div', tray, 'dispatch-mount');
   if (dispatch) board.append(dispatch);
-  const chain = element('div', room, 'chain');
+  const chain = element('div', tray, 'chain');
   const previous = button(chain, 'back', 'Previous', () => change(view.step - 1));
   previous.setAttribute('aria-label', 'Previous step');
   const caption = element('div', chain, 'caption');
@@ -215,7 +220,7 @@ export function mountCanopy(host: HTMLElement, dispatch?: HTMLElement, travel?: 
   const command = (action: Verb | 'Notebook', act: () => void) => {
     const key = action[0]!;
     const b = button(commands, 'command', '', act);
-    b.setAttribute('aria-label', action === 'Notebook' ? 'Field notebook' : action);
+    b.setAttribute('aria-label', action);
     b.setAttribute('aria-keyshortcuts', key);
     b.append(commandIcon(doc, action));
     const label = element('span', b, 'command-name', action);
@@ -316,6 +321,7 @@ export function mountCanopy(host: HTMLElement, dispatch?: HTMLElement, travel?: 
       b.hidden = !port;
       if (!port) continue;
       const description = `${port.name} to ${port.peerId} · Carrier ${port.up ? 'up' : 'down'} · ${portState(port)}`;
+      b.dataset['bridge'] = port.name;
       b.setAttribute('aria-label', `${id} ${description}${token === id ? ' · prediction' : ''}`);
       b.setAttribute('aria-current', String(id === selected));
       b.dataset['token'] = String(id === token);

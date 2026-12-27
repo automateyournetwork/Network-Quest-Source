@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { clickButton, closeFrame, openFrame } from './support/adventure-controls';
 import { createT104RunDirectory, captureT104SourceHashes } from './support/t104-run-artifacts';
+import { staticBuild } from './support/candidate-root';
 
 const root = process.cwd();
 const run = 'native';
@@ -30,9 +31,11 @@ test('T104 actual all-room companion discovery, earned progression and conventio
   const actions = new Map<string,string>();
   for (const file of ['copper','fiber','radio','equipment']) for (const record of (await json(`content/spec001/dialogue/${file}-actions.json`)).records)
     for (const node of record.nodes) for (const choice of node.choices) actions.set(choice.id,choice.text);
-  const server = await preview({ root, configFile: resolve(root,'vite.config.ts'), preview: { host: '127.0.0.1', port: 0, strictPort: true }, logLevel:'error' });
+  const server = await preview({ root, configFile: resolve(root,'vite.config.ts'), build: { outDir: staticBuild },
+    preview: { host: '127.0.0.1', port: 0, strictPort: true }, logLevel:'error' });
   const address = server.httpServer.address(); if (!address || typeof address === 'string') throw new Error('Expected owned ephemeral preview');
-  const browser = await firefox.launch({headless:true}); report.browser = browser.version();
+  const browser = await firefox.launch({ headless: true, firefoxUserPrefs: { 'media.volume_scale': '0.0' } });
+  report.browser = browser.version();
   const context = await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'});
   const page = await context.newPage(); page.setDefaultTimeout(12_000);
   page.on('pageerror', error=>report.errors.push(error.message));

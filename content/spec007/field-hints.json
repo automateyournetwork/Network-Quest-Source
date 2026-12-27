@@ -1,0 +1,192 @@
+{
+  "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+  "W03": {
+    "stage": "virtual-gateway",
+    "title": "Harriet takes the gate",
+    "deck": "T010",
+    "cases": ["NW03.gate.loan", "NW03.gate.visit"],
+    "method": "Use the X2 loan cart. Read the host’s address book and the switch’s port book separately. Which book needs to change when the king goes to sleep?",
+    "worked": "Group 30 is 1e in hexadecimal. The HSRPv1 virtual MAC ends in 1e. When a frame from that MAC arrives at p2, the switch learns p2 from its source.",
+    "answer": "Choose Harriet and 0000.0c07.ac1e. Follow the timer through takeover, wake Henry and inspect again. The host keeps its virtual MAC without a new ARP request. The switch learns p1 → p2 from the gratuitous frame’s source. Henry has higher priority and preemption enabled, so he takes the gate back. Explain the change to file X2 and O03."
+  },
+  "W04": {
+    "stage": "bridge-lease",
+    "title": "Three witnesses at the bridge",
+    "deck": "T011",
+    "cases": ["NW04.order.loan", "NW04.order.htf"],
+    "method": "Use the X1 loan station. Start at the bottom of the stack. Can the far end see light? Can the right village cross the trunk? Can a request get off its link?",
+    "worked": "Restoring the fiber can light the carrier while VLAN 40 is still missing. Check the trunk list and the learned MAC before relying on a gateway reply.",
+    "answer": "Restore the fiber, allow VLAN 40 and set the DHCP helper. Any repair order works. Then check power and carrier, trunk and MACs, and routes and DHCP in that order. Verify the fresh lease for the 10.40.0.0/24 pool before reporting restored service for X1 and O04."
+  },
+  "W06": {
+    "stage": "tracked-road",
+    "title": "A probe that stays on one road",
+    "deck": "T013",
+    "cases": ["NW06.rehearsal.host", "NW06.rehearsal.policy", "NW06.bfd.far"],
+    "method": "Use the drawbridge. Send a probe that can only take Primary. While the courier detours, find out which part of the bridge each witness can see.",
+    "worked": "The distant span breaks while the first peer stays up. A primary-only echo can time out even while single-hop BFD still sees its neighbour. Letting the echo use Spare would hide the break.",
+    "answer": "Pin the echo with the /32 or the local policy. Test, break the distant bridge and report the primary-only echo timeout if asked. Keep the probe separate with Track 1. Spare works, Primary is unverified. Leave Spare at AD 10 until the probe succeeds. Lift and restore Null0. File Primary, Spare, Primary. Deliver 10.20.0.254 to Grove and discard 10.20.1.1 at Null0."
+  },
+  "W07": {
+    "stage": "sixteenth-pad",
+    "title": "The last lily pad",
+    "deck": "T014",
+    "cases": ["NW07.count", "NW07.omit.event", "NW07.reverse.event"],
+    "method": "Use Ripley. Disconnect N and let the skiff follow the bad news. Compare what B might tell C with the update that finally tells B to stop.",
+    "worked": "If B learned N through C, split horizon can leave N out of the return update to C. Poison reverse sends N back explicitly with metric 16. Neither gives C a usable route through B.",
+    "answer": "Launch B’s skiff, follow the count to 15 and test pad 16. Try the shutter or inkpot. By event ID choose r1.BC as the dangerous return. Mark no entry for the shutter or 16 for the inkpot. Choose r1.CB as the withdrawal and 15 as the last reachable metric. Send the correction."
+  },
+  "W08": {
+    "stage": "ballroom-masks",
+    "title": "Two invitations, two directions",
+    "deck": "T014",
+    "cases": ["NW08.repair.1", "NW08.repair.2"],
+    "method": "Use Prince Ripley II. Unfold the ballroom and try each map. Compare the masks in the invitations, then look at the receiver’s reason for refusing one.",
+    "worked": "Separate masks distinguish the two village networks. A correct mask on one side cannot explain why only one direction works. Read the L to R update at 60 seconds.",
+    "answer": "After testing automatic summary and separate masks, send and receive RIPv2, disable automatic summary and match L’s authentication to R. Identify t60.LR and the authentication mismatch. Retest, walk L to R and R to L, then file both walks."
+  },
+  "W09": {
+    "stage": "two-trees",
+    "title": "Dijkstra’s broken thread",
+    "deck": "T015",
+    "cases": ["NW09.spf.both", "NW09.spf.reversed"],
+    "method": "Use Dijkstra and compare the neighbours before adding any costs. Starting at A, extend the cheapest known path. Keep every parent that ties for the cheapest total.",
+    "worked": "A reaches C for 5. Taking C’s link to B adds 3, so before the break B can cost 8 instead of the direct 10. Remove C–B in both directions for the second tree.",
+    "answer": "Put C in area 0. In B, C, D, E order predict 8, 5, 9, 7 and path ACBD. After the cut predict 10, 5, 11, 7 with both ABD and ACED. Run SPF from A, cut C–B, recalculate and file both trees. You may leave the Accord unsigned while you consider the two assignments."
+  },
+  "W10": {
+    "stage": "council-ballot",
+    "title": "The chair and its understudy",
+    "deck": "T015",
+    "cases": ["NW10.election.timeline", "NW10.area.stub", "NW10.range.gaps"],
+    "method": "After signing at W09, Use Dora. Follow each seat through the timed changes. Then separate this stub area’s internal routes, inter-area routes, external routes and default exit.",
+    "worked": "Bruno arrives after R3 and R2 are already serving. A higher priority alone cannot unseat a functioning DR or backup. When R3 expires, its backup moves up.",
+    "answer": "Choose DR and backup in order. Start with R3 and R2, keep R3 and R2 when Bruno joins, then R2 and Bruno, then Bruno and R1. Block only the remote ASBR and outside route. Keep the default exit. On Link-State, install Null0 for Abraham and answer Orchard, Tower, Null0, Backbone. File the minutes on either Accord."
+  },
+  "W11": {
+    "stage": "feasible-pass",
+    "title": "Eddie’s spare trail",
+    "deck": "T016",
+    "cases": ["NW11.pass.cross", "NW11.hub.sealed"],
+    "method": "After signing at W09, Use Eddie. Compare each neighbour’s reported distance with your historical feasible distance first. Then check which usable routes fit the variance.",
+    "worked": "An equal reported distance fails the strict less-than test. Doubling the cost allowance with variance 2 cannot turn that neighbour into a feasible successor.",
+    "answer": "Mark X as successor, Y as feasible backup and Z as failing feasibility. Share X and Y at variance 2. Lose X and send via Y without a query. On DUAL, make East and West stubs, turn on the hub summary with its discard and test the boundary. File O11 on either Accord."
+  },
+  "W12": {
+    "stage": "temple-exit",
+    "title": "The Sphinx’s last exit",
+    "deck": "T017",
+    "cases": ["NW12.net.fields", "NW12.llc.identify", "NW12.proof.field"],
+    "method": "Use Isidora. Split the NET into area address, system ID and selector. Check the common level and area with each peer. Watch the Sphinx’s attached bit as the branches fall.",
+    "worked": "The full area address includes the private AFI 49, so 0001 becomes 49.0001. Level 1 requires the same area. Level 2 can cross an area boundary.",
+    "answer": "Lift the carving. Choose private AFI, 49.0001, system ID 1921.6800.1001, selector 00 and link-layer LLC. Choose Reed and Gate for L1, Gate, East and West for L2. At first and after losing East, set ATT and use Sphinx. After losing West, clear ATT and use Gate. Send the route to Reed."
+  },
+  "W13": {
+    "stage": "bazaar-passport",
+    "title": "A passport and a road inland",
+    "deck": "T018",
+    "cases": ["NW13.session.bazaar", "NW13.reach.inherit", "NW13.reach.self", "NW13.loop.reject"],
+    "method": "Use Baron von BGP. Read both passports and the failed opening before amending the register. Once a session opens, test whether the inland router can actually reach the next hop.",
+    "worked": "The neighbor expects a different AS number. Fixing the register can get the session Established, but an inherited address of 192.0.2.2 still needs its own route inland.",
+    "answer": "Choose B’s wrong expected AS and Idle. Have B expect 64496 and predict Established. The inherited 192.0.2.2 is unusable here. Choose next-hop-self or add IGP reachability, then mark the new next hop usable. Reject the second offer because the local AS is already in the path. Open the Bazaar."
+  },
+  "W14": {
+    "stage": "parliament-offers",
+    "title": "The sash and the seal",
+    "deck": "T018",
+    "cases": ["NW14.treaty.by-neighbor", "NW14.treaty.removed", "NW14.origin.table"],
+    "method": "Use Lord Local Preference. Compare eligible paths in Parliament’s declared order until the first difference. Set the vote aside when you check each origin against its covering authorizations.",
+    "worked": "The sash gives Q higher local preference. It wins before AS path length is considered. Removing it leaves the shorter path a chance. A covering authorization can still rule out a more specific announcement.",
+    "answer": "Give Q the floor on local preference. Remove the sash and choose P on shorter AS path. For the four origins choose Valid, Invalid for excessive length, Invalid for another origin and NotFound outside coverage. Check the origins, then settle Parliament."
+  },
+  "W15": {
+    "stage": "library-replies",
+    "title": "Two readers with the same address",
+    "deck": "T019",
+    "cases": ["NW15.library.link-rose", "NW15.library.dual-bell", "NW15.urpf.all"],
+    "method": "Sign at W09, then Use the library. Keep overlapping networks apart. Read the permit order, compare return translations and follow the tag on a route that might come back.",
+    "worked": "Two identical local addresses can belong to different VRFs. Natalie must match the translated global tuples. Strict reverse checking also cares which interface wins the best route back to the source.",
+    "answer": "Keep separate VRFs, import the shared /32 into both and permit the exact UDP request first. Either list format and send order works. Expect both replies using the global tuples. Choose both reverse checks for River alone and loose only with Hill’s /32. Mark on export and deny the same tag on return. Use OSPF with 77 for Link-State or EIGRP with 88 for DUAL. File both returns."
+  },
+  "W16": {
+    "stage": "concert-trees",
+    "title": "Pimothy’s two conductors",
+    "deck": "T020",
+    "cases": ["NW16.concert.whole", "NW16.bridge.coincident"],
+    "method": "Use Pimothy. Compare the multicast addresses at Ethernet and IP. Check a listener’s port separately from a router port. Find which root the reverse path must lead to for each tree.",
+    "worked": "IPv4 multicast contributes only 23 bits to the Ethernet destination. Five group bits disappear, so 32 groups can share the same MAC. A common MAC alone tells you little about listeners.",
+    "answer": "Use 01:00:5e:01:01:01 for both songs, 32 aliases and the audience and router ports. On the shared tree check toward 192.0.2.16, forward beat 11 and drop 12. On the source tree use 198.51.100.16, forward 13 and drop 14. File the score. X5 at the harmonium is separate."
+  },
+  "W17": {
+    "stage": "mountain-tunnel",
+    "title": "Gregory’s measuring arch",
+    "deck": "T021",
+    "cases": ["NW17.passage.fit", "NW17.passage.margin", "NW17.roles.services"],
+    "method": "Use Gregory. Measure the entire outer packet against the mountain’s limit. Then ask whether wrapping a message keeps a listener from reading it.",
+    "worked": "This passage adds 20 bytes of outer IPv4 and 4 bytes of GRE. An inner packet of 1,477 bytes becomes 1,501 bytes. The narrow link allows 1,500.",
+    "answer": "Set the tunnel MTU to 1476 or use the tested 1400-byte margin. Send the singing letter. Its contents are exposed. Choose confidentiality as the missing property and protocol 41 for the separate IPv6-in-IPv4 portal. Try the portal and file O17."
+  },
+  "W18": {
+    "stage": "express-labels",
+    "title": "The label that reaches E",
+    "deck": "T021",
+    "cases": ["NW18.express.through", "NW18.express.other-targets", "NW18.vxlan.exact"],
+    "method": "Use Montgomery. Keep the two villages’ imports distinct. Follow the top label at each stop and count the bytes in the separate VXLAN example from the inner frame outward.",
+    "worked": "Ridge removes the transport label before the last hop. E still needs the service label to choose a customer. For VXLAN the underlay IP packet contains the inner Ethernet header as well as the passenger IP packet.",
+    "answer": "Choose 64496:111 for RED and 64496:112 for BLUE. Send either first. RD distinguishes the prefixes and RT controls imports. Pine reads the top label. Choose push, swap, PHP, service pop. E receives the service label alone. Choose 50 new wire bytes, 1550 for IP MTU and inner Ethernet frame + VXLAN + UDP + IPv4. Run the Express and file O18."
+  },
+  "W19": {
+    "stage": "rune-seals",
+    "title": "One gap in the inscription",
+    "deck": "T022",
+    "cases": ["NW19.render.first", "NW19.render.keep", "NW19.syntax.triple", "NW19.equal.upper", "NW19.modified.derive"],
+    "method": "Use the rune gate. Remove leading zeros, then shorten the longest run of zero groups. Keep the first run on a tie. For the last seal, start with the two halves of the MAC.",
+    "worked": "A single zero group stays written in the canonical form. For this modified EUI-64 example insert ff:fe between the MAC halves and flip the first byte’s universal/local bit. The first byte becomes 02.",
+    "answer": "Inscribe 2001:db8::ff00:42:8329, then 2001:db8::1:0:0:1, then 2001:db8:0:1:1:1:1:1. Reject the malformed inscription and mark the reflections equal. Use 0200:5eff:fe00:530a for the identifier and 2001:db8:19:0:200:5eff:fe00:530a for the address. Raise the last seal and file O19."
+  },
+  "W20": {
+    "stage": "ferry-scope",
+    "title": "An address for the journey home",
+    "deck": "T022",
+    "cases": ["NW20.trip.repair", "NW20.role.exhibit", "NW20.role.nodes", "NW20.role.routers", "NW20.role.shared"],
+    "method": "Use Effie’s ferry. Separate the address of the nearby next hop from the source of the letter. Check the destination’s route home before choosing an address on the cove.",
+    "worked": "R can be a link-local next hop on eth0. A letter with a link-local source cannot cross R to Watch. Watch can reply to 2001:db8:20:1::/64.",
+    "answer": "Predict a drop. Send to Watch from 2001:db8:20:1::e1, call the local router from fe80::e1 and reach the Inn from fd4b:7e23:91ac:1::e1. Label the cards in order. First use documentation GUA, link-local, ULA. Then L bit clear (no defined use), all nodes, all routers. Finally loopback, unspecified, tower B. File O20."
+  },
+  "W21": {
+    "stage": "lantern-call",
+    "title": "Who hears Nadia?",
+    "deck": "T023",
+    "cases": ["NW21.seal.scheduled", "NW21.seal.request", "NW21.seal.sameGroup"],
+    "method": "Use the Friendship dock. Compare the Seal’s IPv4 request with Nadia’s IPv6 call. Work from the target’s last 24 bits. Read the router’s flags separately from the duplicate address check.",
+    "worked": "The last three bytes are cd, 12 and 34. Append them to the solicited-node prefix to get ff02::1:ffcd:1234. Another listener can share this group. Only the owner should answer for this target.",
+    "answer": "Wait or ask the router. Choose broadcast ARP and Neighbor Solicitation. Send to ff02::1:ffcd:1234 and 33:33:ff:cd:12:34. Expect a unicast Neighbor Advertisement for this ordinary call. Build the address and pass DAD. Choose Other information for DHCPv6 and Router Advertisement for the default router. Test and follow the trial to its verdict."
+  },
+  "W22": {
+    "stage": "citadel-routes",
+    "title": "Two gates with the same neighbour",
+    "deck": "T024",
+    "cases": ["NW22.static.zones", "NW22.adj.pass", "NW22.spf.branch", "NW22.dual.pass", "NW22.mtu.split"],
+    "method": "Sign at W09 and Use Osprey’s globe. Tie each link-local next hop to its exit. Form the OSPFv3 adjacency on either Accord. Follow the backbone you chose and let the source handle size errors.",
+    "worked": "The same fe80::2 can exist on two links. Read the interface on each card. A 1,281-byte packet reaching an IPv6 router with a 1,280-byte exit must be dropped with Packet Too Big here.",
+    "answer": "Set the default to Gi0/1 and the specific route to Gi0/2. Use router ID 192.0.2.23 and source fe80::a. Link-State keeps both equal paths. DUAL uses Y because its reported distance is below FD. Predict drop and Packet Too Big, then have S resend 616 and 617 payload bytes in order. File O22."
+  },
+  "W23": {
+    "stage": "translator-binding",
+    "title": "A bridge with a return ticket",
+    "deck": "T024",
+    "cases": ["NW23.dns.answer", "NW23.bridge.both", "NW23.native.direct"],
+    "method": "Use the Friendship bridge. Look for a usable native AAAA first. For Village’s synthesized address put the four IPv4 bytes after the /96. Follow the outbound binding back to its owner.",
+    "worked": "198.51.100.7 gives bytes c6, 33, 64 and 07. Pairing them makes c633:6407. A synthesized address alone cannot show that the reply reached Village.",
+    "answer": "Weave 2001:db8:23:64::c633:6407. Return through b23 and s23 for Village. Send the request and check the reverse translation. Use native IPv4 for the dual-stack Quay’s comparison. File O23. X6 at the caliper is a separate requirement for The Master of Two Worlds."
+  },
+  "W24": {
+    "stage": "last-hearing",
+    "title": "What can you certify?",
+    "deck": "T027",
+    "cases": ["T027.LS.E1.blank", "T027.LS.E2.blank", "T027.DUAL.E3.blank", "T027.DUAL.E4.blank", "T027.LS.detour.s32"],
+    "method": "Read the Hearing docket first. Check the outward route, return summary and reverse witnesses separately. Use the Last Router to gather evidence. A rehearsal leaves the hearing open.",
+    "worked": "The leak’s /25 includes 198.51.100.7 and beats a /24 even when the /24 has a better administrative distance. A winning detour can protect the letter while leaving a leak to report.",
+    "answer": "Bring O01–O23 and your signed Accord. For a round trip restore the summary with Null0 and keep M, L, R and G watching. Predict L. Try the tracked /32 with backup AD 10 for The Long Road Home. Reject the leak and use dynamic routing for The Living Wilderness. Add Both + W23 and X6 for The Master of Two Worlds. For The Responsible Closure, keep the original leak, predict P and report unsafe forwarding, leak via P and a retest after filtering. Review the evidence before choosing whether to sign."
+  }
+}

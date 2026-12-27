@@ -35,7 +35,12 @@ final class Command
             PrivatePaths::check(count($args) === $expected);
             $operation = $args[2];
             $settings = Settings::load($args[1], getenv('NQ_DOCUMENT_ROOTS_JSON'), $operation);
-            $jobs = new Jobs($settings);
+            $wilderness = null;
+            if (is_file(dirname(__DIR__, 2).'/migrations/wilderness/006_issued.sql')) {
+                require_once __DIR__.'/WildernessRecovery.php';
+                $wilderness = new WildernessRecovery(issued:true);
+            }
+            $jobs = new Jobs($settings, $wilderness);
             $fields = $jobs->run(fn () => match ($operation) {
                 'game','ledger' => $jobs->backup($operation),
                 'episode-one-plan' => $jobs->launchEpisodeOne(),

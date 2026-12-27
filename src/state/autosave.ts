@@ -30,7 +30,7 @@ const terminal = (state: ReducerState): boolean => ['terminal-failure', 'shutdow
   || (state.runtime.game?.world.continueOutcome as string | null) === 'E03';
 function safe(state: ReducerState): boolean {
   const { game, activity } = state.runtime;
-  if (state.runtime.cityArrivalPending || state.runtime.cityDecisionPending) return false;
+  if (state.runtime.wilderness || state.runtime.cityArrivalPending || state.runtime.cityDecisionPending) return false;
   if (activity?.kind === 'city-exploration') return !!game && !state.control.pending
     && state.runtime.cityCampaign?.adventureId === game.adventureId && state.runtime.cityCampaign.episodeId === 'spec002';
   return !!game && !state.control.pending && !!activity && ['stable-exploration', 'safe-preparation', 'safe-continue'].includes(activity.kind)

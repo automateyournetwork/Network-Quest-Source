@@ -10,9 +10,24 @@ import type { GameplayStore } from './controller-store';
 import { guardedPlan, playable, rejected, reductionPlan, unavailable } from './controller-store';
 import type { WalkPlanner } from './verbs';
 
-export function arrivalWalkHint(room: Readonly<Room> | null) {
-  const exit = room?.id === 'spec001:R01' && room.exits.find(candidate => candidate.toRoomId === 'spec001:R02');
-  return exit ? `Click or tap the Workshop marker, or Tab to Scene and choose “${exit.label}” with Enter.` : null;
+// Both ends of a room's floor walk share one logical save anchor.
+function hasFloorWalk(room: Readonly<Room>) {
+  return /^spec001:R(0[1-9]|1[0-2])$/.test(room.id);
+}
+
+function workshopExit(room: Readonly<Room>) {
+  return room.id === 'spec001:R01' && room.exits.find(candidate => candidate.toRoomId === 'spec001:R02');
+}
+
+export function arrivalWalkHint(room: Readonly<Room> | null, duringEncounter = false) {
+  if (!room || !hasFloorWalk(room)) return null;
+  if (duringEncounter) {
+    if (room.id === 'spec001:R12') return 'You are on the validation balcony. Choose Validate repair before walking on.';
+    const balcony = room.exits.find(exit => exit.toRoomId === 'spec001:R12');
+    return balcony ? `The repair is underway. Choose “${balcony.label}” to check the result.` : null;
+  }
+  const floor = room.walkRegions[0], exit = workshopExit(room);
+  return floor ? `Choose “${floor.label}” to cross the room, or ${exit ? `“${exit.label}”` : 'an exit'} to leave. Scene lists both.` : null;
 }
 
 /** One T025 Walk port. The action bus owns capture, cancellation and replay. */
@@ -27,8 +42,18 @@ export function createNavigationPlanner({ navigation, store }: { readonly naviga
     if (!found.ok) return unavailable(found.reason, found.message);
     // Arrival is one synchronous reducer commit. Any animation follows the
     // committed world; a missing renderer cannot hold the adventure halfway.
-    const hint = found.kind === 'position' && found.destination.safePositionId === game.world.position.safePositionId && arrivalWalkHint(room);
-    const message = hint ? `You are already on the lift landing. ${hint}` : found.message;
+    let message = found.message;
+    if (found.kind === 'position' && found.destination.safePositionId === game.world.position.safePositionId) {
+      if (hasFloorWalk(room)) {
+        const region = room.walkRegions.find(candidate => candidate.id === targetId);
+        const prep = found.destination.safePositionId.endsWith('.preparation');
+        const place = prep ? 'the preparation point' : 'the entrance';
+        const workshop = workshopExit(room);
+        if (!region) message = `You stand at ${place}.`;
+        else if (workshop) message = `You cross the lift landing. Choose Entry to return or “${workshop.label}” to leave.`;
+        else message = `You cross the room to the ${region.label.toLowerCase()}. Choose ${prep ? 'Prep' : 'Entry'} to walk back.`;
+      }
+    }
     return guardedPlan(store, before, reductionPlan(store, action, before, { kind: 'apply', destination: found.destination,
       evaluation: { status: 'correct', reasonCode: 'authored-navigation', observations: [], acceptedEffects: [] } }, message));
   };
@@ -53,14 +78,15 @@ export function createSceneObjectProjection({ registry, navigation, resolveDurin
       const unavailableReason = result?.ok ? undefined : result?.message ?? 'Movement is unavailable during this activity.';
       const control: SemanticControl = { id, label, action: { kind: 'interact', targetId: targetId as QualifiedId, verb: ui.selectedVerb, itemId: null },
         ...(unavailableReason === undefined ? {} : { unavailableReason }) };
-      const current = result?.ok && result.kind === 'position' && result.destination.safePositionId === game.world.position.safePositionId;
+      const floorStop = hasFloorWalk(room) && room.walkRegions.some(region => region.id === targetId);
+      const current = !floorStop && result?.ok && result.kind === 'position' && result.destination.safePositionId === game.world.position.safePositionId;
       return { actions: [control], verbTarget: ui.selectedVerb !== 'walk' ? undefined : unavailableReason ? 'unavailable' : current ? 'current' : 'available' };
     };
     return [
       ...room.hotspots.map(hotspot => ({ ...hotspots.find(h => h.id === hotspot.id)!, label: hotspot.label, description: hotspot.description })),
       ...room.exits.map(exit => ({ id: `exit:${room.id}:${exit.toRoomId}`, label: exit.label, description: 'Choose Walk to travel through this exit.',
         ...destination(`walk:${room.id}:${exit.toRoomId}`, exit.label, exit.toRoomId) })),
-      ...room.walkRegions.map(region => ({ id: region.id, label: region.label, description: 'Choose Walk to move to the safe position on this clear floor.',
+      ...room.walkRegions.map(region => ({ id: region.id, label: region.label, description: hasFloorWalk(room) ? 'Choose Walk to cross the room without leaving it.' : 'Choose Walk to move to the safe position on this clear floor.',
         ...destination(`walk-region:${region.id}`, region.label, region.id) })),
       ...room.safePositions.map(position => {
         const anchor = registry.safePosition(position.id), label = anchor?.label ?? 'Safe floor position';

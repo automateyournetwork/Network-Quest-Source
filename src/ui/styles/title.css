@@ -57,8 +57,9 @@
   width: min(100%, 42em);
 }
 .nq-title-window:not(.nq-window-active) .nq-cover { display: none; }
-.nq-title-window.nq-window-active .nq-cover img {
-  position: absolute;
+.nq-title-window .nq-cover img {
+  /* The shelf scrolls down the left page. Keep the facing page in view. */
+  position: fixed;
   inset: 0 0 0 auto;
   width: 51%;
   height: 100%;
@@ -67,6 +68,20 @@
   mask-image: linear-gradient(90deg, transparent, #000a 11%, #000 23%);
   pointer-events: none;
   user-select: none;
+}
+/* Leave the facing illustration in place when choosing a chapter.
+   Only the illustration remains visible behind the sheet. */
+.nq-game[data-playing=false]:has(~ dialog.nq-chapter-intro[open]) > .nq-game-chrome { visibility: hidden; }
+.nq-game[data-playing=false] ~ dialog.nq-expedition-start.nq-chapter-intro[open]::backdrop { background: #06181f; }
+@media (width > 850px) and (aspect-ratio > 1/1) and (not (prefers-reduced-transparency: reduce)) and (forced-colors: none) {
+  .nq-title-window:has(.nq-chapter-intro.nq-window-active) .nq-cover:not([hidden]) {
+    display: contents;
+    & > :not(img) { display: none; }
+    & img { visibility: visible; opacity: .63; filter: blur(2px); }
+  }
+  .nq-game[data-playing=false] ~ dialog.nq-expedition-start.nq-chapter-intro[open]::backdrop {
+    background: linear-gradient(90deg, #06181f 50%, #020e15ad 59%);
+  }
 }
 .nq-title-window.nq-window-active .nq-cover svg {
   display: block;
@@ -99,7 +114,7 @@
 }
 .nq-game .nq-title-window .nq-menu > .nq-shell-controls {
   container-type: inline-size;
-  width: min(100%, 17.5em);
+  width: min(100%, 24em);
   justify-content: center;
   align-items: center;
   gap: .38em .25em;
@@ -116,6 +131,15 @@
   text-align: center;
   background: none;
   border: 1px solid transparent;
+}
+/* Keep the level starts on their own lines and the four utility controls together. */
+.nq-title-window .nq-menu > .nq-shell-controls button:is(:first-child, [data-chapter]) {
+  flex-basis: 100%;
+}
+@container (17em <= width < 23em) {
+  .nq-title-window .nq-menu > .nq-shell-controls button {
+    flex-basis: 47%;
+  }
 }
 .nq-title-window .nq-menu > .nq-shell-controls button[aria-disabled=true] { color: #c7cbbb; }
 .nq-title-window .nq-menu > .nq-shell-controls button:hover {
@@ -168,18 +192,43 @@
   line-height: 1.45;
   margin-block: .65em;
 }
-.nq-game .nq-title-window .nq-guide-links {
+.nq-game .nq-title-window.nq-window-active .nq-guide-links {
   order: 1;
-  max-width: 36em;
+  width: min(100%, 50em);
+  isolation: isolate;
+  container: guide-shelf / inline-size;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
-  gap: 0 1em;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+  gap: .65em 1em;
   margin-top: .55em;
   padding: .4em 0 0;
   font-size: .93em;
   border-top: 1px solid #a48f62;
 }
-.nq-game .nq-title-window .nq-guide-links > p { grid-column: 1 / -1; }
+.nq-game .nq-title-window .nq-guide-links h2 { justify-content: center; text-wrap: balance; }
+/* Line up the title, seven destinations and lookup even when one wraps. */
+@supports (grid-template-rows: subgrid) {
+  @container guide-shelf (width >= 25em) {
+    .nq-game .nq-title-window .nq-guide-links > section {
+      display: grid;
+      grid-row: span 9;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+/* Below three columns (3 × 12em + two gaps), give the longer leaf a row. */
+@container guide-shelf (width < 38em) {
+  .nq-game .nq-title-window .nq-guide-links > [data-volume="wilderness"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: grid;
+    grid-template-rows: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
+    column-gap: .75em;
+  }
+  .nq-game .nq-title-window .nq-guide-links > [data-volume="wilderness"] :is(h2,p,a:last-of-type) { grid-column: 1 / -1; }
+}
 .nq-game .nq-title-window .nq-guide-links a {
   justify-content: center;
   line-height: 1.35;
@@ -201,6 +250,7 @@
     isolation: isolate;
   }
   .nq-title-window.nq-window-active .nq-cover img {
+    position: absolute;
     z-index: -1;
     width: 100%;
     height: calc(var(--opening) + 58px);

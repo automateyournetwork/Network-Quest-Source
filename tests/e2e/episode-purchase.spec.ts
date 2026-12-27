@@ -1,8 +1,8 @@
 // Copyright 2026 John Capobianco. SPDX-License-Identifier: Apache-2.0
-import { expect, firefox, test, type Page } from '@playwright/test';
+import { expect, firefox, test, type Locator, type Page } from '@playwright/test';
 import { configuredSave } from './support/configured-save';
 import { installCookie } from './support/t056-journey';
-import { clickButton, tabTo } from './support/adventure-controls';
+import { clickButton, openFrame, tabTo } from './support/adventure-controls';
 import { cityControls } from './support/iron-city-endings';
 
 async function completeWorkshopBriefing(page: Page) {
@@ -61,7 +61,7 @@ test('web checkout opens separately and a verified grant unlocks the visited roo
       await expect(popup).toHaveURL('https://checkout.stripe.com/c/pay/synthetic');
       await popup.close();
       await scenic.getByRole('button', { name: 'Check purchase' }).click();
-      await expect(scenic).toContainText('Neither level is unlocked on this web account.');
+      await expect(scenic).toContainText('Neither Level 1 nor Level 2 is unlocked on this web account.');
       purchased = true;
       await scenic.getByRole('button', { name: 'Check purchase' }).click();
       await expect(scenic).toBeHidden();
@@ -147,7 +147,7 @@ test('commercial release entry buys once, restores separate accounts, and revoke
       const visitorRoom = scenic.locator(gardens);
       const lockedUse = scenic.getByRole('button', { name: 'Use · Locked during this visit' });
       await go('github');
-      await expect(page.getByText('One save holds both levels. Sign in with the same account to continue.')).toBeVisible();
+      await expect(page.getByText('One account save holds your progress. Sign in with the same account to continue. For Level 3, use the Expedition register where available. Guest progress stays in this tab.')).toBeVisible();
       await expect(page.getByText(/Progress saved before the web launch has been reset/)).toHaveCount(0);
       await completeWorkshopBriefing(page);
       await click('Walk'); await click('Walk to The Photon Gardens');
@@ -163,7 +163,7 @@ test('commercial release entry buys once, restores separate accounts, and revoke
       const session = popup.url().split('/').at(-1)!;
       await popup.close();
       await scenic.getByRole('button', { name: 'Check purchase' }).click();
-      await expect(scenic).toContainText('Neither level is unlocked on this web account.');
+      await expect(scenic).toContainText('Neither Level 1 nor Level 2 is unlocked on this web account.');
       const order = session.slice('cs_test_'.length);
       const metadata = { app: 'network-quest', sku: 'NQ-EP01', order };
       await expect(scenic).toContainText('US$4.99 once, plus applicable tax');
@@ -246,7 +246,7 @@ for (const rejection of ['expired session', 'changed account'] as const) {
         const buy = scenic.getByRole('button', { name: 'Unlock Level 1 · US$4.99' });
         const link = scenic.getByRole('link', { name: 'Open secure checkout in a new tab' });
         await expect(scenic).toContainText('Synthetic T050 player (GitHub)');
-        await expect(scenic).toContainText('Neither level is unlocked on this web account.');
+        await expect(scenic).toContainText('Neither Level 1 nor Level 2 is unlocked on this web account.');
         await page.route('**/api/v1/commerce/catalog', route => route.abort(), { times: 1 });
         await page.route('**/api/v1/commerce/episode-1', route => route.abort(), { times: 1 });
         await tabTo(page, check);
@@ -254,9 +254,9 @@ for (const rejection of ['expired session', 'changed account'] as const) {
         await expect(scenic).toContainText('Could not confirm ownership');
         await expect(check).toBeFocused();
         await page.keyboard.press('Space');
-        await expect(scenic).toContainText('Neither level is unlocked on this web account.');
+        await expect(scenic).toContainText('Neither Level 1 nor Level 2 is unlocked on this web account.');
         await expect(check).toBeFocused();
-        const bundle = scenic.getByRole('button', { name: 'Unlock both levels · US$10.78' });
+        const bundle = scenic.getByRole('button', { name: 'Unlock Levels 1 and 2 · US$10.78' });
         const levelTwo = scenic.getByRole('button', { name: 'Unlock Level 2 · US$6.99' });
         const backToFirst = async () => {
           await page.keyboard.press('Shift+Tab');
@@ -297,6 +297,38 @@ for (const rejection of ['expired session', 'changed account'] as const) {
   });
 }
 
+function syntheticBuyer(local: Awaited<ReturnType<typeof configuredSave>>, page: Page, visit: Locator) {
+  const base = local.url + 'api/v1/';
+  const send = async (type: string, object: object, id: string) => {
+    const raw = JSON.stringify({ object: 'event', id, type, livemode: false, data: { object } });
+    const signature = await local.signTestEvent(raw);
+    const status = await page.evaluate(async ({ raw, signature, url }) => (await fetch(url, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Stripe-Signature': signature }, credentials: 'omit', body: raw })).status,
+    { raw, signature, url: base + 'commerce/stripe/webhook' });
+    expect(status).toBe(204);
+  };
+  return async (sku: string, cents: number, label: string, preview = visit) => {
+    const fallback = preview.getByRole('link', { name: 'Open secure checkout in a new tab' });
+    await preview.getByRole('button', { name: label, exact: true }).press('Enter');
+    await expect(fallback).toBeFocused();
+    const session = (await fallback.getAttribute('href'))!.split('/').at(-1)!;
+    expect(session.startsWith('cs_test_')).toBe(true);
+    const order = session.slice(-32);
+    const metadata = { app: 'network-quest', sku, order };
+    const intent = 'pi_' + order;
+    const paid = { object: 'checkout.session', id: session, mode: 'payment', status: 'complete', livemode: false,
+      payment_status: 'paid', payment_intent: intent, currency: 'usd', amount_subtotal: cents, amount_total: cents,
+      billing_address_collection: 'required', automatic_tax: { enabled: true, status: 'complete' },
+      total_details: { amount_tax: 0, amount_discount: 0, amount_shipping: 0 }, client_reference_id: order, metadata };
+    await send('checkout.session.completed', paid, 'evt_paid' + order);
+    await send('checkout.session.completed', paid, 'evt_paid' + order);
+    await preview.getByRole('button', { name: 'Check purchase' }).press('Enter');
+    await expect(preview.locator('a[href]')).toHaveCount(0);
+    return () => send('charge.refunded', { object: 'charge', id: 'ch_' + order, status: 'succeeded', metadata, currency: 'usd',
+      payment_intent: intent, refunded: true, amount: cents, amount_refunded: cents, livemode: false }, 'evt_refund' + order);
+  };
+}
+
 test('generation one reconciles all five zero-tax offers and full reversals without replacing the saved adventure', async () => {
   test.setTimeout(180_000);
   const local = await configuredSave(true);
@@ -318,14 +350,6 @@ test('generation one reconciles all five zero-tax offers and full reversals with
         if (!reply.ok) throw new Error('Unexpected commercial fixture response ' + reply.status);
         return reply.json();
       }, base);
-      const send = async (type: string, object: object, id: string) => {
-        const raw = JSON.stringify({ object: 'event', id, type, livemode: false, data: { object } });
-        const signature = await local.signTestEvent(raw);
-        const status = await page.evaluate(async ({ raw, signature, url }) => (await fetch(url, { method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Stripe-Signature': signature }, credentials: 'omit', body: raw })).status,
-        { raw, signature, url: base + 'commerce/stripe/webhook' });
-        expect(status).toBe(204);
-      };
       await page.goto(local.url);
       await expect(page.getByText('Synthetic T050 player (github)', { exact: true })).toBeVisible();
       await completeWorkshopBriefing(page);
@@ -344,26 +368,7 @@ test('generation one reconciles all five zero-tax offers and full reversals with
         await click('Walk'); await click('Walk to The Photon Gardens');
         await expect(visit).toBeVisible();
       };
-      const buy = async (sku: string, cents: number, label: string, preview = visit) => {
-        const fallback = preview.getByRole('link', { name: 'Open secure checkout in a new tab' });
-        await preview.getByRole('button', { name: label, exact: true }).press('Enter');
-        await expect(fallback).toBeFocused();
-        const session = (await fallback.getAttribute('href'))!.split('/').at(-1)!;
-        expect(session.startsWith('cs_test_')).toBe(true);
-        const order = session.slice(-32);
-        const metadata = { app: 'network-quest', sku, order };
-        const intent = 'pi_' + order;
-        const paid = { object: 'checkout.session', id: session, mode: 'payment', status: 'complete', livemode: false,
-          payment_status: 'paid', payment_intent: intent, currency: 'usd', amount_subtotal: cents, amount_total: cents,
-          billing_address_collection: 'required', automatic_tax: { enabled: true, status: 'complete' },
-          total_details: { amount_tax: 0, amount_discount: 0, amount_shipping: 0 }, client_reference_id: order, metadata };
-        await send('checkout.session.completed', paid, 'evt_paid' + order);
-        await send('checkout.session.completed', paid, 'evt_paid' + order);
-        await preview.getByRole('button', { name: 'Check purchase' }).press('Enter');
-        await expect(preview.locator('a[href]')).toHaveCount(0);
-        return () => send('charge.refunded', { object: 'charge', id: 'ch_' + order, status: 'succeeded', metadata, currency: 'usd',
-          payment_intent: intent, refunded: true, amount: cents, amount_refunded: cents, livemode: false }, 'evt_refund' + order);
-      };
+      const buy = syntheticBuyer(local, page, visit);
 
       await verify(false, false);
       await gardens(false);
@@ -378,7 +383,7 @@ test('generation one reconciles all five zero-tax offers and full reversals with
       await refundUnderworldUpgrade(); await verify(false, false);
 
       await gardens();
-      const refundBundle = await buy('NQ-BUNDLE-EP01-EP02', 1078, 'Unlock both levels · US$10.78');
+      const refundBundle = await buy('NQ-BUNDLE-EP01-EP02', 1078, 'Unlock Levels 1 and 2 · US$10.78');
       await verify(true, true);
       await expect(visit).toBeHidden();
       await refundBundle(); await verify(false, false);
@@ -406,7 +411,7 @@ test('generation one reconciles all five zero-tax offers and full reversals with
   } finally { await local.stop(); }
 });
 
-test('commercial guest sees the three public prices in Iron City while an unverified account sees none', async () => {
+test('commercial guest sees the four public prices in Iron City while an unverified account sees none', async () => {
   test.setTimeout(120_000);
   const local = await configuredSave(true);
   try {
@@ -429,7 +434,8 @@ test('commercial guest sees the three public prices in Iron City while an unveri
       const guest = page.getByRole('region', { name: 'Iron City visitor preview' });
       await expect(guest).toContainText('Level 1 · The Underworld · US$4.99');
       await expect(guest).toContainText('Level 2 · Iron City · US$6.99');
-      await expect(guest).toContainText('Both levels · US$10.78');
+      await expect(guest).toContainText('Levels 1 and 2 · US$10.78');
+      await expect(guest).toContainText('Level 3 · The Endless Wilderness · US$9.99');
       await expect(guest).not.toContainText('US$5.79');
       await expect(guest).not.toContainText('US$3.79');
       await expect(guest.getByRole('button', { name: /^Unlock/ })).toHaveCount(0);
@@ -448,10 +454,143 @@ test('commercial guest sees the three public prices in Iron City while an unveri
       await expect(authenticated.getByRole('button', { name: /^Unlock/ })).toHaveCount(0);
       await page.unroute('**/api/v1/commerce/catalog');
       await authenticated.getByRole('button', { name: 'Check purchase' }).press('Enter');
-      await expect(authenticated).toContainText('Neither level is unlocked on this web account.');
-      await expect(authenticated.getByRole('button', { name: 'Unlock both levels · US$10.78' })).toBeVisible();
+      await expect(authenticated).toContainText('Neither Level 1 nor Level 2 is unlocked on this web account.');
+      await expect(authenticated.getByRole('button', { name: 'Unlock Levels 1 and 2 · US$10.78' })).toBeVisible();
       expect(commercePosts).toEqual([]);
       expect(await local.inspectSlot()).toBeNull();
+    } finally { await context.close(); }
+  } finally { await local.stop(); }
+});
+
+test('standalone Level 3 checkout preserves W03, opens the real W04 road and protects the saved room on refund', async () => {
+  test.setTimeout(140_000);
+  const local = await configuredSave(true, 'wilderness');
+  try {
+    const context = await firefox.launchPersistentContext(local.profile, { headless: true, reducedMotion: 'reduce',
+      firefoxUserPrefs: { 'media.volume_scale': '0.0' } });
+    try {
+      await context.route('**/*', route => route.request().url().startsWith(local.url) ? route.continue() : route.abort());
+      const page = await context.newPage();
+      const errors: string[] = [], checkout: string[] = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('request', req => { if (req.url().endsWith('/checkout')) checkout.push(new URL(req.url()).pathname); });
+      await context.route('https://github.com/login/oauth/authorize**', route =>
+        route.fulfill({ contentType: 'text/plain', body: 'Local provider stand-in' }));
+      await page.addInitScript(() => {
+        const open = window.open.bind(window);
+        let blocked = 2;
+        window.open = (url, target, features) => features && blocked-- <= 0 ? open(url, target, features) : null;
+      });
+      const prices = 'Level access and prices';
+      const sheet = page.getByRole('dialog', { name: prices });
+      const button = (name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
+      const press = (name: string | RegExp) => button(name).press('Enter');
+      const menu = async (name: string) => { await openFrame(page, 'Game', control => control.press('Enter')); await press(name); };
+      const here = (room: string) => expect(page.locator('.nq-guest-stage')).toHaveAttribute('data-room', room);
+      const walk = async (room: string) => { await menu('Walk or use the Atlas'); await press(new RegExp('^Walk to ' + room)); await here(room); };
+      const buy = syntheticBuyer(local, page, sheet);
+      const start = async () => {
+        await press('Start Level 3 · The Endless Wilderness');
+        await press('Begin at the Outer Postern');
+        await here('W01');
+      };
+      const escape = () => page.keyboard.press('Escape');
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.goto(local.url);
+      await press(prices);
+      await expect(sheet).toContainText('Level 3 · The Endless Wilderness · US$9.99');
+      await expect(sheet).toContainText('Levels 1 and 2 · US$10.78');
+      await expect(sheet).toContainText('Prices are before applicable tax.');
+      await expect(sheet.getByRole('button', { name: /^Unlock/ })).toHaveCount(0);
+      expect(await sheet.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+      await page.screenshot({ path: test.info().outputPath('access-guest-small.png') });
+      await sheet.getByRole('button', { name: 'Sign in with Google' }).press('Enter');
+      await expect(sheet.getByRole('button', { name: 'Open Sign-in Tab' })).toBeFocused();
+      await sheet.getByRole('button', { name: 'Cancel sign-in' }).press('Enter');
+      await expect(sheet.getByRole('button', { name: 'Sign in with GitHub' })).toBeVisible();
+      await escape();
+      await expect(button(prices)).toBeFocused();
+      await start();
+      await walk('W02'); await walk('W03');
+      await menu('Walk or use the Atlas');
+      await expect(button(/^Walk to W04/)).toHaveCount(0);
+      await press(/^Visit W04/);
+      await press(prices);
+      await sheet.getByRole('button', { name: 'Sign in with GitHub' }).press('Enter');
+      await expect(sheet.getByRole('button', { name: 'Open Sign-in Tab' })).toBeVisible();
+      await escape();
+      await expect(button(prices)).toBeFocused();
+      await press('Leave tour · Return to W03');
+      await here('W03');
+      expect(checkout).toEqual([]);
+      expect(await local.inspectSlot()).toBeNull();
+
+      // A fresh session on this same page must leave the guest's exact expedition open.
+      await page.setViewportSize({ width: 1280, height: 820 });
+      await menu(prices);
+      const opened = context.waitForEvent('page');
+      await sheet.getByRole('button', { name: 'Sign in with GitHub' }).press('Enter');
+      const provider = await opened;
+      await expect(provider.getByText('Local provider stand-in')).toBeVisible();
+      await installCookie(context, local.cookies[0]!);
+      const callback = new URL('synthetic-return', local.url);
+      await provider.route(callback.href, route => route.fulfill({ contentType: 'text/html',
+        body: '<script>window.opener.postMessage({type:"network-quest-auth-complete"},location.origin);</script>' }), { times: 1 });
+      await provider.goto(callback.href);
+      await expect(sheet).toContainText('Synthetic T050 player (GitHub)');
+      await provider.close();
+      await escape();
+      await here('W03');
+      expect(await local.inspectSlot()).toBeNull();
+      await menu('Expedition register');
+      await press('Save this adventure');
+      await press('Start first import');
+      await expect.poll(async () => (await local.inspectSlot())?.revision).toBe(1);
+      const saved = await local.inspectSlot();
+      await page.reload();
+      await expect(page.getByText('Synthetic T050 player (github)', { exact: true })).toBeVisible();
+      await page.screenshot({ path: test.info().outputPath('access-title.png') });
+      await press('Continue');
+      await press('Restore this save');
+      await here('W03');
+      await menu('Walk or use the Atlas');
+      await press(/^Visit W04/);
+      await press(prices);
+      await expect(sheet).toContainText('Synthetic T050 player (GitHub)');
+      await expect(sheet).toContainText('No levels are unlocked on this web account.');
+      await page.screenshot({ path: test.info().outputPath('access-tour.png') });
+      const refund = await buy('NQ-EP03', 999, 'Unlock Level 3 · US$9.99');
+      await expect(sheet).toContainText('Owned: Level 3.');
+      await expect(sheet.getByRole('button', { name: 'Unlock Levels 1 and 2 · US$10.78' })).toBeVisible();
+      await expect(sheet.getByRole('button', { name: 'Unlock Level 3 · US$9.99' })).toHaveCount(0);
+      expect(checkout).toEqual(['/arcade/play/network-quest/api/v1/commerce/episode-3/checkout']);
+      expect(await local.inspectSlot()).toEqual(saved);
+      await escape();
+      await press('Leave tour · Return to W03');
+      await here('W03');
+      await walk('W04');
+      await menu(prices);
+      await expect(sheet).toContainText('Owned: Level 3.');
+      await escape();
+      await menu('Expedition register');
+      await press('Update account save');
+      await press('Update account save');
+      await expect.poll(async () => (await local.inspectSlot())?.revision).toBe(2);
+      const after = await local.inspectSlot();
+      await page.reload();
+      await press('Continue');
+      await press('Restore this save');
+      await here('W04');
+      await refund();
+      await page.reload();
+      await press('Continue');
+      await expect(page.getByRole('dialog', { name: 'Restore your saved expedition' })).toContainText('The saved room requires access');
+      await expect(button('Restore this save')).toHaveCount(0);
+      await press('Cancel');
+      await press(prices);
+      await expect(sheet.getByRole('button', { name: 'Unlock Level 3 · US$9.99' })).toBeVisible();
+      expect(await local.inspectSlot()).toEqual(after);
+      expect(errors).toEqual([]);
     } finally { await context.close(); }
   } finally { await local.stop(); }
 });

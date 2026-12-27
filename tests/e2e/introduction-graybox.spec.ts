@@ -13,7 +13,7 @@ test.describe('T035/T066/T135 actual playable Arrival Lift and Workshop', () => 
   let errors: string[], writes: string[], external: string[];
   test.beforeEach(async () => {
     local = await localTls();
-    try { context = await firefox.launchPersistentContext(local.profile, { headless: true, ignoreHTTPSErrors: false, reducedMotion: 'reduce', hasTouch: true }); }
+    try { context = await firefox.launchPersistentContext(local.profile, { headless: true, ignoreHTTPSErrors: false, reducedMotion: 'reduce', hasTouch: true, firefoxUserPrefs: { 'media.volume_scale': '0.0' } }); }
     catch (error) { await local.stop(); throw error; }
     page = await context.newPage(); errors = []; writes = []; external = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -62,7 +62,12 @@ test.describe('T035/T066/T135 actual playable Arrival Lift and Workshop', () => 
     await expect(visual().locator('.nq-graybox-choices')).toBeEmpty();
     const position = visual().locator('[data-verb-target=current]');
     await expect(position).toHaveCount(1);
-    await expect(position).toHaveAttribute('data-position-label', 'Here');
+    await expect(position).toHaveAttribute('data-position-label', 'Entry');
+    await tapLabel('spec001:WALK-R01', 'Clear lift landing');
+    await expect(visual()).toHaveAttribute('data-player-foot', '4.400,0.000,4.800');
+    await expect(visual().locator('[data-safe-position]')).toHaveAttribute('data-safe-position', 'spec001:R01.entry');
+    await position.tap();
+    await expect(visual()).toHaveAttribute('data-player-foot', '5.000,0.000,3.000');
     await tapLabel('exit:spec001:R01:spec001:R02', "Titan's Workshop"); await ready('spec001:R02');
     await expect(position).toHaveAttribute('data-position-label', 'Entry');
     await expect(position).toHaveAttribute('title', /Safe ground$/);
@@ -141,7 +146,8 @@ test.describe('T035/T066/T135 actual playable Arrival Lift and Workshop', () => 
     await expect(status).toContainText(destination);
     await tabTo(page, button('Scene')); await page.keyboard.press('Enter');
     await tabTo(page, button('Clear lift landing')); await page.keyboard.press('Enter');
-    await expect(status).toContainText('already on the lift landing');
+    await expect(status).toContainText('cross the lift landing');
+    await expect(visual()).toHaveAttribute('data-player-foot', '4.400,0.000,4.800');
     await expect(status).toContainText(destination);
     await tabTo(page, button(destination)); await page.keyboard.press('Enter'); await ready('spec001:R02');
   });

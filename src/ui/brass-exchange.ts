@@ -129,12 +129,12 @@ export function mountAddressExchange(host: HTMLElement, exchange: Exchange, retu
       write({
         Walk: 'Pick a bench to walk to, or choose a street sign.',
         Look: 'Choose an instrument to read its plate.',
-        Talk: 'Choose a bench to ask the Switchmaster.',
+        Talk: 'Choose a speaker or ask the Switchmaster about a bench.',
         Use: 'Choose the bells, envelope bench or register.',
       }[name]);
     });
     control.className = 'canopy-command';
-    control.setAttribute('aria-label', name === 'Notebook' ? 'Field notebook' : name);
+    control.setAttribute('aria-label', name);
     const label = element('span',name,'canopy-command-name');
     control.append(commandIcon(doc,name),label);
     cityKey(control,name[0]!,label);

@@ -1,0 +1,315 @@
+{
+  "copyright": "Copyright 2026 John Capobianco. SPDX-License-Identifier: CC-BY-4.0.",
+  "roomId": "spec007:W21",
+  "ruleId": "spec007:NW21",
+  "places": {
+    "dock": {
+      "title": "The Retirement of the ARP Seal",
+      "welcome": {
+        "id": "spec007:LINE-W21-chair",
+        "speaker": "arp-seal",
+        "caption": "Would you hold my stamp? Someone’s asked me to find a neighbour on the far side of a router. I shall have to unfold my beach chair.",
+        "audition": true
+      },
+      "joined": {
+        "id": "spec007:LINE-W21-joined-place",
+        "speaker": "arp-seal",
+        "caption": "Two replies in the book, Apprentice. One for each of us. Nadia, mind the hinge. I’m folding up the chair.",
+        "audition": true
+      },
+      "topics": [
+        {
+          "question": "What does the chair do?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-router",
+              "speaker": "arp-seal",
+              "caption": "It reclines. That’s one more thing than my ARP request can do at a router. The request stays on this link."
+            },
+            {
+              "id": "spec007:LINE-W21-next-hop",
+              "speaker": "arp-seal",
+              "caption": "Give me the IPv4 address of the next hop on our link and I’ll ask for its MAC address. I can do that sitting down."
+            },
+            {
+              "id": "spec007:LINE-W21-dock",
+              "speaker": "nadia-the-narwhal",
+              "caption": "On this dock our host H can reach neighbour N directly. Look at the Seal’s field sample. Which address is on the outside of her question?"
+            }
+          ]
+        },
+        {
+          "question": "Are you really retiring?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-retire",
+              "speaker": "arp-seal",
+              "caption": "Only from the Dominion. They asked for an IPv6 address on my retirement form. I sent it straight to Nadia.",
+              "audition": true
+            },
+            {
+              "id": "spec007:LINE-W21-trade",
+              "speaker": "nadia-the-narwhal",
+              "caption": "I handle IPv6 neighbours here with the Neighbor Discovery Protocol, or NDP. I can’t resolve an IPv4 address. I had to send the envelope back for her stamp."
+            },
+            {
+              "id": "spec007:LINE-W21-tomorrow",
+              "speaker": "arp-seal",
+              "caption": "I’m still on duty for IPv4. We’ve got a letter to get to the harbour, and I’ve yet to see you fit a stamp on a tusk."
+            }
+          ]
+        },
+        {
+          "question": "Why did only a few lanterns stir?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-fish",
+              "speaker": "arp-seal",
+              "caption": "Nadia, one ARP request to the broadcast MAC and the whole quay wakes up. How did you manage to bother just a handful of glowing fish?",
+              "audition": true
+            },
+            {
+              "id": "spec007:LINE-W21-listeners",
+              "speaker": "nadia-the-narwhal",
+              "caption": "For this IPv6 lookup I call a multicast group. Several neighbours can be listening. Count the fish that turn, then count the shells that open.",
+              "audition": true
+            },
+            {
+              "id": "spec007:LINE-W21-count",
+              "speaker": "arp-seal",
+              "caption": "Two columns, then. Who heard me, and who answered. Apprentice, will you show me the difference at the listening shoal?"
+            }
+          ]
+        },
+        {
+          "question": "Is there room for two on the road?",
+          "after": "friends.joined",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-joined-kin",
+              "speaker": "arp-seal",
+              "caption": "Nadia, you’ve signed my retirement form under ‘Next of kin’."
+            },
+            {
+              "id": "spec007:LINE-W21-joined-friend",
+              "speaker": "nadia-the-narwhal",
+              "caption": "There wasn’t a box for ‘Friend’. Shall I draw one?",
+              "audition": true
+            },
+            {
+              "id": "spec007:LINE-W21-joined-welcome",
+              "speaker": "arp-seal",
+              "caption": "Draw two. I’d like to sign yours. Come with us to the harbour. I’ll find the IPv4 next hop, you find the IPv6 one.",
+              "audition": true
+            },
+            {
+              "id": "spec007:LINE-W21-joined-together",
+              "speaker": "nadia-the-narwhal",
+              "caption": "It’s a deal. Look at the dock and try Compare Neighbours. Our two local exchanges sit side by side. We’ll still need evidence from farther down the road."
+            }
+          ]
+        }
+      ]
+    },
+    "shoal": {
+      "title": "A choir with a very short memory",
+      "welcome": {
+        "id": "spec007:LINE-W21-tusk",
+        "speaker": "nadia-the-narwhal",
+        "caption": "The tusk projector remembers the end of every address. I have to remember the rest."
+      },
+      "topics": [
+        {
+          "question": "How do you choose whom to call?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-tail",
+              "speaker": "nadia-the-narwhal",
+              "caption": "Here I send a Neighbor Solicitation to N’s solicited-node multicast group. The last 24 bits of N’s IPv6 address go at the end of the group address."
+            },
+            {
+              "id": "spec007:LINE-W21-press",
+              "speaker": "nadia-the-narwhal",
+              "caption": "Look at the Ethernet press. It takes the last 32 bits of that group and puts two hex thirty-threes in front. You can check both tails in the capture."
+            }
+          ]
+        },
+        {
+          "question": "Can a switch see the guest list?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-reports",
+              "speaker": "nadia-the-narwhal",
+              "caption": "With MLD snooping, a switch can watch IPv6 listener reports and choose ports for multicast traffic. The IPv4 fish have their own list, with IGMP."
+            },
+            {
+              "id": "spec007:LINE-W21-flippers",
+              "speaker": "arp-seal",
+              "caption": "Try the shoal’s port experiment. Watch where the switch sends copies. A frame getting to your flippers doesn’t mean you’re the one who should answer."
+            }
+          ]
+        }
+      ]
+    },
+    "shell": {
+      "title": "One shell answers",
+      "welcome": {
+        "id": "spec007:LINE-W21-bell",
+        "speaker": "nadia-the-narwhal",
+        "caption": "Hear that little clack? There’s a written copy inside the shell for anyone who missed it."
+      },
+      "topics": [
+        {
+          "question": "If two fish listen, why does one answer?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-whole",
+              "speaker": "nadia-the-narwhal",
+              "caption": "Two addresses can share an ending. Each listener checks the full target inside the question. In this lookup only N owns that address."
+            },
+            {
+              "id": "spec007:LINE-W21-reply",
+              "speaker": "nadia-the-narwhal",
+              "caption": "N sends a Neighbor Advertisement straight back to H. Look at its unicast destination, then compare the reply at the duplicate fitting mirror."
+            }
+          ]
+        },
+        {
+          "question": "Is a STALE entry past its best?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-stale",
+              "speaker": "arp-seal",
+              "caption": "I threw out a perfectly good herring once on the strength of that word."
+            },
+            {
+              "id": "spec007:LINE-W21-delay",
+              "speaker": "nadia-the-narwhal",
+              "caption": "H can still use the cached address. Sending moves STALE to DELAY. Watch the pendulum. If confirmation never comes, H probes before giving up."
+            }
+          ]
+        }
+      ]
+    },
+    "buoy": {
+      "title": "The impatient buoy",
+      "welcome": {
+        "id": "spec007:LINE-W21-buoy",
+        "speaker": "raymond-the-ra-anglerfish",
+        "caption": "I announce the router from time to time. Someone has put a bell on the buoy in case that takes too long."
+      },
+      "topics": [
+        {
+          "question": "What happens when I ring?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-ask",
+              "speaker": "raymond-the-ra-anglerfish",
+              "caption": "H can ask with a Router Solicitation. Compare the two recordings here. Find the Router Advertisement that came in response, then the one that came on its own."
+            },
+            {
+              "id": "spec007:LINE-W21-grille",
+              "speaker": "raymond-the-ra-anglerfish",
+              "caption": "The jetty’s RA Guard can drop advertisements from untrusted ports. Even a frame that gets through still has to pass the host’s checks."
+            }
+          ]
+        }
+      ]
+    },
+    "canopy": {
+      "title": "Flags on the fishing line",
+      "welcome": {
+        "id": "spec007:LINE-W21-lure",
+        "speaker": "raymond-the-ra-anglerfish",
+        "caption": "Hold the end of my line, please. Last time I raised the flags I caught my own lantern."
+      },
+      "topics": [
+        {
+          "question": "Where does H find a default router?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-lifetime",
+              "speaker": "raymond-the-ra-anglerfish",
+              "caption": "Check the Router Lifetime in my advertisement. A positive lifetime puts this router on H’s default list here. Zero takes it off that list."
+            },
+            {
+              "id": "spec007:LINE-W21-prefix-time",
+              "speaker": "slaac-the-self-dressing-sloth",
+              "caption": "My prefix has its own lifetimes. You can take down the sign for a router and still have time left on a sleeve."
+            }
+          ]
+        },
+        {
+          "question": "What do M and O mean?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-flags",
+              "speaker": "raymond-the-ra-anglerfish",
+              "caption": "M signals managed address configuration with DHCPv6. With M clear, O signals other information through DHCPv6. Nobody issues a lease in this exercise."
+            },
+            {
+              "id": "spec007:LINE-W21-independence",
+              "speaker": "slaac-the-self-dressing-sloth",
+              "caption": "Neither of those flags changes my A flag. That one travels with the prefix. Try changing just one flag at the canopy."
+            }
+          ]
+        }
+      ]
+    },
+    "sewing": {
+      "title": "A sleeve made to measure",
+      "welcome": {
+        "id": "spec007:LINE-W21-sleeve",
+        "speaker": "slaac-the-self-dressing-sloth",
+        "caption": "You’re just in time for a fitting. Please keep one finger on this thread. It has plans to become a knot."
+      },
+      "topics": [
+        {
+          "question": "Can H make an address here?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-stitch",
+              "speaker": "slaac-the-self-dressing-sloth",
+              "caption": "With A set on this prefix, H can use SLAAC. I stitch its 64 prefix bits to H’s 64-bit interface identifier. Try reading the seam at the frame."
+            },
+            {
+              "id": "spec007:LINE-W21-pin",
+              "speaker": "slaac-the-self-dressing-sloth",
+              "caption": "The L flag is about which destinations are on this link. Here A can be set with L clear. The new address is still tentative. Fetch the mirror."
+            }
+          ]
+        }
+      ]
+    },
+    "mirror": {
+      "title": "Two sleeves, one label",
+      "welcome": {
+        "id": "spec007:LINE-W21-reflection",
+        "speaker": "slaac-the-self-dressing-sloth",
+        "caption": "I’ve darned the elbow and embroidered the cuffs. I’m waiting to see whether somebody else is wearing the address."
+      },
+      "topics": [
+        {
+          "question": "How do I spot a duplicate?",
+          "lines": [
+            {
+              "id": "spec007:LINE-W21-unnamed",
+              "speaker": "slaac-the-self-dressing-sloth",
+              "caption": "During Duplicate Address Detection, H sends a Neighbor Solicitation from the unspecified address to the tentative address’s solicited-node group."
+            },
+            {
+              "id": "spec007:LINE-W21-claim",
+              "speaker": "nadia-the-narwhal",
+              "caption": "In this fitting, another owner can send a Neighbor Advertisement to all nodes. A duplicate means H must leave the new address unassigned."
+            },
+            {
+              "id": "spec007:LINE-W21-pin-out",
+              "speaker": "slaac-the-self-dressing-sloth",
+              "caption": "Try inspecting just before and just after the wait ends. The pins stay in until the check passes."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

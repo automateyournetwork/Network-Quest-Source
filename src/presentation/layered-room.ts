@@ -49,6 +49,13 @@ export function resolveLayeredRoomMedia(registry: ContentRegistry, data: RoomCom
     if (model.character ? model.semanticId !== 'spec001:CH01' && !room.characterIds.includes(model.semanticId)
       : !room.propInstances.some(p => p.assetId === model.assetId && p.propId === model.semanticId)) fail();
   }
+  // The Prism Vault's resident crab reaches into the old visual floor mark.
+  // Keep the pin and the apprentice together on the clear side of its shell.
+  if (data.roomId === 'spec001:R06') {
+    const anchors = data.anchors.map(anchor => anchor.objectId === 'spec001:WALK-R06'
+      ? { ...anchor, position: [4.35, .05, 4.75] as const } : anchor);
+    return { composition: { ...data, anchors }, bindings };
+  }
   return { composition: data, bindings };
 }
 

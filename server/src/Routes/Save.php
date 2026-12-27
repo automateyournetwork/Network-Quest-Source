@@ -63,6 +63,8 @@ final class Save
                 $query->execute([$current->accountId]); $slot = $query->fetch();
                 $response = Security::problem(new RequestRejected('invalid-request'));
                 if ($this->repository->campaignWrites) $response['headers']['X-Campaign-Writes'] = '2';
+                // Additive, so a client that only knows the two-realm writer keeps saving Levels 1 and 2 unchanged.
+                if ($this->repository->campaignWrites && $this->repository->wildernessWrites) $response['headers']['X-Wilderness-Writes'] = '1';
                 if ($slot === false) {
                     $response['status'] = 404;
                     $response['body'] = json_encode(['code' => 'save-not-found', 'message' => 'This account has no saved adventure.',
