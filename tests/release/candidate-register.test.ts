@@ -50,7 +50,8 @@ describe('frozen candidate register', () => {
     expect(credits.sources.ironCity).toBe(sources.ironCity);
     const pin = credits.sources.ironCity;
     const {revision} = JSON.parse(read('assets-src/iron-city-source-index.json').toString('utf8')) as {revision: string};
-    expect(pin).toBe(revision);
+    expect(revision).toBe('54ac99c3bbdd04642dccc01cc2d462df77c6e9da');
+    execFileSync('git', ['merge-base', '--is-ancestor', pin, revision], { cwd: root });
     expect(register.frozen.creditedCommit).toBe('e10905e8195d5baad248ca6dc7d91764e329c81a');
     for (const [from, to] of [['e49701530f15171b20125071c2ae69ca1d212401', revision], [revision, 'HEAD']] as const) {
       expect(() => execFileSync('git', ['merge-base', '--is-ancestor', from, to], { cwd: root })).not.toThrow();

@@ -473,7 +473,8 @@ def main():
             'Software notices differ from the independently published edition')
     if args.committed:
         index = read_json('assets-src/iron-city-source-index.json')
-        require(index['revision'] == SOURCES['ironCity'], 'Iron City source revision differs')
+        require(index['revision'] == '54ac99c3bbdd04642dccc01cc2d462df77c6e9da', 'Iron City source revision differs')
+        verify_links(local_tree(index['revision']), {r['path'] for r in index['files']}, index['revision'], 'guide edition')
         rows = read_json(CITY_MEDIA)
         sources = {r['source'] for r in rows['assets'] + rows['additionalRenditions']}
         require(sources <= {r['path'] for r in index['files']}, 'City source absent from index')

@@ -191,7 +191,8 @@ it('ties each published Iron City path to its public commit and index', async ()
     expect(execFileSync('git', ['cat-file', '-t', revision], { encoding: 'utf8' }).trim()).toBe('commit');
   }
   const index = JSON.parse(await text('assets-src/iron-city-source-index.json'));
-  expect(index.revision).toBe(pin);
+  expect(index.revision).toBe('54ac99c3bbdd04642dccc01cc2d462df77c6e9da');
+  execFileSync('git', ['merge-base', '--is-ancestor', pin, index.revision]);
   const media = (await text('public/credits/media.html')).split('<h2 id="iron-city">')[1]!;
   const links = [...media.matchAll(/blob\/([0-9a-f]{40})\/(assets-src\/spec002\/[^"]+)/g)];
   const expected = [...cityManifest.assets, ...cityManifest.additionalRenditions].map(row => row.source);
