@@ -339,6 +339,11 @@ for (const [width, height] of sizes) test.describe(width + '×' + height, () => 
     await room(page, 'W01');
     await expectArrival(page, 'Level 3 · The Endless Wilderness · W01');
     await p.controls('W01');
+    await p.press('Sound and reading');
+    for (const name of ['Music volume', 'Effects volume', 'Voice volume', 'Ambience volume']) {
+      await expect(page.getByRole('slider', { name, exact: true })).toHaveValue('0');
+    }
+    await p.escape();
     audit();
   });
 

@@ -955,6 +955,7 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     const activeScope = steam?.status().scope;
     if (activeScope && lastSteamScope && activeScope !== lastSteamScope) {
       installing = true;
+      expedition.resetMix();
       if (expedition.active) { expedition.stop(); host.prepend(frame.element); frame.element.hidden = false; }
       steamSaves?.invalidate(); invalidateGameplay(); state = createReducerState(createIntroductionRuntime());
       title.invalidate(); visit = null; focusRoom = false; installing = false;
@@ -969,7 +970,11 @@ export function createIntroductionApplication(host: HTMLElement, preview?: Episo
     const session = api?.session;
     // A different account or a sign-out leaves nothing of the previous owner's Level 3 slot behind.
     const csrf = session?.state === 'authenticated' ? session.csrfToken : null;
-    if (csrf !== lastAccountSession) { lastAccountSession = csrf; wildernessAccount?.sessionChanged(); }
+    if (csrf !== lastAccountSession) {
+      lastAccountSession = csrf;
+      expedition.resetMix();
+      wildernessAccount?.sessionChanged();
+    }
     // New adventure/restore retires API callbacks without adopting a new account.
     // An interrupted write still needs a fresh read; a cached session cannot confirm it.
     const identityChanged = loadedAuthGeneration !== state.runtime.auth.clientGeneration;

@@ -20,7 +20,7 @@ const linger = 2600;
 
 /** Opt-in atmosphere and effects for the room on screen. Effects follow
  * readings the room has already printed. This panel cannot act in the room. */
-export function createRoomSound(doc: Document) {
+export function createRoomSound(doc: Document, mix: { ambience?: number } = {}) {
   const make = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '') => {
     const node = doc.createElement(tag);
     node.textContent = text;
@@ -45,13 +45,12 @@ export function createRoomSound(doc: Document) {
   });
   retry.textContent = 'Retry room sound';
   controls.append(toggle, retry);
-  // Saved settings have music, effects and voice. The atmosphere keeps its
-  // own level here for this visit, so none of the four moves another.
+  // Only a player's adjustment sets the independent level for later visits.
   const label = make('label', 'Ambience volume'), slider = make('input'), percent = make('span');
   slider.type = 'range';
   slider.min = '0';
   slider.max = '100';
-  slider.value = '100';
+  slider.value = String(mix.ambience ?? 100);
   slider.setAttribute('aria-label', 'Ambience volume');
   percent.setAttribute('aria-hidden', 'true');
   label.append(slider, percent);
@@ -134,12 +133,16 @@ export function createRoomSound(doc: Document) {
     paint();
   }
   const refusal = () => { power(false); declined = true; paint(); };
-  slider.oninput = () => {
+  function applyAmbience() {
     percent.textContent = slider.value + '%';
     slider.setAttribute('aria-valuetext', percent.textContent);
     air.levelTo(slider.valueAsNumber / 100);
     if (on && slider.valueAsNumber && air.state === 'stopped') air.play();
     paint();
+  }
+  slider.oninput = () => {
+    mix.ambience = slider.valueAsNumber;
+    applyAmbience();
   };
   const quiet = () => power(false);
   const lower = (event: Event) => air.duck((event as CustomEvent<boolean>).detail);
@@ -147,7 +150,7 @@ export function createRoomSound(doc: Document) {
   const hide = () => { if (doc.hidden) quiet(); };
   doc.defaultView?.addEventListener('pagehide', quiet);
   doc.addEventListener('visibilitychange', hide);
-  slider.oninput(new Event('input') as InputEvent);
+  applyAmbience();
 
   return {
     /** Call after the admitted room is on screen. Its current readings are
@@ -174,6 +177,9 @@ export function createRoomSound(doc: Document) {
     /** Begin pressed. Start the room sound quietly unless a setting says no. */
     begin(_intent?: BeginIntent) {
       if (!settings || on || !mayStart(doc, settings, 1)) return;
+      // A quiet arrival also applies when a prior explicit ambience level
+      // is still set and the player has silenced all three shared channels.
+      if (!settings.musicVolume && !settings.effectsVolume && !settings.voiceVolume) return;
       announce(true);
       if (ambience && Math.max(slider.valueAsNumber, effectLevel) > 0) power(true, true);
     },
@@ -186,6 +192,11 @@ export function createRoomSound(doc: Document) {
     },
     applySettings(values: PresentationSettings) {
       const { effectsVolume, captions: shown } = values;
+      if (!settings && mix.ambience === undefined) {
+        // Until adjusted here, inherit the room level from the earlier worlds.
+        slider.value = String(Math.round(effectsVolume * 100));
+        applyAmbience();
+      }
       settings = values;
       captions = shown;
       caption.hidden = last.hidden = !captions;

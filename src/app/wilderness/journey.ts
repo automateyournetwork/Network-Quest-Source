@@ -96,7 +96,7 @@ function journey(app: Expedition, initial: TravelSource) {
         active = true;
         music = createExpeditionScore(root.ownerDocument);
         cards = createRegionCards(root.ownerDocument, initial.snapshot?.episodes.spec007.activeRun?.roomId);
-        sound = withVoices(createRoomSound(root.ownerDocument), root.ownerDocument);
+        sound = withVoices(createRoomSound(root.ownerDocument, app.roomMix), root.ownerDocument);
         const { applySettings } = music, room = sound;
         app.started(dispose, values => { applySettings(values); room.applySettings(values); });
         app.enter(snapshot, fresh);

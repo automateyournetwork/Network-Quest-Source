@@ -37,6 +37,8 @@ interface Application {
 
 export interface Expedition extends Application {
   readonly root: HTMLElement;
+  /** A tab choice, kept separate from the three account volume settings. */
+  readonly roomMix: { ambience?: number };
   readonly current: () => boolean;
   readonly started: (dispose: () => void, apply: (values: PresentationSettings) => void) => void;
 }
@@ -57,6 +59,7 @@ export function createExpeditionLauncher(app: Application) {
   let dismiss: (() => void) | undefined;
   let retire: (() => void) | undefined;
   let apply: ((values: PresentationSettings) => void) | undefined;
+  let roomMix: Expedition['roomMix'] = {};
   function stop() {
     dismiss?.();
     retire?.();
@@ -143,7 +146,7 @@ export function createExpeditionLauncher(app: Application) {
         if (controller.signal.aborted) return;
         if (!current()) { page.status('Finish the current operation and open the register again.'); return; }
         page.status('');
-        offerJourney({ ...app, ...(account && { account }), root, current, started(dispose, update) {
+        offerJourney({ ...app, ...(account && { account }), root, current, roomMix, started(dispose, update) {
           retire = dispose;
           apply = update;
           close();
@@ -161,5 +164,6 @@ export function createExpeditionLauncher(app: Application) {
     void show();
   }
   return { open, label, root, stop, get active() { return !!retire; },
+    resetMix() { roomMix = {}; },
     applySettings(values: PresentationSettings) { apply?.(values); } };
 }
