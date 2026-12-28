@@ -105,6 +105,30 @@ function privateBoundary(): Plugin {
   };
 }
 
+// Vite 8.3.8 treats both a key with an undefined value and a failed link
+// still in the head as a successful preload. Release both on error so the
+// player's next Retry waits for the CSS. Successful and pending loads stay shared.
+function retryRoomStyles(): Plugin {
+  return {
+    name: 'network-quest-retry-room-styles',
+    apply: 'build',
+    enforce: 'pre',
+    transform(code, id) {
+      if (id !== '\0vite/preload-helper.js') return;
+      const rejected = /seen\[href\] = void 0;(?=\s*throw err;)/;
+      const settled = 'link.removeEventListener("error", handleSettle);';
+      if (code.split(rejected).length !== 2 || code.split(settled).length !== 2) {
+        this.error('Recheck stylesheet retries in the package smoke test after the Vite upgrade.');
+      }
+      return {
+        code: code.replace(rejected, 'delete seen[href];')
+          .replace(settled, settled + ' if (e.type === "error") link.remove();'),
+        map: null,
+      };
+    },
+  };
+}
+
 // Only public route paths and the official web edition flag are read. Do not load private .env files or expose a
 // general environment prefix to the client.
 const edition = process.env['VITE_EPISODE_ONE_EDITION'];
@@ -120,7 +144,7 @@ if (!/^\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+$/.test(apiBase)) {
 }
 
 export default defineConfig({
-  plugins: [privateBoundary()],
+  plugins: [privateBoundary(), retryRoomStyles()],
   base: gameBase,
   envDir: false,
   envPrefix: [],

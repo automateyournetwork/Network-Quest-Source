@@ -225,14 +225,21 @@ try {
     assert.equal(job('restore.php', 'rollback', after, path.join(settings.restoreDir, 'checked.sqlite')).ok, true);
     job('backup.php', 'resume');
   }
-  // Database::migrate() installs the Level 1 baseline. Exercise the explicitly
-  // enabled two-realm reader and writer on this disposable package store too.
+  // Database::migrate() installs the Level 1 baseline. Enable the matching
+  // campaign reader and writer only on this disposable package store.
   if (manifest.campaign) {
+    if (threeVolumes) {
+      conf.wildernessRollout = 'write';
+      await writeFile(configFile, JSON.stringify(conf));
+    }
     versions = JSON.parse(setup(String.raw`
       $steps = [];
       foreach (['001_game','002_delete_reauth','003_campaign_parts','004_city_choices',
           '005_city_observation_freshness'] as $i => $file) {
         $steps[$i + 1] = file_get_contents($argv[1].'/private/server/migrations/'.$file.'.sql');
+      }
+      if (($cfg->wildernessRollout ?? 'off') === 'write') {
+        $steps[6] = file_get_contents($argv[1].'/private/server/migrations/wilderness/006_issued.sql');
       }
       $db->migrate($steps);
       echo json_encode($db->readMigrationChecksums(), JSON_THROW_ON_ERROR);`));
@@ -262,7 +269,20 @@ try {
   if (commercial && manifest.campaign) {
     if (threeVolumes) {
       await page.getByText(/^One account save holds your progress\./).waitFor();
-      await page.getByRole('button', {name: 'Start Level 3 · The Endless Wilderness', exact: true}).waitFor();
+      // Exercise the built import helper. A failed link left in the head can
+      // trick a second import into opening the game without the room styles.
+      let attempts = 0;
+      await page.route('**/assets/journey-*.css', route => ++attempts === 1 ? route.abort() : route.continue());
+      await page.getByRole('button', {name: 'Start Level 3 · The Endless Wilderness', exact: true}).click();
+      await page.getByText(/The expedition register did not open/).waitFor();
+      assert.equal(attempts, 1);
+      await page.getByRole('button', {name: 'Retry', exact: true}).click();
+      await page.getByRole('button', {name: 'Begin at the Outer Postern', exact: true}).click();
+      await page.locator('.nq-guest-stage[data-room="W01"]').waitFor();
+      assert.equal(attempts, 2);
+      assert.equal(await page.locator('link[rel="stylesheet"][href*="/assets/journey-"]').evaluate(
+        link => link.sheet.cssRules.length > 0), true);
+      await page.reload();
     } else {
       await page.getByText('One save holds both levels. Sign in with the same account to continue.', {exact: true}).waitFor();
     }
