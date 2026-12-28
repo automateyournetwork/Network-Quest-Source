@@ -172,6 +172,33 @@ for (const id of ['R01', 'C01', 'W01']) test(id + ' Read shortcut keeps the targ
   // Guides belongs to the persistent shell. Wait for the room's tab stops
   // before measuring the keyboard route back to the shell.
   await expect(p.button('Walk')).toBeVisible();
+  if (id === 'R01' || id === 'W01') {
+    const initial = page.viewportSize();
+    if (!initial) throw new Error('Expected a sized browser context.');
+    await page.setViewportSize({ width: 375, height: 549 });
+    if (id === 'W01') {
+      // The picture and the first stop share the opening view on a short phone.
+      const picture = page.locator('.nq-scenery-art');
+      const stop = page.locator('.nq-scenery-row > button:visible').first();
+      await expect(picture).toBeInViewport({ ratio: 0.99 });
+      await expect(stop).toBeInViewport({ ratio: 0.99 });
+      await expect.poll(() => stop.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    } else {
+      const line = page.locator('.nq-game-stage > .nq-media-caption');
+      await expect(line).toContainText('The lift stops');
+      await expect.poll(() => line.evaluate(el => {
+        const height = parseFloat(getComputedStyle(el).lineHeight);
+        return Math.abs(el.clientHeight - height) < 1 && el.scrollHeight > el.clientHeight;
+      })).toBe(true);
+      expect(await line.evaluate(el => {
+        el.scrollTop = el.scrollHeight;
+        const moved = el.scrollTop > 0;
+        el.scrollTop = 0;
+        return moved;
+      })).toBe(true);
+    }
+    await page.setViewportSize(initial);
+  }
   const full = page.getByRole('dialog', { name: 'Full caption' });
   await p.press('Guides');
   await page.keyboard.press('q');

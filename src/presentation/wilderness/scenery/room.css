@@ -220,4 +220,21 @@
   .nq-guest-stage .nq-scenery > .nq-scenery-row { order: 0; }
   .nq-scenery-state { order: 1; align-self: start; }
   .nq-scenery-state ~ .nq-nearby { order: 2; }
+
+  /* Short portrait screens can still show the room before its stops.
+     Reserve the actual caption, the chapter sign and a row of controls.
+     Keep the existing action-first layout when enlarged text needs it. */
+  @container stage (21em <= width < 33em) and (height >= 16.75em) {
+    .nq-guest-stage .nq-scenery > .nq-scenery-art {
+      --picture-height: max(4.5em, calc(100cqh - var(--guest-speech, 4.5em) - 8.75em));
+      max-height: var(--picture-height);
+      max-width: calc(3.7 * var(--picture-height));
+      align-self: center;
+      margin-block-start: .35em;
+    }
+    .nq-guest-stage .nq-scenery > .nq-scenery-row {
+      order: 2;
+      grid-template-columns: repeat(auto-fit, minmax(min(9.75em, 100%), 1fr));
+    }
+  }
 }

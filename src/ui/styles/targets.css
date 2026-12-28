@@ -144,7 +144,7 @@
   background:
     radial-gradient(circle, #ffeab4 1px, #b57537 2px, transparent 3px) left 5px center / 10px 10px no-repeat,
     radial-gradient(circle, #ffeab4 1px, #b57537 2px, transparent 3px) right 5px center / 10px 10px no-repeat,
-    linear-gradient(#103335, #061c21) padding-box,
+    linear-gradient(#103335, #061c21) var(--strip-fill, padding-box),
     linear-gradient(110deg, #946239, #ffdb93 18%, #966637 37%, #f9d491 77%, #9a6637) border-box;
   border: 1px solid transparent;
   border-radius: 2px 9px;
@@ -153,6 +153,13 @@
   scrollbar-color: #d6a45f #09191b;
 }
 .nq-game .nq-game-stage > .nq-media-caption { top: 8px; }
+/* A scrollport shows ink in its padding. Keep the lift's next line behind
+   the rim while leaving the full narration scrollable and available in Read. */
+.nq-game .nq-game-stage:has(> .nq-shell-presentation) > .nq-media-caption {
+  padding-block: 0;
+  border-block-width: 6px;
+  --strip-fill: center / calc(100% - 2px) calc(100% - 2px) no-repeat border-box;
+}
 .nq-game .nq-game-stage > .nq-shell-status { color: #ffda92; }
 .nq-game .nq-game-stage > :is(.nq-media-caption, .nq-shell-status):focus-visible {
   outline: 3px solid #ffda86;
