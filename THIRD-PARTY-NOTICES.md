@@ -40,14 +40,14 @@ cover unrelated user-installed skills or plugins.
 [The readable package index](licenses/DEPENDENCIES.md) identifies every package,
 version, declared license and copied notices. [The machine-readable inventory](licenses/dependency-inventory.json)
 also records lock hashes, exact public archives/source revisions, npm integrity,
-installed/optional/development status and SHA-256 of each notice. The 203 preserved
+installed/optional/development status and SHA-256 of each notice. The 204 preserved
 files in `licenses/npm/` and `licenses/composer/` retain the upstream text, including
 copyright holders and bundled-component notices; do not replace them with this summary.
 
 | Lock | Packages | Declared package licenses |
 | --- | ---: | --- |
 | npm | 109: 7 production, 102 development; 59 installed here | 64 MIT; 27 Apache-2.0; 14 MPL-2.0; 2 BSD-3-Clause; 1 ISC; 1 0BSD |
-| Composer | 45: 20 production, 25 development | 24 BSD-3-Clause; 15 MIT; 6 Apache-2.0 |
+| Composer | 46 total, 21 production, 25 development | 24 BSD-3-Clause, 16 MIT, 6 Apache-2.0 |
 
 These are lock metadata counts, not a bundle-composition analysis. Native binaries
 and upstream bundles can include additional components; retain the full supplied

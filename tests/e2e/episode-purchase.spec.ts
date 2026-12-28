@@ -550,6 +550,7 @@ test('standalone Level 3 checkout preserves W03, opens the real W04 road and pro
       await page.reload();
       await expect(page.getByText('Synthetic T050 player (github)', { exact: true })).toBeVisible();
       await page.screenshot({ path: test.info().outputPath('access-title.png') });
+      await expect(button('Continue')).toHaveAttribute('aria-disabled', 'false');
       await press('Continue');
       await press('Restore this save');
       await here('W03');
@@ -578,11 +579,13 @@ test('standalone Level 3 checkout preserves W03, opens the real W04 road and pro
       await expect.poll(async () => (await local.inspectSlot())?.revision).toBe(2);
       const after = await local.inspectSlot();
       await page.reload();
+      await expect(button('Continue')).toHaveAttribute('aria-disabled', 'false');
       await press('Continue');
       await press('Restore this save');
       await here('W04');
       await refund();
       await page.reload();
+      await expect(button('Continue')).toHaveAttribute('aria-disabled', 'false');
       await press('Continue');
       await expect(page.getByRole('dialog', { name: 'Restore your saved expedition' })).toContainText('The saved room requires access');
       await expect(button('Restore this save')).toHaveCount(0);
